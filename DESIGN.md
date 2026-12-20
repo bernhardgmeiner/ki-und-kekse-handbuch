@@ -43,7 +43,7 @@ Regeln: Text steht immer in `--text` auf hellem Grund oder in `--creme` auf Pull
 
 Figtree (300 bis 900) für alles Lesbare, Pixelify Sans nur für kurze Etiketten: Unterzeile der Marke, Zähler, Stempel, Navigation, „Keks 5 · 10 Min.“. Beide liegen lokal in `schrift/`; es wird nichts von fremden Servern geladen.
 
-Fließtext 17 px, Zeilenhöhe 1,58. Seitentitel `clamp(28px, 7vw, 44px)` in 800. Überschrift im Text 24 px in 800 mit einem 56 × 6 px breiten Gussbalken darunter. Kartentitel 18 px in 800. Pixelschrift nie kleiner als 14 px und nie für ganze Sätze.
+Fließtext 17 px, Zeilenhöhe 1,58. Seitentitel `clamp(28px, 7vw, 44px)` in 800. Überschrift im Text 24 px in 800 mit einem 56 × 6 px breiten Gussbalken darunter. Kartentitel 18 px in 800. Pixelschrift nie kleiner als 13 px und nie für ganze Sätze.
 
 ## 4. Form
 
