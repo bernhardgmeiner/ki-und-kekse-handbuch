@@ -78,6 +78,7 @@ function listeZeichnen() {
     if (!ks.length) return;
     h += `<section class="kapitel" style="--guss:${kap.guss}"><h2>${esc(kap.titel)} <small>${ks.length} ${ks.length === 1 ? 'Keks' : 'Kekse'}</small></h2><ul class="karten">${ks.map(karte).join('')}</ul></section>`;
   });
+  if (F.q) { const w = F.q.toLowerCase().split(/\s+/).filter(Boolean); const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x))); if (ss.length) h += `<section class="kapitel" style="--guss:#e6ddcf"><h2>Rund ums Buch <small>${ss.length}</small></h2><ul class="karten">${ss.map((s) => `<li class="karte" style="--guss:#e6ddcf">${keksSvg('#e6ddcf')}<h3><a href="#s-${s.id}">${esc(s.titel)}</a></h3><p class="nutzen">${s.nutzenHtml}</p></li>`).join('')}</ul></section>`; }
   $('#liste').innerHTML = h || '<p class="leer">Kein Keks passt zu dieser Auswahl.</p>';
   $('#treffer').textContent = treffer.length === D.kekse.length ? `${D.kekse.length} Kekse in ${D.kapitel.length - 1} Kapiteln und einem Anhang` : `${treffer.length} von ${D.kekse.length} Keksen`;
   landAnwenden($('#liste'));
@@ -94,6 +95,7 @@ function start() {
     <p class="unter">Das Handbuch zu KI &amp; Kekse, geordnet nach dem, was du gerade vorhast.</p>
     <div class="fortschritt"><div class="balken" role="img" aria-label="Fortschritt"><i style="width:${(Z.getan.length / D.kekse.length) * 100}%"></i></div><span class="zahl">${Z.getan.length} von ${D.kekse.length} probiert</span></div>
   </section>
+  <nav class="rundum" aria-label="Rund ums Buch">${(D.seiten || []).map((s) => `<a class="chip" href="#s-${s.id}">${esc(s.kurz)}</a>`).join('')}${IM_RAHMEN ? '' : '<a class="chip" href="#buch">Ganzes Buch drucken</a>'}</nav>
   ${schalterHtml()}
   <div class="suche"><label class="nur-vorlesen" for="q">Suche</label><input id="q" type="search" placeholder="Suchen: Korrektur, Quiz, Elternbrief …" value="${esc(F.q)}" autocomplete="off"><button class="knopf" data-tun="zufall">Zufallskeks</button></div>
   <div class="filter" role="group" aria-label="Filter">${chips.map(([f, w, t]) => `<button class="chip" data-filter="${f}" data-wert="${w}" aria-pressed="${F[f] === w}">${t}</button>`).join('')}</div>
@@ -156,13 +158,13 @@ function beispielHtml(k) {
 }
 const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen"></iframe>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}`;
-function keksSeite(k) {
+function keksHtml(k, buch) {
   const kap = KAP[k.kapitel];
   const i = D.kekse.indexOf(k); const vor = D.kekse[i - 1]; const nach = D.kekse[i + 1];
   const konto = { niemand: 'niemand braucht ein Konto', du: 'nur du brauchst ein Konto', klasse: 'die Klasse arbeitet selbst mit einem Tool, das deine Schule freigegeben hat' }[k.konto];
-  let h = `<a class="zurueck" href="#start">← Alle Kekse</a>
+  let h = `${buch ? '' : '<a class="zurueck" href="#start">← Alle Kekse</a>'}
   <div class="nur-druck druckkopf">${keksSvg(kap.guss)}<span>KI &amp; Kekse – das Handbuch</span><span class="rechts">${esc(kap.titel)} · Keks ${k.nr}</span></div>
-  <article style="--guss:${kap.guss}">
+  <article id="${buch ? 'b-' + k.slug : 'keks'}" style="--guss:${kap.guss}">
   <header class="keks-kopf">
     <div class="oben kein-druck">${keksSvg(kap.guss, getan(k.id))}<span>Keks ${k.nr} · ${esc(kap.titel)}</span></div>
     <h1>${esc(k.titel)}</h1><p class="nutzen">${k.nutzenHtml}</p>
@@ -174,7 +176,7 @@ function keksSeite(k) {
     <dt>Konto</dt><dd>${konto}</dd>
   </dl>
   <span class="stempel">geprüft: ${esc(k.stand)}</span>
-  <div class="leiste">
+  <div class="leiste"${buch ? ' hidden' : ''}>
     <button class="knopf" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>
     <button class="knopf" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'In der Dose' : 'In die Dose'}</button>
     ${k.schritte ? '<button class="knopf" data-tun="beamer">Beamer-Modus</button>' : ''}
@@ -195,7 +197,7 @@ function keksSeite(k) {
       ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}
       ${k.hinweisHtml || ''}`;
     }
-    h += `${k.beispiele ? `<div id="beispiel-block">${beispielHtml(k)}</div>` : ''}
+    h += `${k.beispiele ? (buch ? `<h2>${esc(k.beispielTitel)}</h2>${Object.values(k.beispiele).map((b) => `<div class="fach-druck">${b.html}</div>`).join('')}` : `<div id="beispiel-block">${beispielHtml(k)}</div>`) : ''}
     ${(k.mehr || []).map((x) => `<h2>${esc(landText(x.t))}</h2>${x.html}`).join('')}
     <h2>Wenn es nicht klappt</h2>${k.klapptNicht.map((x) => `<details class="hilfe"><summary>${esc(landText(x.p))}</summary><div class="innen">${x.html}</div></details>`).join('')}
     <h2>Wenn du weitergehen willst</h2>${k.weiter.map((x) => `<h3>${esc(landText(x.t))}</h3>${x.html}`).join('')}
@@ -210,9 +212,37 @@ function keksSeite(k) {
   <div class="nur-druck qr-zeile">${k.qr}<p><strong>Prompt zum Kopieren und Ausfüllen:</strong><br>${esc(D.basis)}#k-${esc(k.slug)}</p></div>
   <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · geprüft: ${esc(k.stand)}</p>
   </div></article>
-  <nav class="blaettern" aria-label="Blättern">${vor ? `<a class="knopf klein" href="#k-${vor.slug}">← Keks ${vor.nr}</a>` : '<span></span>'}${nach ? `<a class="knopf klein" href="#k-${nach.slug}">Keks ${nach.nr} →</a>` : ''}</nav>`;
-  $('#ansicht').innerHTML = h;
-  landAnwenden($('#ansicht'));
+  ${buch ? '' : `<nav class="blaettern" aria-label="Blättern">${vor ? `<a class="knopf klein" href="#k-${vor.slug}">← Keks ${vor.nr}</a>` : '<span></span>'}${nach ? `<a class="knopf klein" href="#k-${nach.slug}">Keks ${nach.nr} →</a>` : ''}</nav>`}`;
+  return h;
+}
+function keksSeite(k) { $('#ansicht').innerHTML = keksHtml(k, false); landAnwenden($('#ansicht')); }
+const SEITE = Object.fromEntries((D.seiten || []).map((s) => [s.id, s]));
+function seiteHtml(s, buch) {
+  const i = D.seiten.indexOf(s); const vor = D.seiten[i - 1]; const nach = D.seiten[i + 1];
+  return `${buch ? '' : '<a class="zurueck" href="#start">← Zur Übersicht</a>'}
+  <div class="nur-druck druckkopf">${keksSvg('#e6ddcf')}<span>KI &amp; Kekse – das Handbuch</span><span class="rechts">${esc(s.titel)}</span></div>
+  <article id="${buch ? 'b-s-' + s.id : 'seite'}" class="seite" style="--guss:#e6ddcf">
+  <header class="keks-kopf"><h1>${esc(s.titel)}</h1><p class="nutzen">${s.nutzenHtml}</p></header>
+  ${buch || IM_RAHMEN ? '' : '<div class="leiste"><button class="knopf" data-tun="drucken">Als A4 drucken</button><button class="knopf" data-tun="link" data-link="' + D.basis + '#s-' + s.id + '">Link kopieren</button></div>'}
+  <div class="text">${s.html}
+  <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · Stand: ${esc(D.stand)}</p></div></article>
+  ${buch ? '' : `<nav class="blaettern" aria-label="Blättern">${vor ? `<a class="knopf klein" href="#s-${vor.id}">← ${esc(vor.kurz)}</a>` : '<span></span>'}${nach ? `<a class="knopf klein" href="#s-${nach.id}">${esc(nach.kurz)} →</a>` : ''}</nav>`}`;
+}
+function buchAnsicht() {
+  const vorn = D.seiten.filter((s) => s.ort === 'vorn'); const hinten = D.seiten.filter((s) => s.ort !== 'vorn');
+  const inhalt = `<section class="buch-inhalt"><h1>Inhalt</h1>
+    <ul>${vorn.map((s) => `<li>${esc(s.titel)}</li>`).join('')}</ul>
+    ${D.kapitel.map((kap) => `<h2>${esc(kap.titel)}</h2><ol>${D.kekse.filter((k) => k.kapitel === kap.id).map((k) => `<li value="${k.nr}">${esc(k.titel)}</li>`).join('')}</ol>`).join('')}
+    <h2>Rund ums Buch</h2><ul>${hinten.map((s) => `<li>${esc(s.titel)}</li>`).join('')}</ul></section>`;
+  $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#start">← Zur Übersicht</a> Das ganze Buch in einer Ansicht, zum Drucken oder als PDF speichern. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
+  <div class="buch">
+  <section class="buch-titel pulli"><div>${keksSvg('#f2c14e')}<p class="reihe">KI &amp; KEKSE</p><h1>Das Handbuch</h1><p>${D.kekse.length} Kekse KI für die Schule</p><p class="autor">Bernhard Gmeiner</p><p class="klein">Stand: ${esc(D.stand)} · CC BY-SA 4.0 · ${esc(D.basis.replace(/^https?:\/\/|\/$/g, ''))}</p></div></section>
+  ${inhalt}
+  ${vorn.map((s) => seiteHtml(s, true)).join('')}
+  ${D.kapitel.map((kap) => { const ks = D.kekse.filter((k) => k.kapitel === kap.id); return `<section class="buch-kapitel" style="--guss:${kap.guss}">${keksSvg(kap.guss)}<h1>${esc(kap.titel)}</h1><p>${ks.length} Kekse</p><ol>${ks.map((k) => `<li value="${k.nr}">${esc(k.titel)}</li>`).join('')}</ol></section>` + ks.map((k) => keksHtml(k, true)).join(''); }).join('')}
+  ${hinten.map((s) => seiteHtml(s, true)).join('')}
+  </div>`;
+  landAnwenden($('#ansicht')); $$('#ansicht details.hilfe').forEach((d) => { d.open = true; });
 }
 function promptNeu(k, pid) {
   const p = k.prompts.find((x) => x.id === pid);
@@ -263,8 +293,12 @@ function weg() {
   aktuell = null;
   if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); window.scrollTo(0, 0); document.title = `${k.titel} – KI & Kekse`; return; } }
   if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? h.slice(5).split('-').filter((id) => KEKS[id]) : null); window.scrollTo(0, 0); document.title = 'Keksdose – KI & Kekse'; return; }
+  if (h.startsWith('s-') && SEITE[h.slice(2)]) { const s = SEITE[h.slice(2)]; $('#ansicht').innerHTML = seiteHtml(s, false); landAnwenden($('#ansicht')); window.scrollTo(0, 0); document.title = `${s.titel} – KI & Kekse`; return; }
+  if (h === 'buch') { buchAnsicht(); window.scrollTo(0, 0); document.title = 'KI & Kekse – das Handbuch'; return; }
   start(); document.title = 'KI & Kekse – das Handbuch';
 }
+function zaehlen() { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'handbuch/' + (location.hash.replace(/^#/, '').replace(/^dose-.*/, 'dose-geteilt') || 'start') }); } catch {} }
+addEventListener('hashchange', zaehlen);
 addEventListener('hashchange', weg);
 
 // ---------- Ereignisse ----------
@@ -326,6 +360,6 @@ document.addEventListener('keydown', (e) => {
 addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.open = true; }));
 function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalterHtml(); }
 
-kopfZeichnen(); weg();
+kopfZeichnen(); weg(); zaehlen();
 if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch {} }
 if (!IM_RAHMEN) $$('.nur-echt').forEach((e) => { e.hidden = false; });

@@ -1,0 +1,41 @@
+export default {
+  titel: 'Was die Forschung Ende 2026 weiß',
+  kurz: 'Forschung',
+  nutzen: 'Drei Sätze, die den Stand zusammenfassen, und sechs Studien dahinter, jede mit ihren Grenzen.',
+  md: `Wer in einer Konferenz sagt „Studien zeigen“, wird zu Recht gefragt: welche? Diese Seite nennt sie. Sie ersetzt keine Literaturübersicht; sie soll dir helfen, die nächste Schlagzeile einzuordnen.
+
+## Drei Sätze, die im Dezember 2026 halten
+
+### Hilfe beim Lernen schlägt die fertige Lösung
+
+KI, die erklärt, nachfragt und Hinweise gibt, schneidet in Studien besser ab als KI, die das Produkt liefert. Verlässlich lernwirksam ist keines von beiden.
+### Gute Stimmung ist kein Lernerfolg
+
+Schüler:innen arbeiten mit KI schneller und lieber, und ihre Ergebnisse sehen besser aus. Was sie danach ohne KI können, ist eine andere Frage, und die Antwort fällt oft schlechter aus.
+### Belege für langfristige Lerngewinne fehlen
+
+Fast alle Studien messen nach Tagen oder Wochen.
+
+Die drei Sätze stützen sich auf die Übersicht der Stanford-Forschungsgruppe SCALE vom 10. November 2026. Sie hat 52 Studien ausgewertet, die Ursache und Wirkung trennen können (randomisiert oder quasi-experimentell), 32 davon aus dem Zeitraum Oktober 2025 bis Juni 2026. Die Autor:innen nennen die Grenzen selbst: überwiegend Vorabdrucke ohne Begutachtung, viel Hochschule und wenig Schule, kaum etwas zur Chancengerechtigkeit, ausdrücklich nicht verallgemeinerbar.
+
+Zwei weitere Befunde aus derselben Übersicht betreffen dich direkt. Lehrkräfte sparen mit KI Vorbereitungszeit, ohne dass die Qualität messbar leidet. Und eigens gebaute Lern-KI ist nicht automatisch besser als ein allgemeiner Chatbot.
+
+## Sechs Studien aus 2026
+
+| Studie | Wer wurde untersucht | Ergebnis | Grenzen |
+| --- | --- | --- | --- |
+| Strömberg, Lei, Wu: „The Generative AI Learning Penalty“ (CEPR, Juni 2026) | 26.811 Schüler:innen der Jahrgänge 7 bis 12 in einem Landkreis in China, 30 Monate | Hausübungen schneller fertig und besser benotet, Prüfungen ohne Hilfsmittel um 20 Prozent schlechter | Arbeitspapier; Einstieg in die Nutzung per Selbstauskunft; ein Landkreis |
+| Meyer und Kolleg:innen (Learning at Scale 2026) | 391 Schüler:innen der Klassen 10 und 11 in Deutschland, randomisiert | Kein nachweisbarer Unterschied zwischen KI-Feedback und Feedback von Lehrkräften, weder bei der Überarbeitung noch beim späteren Schreiben | ein Fach, eine Textsorte |
+| Sungu, Lira, Duckworth: „Generative AI can harm teaching“ (Vorabdruck, Juli 2026) | 193 Lehrkräfte und 2.816 Schüler:innen einer Schulkette in der Türkei, randomisiert | Ein KI-Werkzeug für die Vorbereitung der Lehrkräfte senkte die Motivation der Schüler:innen leicht; die Leistung blieb im Schnitt gleich | Vorabdruck; eine Schulkette, ein Werkzeug |
+| Oreopoulos, Liut, Sungu, Low (NBER Working Paper 35621) | über 6.000 Schüler:innen der Klassen 6 bis 8 in den USA, randomisiert, eine Mathematik-Plattform | Mit KI-Tutor langsamer und weniger Aufgaben, dafür genauer; das Lernen eine Woche später war insgesamt nicht besser | Arbeitspapier; Nachtest schon nach einer Woche |
+| Rismanchian und Kolleg:innen (arXiv 2605.21629) | 3,2 Millionen Lerninteraktionen aus zehn Jahren einer Mathematik-Plattform | Seit es ChatGPT gibt, verbringen Lernende weniger Zeit mit Textaufgaben, die eine KI lösen kann. Unter Aufsicht verschwindet der Effekt | kein Experiment; ein Teil der Autor:innen arbeitet beim Anbieter der Plattform |
+| LearnLM Team (Google) und Fab AI (Mai 2026) | 1.763 Schüler:innen ab 13 in Sierra Leone, 8 Wochen, Klassen randomisiert | Ein von Lehrkräften geführter KI-Lernmodus verbesserte die Mathematikleistung | Studie des Herstellers, ohne Begutachtung; ein Land mit Lehrkräftemangel, kaum übertragbar |
+
+## Was daraus für dieses Buch folgt
+
+Die Kekse sind so gebaut, dass die KI vor allem dir Arbeit abnimmt und der Klasse höchstens Hilfe gibt. Wo Schüler:innen selbst mit einem Chatbot arbeiten, gibt es danach einen Schritt ohne Gerät. Und wo eine Zahl steht, steht dabei, woher sie kommt und was sie nicht zeigt. Wie du das mit einer Klasse übst, steht im Keks {{keks:n13}}.
+
+## Quellen
+
+Seth Walker, Lily Fesler, JP Martinez Claeys, Chris Agnew, Susanna Loeb: „The Evidence Base on AI in K-12: A November 2026 Review“, Stanford SCALE, 10.11.2026, DOI 10.26300/80wn-ca81. Die Studie von Meyer und Kolleg:innen ist hier nach dieser Übersicht wiedergegeben; die übrigen nach ihren Zusammenfassungen. Zur Studie aus China siehe {{keks:n07}}.`,
+};

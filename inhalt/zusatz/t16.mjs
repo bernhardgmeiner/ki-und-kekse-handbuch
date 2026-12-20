@@ -13,7 +13,7 @@ export default {
   ],
   weiter: [
     { t: 'Zuerst einschätzen, dann fragen', md: `Vor der Rückmeldung der KI kreuzen alle bei jedem Kriterium an: gelungen, teils, noch nicht. Danach vergleichen sie ihre Einschätzung mit der Rückmeldung. Wo beide auseinanderliegen, lohnt das Gespräch mit dir.` },
-    { t: 'Wie stabil ist die Rückmeldung?', md: `KI-Feedback schwankt: Derselbe Text bekommt bei mehreren Durchläufen unterschiedliche Urteile. Wie du das für dein Werkzeug in 15 Minuten prüfst, steht im [Keks „Zehnmal derselbe Text“](#k-zehnmal-derselbe-text). Deshalb gilt hier: nur für Entwürfe, nie für Noten.` },
+    { t: 'Wie stabil ist die Rückmeldung?', md: `Gib denselben Text dreimal in neuen Chats oder als neue Abgabe ein und leg die Rückmeldungen nebeneinander. Was in allen dreien steht, gibst du weiter; was nur einmal auftaucht, prüfst du selbst. Eine Zahl aus der Maschine wird nie zur Note.` },
   ],
   bleibt: `Geschrieben wird zweimal und beide Male selbst. Die KI stellt Fragen; welche davon aufgegriffen und welche verworfen werden, steht begründet unter der zweiten Fassung. Diese Begründung liest du mit.`,
   kollegium: [

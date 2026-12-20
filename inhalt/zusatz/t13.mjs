@@ -1,5 +1,6 @@
 // Zusatz zu „Fehlertabelle statt Rotstift“ (Türchen 13)
 export default {
+  ersetze: [[`Eine Note lässt du dir nicht vorschlagen: Forschende der Universität Osnabrück gaben 2026 dieselben Texte je zehnmal in zwei KI-Korrekturtools ein, und die Bewertung schwankte teils um mehr als eine Note ([netzpolitik.org](https://netzpolitik.org/2026/ki-korrekturhilfe-fuer-die-schule-lerne-schreiben-wie-ein-chatbot/)).`, `Eine Note lässt du dir nicht vorschlagen; sie bleibt deine Entscheidung.`]],
   beispiele: {
     englisch: { md: `**Englisch.** Korrekturzeichen etwa: Sp Spelling, Gr Grammar, T Tense, WO Word order, V Vocabulary. Schreib dazu: „Erklärungen auf Deutsch, Zitate und Korrekturen auf Englisch.“ Bei Zeitenfehlern lässt du die Regel in einem Satz und ein zweites Beispiel angeben.` },
     geschichte: { md: `**Geschichte und andere Sachfächer.** Die Tabelle taugt für Sprache und Aufbau. Fachliche Fehler markiert die KI unzuverlässig und erfindet gelegentlich welche. Nimm als Korrekturzeichen nur „F? fachlich prüfen“ auf und entscheide jede dieser Zeilen selbst.` },
@@ -12,7 +13,7 @@ export default {
     { p: 'Das Feedback klingt nach Maschine.', l: `Kopier zwei Rückmeldungen, die du selbst geschrieben hast, als Muster in die Projektanweisung. Lies jede Rückmeldung vor der Rückgabe und ändere mindestens einen Satz.` },
   ],
   weiter: [
-    { t: 'Prüfen, wie verlässlich dein Werkzeug urteilt', md: `Gib denselben Text dreimal in drei neuen Chats ein und leg die Tabellen nebeneinander. Was in allen dreien steht, ist ein sicherer Fund; was nur einmal auftaucht, prüfst du besonders genau. Mehr dazu im [Keks „Zehnmal derselbe Text“](#k-zehnmal-derselbe-text).` },
+    { t: 'Prüfen, wie verlässlich dein Werkzeug urteilt', md: `Gib denselben Text dreimal in drei neuen Chats ein und leg die Tabellen nebeneinander. Was in allen dreien steht, ist ein sicherer Fund; was nur einmal auftaucht, prüfst du besonders genau.` },
     { t: 'Die Klasse korrigiert die Tabelle', md: `Bau in jede Tabelle absichtlich eine falsche Zeile ein und sag es der Klasse. Wer sie findet und begründet, hat die Tabelle wirklich gelesen.` },
   ],
   bleibt: `Die Spalte „Korrektur“ bleibt leer und wird von den Schüler:innen ausgefüllt. Sie wählen außerdem selbst drei Zeilen, an denen sie bis zum nächsten Text arbeiten. Die Note kommt von dir.`,

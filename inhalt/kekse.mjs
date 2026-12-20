@@ -46,7 +46,6 @@ export const KEKSE = [
   // Rückmelden und korrigieren
   tuer(13, 'rueckmelden', 20),
   tuer(16, 'rueckmelden', 50, { konto: 'klasse' }),
-  neu('n06', 'rueckmelden', 'Zehnmal derselbe Text', 'Dieselbe Arbeit mehrmals rückmelden lassen und sehen, wie stark die Urteile der KI schwanken.', 15, '15 Minuten'),
   // Prüfen und beurteilen
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Nach der Hausübung beantworten fünf ausgeloste Schüler:innen drei Fragen ohne KI.', 10, '10 Minuten im Unterricht', { konto: 'niemand' }),
@@ -81,3 +80,8 @@ export const FAECHER = [
   { id: 'geschichte', name: 'Geschichte' },
   { id: 'geographie', name: 'Geographie', at: 'Geographie und wirtschaftliche Bildung', de: 'Erdkunde' },
 ];
+
+// Buchseiten neben den Keksen, in Buchreihenfolge (Dateien in inhalt/seiten/)
+export const SEITEN = ['vorwort', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'namen', 'vorlagen'];
+// GoatCounter-Code (derselbe wie beim Kalender); leer lassen schaltet die Zählung ab
+export const ZAEHLER = 'kiundkekse';

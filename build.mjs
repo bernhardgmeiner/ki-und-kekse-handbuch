@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync, cpSync } from 'node:fs';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
-import { KAPITEL, KEKSE, FAECHER, BASIS, STAND } from './inhalt/kekse.mjs';
+import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER } from './inhalt/kekse.mjs';
 import { RASTER, svg } from './fremd/pixel.mjs';
 import { tuerchenLesen } from './tuerchen.mjs';
 
@@ -103,7 +103,16 @@ for (const k of roh) {
 const doppelt = kekse.map((k) => k.slug).filter((s, i, a) => a.indexOf(s) !== i);
 if (doppelt.length) throw new Error('Doppelte Adressen: ' + doppelt);
 
-const daten = { basis: BASIS, stand: STAND, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12 } };
+// Buchseiten neben den Keksen (Vorwort, Haltung, Fortbildung, Werkzeuge …)
+const nachId = Object.fromEntries(kekse.map((k) => [k.id, k]));
+const keksLinks = (s) => s.replace(/\{\{keks:(\w+)\}\}/g, (_, id) => { const z = nachId[id]; if (!z) throw new Error('Seite verweist auf unbekannten Keks ' + id); return `[${z.nr} „${z.titel}“](#k-${z.slug})`; });
+const seiten = [];
+for (const id of SEITEN) {
+  const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
+  const md1 = keksLinks(d.md);
+  seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
+}
+const daten = { basis: BASIS, stand: STAND, zaehler: VORSCHAU ? '' : ZAEHLER, seiten, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12 } };
 
 const zeichen = svg(RASTER.zeichen).replace('<svg ', '<svg class="px zeichen" aria-hidden="true" ');
 const schriftzug = svg(RASTER.schriftzug).replace('<svg ', '<svg class="px schriftzug" role="img" aria-label="KI &amp; Kekse" ');
@@ -142,7 +151,7 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
     <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr">5:00</output></div></div>
 </div>
 <script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>
-${einzeln ? `<script>${js}</script>` : '<script src="app.js"></script>'}
+${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js"></script>\n` : ''}${einzeln ? `<script>${js}</script>` : '<script src="app.js"></script>'}
 </body>
 </html>
 `;
@@ -165,6 +174,8 @@ for (const name of demoNamen) {
   demos[name] = h;
 }
 if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync('dist/werkzeuge/gemeinsam.css', readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/\.\.\/statisch\/schrift\//g, '../schrift/'));
+for (const f of ['icon-192.png', 'icon-512.png']) if (existsSync(`statisch/${f}`)) copyFileSync(`statisch/${f}`, `dist/${f}`);
+if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, 'dist/zaehler.js');
 if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, 'dist/grafiken/dateien', { recursive: true });
 
 writeFileSync('dist/index.html', seite({ datenJson: JSON.stringify(daten), einzeln: false }));

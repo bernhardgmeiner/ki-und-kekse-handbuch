@@ -15,7 +15,7 @@ const p = await ctx.newPage();
 p.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
 p.on('pageerror', (e) => fehler.push(String(e)));
 await p.goto(U); await p.waitForSelector('.karte');
-pruef(await p.locator('.karte').count() === 38, '38 Karten auf der Startseite');
+pruef(await p.locator('.karte').count() === 37, '37 Karten auf der Startseite');
 pruef(await p.locator('.kapitel').count() === 9, 'acht Kapitel und ein Anhang');
 pruef((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Startseite ragt am Handy nicht über den Rand');
 await p.screenshot({ path: 'bilder/01-start.png' });
@@ -23,11 +23,11 @@ await p.screenshot({ path: 'bilder/01-start.png' });
 // Suche und Filter
 await p.fill('#q', 'plattengrenzen'); pruef(await p.locator('.karte').count() === 1, 'Suche findet den Muster-Keks über ein Wort aus dem Text');
 await p.fill('#q', '');
-await p.click('[data-filter="zeit"][data-wert="15"]'); const n15 = await p.locator('.karte').count(); pruef(n15 > 0 && n15 < 38, 'Zeitfilter schränkt ein');
+await p.click('[data-filter="zeit"][data-wert="15"]'); const n15 = await p.locator('.karte').count(); pruef(n15 > 0 && n15 < 37, 'Zeitfilter schränkt ein');
 await p.click('[data-filter="kapitel"][data-wert="bauen"]'); pruef(await p.locator('.kapitel').count() === 1, 'Kapitelfilter');
 await p.screenshot({ path: 'bilder/02-filter.png' });
 await p.click('[data-filter="kapitel"][data-wert="bauen"]'); await p.click('[data-filter="zeit"][data-wert="15"]');
-pruef(await p.locator('.karte').count() === 38, 'Filter lassen sich wieder lösen');
+pruef(await p.locator('.karte').count() === 37, 'Filter lassen sich wieder lösen');
 
 // Dose
 await p.click('.karte:nth-child(1) [data-tun="dose"]'); pruef(await p.textContent('#zahl-dose') === '1', 'Dose zählt');
