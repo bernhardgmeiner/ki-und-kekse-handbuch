@@ -7,7 +7,7 @@ export default {
 
 ## 1. Mehr KI und weniger KI, beides mit Vollgas
 
-„Wir brauchen mehr KI in der Schule. Und wir brauchen weniger KI. Wichtig ist nur, dass wir in beide Richtungen Vollgas geben.“ Der Satz stammt von Florian Nuxoll, Lehrer in Tübingen, zitiert im SPIEGEL (Silke Fokken, Johann Grolle, Claus Hecking: „Was KI in unserem Gehirn anrichtet“, SPIEGEL+, 18.4.2026). Er beschreibt genau, wie ich zu KI im Klassenzimmer stehe. Jugendliche müssen lernen, mit dieser Technik umzugehen, weil sie aus ihrem Alltag nicht mehr verschwindet. Und sie brauchen geschützte Räume, in denen sie den Weg selbst gehen: Übungen ohne Computer, Schreibprozesse, die in der Klasse beginnen. Deshalb stehen in diesem Buch Kekse mit Chatbot neben Keksen mit Karopapier.
+„Wir brauchen mehr KI in der Schule. Und wir brauchen weniger KI. Wichtig ist nur, dass wir in beide Richtungen Vollgas geben.“ Der Satz stammt von Florian Nuxoll, Lehrer in Tübingen, [zitiert im SPIEGEL](https://www.spiegel.de/wissenschaft/man-fuehlt-sich-dann-son-bisschen-bloed-a-688913b0-3ef0-4868-83b6-e88937dc983b). Er beschreibt genau, wie ich zu KI im Klassenzimmer stehe. Jugendliche müssen lernen, mit dieser Technik umzugehen, weil sie aus ihrem Alltag nicht mehr verschwindet. Und sie brauchen geschützte Räume, in denen sie den Weg selbst gehen: Übungen ohne Computer, Schreibprozesse, die in der Klasse beginnen. Deshalb stehen in diesem Buch Kekse mit Chatbot neben Keksen mit Karopapier.
 
 ## 2. Nutzen heißt noch nicht können
 

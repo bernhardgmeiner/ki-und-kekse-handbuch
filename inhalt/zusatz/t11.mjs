@@ -4,6 +4,8 @@ export default {
     ["In den meisten deutschen Bundesländern gibt es an Schulen [AIS.chat](https://ais-chat.schule/)", "In 13 deutschen Bundesländern (laut Anbieter, Dezember 2026) gibt es an Schulen [AIS.chat](https://ais-chat.schule/)"],
     ["bietet Klassenräume mit einer KI für Personen;", "bietet Klassenräume mit KI-Chat;"],
     ["mit Dialogpartnern, die du per Link oder QR-Code teilst.", "mit Dialogpartnern, die du per Link teilst."],
+    ["auf Wunsch nur mit dem Vornamen.", "auf Wunsch nur mit dem Vornamen (nicht nachgeprüft)."],
+    ["ohne Registrierung hinein.", "ohne Registrierung hinein (nicht nachgeprüft)."],
   ],
   beispiele: {
     deutsch: { md: `**Deutsch.** Eine Figur aus der Klassenlektüre an einer bestimmten Stelle des Buchs: „Du bist Faber nach der Notlandung in der Wüste und weißt nicht, wie das Buch ausgeht.“ Der Faktencheck läuft am Text: Wo steht das? Was die Figur sagt und was nicht im Buch steht, ist Deutung der KI und Stoff für die Stunde.` },

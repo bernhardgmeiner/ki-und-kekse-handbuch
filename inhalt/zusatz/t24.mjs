@@ -10,6 +10,7 @@ export default {
     ["unter 18 nur mit vorheriger Zustimmung der Eltern.", "unter 18 nur mit vorheriger Zustimmung der Eltern ([Suno-Nutzungsbedingungen, gültig seit 3.9.2026](https://suno.com/terms))."],
     ["([Suno-Hilfe](https://help.suno.com/en/articles/13876865-how-do-downloads-work))", "([Suno-Hilfe, Stand 25.11.2026](https://help.suno.com/en/articles/13876865-how-do-downloads-work))"],
     ["([Lehrplanverordnung](https://ris.bka.gv.at/Dokument.wxe?Abfrage=BGBLAUTH&Dokumentnummer=BGBLA_2026_II_323))", "([Lehrplanverordnung, BGBl. II Nr. 323/2026 vom 6.11.2026](https://ris.bka.gv.at/Dokument.wxe?Abfrage=BGBLAUTH&Dokumentnummer=BGBLA_2026_II_323))"],
+    ["ein Lernkurs auf [zebis](https://www.zebis.ch),", "ein Lernkurs auf [zebis](https://www.zebis.ch) (nicht nachgeprüft),"],
   ],
   klapptNicht: [
     { p: 'Der umgebaute Plan verliert einen der vier Grundsätze.', l: `Prüf die Tabelle gegen die Liste: eigenes Ergebnis pro Tag, durchlaufendes Projekt, Termin außerhalb oder Gast, kein Vortrag über 20 Minuten. Fehlt einer, schreib: „Tag 2 hat kein eigenes Ergebnis der Klasse. Ergänze eines.“` },
