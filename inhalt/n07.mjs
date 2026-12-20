@@ -29,7 +29,7 @@ Jede Frage ist in zwei Sätzen beantwortbar, ohne Unterlagen. Gib mir zu jeder F
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
-        { k: 'aufgabe', label: 'Die {{Hausübung|Hausaufgabe}}', typ: 'lang', leer: '{{Angabe|Aufgabenstellung}} der {{Hausübung|Hausaufgabe}}' },
+        { k: 'aufgabe', label: 'Die Aufgabe von gestern', typ: 'lang', leer: 'Aufgabe von gestern' },
       ],
     },
   ],
@@ -39,8 +39,8 @@ Jede Frage ist in zwei Sätzen beantwortbar, ohne Unterlagen. Gib mir zu jeder F
 
 | Was gemessen wurde | Veränderung |
 | --- | --- |
-| Zeit für die {{Hausübung|Hausaufgabe}} | von etwa 64 auf etwa 45 Minuten |
-| Noten auf die {{Hausübung|Hausaufgabe}} | plus 18 Prozent |
+| Arbeitszeit zu Hause | von etwa 64 auf etwa 45 Minuten |
+| Noten auf die Arbeit zu Hause | plus 18 Prozent |
 | monatliche Prüfungen ohne Hilfsmittel | minus 20 Prozent |
 
 Wer nach dem Einstieg weiterhin ähnlich lang an der {{Hausübung|Hausaufgabe}} saß, hatte kaum Einbußen. Die Autor:innen empfehlen, den Aufwand zu beobachten statt nur das Ergebnis. Sie warnen auch: Mehr {{Hausübungszeit|Hausaufgabenzeit}} vorzuschreiben stellt das Lernen nicht automatisch wieder her.

@@ -239,7 +239,7 @@ function beamerZeichnen() {
   const s = B.k.schritte[B.i];
   $('#b-titel').textContent = B.k.titel;
   $('#b-nr').textContent = `Schritt ${B.i + 1} von ${B.k.schritte.length}`;
-  $('#b-h').textContent = s.t || `Schritt ${B.i + 1}`;
+  $('#b-h').textContent = (s.t && landText(s.t)) || `Schritt ${B.i + 1}`;
   $('#b-text').innerHTML = `<p>${s.html}</p>`;
   landAnwenden($('#beamer'));
   $('[data-tun="b-zurueck"]').disabled = B.i === 0;
