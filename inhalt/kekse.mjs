@@ -56,7 +56,7 @@ export const KEKSE = [
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '20 Minuten oder eine ganze Stunde', { konto: 'niemand' }),
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte über die Tricks, mit denen Chatbots Nähe erzeugen.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
-  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Drei Folgen über Technik und Zusammenleben, jede mit einem Beobachtungsauftrag und einer Streitfrage.', 100, 'zwei Unterrichtsstunden pro Folge', { konto: 'niemand', stufe: 'ober' }),
+  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'zwei Unterrichtsstunden pro Folge', { konto: 'niemand', stufe: 'ober' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 25, '25 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Vier aktuelle Zahlen, eine Frage: Was ist gemessen und was nur erwartet?', 30, '30 Minuten', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen

@@ -2,10 +2,10 @@
 export default {
   id: 'n11',
   brauchst: 'Zugang zu Netflix an der Schule, einen Beamer und zwei Stunden; die Klasse braucht kein Gerät',
-  einstieg: `Über „Chancen und Risiken von KI“ zu diskutieren ist zäh, solange niemand ein Bild im Kopf hat. Die Serie Black Mirror liefert solche Bilder: Jede Folge erzählt eine abgeschlossene Geschichte über eine Technik, die es fast schon gibt, und über Menschen, die mit ihr leben müssen. Eine Folge ersetzt keine Unterrichtsreihe. Sie gibt der Klasse aber einen gemeinsamen Fall, an dem sich streiten lässt. Fünf Folgen für den Unterricht stelle ich in meiner Kolumne [Black Mirror im Klassenzimmer](https://www.derstandard.at/story/3000000267408/black-mirror-im-klassenzimmer) vor.`,
+  einstieg: `Über „Chancen und Risiken von KI“ zu diskutieren ist zäh, solange niemand ein Bild im Kopf hat. Die Serie Black Mirror liefert solche Bilder: Jede Folge erzählt eine abgeschlossene Geschichte über eine Technik, die es fast schon gibt, und über Menschen, die mit ihr leben müssen. Eine Folge ersetzt keine Unterrichtsreihe. Sie gibt der Klasse aber einen gemeinsamen Fall, an dem sich streiten lässt. Die Auswahl unten folgt meiner Kolumne [Black Mirror im Klassenzimmer](https://www.derstandard.at/story/3000000267408/black-mirror-im-klassenzimmer) von 2025, ergänzt um eine sechste Folge aus Staffel 7.`,
 
   schritte: [
-    { t: 'Eine Folge wählen und ganz ansehen', md: `Drei Vorschläge stehen unten. Schau die Folge vorher zur Gänze; in fast jeder gibt es Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix.` },
+    { t: 'Eine Folge wählen und ganz ansehen', md: `Sechs Vorschläge stehen unten. Schau die Folge vorher zur Gänze; in fast jeder gibt es Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix.` },
     { t: 'Vor dem Schauen: eine Schätzfrage', md: `Zum Beispiel: „Würdet ihr eine App nutzen, mit der man jede Begegnung mit Sternen bewertet?“ Handzeichen, Zahl an die Tafel, kein Gespräch.` },
     { t: 'Beim Schauen: ein Beobachtungsauftrag', md: `Die Klasse wird in drei Gruppen geteilt, jede achtet auf etwas anderes: Was kann die Technik? Wer verdient daran? An welcher Stelle hätte die Hauptfigur aussteigen können?` },
     { t: 'Nach dem Schauen: erst schreiben, dann reden', md: `Fünf Minuten still: „Der Moment, an dem es kippt, ist für mich …“ Danach Austausch in den Beobachtungsgruppen, dann im Plenum.` },
@@ -16,20 +16,25 @@ export default {
   prompts: [],
 
   mehr: [
-    { t: 'Drei Folgen, die sich eignen', md: `| Folge | Worum es geht | Streitfrage |
-| --- | --- | --- |
-| „Nosedive“ (Staffel 3, Folge 1) | Alle bewerten einander nach jeder Begegnung mit ein bis fünf Sternen. Der Punktestand entscheidet über Wohnung, Flug und Freundeskreis. | Wo bewerten wir einander schon, und wer sieht die Zahl? |
-| „Be Right Back“ (Staffel 2, Folge 1) | Nach dem Tod ihres Partners lässt eine Frau aus seinen Nachrichten und Videos eine Nachbildung erzeugen, zuerst als Chat, dann mit Stimme, schließlich als Körper. | Dürfen Angehörige einen Menschen aus seinen Daten nachbauen lassen? |
-| „Joan Is Awful“ (Staffel 6, Folge 1) | Eine Frau entdeckt, dass ein Streamingdienst ihren Alltag noch am selben Tag als Serie zeigt. Zugestimmt hat sie in den Nutzungsbedingungen. | Was habt ihr mit einem Klick erlaubt, ohne es zu lesen? |
+    { t: 'Sechs Folgen, die sich eignen', md: `Alle sechs funktionieren ab der {{10. Schulstufe|10. Klasse}} und ab Sprachniveau B1+, am besten im Englischunterricht im Original.
 
-„Nosedive“ ist die zugänglichste der drei und kommt ohne Vorwissen aus. „Be Right Back“ handelt von Trauer; klär vorher, ob jemand in der Klasse gerade einen Todesfall erlebt hat. „Joan Is Awful“ ist eine Satire mit derben Szenen und passt am besten in die letzten Jahre der Oberstufe.` },
+| Folge | Worum es geht | Im Unterricht | Längst Realität |
+| --- | --- | --- | --- |
+| „Nosedive“ (Staffel 3, 2016) | Lacie lebt in einer Welt, in der alle einander mit Sternen bewerten. Der Punktestand entscheidet über Job, Wohnung und Ansehen. | Rollenspiel mit einer erfundenen Bewertungs-App, danach ein Blogpost: „A day in the life of a 2.3-star citizen“. | Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Der EU AI Act verbietet seit Februar 2025 KI-Systeme, die Menschen nach ihrem sozialen Verhalten bewerten und dadurch benachteiligen. |
+| „Be Right Back“ (Staffel 2, 2013) | Marthas Partner Ash stirbt bei einem Autounfall. Eine KI, gespeist aus seinen Chats, Fotos und Videos, antwortet ihr zuerst als Text; später bestellt sie einen künstlichen Körper. | Tagebucheinträge aus Marthas Sicht und die Debatte: „Should we allow digital resurrection?“ Dazu der Vergleich mit Motiven aus Frankenstein. | KI-Avatare von Verstorbenen kann man heute kaufen. |
+| „Metalhead“ (Staffel 4, 2017) | Eine Frau flieht vor Roboterhunden, die töten, ohne zu zögern. Schwarz-Weiß, kaum Dialog. | Kamera, Ton und Schwarz-Weiß analysieren, mit dem „Mechanical Hound“ aus Fahrenheit 451 vergleichen und fragen: „Can machines be held morally responsible?“ | Serienerfinder Charlie Brooker nennt Videos von Boston Dynamics als Vorlage. |
+| „White Christmas“ (Special, 2014) | Die digitale Kopie eines Menschen, ein „Cookie“, muss für ihr Original den Haushalt führen; eine andere wird in eine Zeitschleife gesperrt. | Ein Gericht im Klassenzimmer entscheidet über die Rechte digitaler Wesen. Dazu Kurztexte: „Can consciousness be copied?“ | Forschende bauen Menschen auf Basis langer Interviews als KI-Agenten nach. |
+| „Common People“ (Staffel 7, 2025) | Lehrerin Amanda liegt nach einem Hirntumor im Koma. Ein Start-up hält sie am Leben, im Abo, und der Preis steigt. | Die Klasse sammelt echte Abo-Fallen und schreibt die Geschäftsbedingungen des Start-ups in klares Englisch um. Debatte: „Should life-saving technology come as a subscription?“ | Abos mit Werbung und laufend höheren Preisen kennt jede:r vom Streaming. |
+| „San Junipero“ (Staffel 3, 2016) | Yorkie und Kelly begegnen einander in einer Disco der 80er. Sie ist eine virtuelle Nachwelt, in die Menschen ihr Bewusstsein hochladen können. | Den Song „Heaven Is a Place on Earth“ als Spiegel der Handlung lesen, dann ein Essay: „Would you upload yourself?“ | Sein Bewusstsein hochladen kann niemand. |
+
+Für den Einstieg eignet sich „Nosedive“. „White Christmas“ ist sprachlich und inhaltlich die schwierigste Folge und passt am besten in die {{12. Schulstufe|Abschlussklasse}}. „Be Right Back“ handelt von Trauer; klär vorher, ob jemand in der Klasse gerade einen Todesfall erlebt hat. „San Junipero“ ist für mich die beste Folge der Serie.` },
   ],
 
   beispielStandard: 'englisch',
   beispiele: {
     englisch: {
       stufe: 11,
-      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch; als Schreibauftrag danach ein Blog-Kommentar (blog comment): „Would you live in this world? Give two reasons from the episode.“ Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
+      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch; als Schreibauftrag die Textsorten aus der Tabelle: Blogpost zu „Nosedive“, Essay zu „San Junipero“. Beide sind Textsorten der {{Matura|Abschlussprüfung}}. Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
     },
     deutsch: {
       stufe: 10,
@@ -42,7 +47,7 @@ export default {
   },
 
   klapptNicht: [
-    { p: 'Die Folge ist zu lang für eine Stunde.', l: `Die drei Folgen dauern je etwa 45 bis 65 Minuten. Plan eine Doppelstunde ein oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
+    { p: 'Die Folge ist zu lang für eine Stunde.', l: `Die Folgen dauern zwischen etwa 40 und 75 Minuten. Plan eine Doppelstunde ein oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
     { p: 'Nach dem Abspann will niemand reden.', l: `Deshalb zuerst schreiben. Fünf stille Minuten mit einem Satzanfang bringen mehr als die Frage „Wie hat es euch gefallen?“.` },
     { p: 'Die Diskussion bleibt bei „Die Technik ist schuld“.', l: `Die Gruppe mit dem Auftrag „Wer verdient daran?“ kommt als erste dran. Danach: „Welche Regel hätte die Geschichte verhindert?“` },
     { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `Ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen, klärst du mit deiner Schulleitung; das hängt vom Land und vom Abo ab. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
