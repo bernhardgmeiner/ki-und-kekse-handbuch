@@ -39,8 +39,10 @@ for (const [i, roh] of KEKSE.entries()) {
     k.bleibtHtml = md(d.bleibt);
     if (d.werkzeug) k.werkzeugHtml = md(d.werkzeug);
     if (d.hinweis) k.hinweisHtml = md(d.hinweis);
-    k.kollegium = d.kollegium;
-    such = such.concat(d.brauchst, d.einstieg, d.schritte.map((s) => s.t + ' ' + s.md), d.prompts.map((p) => p.vorlage), Object.values(d.beispiele).map((b) => b.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.kollegium);
+    if (d.mehr) k.mehr = d.mehr.map((x) => ({ t: x.t, html: md(x.md) }));
+    if (d.probier) k.probierHtml = md(d.probier);
+    k.kollegium = d.kollegium || [];
+    such = such.concat(d.brauchst, d.einstieg, d.schritte.map((s) => s.t + ' ' + s.md), d.prompts.map((p) => p.vorlage), Object.values(d.beispiele).map((b) => b.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.hinweis, d.probier, (d.mehr || []).map((x) => x.t + ' ' + x.md), Object.values(d.beispiele).map((b) => Object.values(b.felder).join(' ')), d.kollegium);
   }
   k.such = klartext(such.flat().join(' ')).toLowerCase().replace(/\s+/g, ' ');
   k.qr = (await QRCode.toString(`${BASIS}#k-${k.slug}`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');

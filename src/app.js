@@ -187,11 +187,13 @@ function keksSeite(k) {
     ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}
     ${k.hinweisHtml || ''}
     <div id="beispiel-block">${beispielHtml(k)}</div>
+    ${(k.mehr || []).map((x) => `<h2>${esc(x.t)}</h2>${x.html}`).join('')}
     <h2>Wenn es nicht klappt</h2>${k.klapptNicht.map((x) => `<details class="hilfe"><summary>${esc(x.p)}</summary><div class="innen">${x.html}</div></details>`).join('')}
     <h2>Wenn du weitergehen willst</h2>${k.weiter.map((x) => `<h3>${esc(x.t)}</h3>${x.html}`).join('')}
+    ${k.probierHtml ? `<h2>Probier's aus</h2>${k.probierHtml}` : ''}
     <section class="kasten"><h2>Was bleibt bei den Schüler:innen?</h2>${k.bleibtHtml}</section>
     ${k.werkzeugHtml ? `<h2>Fertiges Werkzeug</h2>${k.werkzeugHtml}` : ''}
-    <section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => `<li>${esc(q)}</li>`).join('')}</ul></section>
+    ${k.kollegium.length ? `<section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => '<li>' + esc(q) + '</li>').join('')}</ul></section>` : ''}
     ${k.demo ? demoHtml(k) : ''}`;
   }
   h += `${k.t ? `<p class="herkunft">Aus Türchen ${k.t} von KI &amp; Kekse, für das Handbuch erweitert.</p>` : ''}
@@ -276,7 +278,9 @@ document.addEventListener('click', (e) => {
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); }
   else if (tun === 'beispiel-einsetzen') {
     const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0];
-    Z.felder[k.id] ??= {}; Z.felder[k.id][p.id] = { ...(Z.felder[k.id][p.id] || {}), ...b.felder, fach: fachName(t.dataset.fach), stufe: stufeText(b.stufe) };
+    Z.felder[k.id] ??= {}; const hat = (n) => p.felder.some((f) => f.k === n);
+    const werte = Object.fromEntries(Object.entries(b.felder).map(([n, w]) => [n, w.replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, (_, at, de) => (Z.land === 'at' ? at : de))]));
+    Z.felder[k.id][p.id] = { ...(Z.felder[k.id][p.id] || {}), ...werte, ...(hat('fach') ? { fach: fachName(t.dataset.fach) } : {}), ...(hat('stufe') ? { stufe: stufeText(b.stufe) } : {}) };
     merken(); keksSeite(k); $(`[data-prompt-box="${p.id}"]`).scrollIntoView({ block: 'center' });
   }
   else if (tun === 'dose-leeren') { Z.dose = []; merken(); kopfZeichnen(); doseSeite(null); }

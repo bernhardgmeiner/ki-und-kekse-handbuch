@@ -23,8 +23,8 @@ const tuer = (t, kapitel, zeit, mehr = {}) => ({ id: 't' + String(t).padStart(2,
 
 export const KEKSE = [
   // Unterricht vorbereiten
-  tuer(1, 'vorbereiten', 5),
-  tuer(2, 'vorbereiten', 10),
+  tuer(1, 'vorbereiten', 5, { fertig: true }),
+  tuer(2, 'vorbereiten', 10, { fertig: true }),
   tuer(7, 'vorbereiten', 5),
   tuer(22, 'vorbereiten', 25),
   // Differenzieren und Sprachhürden senken
@@ -77,6 +77,7 @@ export const FAECHER = [
   { id: 'mathematik', name: 'Mathematik' },
   { id: 'biologie', name: 'Biologie' },
   { id: 'physik', name: 'Physik' },
+  { id: 'chemie', name: 'Chemie' },
   { id: 'geschichte', name: 'Geschichte' },
   { id: 'geographie', name: 'Geographie', at: 'Geographie und wirtschaftliche Bildung', de: 'Erdkunde' },
 ];
