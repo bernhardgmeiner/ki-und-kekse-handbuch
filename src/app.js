@@ -206,7 +206,7 @@ function keksSeite(k) {
     ${k.quellenHtml ? `<h2>Quellen</h2>${k.quellenHtml}` : ''}
     ${k.demo ? demoHtml(k) : ''}`;
   }
-  h += `${k.t || k.creditHtml ? `<p class="herkunft">${k.creditHtml ? k.creditHtml + '<br>' : ''}${k.t ? `Aus Türchen ${k.t} von KI &amp; Kekse, für das Handbuch erweitert.` : ''}</p>` : ''}
+  h += `${k.creditHtml ? `<p class="herkunft">${k.creditHtml}</p>` : ''}
   <div class="nur-druck qr-zeile">${k.qr}<p><strong>Prompt zum Kopieren und Ausfüllen:</strong><br>${esc(D.basis)}#k-${esc(k.slug)}</p></div>
   <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · geprüft: ${esc(k.stand)}</p>
   </div></article>

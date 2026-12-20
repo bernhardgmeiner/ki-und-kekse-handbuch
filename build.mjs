@@ -69,8 +69,7 @@ for (const k of roh) {
         demoNamen.add(m[1]); return { art: 'demo', name: m[1], titel: m[2] };
       }
       if ((m = x.match(/^@@GRAFIK:([a-z0-9-]+)@@$/))) {
-        if (VORSCHAU) return { art: 'html', html: `<p class="marke-klein">Grafik folgt auf der echten Seite</p>` };
-        grafikNoetig = true; return { art: 'html', html: readFileSync(`${KAL}grafiken/${m[1]}.html`, 'utf8').replace(/\{\{tiefe\}\}/g, '') };
+        grafikNoetig = true; return { art: 'html', html: readFileSync(`${KAL}grafiken/${m[1]}.html`, 'utf8').replace(/\{\{tiefe\}\}grafiken\//g, 'grafiken/dateien/') };
       }
       return { art: 'html', html: x };
     });
@@ -182,6 +181,6 @@ self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; 
 const b64 = (p) => readFileSync(p).toString('base64');
 const schriftEin = (s, pfad) => s.replace(new RegExp(`url\\("${pfad}figtree\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/figtree.woff2`)}")`).replace(new RegExp(`url\\("${pfad}pixelify\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/pixelify.woff2`)}")`);
 const datenEinzeln = { ...daten, demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, schriftEin(h, '\\.\\./\\.\\./schrift/')])) };
-writeFileSync('dist/ki-und-kekse-handbuch.html', seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/g, '<\\/script'), datenJson: JSON.stringify(datenEinzeln), einzeln: true }));
+writeFileSync('dist/ki-und-kekse-handbuch.html', seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/g, '<\\/script'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
 
 console.log(`Gebaut: ${kekse.length} Kekse, davon ${kekse.filter((k) => k.fertig).length} mit Text. Kapitel: ${KAPITEL.map((k) => `${KURZ[k.id]} ${kekse.filter((x) => x.kapitel === k.id).length}`).join(', ')}`);
