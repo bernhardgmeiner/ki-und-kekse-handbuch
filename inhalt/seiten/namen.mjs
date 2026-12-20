@@ -17,7 +17,7 @@ export default {
 | telli | **AIS.chat**, der Schul-Chatbot an deutschen Schulen; dasselbe Produkt unter neuem Namen. Die richtige Adresse ist ais-chat.schule | 19.5.2026 |
 | fiete.ai | **FelloFish**; die alte Adresse führt inzwischen auf eine fremde Seite. Alte Links entfernen | 17.1.2025 |
 | Quizizz | **Wayground** | Juni 2025 |
-| Canva Code | **Canva Code 2.0**, laut Fachpresse in allen Tarifen samt Education | Juli 2026 |
+| Canva Code | **Canva Code 2.0**, laut Fachpresse und [Canva-Newsroom](https://www.canva.com/newsroom/news/canva-code/) (ohne Datum, gelesen am 20.12.2026) in allen Tarifen samt Education | Juli 2026 |
 | Canva for Education | heißt auf der Seite **Canva Education** | 2026 |
 | Microsoft Copilot Podcasts | eingestellt | 18.8.2026 |
 | Claude Max 20x (Tarif) | heißt **Ultra** | 2026 |

@@ -2,6 +2,7 @@
 export default {
   ersetze: [
     ["falls etwas unklar ist. Bau dann", "falls etwas unklar ist, und warte auf meine Antworten. Bau dann"],
+    ["[Padlet Arcade](https://padlet.help/l/de/article/52dhuz6x9b-padlet-arcade) macht", "[Padlet Arcade](https://padlet.help/l/de/article/52dhuz6x9b-padlet-arcade) (Padlet-Hilfe, 19.2.2026) macht"],
   ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Spielform „Paare zuordnen“: Term und vereinfachter Term, Bruch und Dezimalzahl. Gib alle Paare selbst vor und schreib dazu: „Kein Paar darf zu einem zweiten passen.“ Sonst gibt es zwei richtige Lösungen, und das Spiel wertet eine davon als falsch.` },

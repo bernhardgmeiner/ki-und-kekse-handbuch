@@ -1,5 +1,9 @@
 // Zusatz zu „Ein Notebook, vier Einsätze“ (Türchen 18)
 export default {
+  ersetze: [
+    ["([Google-Blog](https://blog.google/feed/notebooklm-is-now-available-to-younger-users/))", "([Google-Blog zu NotebookLM, 4.8.2025](https://blog.google/feed/notebooklm-is-now-available-to-younger-users/))"],
+    ["ist Gemini Notebook ein Kerndienst, den die Administration der Schule freischalten kann; Daten aus diesen Konten werden laut Google nicht fürs Training verwendet", "ist Gemini Notebook laut Google ein Kerndienst für alle Altersgruppen; ob er an deiner Schule eingeschaltet ist, weiß die Administration. Eingaben werden laut Google nicht fürs Training verwendet"],
+  ],
   beispiele: {
     biologie: { md: `**Biologie.** Quellen: deine Arbeitsblätter zu einem Kapitel und das Versuchsprotokoll der Klasse (ohne Namen). Frag: „Welche Aussagen im Protokoll widersprechen den Arbeitsblättern?“ Die Antwort mit Fundstellen ist der Einstieg in die Besprechung.` },
     geschichte: { md: `**Geschichte.** Lad zwei Quellen zum selben Ereignis hoch, die einander widersprechen, und frag nach den Unterschieden als Tabelle. Die Klasse prüft jede Zeile über den Verweis. Welcher Quelle es glaubt, fragst du das Notebook nicht; es bewertet Quellen nicht.` },

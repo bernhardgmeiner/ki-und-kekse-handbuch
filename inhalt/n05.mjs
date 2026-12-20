@@ -43,7 +43,7 @@ Oder: Ich habe bei dieser Arbeit keine KI verwendet.`,
   ],
 
   mehr: [
-    { t: 'Wenn vier Signale nicht reichen', md: `Die bekannteste feinere Einteilung ist die AI Assessment Scale von Mike Perkins, Jasper Roe, Leon Furze und Jason MacVaugh, derzeit in Version 2.1. Sie kennt fünf Stufen: ohne KI; KI zum Planen; KI in Zusammenarbeit; KI für die ganze Aufgabe; freies Erkunden mit KI. Was jede Stufe genau erlaubt, steht in der Grafik. Die Grafik findest du auf [aiassessmentscale.com](https://aiassessmentscale.com/); eine deutsche Übersetzung der ersten Fassung von Christine Stoltz steht bei [Joscha Falck](https://joschafalck.de/ki-bewertung/). Für die {{Unterstufe|Klassen 5 bis 8}} sind fünf Stufen viel. Fang mit vier Signalen an.` },
+    { t: 'Wenn vier Signale nicht reichen', md: `Die bekannteste feinere Einteilung ist die AI Assessment Scale von Mike Perkins, Jasper Roe, Leon Furze und Jason MacVaugh, derzeit in Version 2.1. Sie kennt fünf Stufen: ohne KI; KI zum Planen; KI in Zusammenarbeit; KI für die ganze Aufgabe; freies Erkunden mit KI. Was jede Stufe genau erlaubt, steht in der Grafik. Die Grafik findest du auf [aiassessmentscale.com](https://aiassessmentscale.com/); eine deutsche Übersetzung von Christine Stoltz steht bei [Joscha Falck](https://joschafalck.de/ki-bewertung/) (13.11.2024). Für die {{Unterstufe|Klassen 5 bis 8}} sind fünf Stufen viel. Fang mit vier Signalen an.` },
   ],
 
   klapptNicht: [
@@ -61,7 +61,7 @@ Oder: Ich habe bei dieser Arbeit keine KI verwendet.`,
 
   bleibt: `Die Schüler:innen wissen bei jeder Aufgabe, was gilt, und müssen nicht raten. Bei „ohne KI“ steht der Grund dabei. Wer KI verwendet, schreibt auf, wofür; dieselbe Offenheit gilt für deine Arbeitsblätter.`,
 
-  quellen: `Vier Signale dieser Art beschreibt Philippe Wampfler nach Sara Alloatti: [KI-Betrug bei Prüfungen, ein Aktionsplan](https://schulesocialmedia.com/2026/11/11/ki-betrug-bei-prufungen-ein-aktionsplan/) (11.11.2026). Die vier Spalten der Tabelle folgen der [KI-Handreichung des Landes Bremen](https://www.bildung.bremen.de/sixcms/media.php/13/2026_KI-Handreichung.pdf) (überarbeitet im Mai 2026). Die Textbausteine sind neu geschrieben.`,
+  quellen: `Vier Signale dieser Art beschreibt Philippe Wampfler nach Sara Alloatti: [KI-Betrug bei Prüfungen, ein Aktionsplan](https://schulesocialmedia.com/2026/11/11/ki-betrug-bei-prufungen-ein-aktionsplan/) (11.11.2026). Die vier Spalten der Tabelle folgen der [KI-Handreichung des Landes Bremen](https://www.bildung.bremen.de/sixcms/media.php/13/2026_KI-Handreichung.pdf) (Der Senator für Kinder und Bildung:„Empfehlung zum Umgang mit auf künstlicher Intelligenz basierenden Tools in Schule“, Juni 2025, überarbeitet im Mai 2026, Abschnitt 1.3.2). Die Textbausteine sind neu geschrieben.`,
 
   kollegium: [
     'Einigen wir uns als Schule auf dieselben vier Signale und dieselbe Stelle auf {{der Angabe|dem Aufgabenblatt}}?',

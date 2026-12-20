@@ -2,6 +2,7 @@
 export default {
   ersetze: [
     [" Warum, steht in Türchen 13: Dort schwankten die Bewertungen zweier Tools, eines davon FelloFish.", ""],
+    ["gratis sind einmalig 100 Feedbacks", "gratis sind 100 Feedbacks zum Anfangen"],
   ],
   beispiele: {
     englisch: { md: `**Englisch.** Kriterien für einen Blogeintrag, etwa: Der erste Absatz macht neugierig. Jeder Punkt der {{Angabe|Aufgabenstellung}} kommt vor. Der Text spricht die Leser:innen an. Ergänz: „Rückmeldung auf Deutsch, Textstellen auf Englisch zitieren.“` },

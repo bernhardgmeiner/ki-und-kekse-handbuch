@@ -2,6 +2,7 @@
 export default {
   ersetze: [
     ["Ältere Klassen schreiben den Text für Jüngere selbst, und du machst daraus das Buch, ohne Namen und mit Wissen der Klasse.", "Ältere Klassen schreiben den Text für Jüngere selbst. Ein Buch machst du daraus nur in einem Tool, das deine Schule für Texte von Schüler:innen freigegeben hat."],
+    ["Storybook ist laut Google erst ab 18 verfügbar", "Storybook ist laut Google (Produktseite ohne Datum, gelesen am 20.12.2026) erst ab 18 verfügbar"],
   ],
   beispiele: {
     physik: { md: `**Physik.** Begriff: elektrische Spannung, Missverständnis: „Spannung ist dasselbe wie Strom.“ Als Welt eignet sich die Wasserrutsche im Freibad: Die Höhe des Turms ist die Spannung, die Kinder pro Minute sind die Stromstärke. Lass die Klasse suchen, wo das Bild hinkt (Kinder können oben warten oder heimgehen, Ladung nicht; im Stromkreis gibt es kein Ende, die {{Stiege|Treppe}} zurück auf den Turm wäre die Batterie).` },

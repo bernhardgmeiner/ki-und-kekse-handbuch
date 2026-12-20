@@ -68,7 +68,7 @@ Abschalten lässt sich die Übersicht nicht. Der Filter „Web“ unter dem Such
 
   bleibt: `Die Klasse zerlegt die Übersicht und vergleicht sie mit den Quellen; die KI ist hier der Gegenstand der Prüfung. Am Ende steht eine Regel in den Worten der Schüler:innen und die Erfahrung, dass der Absatz oben eine Zusammenfassung von Seiten ist, die man sich ansehen kann.`,
 
-  quellen: `Clara Helming, Oliver Marsh, Tilman Loos, Pia Grundmann: [Meinungsbildung mit KI: Welche Informationen zeigen Googles KI-Übersichten zu Wahlen?](https://algorithmwatch.org/de/google-ki-ubersichten-meinungsbildung/), AlgorithmWatch, September 2026, CC BY 4.0. [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), S. 48. Google-Hilfe zur [Übersicht mit KI](https://support.google.com/websearch/answer/14901683?hl=de).`,
+  quellen: `Clara Helming, Oliver Marsh, Tilman Loos, Pia Grundmann: [Meinungsbildung mit KI: Welche Informationen zeigen Googles KI-Übersichten zu Wahlen?](https://algorithmwatch.org/de/google-ki-ubersichten-meinungsbildung/), AlgorithmWatch, Kurzuntersuchung, September 2026 (Beitrag vom 1.9.2026; Zahlen im [Bericht als PDF](https://algorithmwatch.org/wp-content/uploads/2026/09/260908_AW_2026_Studie-Google-KI-Landtagswahlen_Update.pdf), Fassung vom 8.9.2026), CC BY 4.0. Medienpädagogischer Forschungsverbund Südwest: [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), vorgestellt am 13.11.2026, S. 48. Google-Hilfe zur [Übersicht mit KI](https://support.google.com/websearch/answer/14901683?hl=de) (Hilfeseite ohne Datum, gelesen am 20.12.2026).`,
 
   kollegium: [
     'In welchem Fach lernen unsere Schüler:innen, eine Quelle zu öffnen und zu prüfen, und in welcher Schulstufe zum ersten Mal?',

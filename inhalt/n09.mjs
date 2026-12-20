@@ -60,7 +60,7 @@ Gewürfelt entsteht zum Beispiel „der hund sieht den hund .“ Der Satz ist gr
 
   bleibt: `Die Schüler:innen haben ein Sprachmodell mit der Hand trainiert und damit Text erzeugt. Sie können danach in eigenen Worten sagen, warum ein Chatbot flüssig formuliert und trotzdem Falsches schreibt. Dafür war kein Bildschirm nötig.`,
 
-  quellen: `Ben Swift, ANU School of Cybernetics: [LLMs Unplugged](https://www.llmsunplugged.org), Stand Oktober 2026, CC BY-SA 4.0; dazu der Aufsatz „LLMs Unplugged: Teaching Resources for a ChatGPT World“ (2026). Die Kurzfassung hier vereinfacht die Einheit „My First Language Model“ (im Original mit zehnseitigem Würfel, 60 Minuten, ab Year 9) und verwendet ein eigenes Beispiel.`,
+  quellen: `Ben Swift, ANU School of Cybernetics: [LLMs Unplugged](https://www.llmsunplugged.org), Stand Oktober 2026, CC BY-SA 4.0; dazu der Aufsatz „LLMs Unplugged: Teaching Resources for a ChatGPT World“ (Tagungsband der Australasian Computing Education Conference ACE 2026, Februar 2026). Die Kurzfassung hier vereinfacht die Einheit „My First Language Model“ (im Original mit zehnseitigem Würfel, 60 Minuten, ab Year 9) und verwendet ein eigenes Beispiel.`,
 
   kollegium: [
     'In welchem Fach und welcher Schulstufe machen alle Klassen diese Übung einmal?',

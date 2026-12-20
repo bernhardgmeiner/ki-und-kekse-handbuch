@@ -25,7 +25,7 @@ Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, die Persona
 
 | Zeit | Was passiert | Womit |
 | --- | --- | --- |
-| 0 bis 15 | Standort. Jede:r klebt einen Punkt auf ein Plakat, das mit der Rückseite zum Raum steht: Wo steht unsere Schule? Dann fünf Minuten zu zweit: Woran mache ich das fest? | Rollen aus {{keks:t06}}, Stufen aus der Kolumne [Blindflug oder Kompass](https://www.derstandard.at/story/3000000341361/blindflug-oder-kompass-wo-steht-ihre-schule-bei-ki) |
+| 0 bis 15 | Standort. Jede:r klebt einen Punkt auf ein Plakat, das mit der Rückseite zum Raum steht: Wo steht unsere Schule? Dann fünf Minuten zu zweit: Woran mache ich das fest? | Rollen aus {{keks:t06}}, Stufen aus der Kolumne [Blindflug oder Kompass](https://www.derstandard.at/story/3000000341361/blindflug-oder-kompass-wo-steht-ihre-schule-bei-ki) (September 2026) |
 | 15 bis 30 | Ein gemeinsamer Anstoß. Alle sehen dieselbe Tabelle (ein Arbeitspapier aus China, kein Beweis) und beantworten eine Frage: Was sagt eine gelungene Arbeit von zu Hause bei uns noch darüber aus, was jemand kann? | Tabelle aus {{keks:n07}} |
 | 30 bis 55 | Fachgruppen. Jede Gruppe ordnet fünf ihrer Aufgaben den vier Signalen zu: KI verlangt, erlaubt, ohne KI, ohne KI in der Stunde. | {{keks:n05}}, Druckvorlage 1 |
 | 55 bis 75 | Plenum. Wo sind sich die Fächer einig, wo nicht? Die Leitung hält als Entwurf fest, was für alle gelten soll und was den Fächern überlassen bleibt. | Flipchart |
