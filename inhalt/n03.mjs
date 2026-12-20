@@ -35,7 +35,7 @@ Schlag mir zwei Umbauten vor, einen nach dem Muster „{spielart1}“ und einen 
 - woran ich am Ergebnis sehe, dass jemand selbst gedacht hat,
 - was sich auch an dieser Fassung noch an eine KI abgeben lässt.
 
-Ändere so wenig wie möglich. Frag mich zuerst, ob die Klasse in der Stunde Zugang zu einem Chatbot hat.
+Ändere so wenig wie möglich. Frag mich zuerst, ob die Klasse in der Stunde Zugang zu einem Chatbot hat, und warte auf meine Antwort.
 
 Aufgabe:
 {aufgabe}

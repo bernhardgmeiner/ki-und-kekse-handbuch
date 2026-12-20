@@ -57,12 +57,12 @@
  "12": {
   "titel": "Übungs-App nach der Schularbeit",
   "nutzen": "Aus Schularbeit (Klassenarbeit) und Lösungen baut eine KI eine kleine App, in der jede:r die eigenen Schwachstellen nachübt.",
-  "zeit": "etwa eine Stunde"
+  "zeit": "etwa eine Stunde zum Bauen, beim ersten Mal eher zwei; dazu das Durchspielen aller Bereiche"
  },
  "13": {
   "titel": "Fehlertabelle statt Rotstift",
   "nutzen": "Du gibst einen Text ohne Namen und dein Raster hinein und bekommst eine Fehlertabelle mit Erklärungen und ein kurzes Feedback. Die Note bleibt bei dir.",
-  "zeit": "20 Minuten für das Projekt und den ersten Text, danach etwa 5 pro getipptem Text"
+  "zeit": "20 Minuten für das Projekt und den ersten Text, danach etwa 5 Minuten pro getipptem Text, dazu dein Gegenlesen"
  },
  "14": {
   "titel": "Der sokratische Tutor-Prompt",
@@ -72,7 +72,7 @@
  "15": {
   "titel": "Schreiben mit KI, verteidigen ohne",
   "nutzen": "Die Arbeit darf mit KI entstehen. Mitbeurteilt wird, was die Schüler:innen im Gespräch danach ohne Hilfsmittel erklären können.",
-  "zeit": "5 Minuten Gespräch und etwa 10 Minuten Vorbereitung pro Arbeit"
+  "zeit": "5 Minuten Gespräch und etwa 10 Minuten Vorbereitung pro Arbeit; für eine ganze Klasse drei bis vier Unterrichtsstunden"
  },
  "16": {
   "titel": "Feedback nach deinen Kriterien",
@@ -97,7 +97,7 @@
  "20": {
   "titel": "Sitzplan mit Bedingungen",
   "nutzen": "Du gibst den Raum und deine Wünsche mit Kürzeln ein. Die KI erstellt den Sitzplan, prüft jede Bedingung einzeln und sagt dazu, welche sich nicht erfüllen lässt.",
-  "zeit": "10 Minuten"
+  "zeit": "10 Minuten, dazu das Nachprüfen"
  },
  "21": {
   "titel": "Quizturnier am Beamer",

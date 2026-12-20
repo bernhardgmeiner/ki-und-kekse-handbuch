@@ -1,11 +1,11 @@
 // Keks „Black Mirror als Ethik-Einstieg“ (neu)
 export default {
   id: 'n11',
-  brauchst: 'Zugang zu Netflix an der Schule, einen Beamer und zwei Stunden; die Klasse braucht kein Gerät',
+  brauchst: 'die Folge auf einem Weg, den deine Schule erlaubt (siehe „Wenn es nicht klappt“), einen Beamer und eine Doppelstunde; die Klasse braucht kein Gerät',
   einstieg: `Über „Chancen und Risiken von KI“ zu diskutieren ist zäh, solange niemand ein Bild im Kopf hat. Die Serie Black Mirror liefert solche Bilder: Jede Folge erzählt eine abgeschlossene Geschichte über eine Technik, die es fast schon gibt, und über Menschen, die mit ihr leben müssen. Eine Folge ersetzt keine Unterrichtsreihe. Sie gibt der Klasse aber einen gemeinsamen Fall, an dem sich streiten lässt. Die Auswahl unten folgt meiner Kolumne [Black Mirror im Klassenzimmer](https://www.derstandard.at/story/3000000267408/black-mirror-im-klassenzimmer) von 2025, ergänzt um eine sechste Folge aus Staffel 7.`,
 
   schritte: [
-    { t: 'Eine Folge wählen und ganz ansehen', md: `Sechs Vorschläge stehen unten. Schau die Folge vorher zur Gänze; in fast jeder gibt es Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix.` },
+    { t: 'Eine Folge wählen und ganz ansehen', md: `Sechs Vorschläge stehen unten. Schau die Folge vorher zur Gänze; in fast jeder gibt es Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix und unterscheidet sich je nach Land; prüf sie für deine Klasse. „Be Right Back“ und „Common People“ handeln von Tod und schwerer Krankheit: Sag der Klasse vorher, worum es geht. Wer nicht mitschauen will, bekommt ohne Nachfrage eine andere Aufgabe.` },
     { t: 'Vor dem Schauen: eine Schätzfrage', md: `Zum Beispiel: „Würdet ihr eine App nutzen, mit der man jede Begegnung mit Sternen bewertet?“ Handzeichen, Zahl an die Tafel, kein Gespräch.` },
     { t: 'Beim Schauen: ein Beobachtungsauftrag', md: `Die Klasse wird in drei Gruppen geteilt, jede achtet auf etwas anderes: Was kann die Technik? Wer verdient daran? An welcher Stelle hätte die Hauptfigur aussteigen können?` },
     { t: 'Nach dem Schauen: erst schreiben, dann reden', md: `Fünf Minuten still: „Der Moment, an dem es kippt, ist für mich …“ Danach Austausch in den Beobachtungsgruppen, dann im Plenum.` },
@@ -16,11 +16,11 @@ export default {
   prompts: [],
 
   mehr: [
-    { t: 'Sechs Folgen, die sich eignen', md: `Alle sechs funktionieren ab der {{10. Schulstufe|10. Klasse}} und ab Sprachniveau B1+, am besten im Englischunterricht im Original.
+    { t: 'Sechs Folgen, die sich eignen', md: `Die Auswahl ist für die Oberstufe gedacht. Im Original verlangen die Folgen ein sicheres B2; mit Untertiteln geht es früher. Von KI im engeren Sinn handeln nur „Be Right Back“ und „White Christmas“; die anderen vier zeigen Bewertungssysteme, Roboter und Geschäftsmodelle. Die Spalte „Längst Realität“ folgt meiner Kolumne; aktuelle Belege sucht die Klasse selbst, das ist der letzte Schritt oben.
 
 | Folge | Worum es geht | Im Unterricht | Längst Realität |
 | --- | --- | --- | --- |
-| „Nosedive“ (Staffel 3, 2016) | Lacie lebt in einer Welt, in der alle einander mit Sternen bewerten. Der Punktestand entscheidet über Job, Wohnung und Ansehen. | Rollenspiel mit einer erfundenen Bewertungs-App, danach ein Blogpost: „A day in the life of a 2.3-star citizen“. | Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Der EU AI Act verbietet seit Februar 2025 KI-Systeme, die Menschen nach ihrem sozialen Verhalten bewerten und dadurch benachteiligen. |
+| „Nosedive“ (Staffel 3, 2016) | Lacie lebt in einer Welt, in der alle einander mit Sternen bewerten. Der Punktestand entscheidet über Job, Wohnung und Ansehen. | Rollenspiel mit einer erfundenen Bewertungs-App, danach ein Blogpost: „A day in the life of a 2.3-star citizen“. | Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Der EU AI Act untersagt bestimmte Formen solcher Bewertung durch KI (Stand Dezember 2026; Einzelheiten im Gesetzestext). |
 | „Be Right Back“ (Staffel 2, 2013) | Marthas Partner Ash stirbt bei einem Autounfall. Eine KI, gespeist aus seinen Chats, Fotos und Videos, antwortet ihr zuerst als Text; später bestellt sie einen künstlichen Körper. | Tagebucheinträge aus Marthas Sicht und die Debatte: „Should we allow digital resurrection?“ Dazu der Vergleich mit Motiven aus Frankenstein. | KI-Avatare von Verstorbenen kann man heute kaufen. |
 | „Metalhead“ (Staffel 4, 2017) | Eine Frau flieht vor Roboterhunden, die töten, ohne zu zögern. Schwarz-Weiß, kaum Dialog. | Kamera, Ton und Schwarz-Weiß analysieren, mit dem „Mechanical Hound“ aus Fahrenheit 451 vergleichen und fragen: „Can machines be held morally responsible?“ | Serienerfinder Charlie Brooker nennt Videos von Boston Dynamics als Vorlage. |
 | „White Christmas“ (Special, 2014) | Die digitale Kopie eines Menschen, ein „Cookie“, muss für ihr Original den Haushalt führen; eine andere wird in eine Zeitschleife gesperrt. | Ein Gericht im Klassenzimmer entscheidet über die Rechte digitaler Wesen. Dazu Kurztexte: „Can consciousness be copied?“ | Forschende bauen Menschen auf Basis langer Interviews als KI-Agenten nach. |
@@ -50,7 +50,7 @@ Für den Einstieg eignet sich „Nosedive“. „White Christmas“ ist sprachli
     { p: 'Die Folge ist zu lang für eine Stunde.', l: `Die Folgen dauern zwischen etwa 40 und 75 Minuten. Plan eine Doppelstunde ein oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
     { p: 'Nach dem Abspann will niemand reden.', l: `Deshalb zuerst schreiben. Fünf stille Minuten mit einem Satzanfang bringen mehr als die Frage „Wie hat es euch gefallen?“.` },
     { p: 'Die Diskussion bleibt bei „Die Technik ist schuld“.', l: `Die Gruppe mit dem Auftrag „Wer verdient daran?“ kommt als erste dran. Danach: „Welche Regel hätte die Geschichte verhindert?“` },
-    { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `Ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen, klärst du mit deiner Schulleitung; das hängt vom Land und vom Abo ab. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
+    { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `Ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen, klärst du mit deiner Schulleitung; das hängt vom Land und vom Abo ab, und Streaming-Abos sind meist nur für den privaten Gebrauch gedacht. Frag auch nach den Bildungsmedien, die dein Land für Schulen lizenziert. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
   ],
 
   weiter: [

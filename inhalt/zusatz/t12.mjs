@@ -2,6 +2,8 @@
 export default {
   ersetze: [
     ["Claude (Gemini Canvas oder ChatGPT gehen auch;", "Claude (Gemini Canvas geht auch;"],
+    ["Stell mir zuerst bis zu fünf Rückfragen.", "Stell mir zuerst bis zu fünf Rückfragen und warte auf meine Antworten."],
+    ["laut dem [Code Security Report von Veracode (Oktober 2026)]", "laut einem Herstellerbericht, dem [Code Security Report von Veracode (Oktober 2026)]"],
   ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Bereiche etwa: Terme, Gleichungen, Textaufgaben, Geometrie. Lass getippte Antworten nur als Zahl zu und gib vor, wie Brüche und Kommazahlen einzugeben sind. Jede Aufgabe rechnest du selbst nach; in generierten Lösungen stecken Rechenfehler häufiger als in Sprachaufgaben.` },
@@ -18,7 +20,7 @@ export default {
     { t: 'Die Inkognito-Probe', md: `Bevor der Link an die Klasse geht, öffnest du ihn in einem privaten Browserfenster ohne Anmeldung und am Handy im mobilen Netz. Was du dort siehst, sieht die Klasse. Verlangt die Seite ein Konto oder lädt sie nicht, weißt du es vor der Stunde.` },
     { t: 'Eine App pro {{Schularbeit|Klassenarbeit}}, ein Gerüst für alle', md: `Heb den Chat auf, in dem die erste App entstanden ist. Für die nächste {{Schularbeit|Klassenarbeit}} schreibst du dort: „Dieselbe App mit diesen neuen Bereichen und Aufgaben.“ Das spart die Runden, in denen du Aussehen und Ablauf nachbesserst.` },
   ],
-  bleibt: `Jede:r übt dort, wo die eigenen Punkte fehlen, und zwar selbst: zwei Versuche, dann die Erklärung. Die App ersetzt die gemeinsame Verbesserung und gibt dir Zeit für jene, die am meisten aufzuholen haben. Noten zeigt sie keine.`,
+  bleibt: `Jede:r übt dort, wo die eigenen Punkte fehlen, und zwar selbst: zwei Versuche, dann die Erklärung. Die App ergänzt die Verbesserung: Zuerst markiert jede:r im eigenen Heft, welche Fehler passiert sind. Während die Klasse übt, hast du Zeit für jene, die am meisten aufzuholen haben. Noten zeigt sie keine.`,
   kollegium: [
     'Wer in der Fachgruppe baut die App zur nächsten gemeinsamen {{Schularbeit|Klassenarbeit}}?',
     'Wo veröffentlichen wir solche Dateien, und wer darf das?',

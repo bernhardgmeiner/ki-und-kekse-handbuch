@@ -1,5 +1,8 @@
 // Zusatz zu „Prompt-Baukasten für Lernspiele“ (Türchen 19)
 export default {
+  ersetze: [
+    ["falls etwas unklar ist. Bau dann", "falls etwas unklar ist, und warte auf meine Antworten. Bau dann"],
+  ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Spielform „Paare zuordnen“: Term und vereinfachter Term, Bruch und Dezimalzahl. Gib alle Paare selbst vor und schreib dazu: „Kein Paar darf zu einem zweiten passen.“ Sonst gibt es zwei richtige Lösungen, und das Spiel wertet eine davon als falsch.` },
     geschichte: { md: `**Geschichte.** Spielform „Reihenfolge“: acht Ereignisse in die richtige Abfolge bringen. Schreib die Jahreszahlen in die Inhalte, lass sie im Spiel aber erst in der Auflösung anzeigen.` },

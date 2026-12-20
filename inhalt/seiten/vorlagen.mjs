@@ -1,8 +1,8 @@
 export default {
   titel: 'Druckvorlagen',
   kurz: 'Druckvorlagen',
-  nutzen: 'Sieben Blätter zum Ausdrucken: Signale, Tabellen, Hilfekarten und die Karte für den Schluss einer Fortbildung.',
-  md: `Sieben Vorlagen für die Kekse, die mit Papier arbeiten. Über „Als A4 drucken“ kommt jede auf ein eigenes Blatt. Du darfst sie verändern und weitergeben (CC BY-SA 4.0).
+  nutzen: 'Acht Blätter zum Ausdrucken: Signale, Tabellen, Hilfekarten, die Karte für den Schluss einer Fortbildung und eine Elterninformation.',
+  md: `Acht Vorlagen, die meisten für Kekse, die mit Papier arbeiten. Über „Als A4 drucken“ kommt jede auf ein eigenes Blatt. Du darfst sie verändern und weitergeben (CC BY-SA 4.0).
 
 <div class="vorlage seite-neu">
 
@@ -96,5 +96,31 @@ Meine Schlagzeile (höchstens 12 Wörter, sie muss stimmen): <span class="linie"
 
 </div>
 
-Die ABCD-Karten zum Keks {{keks:t22}} und die Rollen-Grafik zum Keks {{keks:t06}} findest du direkt dort.`,
+<div class="vorlage seite-neu">
+
+### 8. Elterninformation zum Anpassen
+
+*Text in eckigen Klammern ersetzt du. Lass den Brief vor dem Aussenden von der Schulleitung lesen.*
+
+Liebe Eltern,
+
+in [Fach] arbeite ich in diesem {{Semester|Halbjahr}} an einigen Stellen mit KI. Damit Sie wissen, was das für Ihr Kind heißt:
+
+**Was ich selbst mit KI mache.** Ich lasse mir bei der Vorbereitung helfen, etwa bei Übungsaufgaben oder bei einem Text in mehreren Schwierigkeitsstufen. Ich prüfe alles, bevor es in die Klasse kommt. Noten vergebe ich selbst.
+
+**Was Ihr Kind mit KI macht.** [Nichts; die Klasse arbeitet ohne Geräte. / Die Klasse arbeitet in der Schule mit ___, einem Werkzeug, das unsere Schule dafür freigegeben hat.] Ein privates Konto braucht Ihr Kind für meinen Unterricht nicht, und ich verlange keines.
+
+**Was bei Aufgaben gilt.** Auf jeder Aufgabe steht eine Zeile: KI verlangt, KI erlaubt, ohne KI oder ohne KI in der Stunde. Was in die Note eingeht, entsteht in der Schule oder wird im Gespräch gezeigt.
+
+**Was mit Daten geschieht.** Namen und Arbeiten Ihres Kindes gebe ich in kein frei verfügbares KI-Werkzeug ein.
+
+Wenn Sie Fragen haben oder nicht möchten, dass Ihr Kind [___] verwendet, schreiben Sie mir: [Kontakt].
+
+Mit freundlichen Grüßen
+
+[Name]
+
+</div>
+
+Die ABCD-Karten zum Keks {{keks:t22}} und die Rollen-Grafik zum Keks {{keks:t06}} stehen in der Druckansicht dieser beiden Kekse.`,
 };

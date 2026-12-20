@@ -55,7 +55,7 @@ export const KEKSE = [
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '20 Minuten oder eine ganze Stunde', { konto: 'niemand' }),
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte über die Tricks, mit denen Chatbots Nähe erzeugen.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
-  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'zwei Unterrichtsstunden pro Folge', { konto: 'niemand', stufe: 'ober' }),
+  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 25, '25 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Vier aktuelle Zahlen, eine Frage: Was ist gemessen und was nur erwartet?', 45, '30 bis 50 Minuten', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
@@ -82,6 +82,24 @@ export const FAECHER = [
 ];
 
 // Buchseiten neben den Keksen, in Buchreihenfolge (Dateien in inhalt/seiten/)
-export const SEITEN = ['vorwort', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'namen', 'vorlagen'];
+export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'namen', 'glossar', 'vorlagen'];
+// Lernziel im Kopf, wo der Keks sonst nur eine Tätigkeit beschreibt
+export const ZIELE = {
+  t24: 'Die Klasse prüft KI-Ergebnisse an Quellen und begründet eine eigene Position zu einer Streitfrage.',
+  t23: 'Die Klasse beschreibt einen Auftrag so genau, dass jemand anderer dasselbe darunter versteht.',
+  t04: 'Die Klasse unterscheidet das Prüfen am Bild vom Prüfen der Herkunft und weiß, warum das zweite verlässlicher ist.',
+  n11: 'Die Klasse befragt eine technische Entwicklung danach, wem sie nützt, wer sie kontrolliert und ob man aussteigen kann.',
+  t12: 'Jede:r übt gezielt den Bereich, in dem die meisten Punkte gefehlt haben.',
+  t19: 'Du legst vor dem Bauen fest, was das Spiel üben soll: wiedererkennen, anwenden oder erklären.',
+  t21: 'Die Klasse wiederholt den Stoff einer Einheit, und du siehst, welche Fragen noch unsicher sind.',
+};
+// Konto-Zeile, wo die drei Standardfälle zu grob sind
+export const KONTOTEXT = {
+  t18: 'nur du brauchst ein Konto; die Klasse nur mit Schulkonto, wenn deine Schule das Notebook freigeschaltet hat',
+  t11: 'nur du brauchst ein Konto; soll die Klasse selbst chatten, braucht es ein freigegebenes Tool',
+  t15: 'niemand braucht ein Konto; nur der Zusatz-Prompt braucht einen Chatbot',
+  t06: 'niemand braucht ein Konto; nur der Selbstcheck am Ende braucht einen Chatbot',
+  n13: 'niemand braucht ein Konto; nur der Zusatz am Ende braucht den Schul-Chatbot',
+};
 // GoatCounter-Code (derselbe wie beim Kalender); leer lassen schaltet die Zählung ab
 export const ZAEHLER = 'kiundkekse';

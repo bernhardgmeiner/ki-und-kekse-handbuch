@@ -7,7 +7,7 @@ export default {
     { p: 'Niemand will Karten schreiben.', l: `Gib drei Kategorien vor: Zeit, Wissen, Regeln. Jede:r schreibt eine Karte zu einer davon; das dauert zwei Minuten.` },
   ],
   weiter: [
-    { t: 'Nach einem halben Jahr noch einmal', md: `Heb das Foto der Pinnwand auf. Im {{Sommersemester|zweiten Halbjahr}} klebt das Kollegium noch einmal und legt beide Bilder nebeneinander. Die Arbeitsliste vom ersten Mal ist dann die Kontrolle: Was davon ist passiert?` },
+    { t: 'Nach einem halben Jahr noch einmal', md: `Zeichne die Verteilung der Punkte ab, ohne Namen; ein Foto der Pinnwand machst du nicht. Im {{Sommersemester|zweiten Halbjahr}} klebt das Kollegium noch einmal und legt beide Bilder nebeneinander. Die Arbeitsliste vom ersten Mal ist dann die Kontrolle: Was davon ist passiert?` },
     { t: 'Pro Klasse entscheiden', md: `Mach den Check einmal für jede deiner Klassen. In einer 5. {{Schulstufe|Klasse}} Schiedsrichter:in und in der Oberstufe Coach zu sein ist kein Widerspruch; aufschreiben hilft, es bewusst zu tun.` },
   ],
   bleibt: `Der Check ist für dich und fürs Kollegium. Bei der Klasse kommt an, ob es Regeln gibt und ob jemand mit ihr darüber spricht, wann KI beim Lernen hilft. Der Tipp oben dreht es um: Die Klasse sagt dir, in welcher Rolle sie dich sieht.`,

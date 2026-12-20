@@ -6,7 +6,9 @@ export default {
 
 **So liest du die Tabellen.** Alle Angaben stammen von den Seiten der Anbieter und wurden am 13. Dezember 2026 dort gelesen. „Nicht genannt“ heißt: Die geöffnete Seite sagt dazu nichts; es heißt nicht, dass es keine Regel gibt. Preise stehen in der Währung der Seite. Die Liste ist keine Empfehlung und keine Rechtsauskunft: Ob ein Werkzeug an deiner Schule verwendet werden darf, entscheiden Schulerhalter und Schulaufsicht. Preise, Namen und Altersgrenzen ändern sich; prüf vor einer Anschaffung die Seite des Anbieters.
 
-**Drei Faustregeln.** Für die Arbeit mit der Klasse zählt zuerst die letzte Spalte: Werkzeuge, bei denen Schüler:innen per Link oder Code ohne eigenes Konto beitreten, sind am einfachsten einzuführen. Ein Mindestalter von 18 heißt, dass du das Werkzeug selbst oder am Beamer verwendest. Und was gratis ist, hat Grenzen, die sich ohne Ankündigung ändern.
+**Drei Faustregeln.** Für die Arbeit mit der Klasse zählt zuerst die letzte Spalte: Werkzeuge, bei denen Schüler:innen per Link oder Code ohne eigenes Konto beitreten, sind am einfachsten einzuführen. Ein Mindestalter von 18 heißt, dass Schüler:innen das Werkzeug nicht selbst nutzen. Und was gratis ist, hat Grenzen, die sich ohne Ankündigung ändern.
+
+**Was hier fehlt: der Datenschutz.** Die Tabellen sagen nichts dazu, wo Daten liegen und ob ein Werkzeug an deiner Schule zugelassen ist. „Ohne Konto“ heißt auch nicht „ohne Datenschutzfragen“: Was Schüler:innen eintippen, kann sie erkennbar machen. Ob du ein Werkzeug dienstlich verwenden darfst, auch mit privatem Konto am Beamer, und was die Klasse nutzen darf, entscheidet deine Schule mit {{Schulerhalter|Schulträger}} und Schulaufsicht. Eine Liste ist keine Freigabe.
 
 ## Allgemeine Assistenten
 

@@ -108,7 +108,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .keks-kopf .nutzen{margin:8px 0 0;font-size:18px;font-weight:600}
 .daten{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;padding:12px 14px;background:var(--papier);border:2px solid var(--linie);font-size:15px}
 .daten dt{font-weight:700} .daten dd{margin:0}
-.stempel{display:inline-block;margin:12px 0 0;padding:3px 10px;border:2px solid var(--rand);color:var(--rand);font-family:var(--pixel);font-size:14px;transform:rotate(-2deg)}
+.stempel{display:inline-block;margin:12px 0 0;padding:3px 10px;border:2px solid var(--rand);color:#7a4718;font-family:var(--pixel);font-size:14px;transform:rotate(-2deg)}
 .leiste{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .text{max-width:68ch}
 .text h2{margin:34px 0 10px;font-size:24px;font-weight:800}
@@ -137,7 +137,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .prompt input:focus,.prompt textarea:focus{border-color:var(--text)}
 .prompt pre{margin:0;padding:12px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:46vh;overflow:auto}
 .prompt pre mark{background:var(--gelb);padding:0 2px}
-.prompt pre .luecke{color:var(--rand);font-weight:700}
+.prompt pre .luecke{color:#7a4718;font-weight:700}
 .prompt .unten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:2px solid var(--text);background:var(--papier)}
 .prompt .unten .meldung{font-size:14px;font-weight:700}
 
@@ -225,6 +225,9 @@ table.raster td{width:10%;height:34px}
   body{background:#fff;font-size:10pt;line-height:1.4}
   .zusammen{break-inside:avoid}
   .text h3{break-after:avoid}
+  .text a[href^="#dose"]::after{content:" (im Web-Buch auf der Seite „Lesepfade“ oder „Fortbildung“)";font-size:8.5pt}
+  .tabelle::before,.sprung{display:none!important}
+  .buch-inhalt li{break-inside:avoid}.sz{float:right;font-variant-numeric:tabular-nums}
   .text a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt}
   .kopf,.fuss,.leiste,.zurueck,.blaettern,.fachwahl,.prompt .felder,.prompt .unten .knopf,.demo,#beamer,dialog,.kein-druck{display:none!important}
   main{max-width:none;padding:0}
@@ -240,6 +243,7 @@ table.raster td{width:10%;height:34px}
   .text table{break-inside:auto}.text tr{break-inside:avoid}.text thead{display:table-header-group}
   .text h2,.text h3,.text h4,details.hilfe summary{break-after:avoid}
   .buch .druckfuss{display:none!important}
+  .buch article{display:flow-root}
   .buch .qr-zeile p{font-size:7.5pt;overflow-wrap:anywhere;word-break:break-all}.buch .qr-zeile{float:right;width:62mm;margin:0 0 6pt 10pt;padding:5px 7px;font-size:8pt}.buch .qr-zeile svg{width:18mm;height:18mm}
   .text p,.text li{orphans:2;widows:2}
   .prompt pre{max-height:none;overflow:visible;font-size:9pt}
@@ -256,3 +260,8 @@ table.raster td{width:10%;height:34px}
 .klein-hinweis{margin:14px 0 0;font-size:14px;color:var(--leise)}
 .wisch{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .buch .prompt .felder,.buch .prompt .unten{display:none}
+.sprung{position:absolute;left:-999px;top:0;z-index:60;padding:10px 14px;background:var(--gelb);color:var(--text);font-weight:700}
+.sprung:focus{left:8px;top:8px}
+#ansicht:focus,#ansicht h1:focus{outline:none}
+.tabelle::before{content:"Tabelle: zur Seite wischen →";display:none;font-size:13px;color:var(--leise)}
+@media (max-width:560px){.tabelle::before{display:block}.prompt pre{max-height:none}.dose-kopf a,.karte h3 a{display:inline-block;padding:6px 0}}

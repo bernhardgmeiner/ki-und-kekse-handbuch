@@ -22,7 +22,7 @@ export default {
     { t: 'Prüfen, wie verlässlich dein Werkzeug urteilt', md: `Gib denselben Text dreimal in drei neuen Chats ein und leg die Tabellen nebeneinander. Was in allen dreien steht, ist ein sicherer Fund; was nur einmal auftaucht, prüfst du besonders genau.` },
     { t: 'Die Klasse korrigiert die Tabelle', md: `Bau in jede Tabelle absichtlich eine falsche Zeile ein und sag es der Klasse. Wer sie findet und begründet, hat die Tabelle wirklich gelesen.` },
   ],
-  bleibt: `Die Spalte „Korrektur“ bleibt leer und wird von den Schüler:innen ausgefüllt. Sie wählen außerdem selbst drei Zeilen, an denen sie bis zum nächsten Text arbeiten. Die Note kommt von dir.`,
+  bleibt: `Die Spalte „Korrektur“ bleibt leer und wird von den Schüler:innen ausgefüllt. Sie wählen außerdem selbst drei Zeilen, an denen sie bis zum nächsten Text arbeiten. Die Note kommt von dir. Wer mehr verlangen will, gibt nur die Spalten „Zitat“ und „Fehlerart“ aus und lässt Korrektur und Regel von der Klasse finden.`,
   kollegium: [
     'Verwenden wir in der Fachgruppe dieselben Korrekturzeichen?',
     'Welches Tool ist bei uns für Texte der Klasse freigegeben, und was sagen wir den Eltern dazu?',

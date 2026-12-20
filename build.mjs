@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSyn
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
-import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER } from './inhalt/kekse.mjs';
+import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER, ZIELE, KONTOTEXT } from './inhalt/kekse.mjs';
 import { RASTER, svg } from './fremd/pixel.mjs';
 import { tuerchenLesen } from './tuerchen.mjs';
 
@@ -27,7 +27,8 @@ const AUTO = [
   [/(?<![A-Za-zÄÖÜäöüß])Lehrpersonen(?![a-zäöü])/g, '{{Lehrpersonen|Lehrkräfte}}'], [/(?<![A-Za-zÄÖÜäöüß])Lehrperson(?![a-zäöü])/g, '{{Lehrperson|Lehrkraft}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Beurteilungsraster(?![a-zäöü])/g, '{{Beurteilungsraster|Bewertungsraster}}'],
 ];
-const auto = (s) => String(s).split(/(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+⟧|\{\w+\})/).map((t, i) => (i % 2 ? t : AUTO.reduce((x, [a, b]) => x.replace(a, b), t))).join('');
+const GESCHUETZT = /(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+⟧|\{\w+\})/;
+const auto = (s) => AUTO.reduce((x, [a, b]) => x.split(GESCHUETZT).map((t, i) => (i % 2 ? t : t.replace(a, b))).join(''), String(s));
 const balken = (s) => auto(s).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
 const land = (html) => html.replace(/\{\{([^|¦}]+)[|¦]([^}]+)\}\}/g, (_, at, de) => `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`);
 const md = (s) => land(marked.parse(balken(s.trim())).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
@@ -40,13 +41,14 @@ const kopf = (nr) => KOPF[nr];
 const VORSCHAU = process.env.VORSCHAU === '1';       // Vorschau-Bau: nur selbst gelesene Demo-Dateien einbetten
 const DEMO_IN_VORSCHAU = new Set(['gruppen-timer']);
 const KALENDER = 'https://advent.bernhardgmeiner.com/';
-const tabellen = (h) => h.replace(/<table>/g, '<div class="tabelle"><table>').replace(/<\/table>/g, '</table></div>');
+const tabellen = (h) => h.replace(/<th>/g, '<th scope="col">').replace(/<table>/g, '<div class="tabelle" tabindex="0" role="region" aria-label="Tabelle, seitlich verschiebbar"><table>').replace(/<\/table>/g, '</table></div>');
 const mdT = (s) => tabellen(md(s));
 const feldTausch = (v) => v.replace(/\{(\w+)\}/g, '⟦$1⟧');
 
 // Erster Durchgang: Nummern, Titel und Adressen (für Verweise zwischen Keksen)
 const roh = KEKSE.map((r, i) => {
   const k = { konto: 'du', stufe: 'alle', stand: STAND, ...r, nr: i + 1 };
+  if (ZIELE[k.id]) k.ziel = ZIELE[k.id]; if (KONTOTEXT[k.id]) k.kontoText = KONTOTEXT[k.id];
   if (k.t) { const f = kopf(k.t); k.titel ??= f.titel; k.nutzen ??= f.nutzen; k.zeitText ??= f.zeit; }
   k.slug = slug(k.titel);
   return k;
@@ -154,18 +156,21 @@ ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="
 ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
 </head>
 <body>
+<a class="sprung" href="#ansicht">Zum Inhalt</a>
 <header class="kopf pulli"><div class="kopf-innen">
   <a class="marke" href="#start">${zeichen}<span class="worte">${schriftzug}<span class="unterzeile">DAS HANDBUCH</span></span></a>
   <span class="kopf-knopf nur-breit" title="Probierte Kekse">Probiert <b id="zahl-getan"></b></span>
   <button class="kopf-knopf" data-tun="einstellungen">Fach</button>
   <a class="kopf-knopf" href="#dose">Dose <b id="zahl-dose">0</b></a>
 </div></header>
-<main id="ansicht"><noscript><p>Das Handbuch braucht JavaScript.</p></noscript></main>
+<main id="ansicht" tabindex="-1"><noscript><p>Das Handbuch braucht JavaScript.</p></noscript></main>
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
-  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''}</p>
+  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Fach“ alles löschen.</p>
+  <p><a href="https://bernhardgmeiner.com/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://bernhardgmeiner.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></p>
   <p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>
 </div></footer>
+<p id="meldung" class="nur-vorlesen" role="status" aria-live="polite"></p>
 <dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Dein Fach, deine Begriffe</h2><p>Beispiele und Prompts im ganzen Handbuch stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
 <div id="beamer" class="pulli" hidden role="dialog" aria-modal="true" aria-label="Beamer-Modus">
   <div class="b-kopf"><span class="titel" id="b-titel"></span><button class="knopf klein" data-tun="b-zu">Schließen</button></div>

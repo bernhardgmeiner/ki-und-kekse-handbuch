@@ -13,7 +13,7 @@ export default {
   ],
   weiter: [
     { t: 'Zwei Figuren, ein Ereignis', md: `Führ dasselbe Interview in zwei Chats mit zwei Gegenspieler:innen, etwa Cicero und Catilina. Die Klasse legt die Antworten nebeneinander und sucht, wo sie einander widersprechen. Danach kommt die Frage, auf welche Quellen sich jede Seite stützen könnte.` },
-    { t: 'Zu Hause in der Fremdsprache sprechen', md: `Der Rollenspiel-Prompt funktioniert auch im Sprachmodus eines Chatbots. Für die Klasse ist das eine freiwillige Übung zu Hause, wenn die Altersgrenze des Anbieters und die Zustimmung der Eltern passen: ChatGPT und Gemini erlauben die Nutzung laut ihren Bedingungen ab 13 oder ab dem Mindestalter des Landes, Claude erst ab 18 (Stand Dezember 2026).` },
+    { t: 'Zu Hause in der Fremdsprache sprechen', md: `Der Rollenspiel-Prompt funktioniert auch im Sprachmodus eines Chatbots. Für die Klasse ist das eine freiwillige Übung zu Hause, wenn die Altersgrenze des Anbieters und die Zustimmung der Eltern passen: ChatGPT und Gemini erlauben die Nutzung laut ihren Bedingungen ab 13 oder ab dem Einwilligungsalter des Landes (in Österreich 14, in Deutschland 16), Claude erst ab 18 (Stand Dezember 2026).` },
   ],
   bleibt: `Die Fragen schreibt die Klasse, und sie prüft jede Antwort an einer Quelle. Das Interview selbst ist der Anlass; gelernt wird beim Einordnen in „stimmt“, „vereinfacht“, „erfunden“ und „nicht überprüfbar“.`,
   kollegium: [

@@ -118,7 +118,7 @@ Was der Chatbot daraus macht (gekürzt):
         aspekt: 'einem Absatz mit einer Gegenposition',
         kerninhalte: 'Drei bis vier Sätze auf Englisch. Dazu die Zielvokabeln der Einheit: „Diese Wörter bleiben in allen drei Fassungen.“',
       },
-      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Statt der Satzlängen gibst du Niveaus vor: Fassung A auf A1+, B auf A2, C auf B1. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
+      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Statt der Satzlängen gibst du Niveaus vor: Fassung A zwischen A1 und A2, B auf A2, C auf B1. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
 
 **Darauf achtest du:** Beim Vereinfachen ersetzt der Chatbot gerade die Vokabeln, die deine Klasse lernen soll, und wechselt gern die Zeitform. Nenn die Zielvokabeln im Prompt und schreib dazu, in welcher Zeit der Text steht.`,
     },

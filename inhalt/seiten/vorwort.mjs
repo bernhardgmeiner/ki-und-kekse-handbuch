@@ -11,6 +11,8 @@ Die 37 Einheiten heißen Kekse, weil sie klein sind. Wie lange einer dauert, ste
 
 Oben steht, wie lange es dauert, was du brauchst und wer ein Konto braucht. Dann kommen die Schritte und ein Prompt zum Kopieren; die Felder darin füllst du gleich auf der Seite aus. Darunter findest du Beispiele für mehrere Fächer, vier typische Pannen mit Lösung und einen zweiten, anspruchsvolleren Schritt. Jeder Keks endet mit derselben Frage: Was bleibt bei den Schüler:innen?
 
+Wer noch nie einen Chatbot benutzt hat, beginnt mit der [Seite danach](#s-einstieg); die Fachwörter erklärt das [Glossar](#s-glossar).
+
 Im Web-Buch stellst du über den Knopf „Fach“ dein Fach und dein Land ein. Dann zeigen die Beispiele dein Fach, und {{für Deutschland wird aus der Schularbeit die Klassenarbeit und aus der Schulstufe die Klasse|du liest Klassenarbeit statt Schularbeit und Klasse statt Schulstufe. Das Buch kommt aus Österreich: Titel, manche Beispiele und Zahlen bleiben österreichisch. Unterstufe meint die Klassen 5 bis 8, Oberstufe die Klassen ab 9}}.
 
 ## Wie das Buch entstanden ist
