@@ -265,3 +265,37 @@ table.raster td{width:10%;height:34px}
 #ansicht:focus,#ansicht h1:focus{outline:none}
 .tabelle::before{content:"Tabelle: zur Seite wischen →";display:none;font-size:13px;color:var(--leise)}
 @media (max-width:560px){.tabelle::before{display:block}.prompt pre{max-height:none}.dose-kopf a,.karte h3 a{display:inline-block;padding:6px 0}}
+
+/* --- Mechanik-Entwurf: feste Navigation, eine Hauptaktion, Sprungmarken, Kacheln --- */
+.oben-nav{display:flex;gap:4px;margin-left:auto}
+.oben-nav a{padding:8px 12px;color:var(--creme);font-weight:700;text-decoration:none;border:2px solid transparent}
+.oben-nav a:hover{border-color:rgba(246,239,227,.45)}
+.kopf-innen .marke{margin-right:auto}
+.unten-nav{display:none}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0 0}
+.kachel{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;text-align:left;background:var(--papier);border:2px solid var(--linie);border-left:8px solid var(--guss);border-radius:0;font:inherit;color:inherit;cursor:pointer}
+.kachel:hover{border-color:var(--text);border-left-color:var(--guss)}
+.kachel .keks{width:34px;height:34px;flex:none}
+.kachel b{display:block;line-height:1.25}.kachel small{font-family:var(--pixel);font-size:13px;color:var(--leise)}
+#einstieg .fortschritt{margin-top:26px}
+.aktion{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.aktion .haupt{flex:1 1 auto}
+.mehr-menue{position:absolute;right:0;top:calc(100% + 6px);z-index:15;display:grid;gap:6px;padding:10px;background:var(--papier);border:2px solid var(--text);box-shadow:0 4px 0 var(--text);min-width:220px}
+.mehr-menue[hidden]{display:none}
+.mehr-menue .knopf{box-shadow:none;justify-content:flex-start}
+.sprung-zeile{position:sticky;top:58px;z-index:10;display:flex;gap:6px;margin:14px -14px 0;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--grund);border-bottom:2px solid var(--linie)}
+.sprung-zeile::-webkit-scrollbar{display:none}
+.sprung-zeile .chip{min-height:36px;font-size:14px}
+@media (max-width:720px){
+  .unten-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--pulli);background-image:var(--strick);background-size:var(--m) var(--m);border-top:3px solid var(--pulli-dunkel);padding-bottom:env(safe-area-inset-bottom)}
+  .unten-nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;color:var(--creme);text-decoration:none;font-size:15px}
+  .unten-nav a[aria-current="page"]{background:var(--pulli-dunkel);color:var(--gelb);box-shadow:inset 0 4px 0 var(--gelb)}
+  .unten-nav i{font-style:normal;font-family:var(--pixel);color:var(--gelb)}
+  main{padding-bottom:96px}.fuss{padding-bottom:64px}
+  body.im-keks .unten-nav{display:none}
+  body.im-keks .aktion{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));flex-wrap:nowrap;background:var(--grund);border-top:3px solid var(--text)}
+  body.im-keks .aktion .knopf{box-shadow:none;padding:8px 10px;font-size:15px}
+  body.im-keks .mehr-menue{top:auto;bottom:calc(100% + 6px);right:10px}
+  .oben-nav{display:none}
+}
+@media print{.aktion,.sprung-zeile,.unten-nav{display:none!important}}
