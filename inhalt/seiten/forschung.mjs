@@ -4,14 +4,14 @@ export default {
   nutzen: 'Drei Sätze, die den Stand zusammenfassen, und sechs Studien dahinter, jede mit ihren Grenzen.',
   md: `Wer in einer Konferenz sagt „Studien zeigen“, wird zu Recht gefragt: welche? Diese Seite nennt sie. Sie ersetzt keine Literaturübersicht; sie soll dir helfen, die nächste Schlagzeile einzuordnen.
 
-## Drei Sätze, die im Dezember 2026 halten
+## Drei Sätze, die der Stand im Dezember 2026 nahelegt
 
 ### Hilfe beim Lernen schlägt die fertige Lösung
 
-KI, die erklärt, nachfragt und Hinweise gibt, schneidet in Studien besser ab als KI, die das Produkt liefert. Verlässlich lernwirksam ist keines von beiden.
+KI, die erklärt, nachfragt und Hinweise gibt, schneidet in Studien besser ab als KI, die das Produkt liefert. Die meisten dieser Studien stammen aus Hochschulen. Verlässlich lernwirksam ist keines von beiden.
 ### Gute Stimmung ist kein Lernerfolg
 
-Schüler:innen arbeiten mit KI schneller und lieber, und ihre Ergebnisse sehen besser aus. Was sie danach ohne KI können, ist eine andere Frage, und die Antwort fällt oft schlechter aus.
+Schüler:innen arbeiten mit KI schneller, und ihre Ergebnisse sehen besser aus. Was sie danach ohne KI können, ist eine andere Frage, und die Antwort fällt oft schlechter aus.
 ### Belege für langfristige Lerngewinne fehlen
 
 Fast alle Studien messen nach Tagen oder Wochen.
@@ -24,7 +24,7 @@ Zwei weitere Befunde aus derselben Übersicht betreffen dich direkt. Lehrkräfte
 
 | Studie | Wer wurde untersucht | Ergebnis | Grenzen |
 | --- | --- | --- | --- |
-| Strömberg, Lei, Wu: „The Generative AI Learning Penalty“ (CEPR, Juni 2026) | 26.811 Schüler:innen der Jahrgänge 7 bis 12 in einem Landkreis in China, 30 Monate | Hausübungen schneller fertig und besser benotet, Prüfungen ohne Hilfsmittel um 20 Prozent schlechter | Arbeitspapier; Einstieg in die Nutzung per Selbstauskunft; ein Landkreis |
+| Strömberg, Lei, Wu: „The Generative AI Learning Penalty“ (CEPR, Juni 2026) | 26.811 Schüler:innen der Klassen 7 bis 12 in einem Landkreis in China, September 2022 bis Juni 2025 | Hausübungen schneller fertig und besser benotet; Prüfungen ohne Hilfsmittel sechs bis zehn Monate nach dem Einstieg um 20 Prozent des Ausgangswerts schlechter | Arbeitspapier; Einstieg in die Nutzung per Selbstauskunft; ein Landkreis; Zusammenhang laut Autor:innen nicht kausal belegt |
 | Meyer und Kolleg:innen (Learning at Scale 2026) | 391 Schüler:innen der Klassen 10 und 11 in Deutschland, randomisiert | Kein nachweisbarer Unterschied zwischen KI-Feedback und Feedback von Lehrkräften, weder bei der Überarbeitung noch beim späteren Schreiben | ein Fach, eine Textsorte |
 | Sungu, Lira, Duckworth: „Generative AI can harm teaching“ (Vorabdruck, Juli 2026) | 193 Lehrkräfte und 2.816 Schüler:innen einer Schulkette in der Türkei, randomisiert | Ein KI-Werkzeug für die Vorbereitung der Lehrkräfte senkte die Motivation der Schüler:innen leicht; die Leistung blieb im Schnitt gleich | Vorabdruck; eine Schulkette, ein Werkzeug |
 | Oreopoulos, Liut, Sungu, Low (NBER Working Paper 35621) | über 6.000 Schüler:innen der Klassen 6 bis 8 in den USA, randomisiert, eine Mathematik-Plattform | Mit KI-Tutor langsamer und weniger Aufgaben, dafür genauer; das Lernen eine Woche später war insgesamt nicht besser | Arbeitspapier; Nachtest schon nach einer Woche |
@@ -33,7 +33,7 @@ Zwei weitere Befunde aus derselben Übersicht betreffen dich direkt. Lehrkräfte
 
 ## Was daraus für dieses Buch folgt
 
-Die Kekse sind so gebaut, dass die KI vor allem dir Arbeit abnimmt und der Klasse höchstens Hilfe gibt. Wo Schüler:innen selbst mit einem Chatbot arbeiten, gibt es danach einen Schritt ohne Gerät. Und wo eine Zahl steht, steht dabei, woher sie kommt und was sie nicht zeigt. Wie du das mit einer Klasse übst, steht im Keks {{keks:n13}}.
+Die Kekse sind so gebaut, dass die KI vor allem dir Arbeit abnimmt und der Klasse höchstens Hilfe gibt. Auch das hat einen Preis: In der Studie von Sungu, Lira und Duckworth sank die Motivation der Klassen leicht, wenn Lehrkräfte ihre Stunden mit einem KI-Werkzeug vorbereiteten. Deshalb steht in jedem Keks, was du gegenliest und selbst anpasst. Wo Schüler:innen selbst mit einem Chatbot arbeiten, gibt es danach einen Schritt ohne Gerät. Und wo eine Zahl steht, steht dabei, woher sie kommt und was sie nicht zeigt. Wie du das mit einer Klasse übst, steht im Keks {{keks:n13}}.
 
 ## Quellen
 

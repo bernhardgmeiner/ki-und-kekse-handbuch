@@ -1,6 +1,9 @@
 // Zusatz zu „Fehlertabelle statt Rotstift“ (Türchen 13)
 export default {
   ersetze: [
+    ["einen anonymisierten Text aus deiner Klasse", "einen Text ohne Namen: aus deiner Klasse nur im Tool, das deine Schule dafür freigegeben hat, sonst einen Mustertext, den du selbst geschrieben hast"],
+    ["bekommst du einen anonymisierten Text aus meiner Klasse", "bekommst du einen Text ohne Namen aus meiner Klasse"],
+    ["Schüler:innendaten haben in einem frei verfügbaren Chatbot nichts verloren; nutze, wenn möglich, das KI-Tool, das deine Schule freigegeben hat.", "Texte von Schüler:innen gehören nur in ein KI-Tool, das deine Schule dafür freigegeben hat; ein Platzhalter statt des Namens macht sie nicht anonym. Ohne Freigabe probierst du den Ablauf mit einem Mustertext, den du selbst geschrieben hast."],
     ["Punkt 2 und 3 in Du-Form.", "Punkte 2 und 3 in Du-Form."],
     ["danach etwa 5 pro getipptem Text", "danach etwa 5 Minuten pro getipptem Text"],
     [`Eine Note lässt du dir nicht vorschlagen: Forschende der Universität Osnabrück gaben 2026 dieselben Texte je zehnmal in zwei KI-Korrekturtools ein, und die Bewertung schwankte teils um mehr als eine Note ([netzpolitik.org](https://netzpolitik.org/2026/ki-korrekturhilfe-fuer-die-schule-lerne-schreiben-wie-ein-chatbot/)).`, `Eine Note lässt du dir nicht vorschlagen; sie bleibt deine Entscheidung.`]],

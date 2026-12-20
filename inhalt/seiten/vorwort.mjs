@@ -11,7 +11,7 @@ Die 37 Einheiten heißen Kekse, weil sie klein sind. Wie lange einer dauert, ste
 
 Oben steht, wie lange es dauert, was du brauchst und wer ein Konto braucht. Dann kommen die Schritte und ein Prompt zum Kopieren; die Felder darin füllst du gleich auf der Seite aus. Darunter findest du Beispiele für mehrere Fächer, vier typische Pannen mit Lösung und einen zweiten, anspruchsvolleren Schritt. Jeder Keks endet mit derselben Frage: Was bleibt bei den Schüler:innen?
 
-Oben auf der Startseite stellst du dein Fach und dein Land ein. Dann zeigen die Beispiele dein Fach, und aus der Schularbeit wird in Deutschland die Klassenarbeit.
+Im Web-Buch stellst du über den Knopf „Fach“ dein Fach und dein Land ein. Dann zeigen die Beispiele dein Fach, und {{für Deutschland wird aus der Schularbeit die Klassenarbeit und aus der Schulstufe die Klasse|du liest Klassenarbeit statt Schularbeit und Klasse statt Schulstufe. Das Buch kommt aus Österreich: Titel, manche Beispiele und Zahlen bleiben österreichisch. Unterstufe meint die Klassen 5 bis 8, Oberstufe die Klassen ab 9}}.
 
 ## Wie das Buch entstanden ist
 
@@ -23,7 +23,7 @@ Sechs Kekse gehen auf meinen Kollegen Alexander Starkl zurück: {{keks:t07}}, {{
 
 **Der Stand ist Dezember 2026.** Werkzeuge ändern Namen, Preise und Altersgrenzen schneller, als ein Buch nachkommt. Auf jedem Keks steht, wann er geprüft wurde. Die Methoden halten länger als die Werkzeuge; wo es geht, funktioniert ein Keks mit jedem Chatbot.
 
-**Das Buch gibt keine Rechtsauskunft.** Welche Werkzeuge deine Klasse verwenden darf und was als Leistung zählt, regeln dein Land und deine Schule. In einen frei verfügbaren Chatbot gehören keine Namen und keine Arbeiten von Schüler:innen.
+**Das Buch gibt keine Rechtsauskunft.** Welche Werkzeuge deine Klasse verwenden darf und was als Leistung zählt, regeln dein Land und deine Schule. In einen frei verfügbaren Chatbot gehören keine Namen und keine Arbeiten von Schüler:innen. Wo ein Keks mit Texten aus der Klasse arbeitet, ist das Tool gemeint, das deine Schule dafür freigegeben hat; sonst nimmst du Mustertexte, die du selbst geschrieben hast.
 
 **Du darfst das Buch weitergeben und verändern.** Soweit nichts anderes dabeisteht (etwa bei den Fotos im Bilderquiz), steht es unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de): Nenn meinen Namen und gib deine Fassung unter derselben Lizenz weiter. Kopier es für dein Kollegium, bau es um, übersetz es.
 

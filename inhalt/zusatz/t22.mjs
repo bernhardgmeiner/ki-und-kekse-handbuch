@@ -9,7 +9,7 @@ export default {
   klapptNicht: [
     { p: 'Die Falle ist sofort zu erkennen.', l: `Schreib: „Die Falle hat dieselbe Länge und denselben Ton wie die guten Antworten und enthält zwei richtige Aussagen.“ Eine Falle, die niemand wählt, bringt kein Gespräch.` },
     { p: 'Eine der „richtigen“ Antworten ist auch falsch.', l: `Das passiert bei Fachfragen. Prüf alle vier, bevor du sie zeigst, und lass im Zweifel neu schreiben: „Antwort C enthält einen Fehler bei …; schreib sie neu.“` },
-    { p: 'Alle vier klingen nach derselben Person.', l: `Gib Vorbilder: „A schreibt in kurzen Hauptsätzen, D beginnt mit einem Beispiel.“ Zwei anonymisierte Sätze aus echten Arbeiten als Stilprobe helfen noch mehr.` },
+    { p: 'Alle vier klingen nach derselben Person.', l: `Gib Vorbilder: „A schreibt in kurzen Hauptsätzen, D beginnt mit einem Beispiel.“ Zwei Sätze als Stilprobe, die du selbst im Ton der Klasse schreibst, helfen noch mehr.` },
     { p: 'Die Klasse rät, statt zu begründen.', l: `Lass vor dem Heben der Karte ein Stichwort zur Begründung ins Heft schreiben. Wer die Karte hebt, muss es vorlesen können.` },
   ],
   weiter: [

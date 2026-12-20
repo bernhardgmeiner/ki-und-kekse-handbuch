@@ -12,9 +12,26 @@ const KAL = './fremd/';
 const KOPF = JSON.parse(readFileSync('./inhalt/tuerchen-kopf.json', 'utf8'));
 const KURZ = { vorbereiten: 'Vorbereiten', differenzieren: 'Differenzieren', aufgaben: 'Aufgaben', klasse: 'Mit der Klasse', rueckmelden: 'Rückmelden', pruefen: 'Prüfen', verstehen: 'KI verstehen', bauen: 'Selbst bauen', anhang: 'Anhang' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const land = (html) => html.replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, (_, at, de) => `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`);
-const md = (s) => land(marked.parse(s.trim()).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
-const mdZeile = (s) => land(marked.parseInline(s.trim()).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+// Deutsche Fassung: österreichische Schulwörter bekommen überall einen Länder-Schalter, wo noch keiner steht.
+// Nur Wörter, bei denen Geschlecht und Satzbau gleich bleiben. Titel bleiben, wie sie sind.
+const AUTO = [
+  [/Kunst und Gestaltung \(Kunst\)/g, '{{Kunst und Gestaltung|Kunst}}'], [/Digitale Grundbildung \(Medienbildung\)/g, '{{Digitale Grundbildung|Informatik}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Kunst und Gestaltung/g, '{{Kunst und Gestaltung|Kunst}}'], [/(?<![A-Za-zÄÖÜäöüß])Digitale Grundbildung/g, '{{Digitale Grundbildung|Informatik}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Bewegung und Sport/g, '{{Bewegung und Sport|Sport}}'], [/(?<![A-Za-zÄÖÜäöüß])Politische Bildung/g, '{{Politische Bildung|Politik}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Schulstufen(?![a-zäöü])/g, '{{Schulstufen|Klassen}}'], [/(?<![A-Za-zÄÖÜäöüß])Schulstufe(?![a-zäöü])/g, '{{Schulstufe|Klasse}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Hausübungs(?=[a-zäöü])/g, '{{Hausübungs|Hausaufgaben}}'], [/(?<![A-Za-zÄÖÜäöüß])Hausübungen(?![a-zäöü])/g, '{{Hausübungen|Hausaufgaben}}'], [/(?<![A-Za-zÄÖÜäöüß])Hausübung(?![a-zäöü])/g, '{{Hausübung|Hausaufgabe}}'],
+  [/(?<![A-Za-zÄÖÜäöüß-])Schularbeiten(?![a-zäöü])/g, '{{Schularbeiten|Klassenarbeiten}}'], [/(?<![A-Za-zÄÖÜäöüß-])Schularbeit(?![a-zäöü])/g, '{{Schularbeit|Klassenarbeit}}'], [/-Schularbeit(?![a-zäöü])/g, '-{{Schularbeit|Klassenarbeit}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Jänner(?![a-zäöü])/g, '{{Jänner|Januar}}'], [/(?<![A-Za-zÄÖÜäöüß])Schulerhalter(?![a-zäöü])/g, '{{Schulerhalter|Schulträger}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])eingelangt(?![a-zäöü])/g, '{{eingelangt|eingegangen}}'], [/(?<![A-Za-zÄÖÜäöüß])Konferenzzimmer(?![a-zäöü])/g, '{{Konferenzzimmer|Lehrerzimmer}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Fachgruppensitzung(?![a-zäöü])/g, '{{Fachgruppensitzung|Fachkonferenz}}'], [/(?<![A-Za-zÄÖÜäöüß])Fachgruppen(?![a-zäöü])/g, '{{Fachgruppen|Fachschaften}}'], [/(?<![A-Za-zÄÖÜäöüß])Fachgruppe(?![a-zäöü])/g, '{{Fachgruppe|Fachschaft}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Lehrpersonen(?![a-zäöü])/g, '{{Lehrpersonen|Lehrkräfte}}'], [/(?<![A-Za-zÄÖÜäöüß])Lehrperson(?![a-zäöü])/g, '{{Lehrperson|Lehrkraft}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Beurteilungsraster(?![a-zäöü])/g, '{{Beurteilungsraster|Bewertungsraster}}'],
+];
+const auto = (s) => String(s).split(/(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+⟧|\{\w+\})/).map((t, i) => (i % 2 ? t : AUTO.reduce((x, [a, b]) => x.replace(a, b), t))).join('');
+const balken = (s) => auto(s).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
+const land = (html) => html.replace(/\{\{([^|¦}]+)[|¦]([^}]+)\}\}/g, (_, at, de) => `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`);
+const md = (s) => land(marked.parse(balken(s.trim())).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+const mdZeile = (s) => land(marked.parseInline(balken(s.trim())).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
 const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
 const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -185,6 +202,14 @@ if (demoNamen.has('echt-oder-ki') && !existsSync(`${KAL}werkzeuge/echt-oder-ki/b
 if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, 'dist/zaehler.js');
 if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, 'dist/grafiken/dateien', { recursive: true });
 
+// Rohtexte (Prompts, Titel, Felder) bekommen dieselben Schalter; die Seite löst sie beim Anzeigen auf
+for (const k of daten.kekse) {
+  for (const p of k.prompts || []) { p.vorlage = auto(p.vorlage); for (const f of p.felder) for (const n of ['label', 'leer', 'vorgabe']) if (f[n]) f[n] = auto(f[n]); }
+  for (const x of k.schritte || []) if (x.t) x.t = auto(x.t);
+  for (const n of ['klapptNicht', 'weiter', 'mehr']) for (const x of k[n] || []) for (const m of ['p', 't']) if (x[m]) x[m] = auto(x[m]);
+  if (Array.isArray(k.kollegium)) k.kollegium = k.kollegium.map((x) => (typeof x === 'string' ? auto(x) : x));
+  for (const b of Object.values(k.beispiele || {})) for (const n of Object.keys(b.felder || {})) b.felder[n] = auto(b.felder[n]);
+}
 writeFileSync('dist/index.html', seite({ datenJson: JSON.stringify(daten), einzeln: false }));
 writeFileSync('dist/manifest.webmanifest', JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
 const dateien = ['./', 'stil.css', 'app.js', 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];

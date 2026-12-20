@@ -1,6 +1,7 @@
 // Zusatz zu „Bauplan für eine KI-Projektwoche“ (Türchen 24)
 export default {
   ersetze: [
+    ["Deshalb läuft alles über dein Konto; den Text gibst du ohne Namen und mit Wissen der Klasse ein.", "Deshalb läuft alles über dein Konto. Der Text entsteht gemeinsam an der Tafel, ohne Namen und ohne Persönliches, und die Klasse weiß vorher, dass er in das Tool wandert."],
     ["Seit 3. September 2026 sind Downloads begrenzt: Ein Gratiskonto hat insgesamt bis zu sieben Probe-Downloads, nur für den privaten, nicht kommerziellen Gebrauch ([Suno-Hilfe](https://help.suno.com/en/articles/13614785)).", "Seit dem 3. September 2026 sind Downloads begrenzt: Ein Gratiskonto, das davor angelegt wurde, hat insgesamt bis zu sieben Probe-Downloads; neuere Gratiskonten bekommen nur gelegentlich welche. Probe-Downloads sind nur für den privaten, nicht kommerziellen Gebrauch ([Suno-Hilfe](https://help.suno.com/en/articles/13876865-how-do-downloads-work))."],
     ['Für den Rest brauchst du nach den Ferien einen Termin im Kalender und zwei Kolleg:innen, die mitmachen.\n\nDas war das letzte von 24 Türchen. Schöne Feiertage!\n\nDie 24 Türchen bleiben offen. Im Jänner wird daraus mehr; wo, erfährst du zuerst auf Instagram: [@bernhard_gmeiner](https://www.instagram.com/bernhard_gmeiner/).', 'Für den Rest brauchst du einen Termin im Kalender und zwei Kolleg:innen, die mitmachen.'],
   ],

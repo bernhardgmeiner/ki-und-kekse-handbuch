@@ -1,14 +1,18 @@
 export default {
-  titel: 'Fortbildung in 90 Minuten: für die Kollegin, die es organisiert',
+  titel: 'Fortbildung in 90 Minuten: für alle, die sie organisieren',
   kurz: 'Fortbildung',
   nutzen: 'Ein fertiger Ablauf für einen pädagogischen Nachmittag mit diesem Buch, samt Arbeitsaufträgen für vier Gruppen.',
   md: `Du bist an deiner Schule die Person, die man fragt, wenn es um KI geht, und sollst einen Nachmittag gestalten. Dieser Ablauf kommt ohne Vortrag aus. Alle probieren etwas aus, das sie in der Woche darauf verwenden können, und am Ende steht eine Vereinbarung.
 
 ## Was du vorher klärst
 
+Termin und Rahmen besprichst du zuerst mit der Schulleitung: Ist es eine schulinterne Fortbildung, eine Konferenz oder ein freiwilliger Nachmittag? Die Seite für die Leitung hilft bei diesem Gespräch.
+
 Welcher Chatbot ist an eurer Schule für Lehrpersonen freigegeben? Mit dem arbeiten alle. Wer keinen Zugang hat, sitzt zu zweit an einem Gerät.
 
-Die Links unten enthalten vier Dosen mit je vier Keksen. Schick sie zwei Tage vorher aus, mit der Bitte, eine eigene Aufgabe oder einen eigenen Text mitzubringen.
+Die Links unten enthalten vier Dosen mit je vier Keksen. Schick sie zwei Tage vorher aus, mit zwei Bitten: eine eigene Aufgabe von nächster Woche mitbringen und, wer einen Keks zu Rückmeldung oder Prüfung wählt, einen Mustertext, den sie oder er selbst geschrieben hat. Arbeiten von Schüler:innen bleiben zu Hause. Wer {{keks:n12}} nimmt, macht die Bildschirmfotos schon am Vortag.
+
+Der Ablauf ist für 12 bis 30 Personen geschrieben. Bei einem großen Kollegium bildest du Gruppen zu sechs bis acht, mehrere pro Dose; die Runde danach läuft dann als Rundgang von Tisch zu Tisch, weil nicht mehr alle vor allen berichten können. Test vorher, ob das WLAN so viele Geräte trägt.
 
 An Material brauchst du Karopapier und Würfel für den Einstieg, die ausgedruckte Grafik aus {{keks:t06}}, Klebepunkte in zwei Farben und Karten; die Vorlagen stehen unter „Druckvorlagen“. Im Raum stehen vier Tischgruppen und ein Beamer, auf dem das Buch im Beamer-Modus läuft. Der Timer dort hält die Zeit.
 
@@ -19,10 +23,10 @@ An Material brauchst du Karopapier und Würfel für den Einstieg, die ausgedruck
 | Zeit | Was passiert | Womit |
 | --- | --- | --- |
 | 0 bis 10 | Ankommen. Alle kleben zwei Punkte auf die Rollen-Grafik: Wo stehe ich, wo will ich in einem Jahr stehen? Kein Gespräch dazu. | {{keks:t06}} |
-| 10 bis 25 | Alle bauen ein Sprachmodell auf Papier. Wer das gemacht hat, redet danach anders über Chatbots. | {{keks:n09}} |
+| 10 bis 25 | Alle bauen ein Sprachmodell auf Papier, in der Kurzfassung: Die Tabelle liegt fertig auf, gewürfelt wird ein Satz. Wer das gemacht hat, redet danach anders über Chatbots. | {{keks:n09}} |
 | 25 bis 65 | Vier Gruppen, jede mit ihrer Dose. Jede Person probiert einen Keks an eigenem Material aus. | Arbeitsauftrag unten |
-| 65 bis 80 | Marktplatz. Jede Gruppe hat drei Minuten: Was haben wir probiert? Was würden wir ändern? Was bleibt dabei bei den Schüler:innen? | Timer im Beamer-Modus |
-| 80 bis 90 | Vereinbarung. Jede:r schreibt eine Karte und hängt sie auf. Zum Schluss ein Blick auf die Punkte vom Anfang. | Karte „Bis … probiere ich“ |
+| 65 bis 80 | Vorstellrunde. Jede Gruppe hat drei Minuten: Was haben wir probiert? Was würden wir ändern? Was bleibt dabei bei den Schüler:innen? | Timer im Beamer-Modus |
+| 80 bis 90 | Vereinbarung. Jede:r schreibt eine Karte und hängt sie auf. Zum Schluss ein Blick auf die Punkte vom Anfang. Die Rollen sind Bilder und keine Etiketten: Niemand wird einer Rolle zugeordnet, und die Pinnwand wird nicht fotografiert. | Karte „Bis … probiere ich“ |
 
 </div>
 
@@ -44,10 +48,10 @@ An Material brauchst du Karopapier und Würfel für den Einstieg, die ausgedruck
 
 | Minuten | Schritt | Was ihr tut |
 | --- | --- | --- |
-| 5 | Wählen | Jede:r nimmt einen Keks aus der Dose. Zwei dürfen denselben nehmen. |
-| 20 | Ausprobieren | Stell oben dein Fach ein. Geh die Schritte mit deinem eigenen Material durch: mit der Aufgabe von nächster Woche, mit einem Text aus deinem Unterricht. Keine Namen und keine Arbeiten von Schüler:innen in den Chatbot. |
+| 5 | Wählen | Jede:r nimmt einen Keks aus der Dose; mehrere dürfen denselben nehmen. Was eine Klasse braucht, probierst du so weit, wie es ohne Klasse geht: Du bereitest vor, was du nächste Woche einsetzt. |
+| 20 | Ausprobieren | Stell im Web-Buch über den Knopf „Fach“ dein Fach ein. Geh die Schritte mit deinem eigenen Material durch: mit der Aufgabe von nächster Woche, mit einem Text aus deinem Unterricht. Keine Namen und keine Arbeiten von Schüler:innen in den Chatbot; für Rückmelde-Kekse nimmst du deinen Mustertext. |
 | 10 | Gegenlesen | Tauscht zu zweit die Ergebnisse. Die andere Person sucht einen fachlichen Fehler und liest den Kasten „Was bleibt bei den Schüler:innen?“ vor. Stimmt das für eure Klasse? |
-| 5 | Festhalten | Einigt euch auf einen Keks, den ihr am Marktplatz vorstellt, und auf eine der beiden Fragen unter „Fürs Kollegium“, die ihr in die nächste Fachgruppe mitnehmt. |
+| 5 | Festhalten | Einigt euch auf einen Keks, den ihr in der Runde vorstellt, und auf eine der beiden Fragen unter „Fürs Kollegium“, die ihr in die nächste Fachgruppe mitnehmt. |
 
 </div>
 
@@ -67,7 +71,7 @@ Jede Person schreibt einen Satz: „Bis zum … probiere ich den Keks … in der
 
 **Die Gruppenphase wird zur Tool-Vorführung.** Deshalb das eigene Material und das Gegenlesen danach. Wer nur zuschaut, wie jemand anderer promptet, nimmt nichts mit.
 
-**Jemand fragt, ob das alles erlaubt ist.** Die Antwort kennt eure Schulleitung oder die Schulaufsicht. Schreib die Frage auf eine Karte und gib sie nach dem Nachmittag weiter; der Ablauf für die Schulleitung steht auf der nächsten Seite.
+**Jemand fragt, ob das alles erlaubt ist.** Die Antwort kennt eure Schulleitung oder die Schulaufsicht. Schreib die Frage auf eine Karte und gib sie nach dem Nachmittag weiter; der Ablauf für die Schulleitung steht auf der [Seite für die Leitung](#s-fortbildung-leitung).
 
-**Die Technik streikt.** Die Offline-Datei des Buches läuft ohne Internet. Lad sie vorher auf den Rechner am Beamer.`,
+**Die Technik streikt.** Die Offline-Datei des Buches läuft ohne Internet. Lad sie vorher auf den Rechner am Beamer. Der Chatbot selbst braucht Internet; für den Fall, dass es ausfällt, liegen die Kekse ohne Gerät bereit.`,
 };

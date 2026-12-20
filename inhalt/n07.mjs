@@ -2,10 +2,10 @@
 export default {
   id: 'n07',
   brauchst: 'Papier, einen Würfel oder Zufallsgenerator und die {{Hausübung|Hausaufgabe}} von gestern',
-  einstieg: `In einem Landkreis in China haben Forscher:innen 30 Monate lang verfolgt, was mit {{Hausübungen|Hausaufgaben}} passiert, wenn Jugendliche Chatbots verwenden. Die {{Hausübungen|Hausaufgaben}} wurden schneller fertig und besser benotet. In den Prüfungen ohne Hilfsmittel wurden dieselben Jugendlichen schlechter. Die gute Note auf die {{Hausübung|Hausaufgabe}} hat also wenig darüber gesagt, was jemand kann. Zwei kleine Änderungen zeigen dir das früher: eine Zeile für die gebrauchte Zeit und drei Fragen am nächsten Tag.`,
+  einstieg: `In einem Landkreis in China haben Forscher:innen knapp drei Schuljahre lang verglichen, wie sich {{Hausübungen|Hausaufgaben}} und Prüfungen entwickeln, nachdem Jugendliche begonnen haben, Chatbots zu verwenden. Die {{Hausübungen|Hausaufgaben}} wurden schneller fertig und besser benotet. In den Prüfungen ohne Hilfsmittel schnitten dieselben Jugendlichen schlechter ab. Es ist ein einzelnes Arbeitspapier, noch nicht begutachtet, und es beweist keine Ursache. Die Frage, die es stellt, kannst du trotzdem an deiner Klasse prüfen: Was sagt eine gelungene {{Hausübung|Hausaufgabe}} darüber, was jemand kann? Zwei kleine Änderungen zeigen dir das früher: eine Zeile für die gebrauchte Zeit und drei Fragen am nächsten Tag.`,
 
   schritte: [
-    { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird und was du erwartest („etwa 25 Minuten“).` },
+    { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird, dass langsam kein Makel ist und was du ungefähr erwartest („etwa 25 Minuten“). Die Zeile hilft dir beim Planen: Du siehst, ob die Aufgabe zu lang oder zu kurz war.` },
     { t: 'Drei Fragen vorbereiten', md: `Eine zum Inhalt, eine zum Weg („Wie bist du auf … gekommen?“), eine mit kleiner Änderung („Was wäre, wenn die Zahl doppelt so groß wäre?“). Der Prompt unten schlägt welche vor.` },
     { t: 'Fünf auslosen', md: `Am nächsten Tag lost du fünf Namen aus, sichtbar für alle, etwa mit dem [Gruppen-Zufall](#k-gruppen-zufall-und-timer). Wer dran war, kann wieder drankommen.` },
     { t: 'Fünf Minuten, schriftlich, ohne Unterlagen', md: `Die fünf beantworten die drei Fragen auf einem Zettel. Die anderen beginnen mit der nächsten Aufgabe. Am einfachsten schreiben alle, und du sammelst nur die fünf Zettel ein.` },
@@ -41,11 +41,11 @@ Jede Frage ist in zwei Sätzen beantwortbar, ohne Unterlagen. Gib mir zu jeder F
 | --- | --- |
 | Arbeitszeit zu Hause | von etwa 64 auf etwa 45 Minuten |
 | Noten auf die Arbeit zu Hause | plus 18 Prozent |
-| monatliche Prüfungen ohne Hilfsmittel | minus 20 Prozent |
+| monatliche Prüfungen ohne Hilfsmittel | minus 20 Prozent des Ausgangswerts |
 
 Wer nach dem Einstieg weiterhin ähnlich lang an der {{Hausübung|Hausaufgabe}} saß, hatte kaum Einbußen. Die Autor:innen empfehlen, den Aufwand zu beobachten statt nur das Ergebnis. Sie warnen auch: Mehr {{Hausübungszeit|Hausaufgabenzeit}} vorzuschreiben stellt das Lernen nicht automatisch wieder her.
 
-Die Grenzen nennen sie selbst. Es ist ein Arbeitspapier, noch nicht begutachtet. Der Zeitpunkt des Einstiegs beruht auf Selbstauskunft. Untersucht wurde ein Landkreis in China; ob das Ergebnis auf Wien oder Wuppertal übertragbar ist, weiß niemand.` },
+Die Grenzen nennen sie selbst. Es ist ein Arbeitspapier, noch nicht begutachtet. Der Zeitpunkt des Einstiegs beruht auf Selbstauskunft. Den Zusammenhang zwischen kürzerer Arbeitszeit und schlechteren Prüfungen nennen sie ausdrücklich nicht kausal; über alle Zeiträume gemittelt fällt der Rückgang mit 13 Prozent kleiner aus. Untersucht wurde ein Landkreis in China; ob das Ergebnis auf Wien oder Wuppertal übertragbar ist, weiß niemand.` },
   ],
 
   beispielStandard: 'mathematik',
@@ -71,7 +71,7 @@ Die Grenzen nennen sie selbst. Es ist ein Arbeitspapier, noch nicht begutachtet.
     { p: 'Bei der Zeit steht überall „20 Minuten“.', l: `Die Zahl ist eine Selbstauskunft und bleibt ungenau. Sie wirkt trotzdem: Wer „4 Minuten“ hinschreiben müsste, denkt kurz nach. Frag gelegentlich die Klasse: „Wer hat länger als 30 Minuten gebraucht? Woran lag es?“` },
     { p: 'Die Ausgelosten fühlen sich vorgeführt.', l: `Lass alle schreiben und sammle nur fünf Zettel ein. Niemand liest vor, niemand wird vor der Klasse befragt.` },
     { p: 'Jemand kann keine der drei Fragen beantworten.', l: `Das ist die Information, die du wolltest. Ein Gespräch unter vier Augen bringt mehr als ein Verdacht: „Wie bist du an die Aufgabe herangegangen?“ Oft hat die Banknachbarin geholfen.` },
-    { p: 'Das frisst jede Stunde fünf Minuten.', l: `Mach es einmal pro Woche, an wechselnden Tagen. Die Wirkung kommt daher, dass es jederzeit sein kann.` },
+    { p: 'Das frisst jede Stunde fünf Minuten.', l: `Mach es einmal pro Woche, an wechselnden Tagen. Es geht um eine Rückmeldung für dich, nicht um Abschreckung.` },
   ],
 
   weiter: [
@@ -79,7 +79,7 @@ Die Grenzen nennen sie selbst. Es ist ein Arbeitspapier, noch nicht begutachtet.
     { t: 'Die {{Hausübung|Hausaufgabe}} umbauen', md: `Zeigt der Check über Wochen, dass eine Art von Aufgabe fast immer abgegeben wird, ändere die Aufgabe. Wie das geht, steht im [Keks „Fünf Spielarten der Provokation“](#k-fuenf-spielarten-der-provokation).` },
   ],
 
-  bleibt: `Die {{Hausübung|Hausaufgabe}} bleibt, wie sie ist; die Klasse weiß aber, dass am nächsten Tag jemand fragt, und zwar ohne Gerät. Die drei Fragen sind eine Rückmeldung; benotet werden sie nie. Wer sie beantworten kann, hat gelernt, egal mit welcher Hilfe.`,
+  bleibt: `Die {{Hausübung|Hausaufgabe}} bleibt, wie sie ist; die Klasse weiß aber, dass am nächsten Tag jemand fragt, und zwar ohne Gerät. Die drei Fragen sind eine Rückmeldung; benotet werden sie nie. Wer sie ohne Hilfe beantworten kann, hat die Aufgabe verstanden, egal mit welcher Hilfe sie entstanden ist; ob es hält, zeigt erst eine spätere Wiederholung.`,
 
   quellen: `David Strömberg, Victor Lei, Yanhui Wu: „The Generative AI Learning Penalty: Evidence from Chinese Secondary Education“, [CEPR Discussion Paper 21577](https://cepr.org/publications/dp21577), Juni 2026. Zusammenfassung der Autor:innen auf [VoxEU](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school). Die Form mit drei Fragen und fünf ausgelosten Zetteln ist hier ergänzt.`,
 

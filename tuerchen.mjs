@@ -6,7 +6,7 @@ const PAARE = [
   ['Hausübungen (Hausaufgaben)', '{{Hausübungen|Hausaufgaben}}'], ['Hausübung (Hausaufgabe)', '{{Hausübung|Hausaufgabe}}'],
   ['Schularbeit (Klassenarbeit)', '{{Schularbeit|Klassenarbeit}}'], ['Verbesserung (Berichtigung)', '{{Verbesserung|Berichtigung}}'],
   ['Rotkrautsaft (Rotkohlsaft)', '{{Rotkrautsaft|Rotkohlsaft}}'], ['Stationenbetriebs (Stationenlernen)', '{{Stationenbetriebs|Stationenlernens}}'],
-  ['Schulbuffet (der Schulkiosk)', '{{Schulbuffet|Schulkiosk}}'], ['Matura (das Abitur)', '{{Matura|Abitur}}'],
+  ['das Schulbuffet (der Schulkiosk)', '{{das Schulbuffet|der Schulkiosk}}'], ['Schulbuffet (der Schulkiosk)', '{{Schulbuffet|Schulkiosk}}'], ['für die Matura (das Abitur)', 'für die {{Matura|österreichische Matura, das Gegenstück zum Abitur}}'], ['Matura (das Abitur)', '{{Matura|Abitur}}'],
   ['Geographie (Erdkunde)', '{{Geographie|Erdkunde}}'], ['Elternverein (Förderverein)', '{{Elternverein|Förderverein}}'],
   ['Angabe (Aufgabenblatt)', '{{Angabe|Aufgabenblatt}}'], ['in der AHS-Oberstufe (gymnasiale Oberstufe)', 'in der {{AHS-Oberstufe|gymnasialen Oberstufe}}'], ['AHS-Oberstufe (gymnasiale Oberstufe)', '{{AHS-Oberstufe|gymnasiale Oberstufe}}'],
   ['Jänner (Januar)', 'Jänner'], ['ich nehme Claude; ', ''], ['; ich nehme Claude)', ')'], [' (ich nehme Claude)', ''],

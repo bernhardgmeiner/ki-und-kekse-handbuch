@@ -15,7 +15,7 @@ Meine Aufgabe ist es nicht, aus Schüler:innen professionelle Konsument:innen vo
 
 ## 3. Lernen braucht Widerstand
 
-Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer schreiben kann, hat schlechte Texte verfasst und selbst überarbeitet. Wer den Widerstand auslagert, lagert das Lernen mit aus. Die Zahlen dazu stehen im Keks {{keks:n07}}. Für die Kekse heißt das: Die KI darf dir Arbeit abnehmen. Den Schüler:innen nimmt sie nur ab, was nicht das Lernziel ist.
+Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer schreiben kann, hat schlechte Texte verfasst und selbst überarbeitet. Wer den Widerstand auslagert, lagert das Lernen mit aus. Das ist meine Überzeugung; die Forschung dazu ist jung, einen ersten Hinweis gibt der Keks {{keks:n07}}. Für die Kekse heißt das: Die KI darf dir Arbeit abnehmen. Den Schüler:innen nimmt sie nur ab, was nicht das Lernziel ist.
 
 ## 4. Wissen zuerst
 
@@ -23,7 +23,7 @@ Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer 
 
 ## 5. Lehrer:innen sind keine Detektiv:innen
 
-Es kann nicht der Kern unserer Arbeit sein, Schüler:innen den unerlaubten Einsatz von KI nachzuweisen. KI-Detektoren sind unzuverlässig, und ein falscher Verdacht richtet Schaden an. Die Frage, die bleibt, ist die nach der Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort steckt in der Aufgabenstellung: mehr mündliche und spontane Leistungen, den Weg beurteilen und nicht nur das Ergebnis, Aufträge stellen, deren Zusammenhang keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
+Es kann nicht der Kern unserer Arbeit sein, Schüler:innen den unerlaubten Einsatz von KI nachzuweisen. KI-Detektoren liefern keinen Beweis, und ein falscher Verdacht richtet Schaden an. Wir prüfen, was jemand verstanden hat, und nicht, woher ein Text kommt. Wo in den Keksen nachgefragt wird, dient das diesem Zweck. Die Frage, die bleibt, ist die nach der Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort steckt in der Aufgabenstellung: mehr mündliche und spontane Leistungen, den Weg beurteilen und nicht nur das Ergebnis, Aufträge stellen, deren Zusammenhang keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
 
 ## 6. Transparenz gilt für alle
 
