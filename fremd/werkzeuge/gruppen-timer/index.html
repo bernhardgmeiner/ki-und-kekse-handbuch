@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gruppen-Zufall und Timer – KI &amp; Kekse</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Figtree";src:url("../../statisch/schrift/figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url("../../statisch/schrift/pixelify.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--gruen:#1f5a3d;--dunkel:#16432e;--creme:#f6efe3;--papier:#fffaf2;--text:#1f2e25;--rot:#c0303a;--orange:#e07b1a;--gelb:#f2c14e;--pixel:"Pixelify Sans","Figtree",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;font-family:"Figtree",system-ui,sans-serif;font-size:17px;line-height:1.4;color:var(--text);background:var(--creme)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px;box-shadow:0 0 0 6px var(--gelb)!important}
+.reiter{display:flex;gap:6px;padding:10px 10px 0;background:var(--gruen)}
+.reiter button{flex:1;min-height:48px;border:0;border-radius:0;background:var(--dunkel);color:var(--creme);font-family:var(--pixel);font-weight:600;font-size:19px}
+.reiter button[aria-selected="true"]{background:var(--creme);color:var(--gruen)}
+.reiter .voll{flex:none;width:48px;padding:0;display:flex;align-items:center;justify-content:center}
+main{flex:1;min-height:0;overflow:auto}
+section{padding:16px}
+.eingabe{max-width:1400px;margin:0 auto}
+section[hidden]{display:none}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px 12px;border:2px solid var(--gruen);border-radius:0;background:var(--papier)}
+textarea{min-height:150px;resize:vertical}
+.zeile{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px}
+.zeile > div{flex:1;min-width:120px}
+.haupt{min-height:52px;padding:0 20px;border:0;border-radius:0;background:var(--gruen);color:var(--creme);font-family:var(--pixel);font-weight:600;font-size:19px;box-shadow:0 4px 0 var(--dunkel)}
+.haupt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--dunkel)}
+.neben{min-height:44px;padding:0 14px;border:2px solid var(--text);border-radius:0;background:transparent;font-weight:600;font-size:15px}
+.klein{margin:6px 0 0;font-size:14px;color:#5f5348}
+.klein.fehler{font-size:15px;font-weight:600;color:var(--rot)}
+.eingabe.zu{display:none}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(240px,17vw)),1fr));gap:14px}
+.karte{min-width:0;background:var(--papier);border:3px solid var(--gruen);padding:12px 16px 16px}
+.karte h2{margin:0 0 6px;font-family:var(--pixel);font-weight:600;font-size:clamp(18px,2vw,26px);color:var(--rot)}
+.karte ul{margin:0;padding:0;list-style:none;font-size:var(--gs,clamp(20px,2.1vw,40px));font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.leiste{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* Timer */
+#timer.laeuft{position:relative}
+.buehne{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2vh;min-height:calc(100vh - 150px);padding:16px;background:var(--gruen);color:var(--creme);transition:background-color .6s}
+.buehne.an{display:flex}
+.buehne.letzte{background:var(--orange);color:var(--text)}
+.buehne.aus{background:var(--rot);color:var(--creme)}
+.auftrag{margin:0;font-size:clamp(22px,min(5vw,6.5vh),72px);font-weight:700;line-height:1.15;max-width:22em;overflow-wrap:anywhere}
+.uhr{font-family:"Figtree",system-ui,sans-serif;font-weight:800;font-size:clamp(84px,min(24vw,36vh),360px);line-height:1;font-variant-numeric:tabular-nums}
+.buehne .leiste{justify-content:center;margin-top:0}
+.buehne .neben{border-color:currentColor;color:inherit}
+</style>
+</head>
+<body>
+<div class="reiter" role="tablist">
+<button type="button" role="tab" id="r-gruppen" aria-controls="gruppen" aria-selected="true">Gruppen</button>
+<button type="button" role="tab" id="r-timer" aria-controls="timer" aria-selected="false">Timer</button>
+<button type="button" class="voll" id="voll" aria-label="Vollbild ein oder aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<main>
+<section id="gruppen" role="tabpanel" aria-labelledby="r-gruppen">
+<div class="eingabe" id="g-eingabe">
+<label for="namen">Namen, einer pro Zeile</label>
+<textarea id="namen" spellcheck="false" autocomplete="off"></textarea>
+<p class="klein" id="anzahl" aria-live="polite">0 Namen</p>
+<div class="zeile">
+<div><label for="groesse">Gruppengröße</label>
+<select id="groesse"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+<button type="button" class="haupt" id="losen">Gruppen auslosen</button>
+</div>
+<p class="klein">Die Namen bleiben in diesem Browser-Fenster. Nichts wird gespeichert oder verschickt.</p>
+<div class="leiste"><button type="button" class="neben" id="beispiel">Beispielnamen einfügen</button></div>
+</div>
+<div id="ergebnis" hidden>
+<div class="karten" id="karten" aria-live="polite"></div>
+<div class="leiste">
+<button type="button" class="haupt" id="nochmal">Neu mischen</button>
+<button type="button" class="neben" id="aendern">Namen ändern</button>
+</div>
+</div>
+</section>
+<section id="timer" role="tabpanel" aria-labelledby="r-timer" hidden>
+<form class="eingabe" id="t-eingabe" novalidate onsubmit="return false">
+<label for="auftrag">Arbeitsauftrag</label>
+<input type="text" id="auftrag" autocomplete="off">
+<div class="zeile">
+<div><label for="minuten">Minuten</label>
+<input type="number" id="minuten" min="1" max="180" value="10" inputmode="numeric"></div>
+<button type="submit" class="haupt" id="start">Timer starten</button>
+</div>
+<p class="klein fehler" id="t-meldung" aria-live="polite" hidden></p>
+<p class="klein">In der letzten Minute wird die Anzeige orange, am Ende ertönt ein Gong.</p>
+</form>
+<div class="buehne" id="buehne">
+<p class="auftrag" id="auftrag-gross"></p>
+<div class="uhr" id="uhr" role="timer" aria-live="off">10:00</div>
+<div class="leiste">
+<button type="button" class="neben" id="pause">Pause</button>
+<button type="button" class="neben" id="stopp">Beenden</button>
+</div>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Reiter
+  var reiter = { gruppen: $('r-gruppen'), timer: $('r-timer') };
+  function zeig(name) {
+    Object.keys(reiter).forEach(function (k) {
+      reiter[k].setAttribute('aria-selected', k === name ? 'true' : 'false');
+      $(k).hidden = k !== name;
+    });
+  }
+  reiter.gruppen.onclick = function () { zeig('gruppen'); passeKarten(); };
+  reiter.timer.onclick = function () { zeig('timer'); passeTimer(); };
+  $('voll').onclick = function () {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    } catch (e) {}
+  };
+
+  // ---------- Gruppen ----------
+  function namen() {
+    var putz = function (n) { return n.replace(/\s+/g, ' ').trim(); };
+    var zeilen = $('namen').value.split(/\r?\n/).filter(function (n) { return n.trim(); });
+    // Eine einzige Zeile mit Tabulatoren, Strichpunkten oder Kommas ist eine Liste (etwa eine Excel-Zeile)
+    if (zeilen.length === 1) {
+      var z = zeilen[0], trenner = z.indexOf('\t') >= 0 ? '\t' : z.indexOf(';') >= 0 ? ';' : ',';
+      zeilen = z.split(trenner);
+    }
+    return zeilen.map(putz).filter(Boolean);
+  }
+  function zaehle() { var n = namen().length, el = $('anzahl'); el.textContent = n + (n === 1 ? ' Name' : ' Namen'); el.className = 'klein'; }
+  $('namen').addEventListener('input', zaehle);
+
+  // Zufall aus dem Browser (crypto), gleich verteilt
+  function zufall(bis) {
+    var grenze = Math.floor(4294967296 / bis) * bis, z = new Uint32Array(1);
+    do { crypto.getRandomValues(z); } while (z[0] >= grenze);
+    return z[0] % bis;
+  }
+  function mische(liste) {
+    var a = liste.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = zufall(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // Wie viele Gruppen? Wer übrig bleibt, kommt in eine bestehende Gruppe, solange keine Gruppe
+  // dadurch um mehr als eine Person von der gewählten Größe abweicht; sonst gibt es eine Gruppe mehr.
+  function gruppenzahl(n, g) {
+    var k = Math.floor(n / g);
+    if (k < 1) return 1;
+    var abw = function (a) { return Math.max(Math.abs(Math.ceil(n / a) - g), Math.abs(Math.floor(n / a) - g)); };
+    if (abw(k) <= 1) return k;
+    return abw(k + 1) <= abw(k) ? k + 1 : k;
+  }
+  // Am breiten Bildschirm die Schrift so weit verkleinern, dass alle Gruppen ohne Scrollen sichtbar sind
+  function passeKarten() {
+    var karten = $('karten'), main = document.querySelector('main'), ul = karten.querySelector('ul');
+    karten.style.removeProperty('--gs');
+    if (!ul || $('ergebnis').hidden || $('gruppen').hidden || window.innerWidth < 900) return;
+    var px = Math.floor(parseFloat(getComputedStyle(ul).fontSize));
+    while (main.scrollHeight > main.clientHeight + 1 && px > 20) { px--; karten.style.setProperty('--gs', px + 'px'); }
+  }
+  function lose() {
+    var alle = mische(namen()), g = +$('groesse').value;
+    if (alle.length < 2) {
+      var el = $('anzahl'); el.textContent = 'Trag mindestens zwei Namen ein, einen pro Zeile.'; el.className = 'klein fehler';
+      $('g-eingabe').classList.remove('zu'); $('ergebnis').hidden = true; $('namen').focus(); return;
+    }
+    var anzahl = gruppenzahl(alle.length, g), gruppen = [];
+    for (var i = 0; i < anzahl; i++) gruppen.push([]);
+    alle.forEach(function (n, i) { gruppen[i % anzahl].push(n); });
+    var karten = $('karten'); karten.textContent = '';
+    gruppen.forEach(function (gr, i) {
+      var k = document.createElement('div'); k.className = 'karte';
+      var h = document.createElement('h2'); h.textContent = 'Gruppe ' + (i + 1); k.appendChild(h);
+      var ul = document.createElement('ul');
+      gr.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); });
+      k.appendChild(ul); karten.appendChild(k);
+    });
+    $('g-eingabe').classList.add('zu'); $('ergebnis').hidden = false;
+    passeKarten();
+  }
+  $('losen').onclick = lose;
+  $('nochmal').onclick = lose;
+  $('aendern').onclick = function () { $('g-eingabe').classList.remove('zu'); $('ergebnis').hidden = true; };
+  $('beispiel').onclick = function () {
+    $('namen').value = ['Amira', 'Ben', 'Clara', 'Deniz', 'Elif', 'Felix', 'Greta', 'Hannah', 'Ivan', 'Jana', 'Karim', 'Lea', 'Milan', 'Nora', 'Oskar', 'Paula', 'Rafael', 'Sofia', 'Tarek', 'Valentina', 'Yusuf', 'Zoe'].join('\n');
+    zaehle();
+  };
+
+  // ---------- Timer ----------
+  var ende = 0, rest = 0, takt = null, ton = null;
+  function zwei(n) { return (n < 10 ? '0' : '') + n; }
+  function mal() {
+    var s = Math.max(0, Math.ceil((takt ? ende - Date.now() : rest) / 1000));
+    $('uhr').textContent = zwei(Math.floor(s / 60)) + ':' + zwei(s % 60);
+    $('buehne').classList.toggle('letzte', s > 0 && s <= 60);
+    if (s === 0 && takt) { halt(); $('buehne').classList.add('aus'); $('pause').hidden = true; gong(); }
+  }
+  function lauf() { ende = Date.now() + rest; takt = setInterval(mal, 200); mal(); }
+  function halt() { if (takt) { clearInterval(takt); takt = null; rest = Math.max(0, ende - Date.now()); } }
+  function gong() {
+    try {
+      var t = ton.currentTime;
+      [[196, .5], [392, .3], [587, .16], [784, .08]].forEach(function (p) {
+        var o = ton.createOscillator(), g = ton.createGain();
+        o.type = 'sine'; o.frequency.value = p[0];
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + .02);
+        g.gain.exponentialRampToValueAtTime(.0001, t + 3.2);
+        o.connect(g); g.connect(ton.destination); o.start(t); o.stop(t + 3.3);
+      });
+    } catch (e) {}
+  }
+  // Langer Auftrag: erst den Auftrag, dann die Uhr verkleinern, bis beides ohne Scrollen sichtbar ist
+  function passeTimer() {
+    var main = document.querySelector('main'), a = $('auftrag-gross'), u = $('uhr');
+    a.style.fontSize = ''; u.style.fontSize = '';
+    if (!$('buehne').classList.contains('an') || $('timer').hidden) return;
+    var pa = parseFloat(getComputedStyle(a).fontSize), pu = parseFloat(getComputedStyle(u).fontSize);
+    while (main.scrollHeight > main.clientHeight + 1 && pa > 16) { pa -= 1; a.style.fontSize = pa + 'px'; }
+    while (main.scrollHeight > main.clientHeight + 1 && pu > 84) { pu -= 4; u.style.fontSize = pu + 'px'; }
+  }
+  function meldeTimer(t) { var el = $('t-meldung'); el.textContent = t; el.hidden = !t; }
+  $('minuten').addEventListener('input', function () { meldeTimer(''); });
+  $('t-eingabe').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var roh = $('minuten').value.trim(), m = /^\d+$/.test(roh) ? parseInt(roh, 10) : 0;
+    if (m < 1 || m > 180) { meldeTimer('Gib eine ganze Zahl von 1 bis 180 ein.'); $('minuten').focus(); return; }
+    meldeTimer('');
+    // Der Ton braucht einen Klick, damit der Browser ihn später abspielen darf
+    try { ton = ton || new (window.AudioContext || window.webkitAudioContext)(); ton.resume(); } catch (e) {}
+    $('auftrag-gross').textContent = $('auftrag').value.trim();
+    rest = m * 60000;
+    $('t-eingabe').classList.add('zu'); $('buehne').className = 'buehne an';
+    $('pause').hidden = false; $('pause').textContent = 'Pause';
+    lauf(); passeTimer();
+  });
+  $('pause').onclick = function () {
+    if (takt) { halt(); this.textContent = 'Weiter'; } else { lauf(); this.textContent = 'Pause'; }
+  };
+  $('stopp').onclick = function () {
+    halt(); $('buehne').className = 'buehne'; $('t-eingabe').classList.remove('zu');
+  };
+  window.addEventListener('resize', function () { passeKarten(); passeTimer(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { passeKarten(); passeTimer(); });
+  window.__gruppen = { namen: namen, gruppenzahl: gruppenzahl };   // für Tests
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{
+ "1": {
+  "titel": "Lass dich zuerst interviewen",
+  "nutzen": "Ein Satz am Ende deines Prompts, und die KI fragt nach, bevor sie loslegt. Du sparst dir die Runden, in denen du hinterher nachbesserst.",
+  "zeit": "5 Minuten"
+ },
+ "2": {
+  "titel": "Vom Erklärvideo zum Arbeitsblatt",
+  "nutzen": "Aus dem Transkript eines Videos macht die KI ein Arbeitsblatt mit Fragen und Lückentext, dazu für dich eine Gliederung mit Zeitmarken.",
+  "zeit": "10 Minuten für den Entwurf, dazu einmal das Video"
+ },
+ "3": {
+  "titel": "Ein Text, drei Niveaus",
+  "nutzen": "Aus einem Sachtext werden drei Fassungen mit denselben Kerninhalten, jede mit eigenen Fragen. Dazu kommt auf Wunsch eine Wortliste für Deutsch als Zweitsprache.",
+  "zeit": "10 Minuten, dazu das Gegenlesen"
+ },
+ "4": {
+  "titel": "Echt oder KI?",
+  "nutzen": "Ein Bilderquiz zeigt der Klasse, wie schwer generierte Bilder zu erkennen sind. Im zweiten Teil zählt sie nach, welche Klischees ein Bildgenerator wiederholt.",
+  "zeit": "eine Unterrichtsstunde pro Teil; für Teil 2 am Vortag acht Bilder erzeugen"
+ },
+ "5": {
+  "titel": "Gruppen-Zufall und Timer",
+  "nutzen": "Gruppen auslosen und die Arbeitszeit groß an den Beamer: ein kleines Werkzeug ohne Werbung, das du in zehn Minuten selbst baust.",
+  "zeit": "10 Minuten"
+ },
+ "6": {
+  "titel": "Pingpong mit KI",
+  "nutzen": "Acht Rollen am Tischtennistisch zeigen, wie Lehrpersonen mit KI im Unterricht umgehen. Du ordnest dich selbst ein oder nimmst das Bild als Einstieg in die nächste Konferenz.",
+  "zeit": "5 Minuten allein, 20 bis 30 Minuten im Kollegium"
+ },
+ "7": {
+  "titel": "Tafelfoto wird Hefteintrag",
+  "nutzen": "Ein Handyfoto vom Tafelbild wird zum gegliederten Hefteintrag mit Wiederholungsfragen. Aus einem Foto vom Arbeitsblatt entstehen Musterlösung und Folien für die Besprechung.",
+  "zeit": "5 Minuten pro Foto"
+ },
+ "8": {
+  "titel": "Die KI-Floskel-Liste",
+  "nutzen": "Floskeln stehen dort, wo deinem Text eine Information fehlt. Zehn Regeln für die Einstellungen deines Chatbots und ein Prompt, der die Lücken findet.",
+  "zeit": "5 Minuten lesen, 10 Minuten für deine eigenen Regeln"
+ },
+ "9": {
+  "titel": "Stresstest für die Hausübung",
+  "nutzen": "Die KI löst deinen Arbeitsauftrag so, wie es Schüler:innen in zwei Minuten täten. Danach schlägt sie einen Auftrag vor, bei dem auch mit KI gelernt wird.",
+  "zeit": "10 Minuten, dazu der Umbau"
+ },
+ "10": {
+  "titel": "Komplexes als Geschichte",
+  "nutzen": "Die KI verpackt einen sperrigen Fachbegriff in eine erfundene Alltagsgeschichte. Wer mag, macht daraus mit Gemini Storybook ein Bilderbuch für den Beamer.",
+  "zeit": "10 Minuten für die Geschichte, 10 weitere für das Buch"
+ },
+ "11": {
+  "titel": "Interview mit einer Figur",
+  "nutzen": "Die Klasse interviewt eine historische oder literarische Figur, die die KI spielt, und sortiert danach jede Antwort: stimmt, vereinfacht, erfunden oder nicht überprüfbar. Dazu gibt es eine Variante für die Fremdsprache.",
+  "zeit": "eine Unterrichtsstunde, 20 Minuten Vorbereitung für die Quellen zum Faktencheck"
+ },
+ "12": {
+  "titel": "Übungs-App nach der Schularbeit",
+  "nutzen": "Aus Schularbeit (Klassenarbeit) und Lösungen baut eine KI eine kleine App, in der jede:r die eigenen Schwachstellen nachübt.",
+  "zeit": "etwa eine Stunde"
+ },
+ "13": {
+  "titel": "Fehlertabelle statt Rotstift",
+  "nutzen": "Du gibst einen anonymisierten Text und dein Raster hinein und bekommst eine Fehlertabelle mit Erklärungen und ein kurzes Feedback. Die Note bleibt bei dir.",
+  "zeit": "20 Minuten für das Projekt und den ersten Text, danach etwa 5 pro getipptem Text"
+ },
+ "14": {
+  "titel": "Der sokratische Tutor-Prompt",
+  "nutzen": "Ein Prompt macht aus dem Chatbot einen Tutor, der zuerst nachfragt und Hinweise gibt, bis Schüler:innen die Lösung selbst erklären können. Eine Sperre ist er nicht; er hilft denen, die üben wollen.",
+  "zeit": "5 Minuten zum Einrichten, 15 Minuten Üben"
+ },
+ "15": {
+  "titel": "Schreiben mit KI, verteidigen ohne",
+  "nutzen": "Die Arbeit darf mit KI entstehen. Mitbeurteilt wird, was die Schüler:innen im Gespräch danach ohne Hilfsmittel erklären können.",
+  "zeit": "5 Minuten Gespräch und etwa 10 Minuten Vorbereitung pro Arbeit"
+ },
+ "16": {
+  "titel": "Feedback nach deinen Kriterien",
+  "nutzen": "Die Klasse schreibt einen Entwurf, bekommt von der KI Hinweise nach Kriterien, die du festlegst, und überarbeitet in derselben Stunde. Noten vergibt die KI keine.",
+  "zeit": "eine Unterrichtsstunde, 10 Minuten Vorbereitung"
+ },
+ "17": {
+  "titel": "Protokoll aus Kritzelnotizen",
+  "nutzen": "Aus deinen Stichworten wird ein Protokoll mit Beschlüssen und einer Aufgabentabelle. Was unklar ist, markiert die KI mit (?), statt es zu erraten.",
+  "zeit": "5 Minuten"
+ },
+ "18": {
+  "titel": "Ein Notebook, vier Einsätze",
+  "nutzen": "Gemini Notebook (früher NotebookLM) antwortet nur aus den Unterlagen, die du hochlädst, und zeigt zu jeder Aussage die Fundstelle. Vier Einsätze: Lernkarten, Radiosendung, Abfragen, Wahlprogramme.",
+  "zeit": "15 Minuten für das erste Notebook"
+ },
+ "19": {
+  "titel": "Prompt-Baukasten für Lernspiele",
+  "nutzen": "Du wählst Fach, Thema und Spielform; der Baukasten schreibt daraus den Prompt, mit dem eine KI dein Lernspiel baut.",
+  "zeit": "15 Minuten bis zur ersten spielbaren Fassung, dazu Zeit zum Durchspielen"
+ },
+ "20": {
+  "titel": "Sitzplan mit Bedingungen",
+  "nutzen": "Du gibst den Raum und deine Wünsche mit Kürzeln ein. Die KI erstellt den Sitzplan, prüft jede Bedingung einzeln und sagt dazu, welche sich nicht erfüllen lässt.",
+  "zeit": "10 Minuten"
+ },
+ "21": {
+  "titel": "Quizturnier am Beamer",
+  "nutzen": "Das Rhetorik Rumble von Alexander Starkl macht aus Stilmitteln ein K.-o.-Turnier am Beamer, mit ABC-Karten und Turnierbaum. Für dein Fach baust du dasselbe mit deinen eigenen Fragen.",
+  "zeit": "in Deutsch sofort, für dein Fach 20 Minuten für die Fragen, einmal Karten drucken; eine Unterrichtsstunde spielen"
+ },
+ "22": {
+  "titel": "Vier Varianten, ABCD-Karten",
+  "nutzen": "Die KI schreibt zu einer Aufgabe vier Antworten, eine davon mit eingebauter Falle. Die Klasse stimmt mit Karten ab und begründet, welche durchfällt.",
+  "zeit": "10 Minuten Vorbereitung (beim ersten Mal dazu Karten drucken), 15 Minuten im Unterricht"
+ },
+ "23": {
+  "titel": "Reverse Prompting und Prompt-Battle",
+  "nutzen": "Teams rekonstruieren den Prompt hinter einem KI-Ergebnis oder treten mit eigenen Prompts gegeneinander an. Geübt wird dabei, genau zu beschreiben, was man haben will.",
+  "zeit": "eine Unterrichtsstunde pro Variante"
+ },
+ "24": {
+  "titel": "Bauplan für eine KI-Projektwoche",
+  "nutzen": "Fünf Tage KI mit einer Klasse, jeder mit einem eigenen Ergebnis. Der Plan beruht auf meiner eigenen Projektwoche und auf dem, was die Jugendlichen danach daran kritisiert haben.",
+  "zeit": "10 Minuten lesen, ein Nachmittag Planung und einige Wochen Vorlauf für Schulleitung, Kolleg:innen und Gast, fünf Schultage"
+ }
+}
