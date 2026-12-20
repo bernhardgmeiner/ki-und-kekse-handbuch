@@ -100,12 +100,12 @@ Auch wenn dein Chatbot den Link allein annimmt, lohnt sich das Hineinkopieren: D
 
   weiter: [
     { t: 'Zwei Blätter aus einem Transkript', md: `Lass im selben Chat eine zweite Fassung schreiben: dieselben Fragen in einfacheren Sätzen, der Lückentext mit den Anfangsbuchstaben der Wörter. Wie du Niveaus genau vorgibst, steht im Keks „Ein Text, drei Niveaus“.` },
-    { t: 'Die Klasse schreibt die Fragen', md: `Gib den Gruppen nur die Gliederung mit den Zeitmarken. Jede Gruppe schreibt zu ihrem Abschnitt zwei Fragen und eine Lösung, dann wird getauscht. Das Blatt der KI liegt bei dir und dient als Kontrolle, ob etwas Wichtiges fehlt.` },
+    { t: 'Die Klasse schreibt die Fragen', md: `Gib den Gruppen nur die Gliederung mit den Zeitmarken. Jede Gruppe schreibt zu ihrem Abschnitt zwei Fragen und eine Lösung, dann wird getauscht. Das Blatt der KI bleibt bei dir; mit ihm kontrollierst du, ob etwas Wichtiges fehlt.` },
   ],
 
   probier: `Nimm ein Video, das du in den nächsten zwei Wochen ohnehin zeigen wolltest, und lass dir das Blatt dazu schreiben. Schau das Video danach einmal mit dem Blatt in der Hand an, bevor du kopierst.`,
 
-  bleibt: `Zuschauen, mitschreiben und antworten macht die Klasse selbst; die KI hat nur dein Blatt vorbereitet. Die zwei Fragen zum Nachdenken gehen über das Video hinaus und lassen sich nicht aus dem Transkript abschreiben.`,
+  bleibt: `Zuschauen und antworten macht die Klasse selbst; die KI hat nur dein Blatt vorbereitet. Die zwei Fragen zum Nachdenken gehen über das Video hinaus und lassen sich nicht aus dem Transkript abschreiben.`,
 
   kollegium: [
     'Welche Videos zeigen wir Jahr für Jahr, ohne dass es ein Blatt dazu gibt?',
