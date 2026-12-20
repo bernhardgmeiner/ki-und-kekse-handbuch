@@ -1,10 +1,11 @@
 // Baut das Handbuch nach dist/ (mehrere Dateien, installierbar) und dist/ki-und-kekse-handbuch.html (eine Datei, offline).
 // Aufruf: node build.mjs   (Pixelraster, Schriften und Demo-Werkzeuge aus dem Kalender liegen in fremd/)
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync, cpSync } from 'node:fs';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
 import { KAPITEL, KEKSE, FAECHER, BASIS, STAND } from './inhalt/kekse.mjs';
 import { RASTER, svg } from './fremd/pixel.mjs';
+import { tuerchenLesen } from './tuerchen.mjs';
 
 const KAL = './fremd/';
 const KOPF = JSON.parse(readFileSync('./inhalt/tuerchen-kopf.json', 'utf8'));
@@ -18,33 +19,84 @@ const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').re
 
 const kopf = (nr) => KOPF[nr];
 
-const kekse = [];
-for (const [i, roh] of KEKSE.entries()) {
-  const k = { konto: 'du', stufe: 'alle', stand: STAND, fertig: false, ...roh, nr: i + 1 };
+const VORSCHAU = process.env.VORSCHAU === '1';       // Vorschau-Bau: nur selbst gelesene Demo-Dateien einbetten
+const DEMO_IN_VORSCHAU = new Set(['gruppen-timer']);
+const KALENDER = 'https://advent.bernhardgmeiner.com/';
+const tabellen = (h) => h.replace(/<table>/g, '<div class="tabelle"><table>').replace(/<\/table>/g, '</table></div>');
+const mdT = (s) => tabellen(md(s));
+const feldTausch = (v) => v.replace(/\{(\w+)\}/g, '⟦$1⟧');
+
+// Erster Durchgang: Nummern, Titel und Adressen (für Verweise zwischen Keksen)
+const roh = KEKSE.map((r, i) => {
+  const k = { konto: 'du', stufe: 'alle', stand: STAND, ...r, nr: i + 1 };
   if (k.t) { const f = kopf(k.t); k.titel ??= f.titel; k.nutzen ??= f.nutzen; k.zeitText ??= f.zeit; }
   k.slug = slug(k.titel);
+  return k;
+});
+const nachTuer = Object.fromEntries(roh.filter((k) => k.t).map((k) => [k.t, k]));
+const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[${z.nr} („${z.titel}“)](#k-${z.slug})`; };
+
+const kekse = []; const demoNamen = new Set(); let grafikNoetig = false;
+for (const k of roh) {
   k.nutzenHtml = mdZeile(k.nutzen);
   let such = [k.titel, k.nutzen, KAPITEL.find((x) => x.id === k.kapitel).titel, k.zeitText];
-  const datei = `./inhalt/${k.id}.mjs`;
+  const datei = `./inhalt/${k.id}.mjs`; const zusatzDatei = `./inhalt/zusatz/${k.id}.mjs`;
+  let d = null;
   if (existsSync(datei)) {
-    const d = (await import(datei)).default;
-    k.fertig = true; k.brauchst = d.brauchst;
-    k.einstiegHtml = md(d.einstieg);
+    d = (await import(datei)).default;
+    k.fertig = true; k.brauchstHtml = mdZeile(d.brauchst);
+    k.einstiegHtml = mdT(d.einstieg);
     k.schritte = d.schritte.map((s) => ({ t: s.t, html: mdZeile(s.md) }));
-    k.prompts = d.prompts;
-    k.beispielStandard = d.beispielStandard;
-    k.beispiele = Object.fromEntries(Object.entries(d.beispiele).map(([id, b]) => [id, { stufe: b.stufe, felder: b.felder, html: md(b.md) }]));
-    k.klapptNicht = d.klapptNicht.map((x) => ({ p: x.p, html: md(x.l) }));
-    k.weiter = d.weiter.map((x) => ({ t: x.t, html: md(x.md) }));
-    k.bleibtHtml = md(d.bleibt);
-    if (d.werkzeug) k.werkzeugHtml = md(d.werkzeug);
-    if (d.hinweis) k.hinweisHtml = md(d.hinweis);
-    if (d.mehr) k.mehr = d.mehr.map((x) => ({ t: x.t, html: md(x.md) }));
-    if (d.probier) k.probierHtml = md(d.probier);
-    k.kollegium = d.kollegium || [];
-    such = such.concat(d.brauchst, d.einstieg, d.schritte.map((s) => s.t + ' ' + s.md), d.prompts.map((p) => p.vorlage), Object.values(d.beispiele).map((b) => b.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.hinweis, d.probier, (d.mehr || []).map((x) => x.t + ' ' + x.md), Object.values(d.beispiele).map((b) => Object.values(b.felder).join(' ')), d.kollegium);
+    k.prompts = d.prompts.map((p) => ({ ...p, vorlage: feldTausch(p.vorlage) }));
+    if (d.hinweis) k.hinweisHtml = mdT(d.hinweis);
+    such = such.concat(d.brauchst, d.einstieg, d.schritte.map((s) => s.t + ' ' + s.md), d.prompts.map((p) => p.vorlage), d.hinweis);
+  } else if (k.t && existsSync(zusatzDatei)) {
+    d = (await import(zusatzDatei)).default;
+    const t = tuerchenLesen(k.t, verweis, d.ersetze || []);
+    k.fertig = true;
+    k.brauchstHtml = mdZeile(d.brauchst || t.kopf.brauchst || '');
+    if (t.kopf.credit) k.creditHtml = mdZeile(t.kopf.credit);
+    k.prompts = t.prompts.map((p) => ({ ...p, titel: '' }));
+    if (t.schritte) k.schritte = t.schritte.map((s) => ({ t: s.t, html: mdZeile(s.md) }));
+    const text = t.text.replace(/\{\{\s*werkzeug:\s*([a-z0-9-]+)\s*(?:\|\s*([^}]*))?\}\}/g, (_, n, titel) => `@@DEMO:${n}:${(titel || '').trim()}@@`).replace(/\{\{\s*grafik:\s*([a-z0-9-]+)\s*\}\}/g, '@@GRAFIK:$1@@');
+    const html = mdT(text);
+    k.teile = html.split(/<p>(@@[A-Z]+[^@]*@@)<\/p>/).filter((x) => x.trim()).map((x) => {
+      let m;
+      if ((m = x.match(/^@@PROMPT(\d+)@@$/))) return { art: 'prompt', id: 'p' + m[1] };
+      if (x === '@@SCHRITTE@@') return { art: 'schritte' };
+      if ((m = x.match(/^@@DEMO:([a-z0-9-]+):(.*)@@$/))) {
+        if (VORSCHAU && !DEMO_IN_VORSCHAU.has(m[1])) return { art: 'html', html: `<p><a class="knopf klein" target="_blank" rel="noopener" href="${KALENDER}werkzeuge/${m[1]}/">${esc(m[2] || 'Werkzeug')} öffnen</a></p>` };
+        demoNamen.add(m[1]); return { art: 'demo', name: m[1], titel: m[2] };
+      }
+      if ((m = x.match(/^@@GRAFIK:([a-z0-9-]+)@@$/))) {
+        if (VORSCHAU) return { art: 'html', html: `<p class="marke-klein">Grafik folgt auf der echten Seite</p>` };
+        grafikNoetig = true; return { art: 'html', html: readFileSync(`${KAL}grafiken/${m[1]}.html`, 'utf8').replace(/\{\{tiefe\}\}/g, '') };
+      }
+      return { art: 'html', html: x };
+    });
+    if (html.includes('@@')) { const rest = k.teile.filter((x) => x.art === 'html' && x.html.includes('@@')); if (rest.length) throw new Error(`Keks ${k.id}: Marke nicht aufgelöst: ${rest[0].html.slice(0, 120)}`); }
+    such = such.concat(t.kopf.brauchst, t.text, t.prompts.map((p) => p.vorlage));
   }
-  k.such = klartext(such.flat().join(' ')).toLowerCase().replace(/\s+/g, ' ');
+  if (d) {
+    if (d.beispiele) {
+      k.beispielStandard = d.beispielStandard || Object.keys(d.beispiele)[0];
+      k.beispielTitel = k.teile ? 'In anderen Fächern' : 'So sieht das in deinem Fach aus';
+      k.beispiele = Object.fromEntries(Object.entries(d.beispiele).map(([id, b]) => [id, { stufe: b.stufe, felder: b.felder || {}, html: mdT(b.md) }]));
+    }
+    if (d.mehr) k.mehr = d.mehr.map((x) => ({ t: x.t, html: mdT(x.md) }));
+    if (d.klapptNicht) k.klapptNicht = d.klapptNicht.map((x) => ({ p: x.p, html: mdT(x.l) }));
+    if (d.weiter) k.weiter = d.weiter.map((x) => ({ t: x.t, html: mdT(x.md) }));
+    if (d.probier) k.probierHtml = mdT(d.probier);
+    if (d.bleibt) k.bleibtHtml = mdT(d.bleibt);
+    if (d.werkzeug) k.werkzeugHtml = mdT(d.werkzeug);
+    if (d.quellen) k.quellenHtml = mdT(d.quellen);
+    k.kollegium = d.kollegium || [];
+    for (const f of ['klapptNicht', 'weiter', 'bleibt']) if (!d[f]) throw new Error(`Keks ${k.id}: ${f} fehlt`);
+    such = such.concat(Object.values(d.beispiele || {}).map((b) => b.md + ' ' + Object.values(b.felder || {}).join(' ')), (d.mehr || []).map((x) => x.t + ' ' + x.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.probier, d.quellen, d.kollegium);
+  }
+  if (k.demo) demoNamen.add(k.demo);
+  k.fertig = !!k.fertig;
+  k.such = klartext(such.flat().filter(Boolean).join(' ')).toLowerCase().replace(/@@[^@]*@@|⟦\w+⟧/g, ' ').replace(/\s+/g, ' ');
   k.qr = (await QRCode.toString(`${BASIS}#k-${k.slug}`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
   delete k.nutzen;
   kekse.push(k);
@@ -105,14 +157,16 @@ writeFileSync('dist/app.js', js);
 for (const f of ['figtree.woff2', 'pixelify.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt']) copyFileSync(`${KAL}schrift/${f}`, `dist/schrift/${f}`);
 writeFileSync('dist/icon.svg', icon);
 
-// Demo-Werkzeuge aus dem Kalender (Schriftpfade anpassen)
+// Demo-Werkzeuge aus dem Kalender (ganze Ordner; Schriftpfade anpassen)
 const demos = {};
-for (const name of [...new Set(kekse.map((k) => k.demo).filter(Boolean))]) {
-  let h = readFileSync(`${KAL}werkzeuge/${name}/index.html`, 'utf8').replace(/\.\.\/\.\.\/statisch\/schrift\//g, '../../schrift/').replace(/<link rel="icon"[^>]*>\n?/, '');
-  mkdirSync(`dist/werkzeuge/${name}`, { recursive: true });
+for (const name of demoNamen) {
+  cpSync(`${KAL}werkzeuge/${name}`, `dist/werkzeuge/${name}`, { recursive: true });
+  const h = readFileSync(`${KAL}werkzeuge/${name}/index.html`, 'utf8').replace(/\.\.\/\.\.\/statisch\/schrift\//g, '../../schrift/').replace(/<link rel="icon"[^>]*>\n?/, '');
   writeFileSync(`dist/werkzeuge/${name}/index.html`, h);
   demos[name] = h;
 }
+if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync('dist/werkzeuge/gemeinsam.css', readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/\.\.\/statisch\/schrift\//g, '../schrift/'));
+if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, 'dist/grafiken/dateien', { recursive: true });
 
 writeFileSync('dist/index.html', seite({ datenJson: JSON.stringify(daten), einzeln: false }));
 writeFileSync('dist/manifest.webmanifest', JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));

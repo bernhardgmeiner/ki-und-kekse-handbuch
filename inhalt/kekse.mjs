@@ -60,7 +60,7 @@ export const KEKSE = [
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 25, '25 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI den Jungen die Jobs?', 'Vier aktuelle Zahlen, eine Frage: Was ist gemessen und was nur erwartet?', 30, '30 Minuten', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
-  tuer(5, 'bauen', 10, { demo: 'gruppen-timer' }),
+  tuer(5, 'bauen', 10),
   tuer(12, 'bauen', 60),
   tuer(19, 'bauen', 15),
   tuer(21, 'bauen', 50),

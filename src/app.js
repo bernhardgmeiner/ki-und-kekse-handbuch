@@ -119,14 +119,17 @@ function feldWert(k, p, f) {
   if (f.typ === 'stufe') return stufeText(Z.stufe);
   return f.vorgabe || '';
 }
+const landText = (t) => t.replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, (_, at, de) => (Z.land === 'at' ? at : de));
 function promptText(k, p, alsHtml) {
-  return p.vorlage.replace(/\{(\w+)\}/g, (_, name) => {
-    const f = p.felder.find((x) => x.k === name); if (!f) return '';
+  return landText(p.vorlage).split(/(⟦\w+⟧)/).map((stueck) => {
+    const m = stueck.match(/^⟦(\w+)⟧$/);
+    if (!m) return alsHtml ? esc(stueck) : stueck;
+    const f = p.felder.find((x) => x.k === m[1]); if (!f) return '';
     const w = feldWert(k, p, f).trim();
     const leer = `[${f.leer || f.label}]`;
     if (!alsHtml) return w || leer;
     return w ? `<mark>${esc(w)}</mark>` : `<span class="luecke">${esc(leer)}</span>`;
-  });
+  }).join('');
 }
 function promptHtml(k, p, vor = '') {
   const felder = p.felder.map((f) => {
@@ -136,10 +139,10 @@ function promptHtml(k, p, vor = '') {
       ? `<label class="lang" for="${id}">${esc(label)}<textarea id="${id}" data-feld="${f.k}" data-prompt="${p.id}" rows="3">${w}</textarea></label>`
       : `<label for="${id}">${esc(label)}<input id="${id}" data-feld="${f.k}" data-prompt="${p.id}" value="${w}"></label>`;
   }).join('');
-  return `<div class="zusammen">${vor}<h3>${esc(p.titel)}</h3><div class="prompt" data-prompt-box="${p.id}">
-    <div class="felder">${felder}</div>
+  return `<div class="zusammen">${vor}${p.titel ? `<h3>${esc(p.titel)}</h3>` : ''}<div class="prompt" data-prompt-box="${p.id}">
+    ${felder ? `<div class="felder">${felder}</div>` : ''}
     <pre>${promptText(k, p, true)}</pre>
-    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">Prompt kopieren</button><button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder leeren</button></div>
+    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">Prompt kopieren</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder leeren</button>` : ''}</div>
   </div></div>`;
 }
 let beispielFach = '';
@@ -147,11 +150,12 @@ function beispielHtml(k) {
   const ids = Object.keys(k.beispiele);
   const wahl = ids.includes(beispielFach) ? beispielFach : ids.includes(Z.fach) ? Z.fach : k.beispielStandard;
   const b = k.beispiele[wahl];
-  return `<h2>So sieht das in deinem Fach aus</h2>
+  return `<h2>${esc(k.beispielTitel)}</h2>
     <div class="fachwahl" role="group" aria-label="Fach für das Beispiel">${ids.map((id) => `<button class="chip" data-tun="beispiel" data-fach="${id}" aria-pressed="${id === wahl}">${esc(fachName(id))}</button>`).join('')}</div>
-    <div id="beispiel">${b.html}<p class="kein-druck"><button class="knopf klein" data-tun="beispiel-einsetzen" data-fach="${wahl}">Dieses Beispiel in den Prompt einsetzen</button></p></div>`;
+    <div id="beispiel">${b.html}${Object.keys(b.felder).length ? `<p class="kein-druck"><button class="knopf klein" data-tun="beispiel-einsetzen" data-fach="${wahl}">Dieses Beispiel in den Prompt einsetzen</button></p>` : ''}</div>`;
 }
-const demoHtml = (k) => `<h2>Zum Ausprobieren</h2><iframe class="demo" ${D.demos?.[k.demo] ? `srcdoc="${esc(D.demos[k.demo])}"` : `src="werkzeuge/${k.demo}/index.html"`} title="${esc(k.titel)}" loading="lazy"></iframe>`;
+const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen"></iframe>`;
+const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}`;
 function keksSeite(k) {
   const kap = KAP[k.kapitel];
   const i = D.kekse.indexOf(k); const vor = D.kekse[i - 1]; const nach = D.kekse[i + 1];
@@ -165,7 +169,7 @@ function keksSeite(k) {
   </header>
   <dl class="daten">
     <dt>Zeit</dt><dd>${esc(k.zeitText)}</dd>
-    ${k.brauchst ? `<dt>Du brauchst</dt><dd>${esc(k.brauchst)}</dd>` : ''}
+    ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
     <dt>Für</dt><dd>${k.stufe === 'ober' ? 'Oberstufe' : 'Unter- und Oberstufe'}</dd>
     <dt>Konto</dt><dd>${konto}</dd>
   </dl>
@@ -182,11 +186,16 @@ function keksSeite(k) {
     h += `<p style="margin-top:24px"><span class="marke-klein">Text folgt</span></p>`;
     if (k.demo) h += demoHtml(k);
   } else {
-    h += `<div style="margin-top:22px">${k.einstiegHtml}</div>
-    <h2>So geht's</h2><ol class="schritte">${k.schritte.map((s) => `<li><p><strong>${esc(s.t)}.</strong> ${s.html}</p></li>`).join('')}</ol>
-    ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}
-    ${k.hinweisHtml || ''}
-    <div id="beispiel-block">${beispielHtml(k)}</div>
+    const schritteHtml = () => `<ol class="schritte">${k.schritte.map((s) => `<li><p>${s.t ? `<strong>${esc(s.t)}.</strong> ` : ''}${s.html}</p></li>`).join('')}</ol>`;
+    if (k.teile) {
+      h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel))).join('') + '</div>';
+    } else {
+      h += `<div style="margin-top:22px">${k.einstiegHtml}</div>
+      <h2>So geht's</h2>${schritteHtml()}
+      ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}
+      ${k.hinweisHtml || ''}`;
+    }
+    h += `${k.beispiele ? `<div id="beispiel-block">${beispielHtml(k)}</div>` : ''}
     ${(k.mehr || []).map((x) => `<h2>${esc(x.t)}</h2>${x.html}`).join('')}
     <h2>Wenn es nicht klappt</h2>${k.klapptNicht.map((x) => `<details class="hilfe"><summary>${esc(x.p)}</summary><div class="innen">${x.html}</div></details>`).join('')}
     <h2>Wenn du weitergehen willst</h2>${k.weiter.map((x) => `<h3>${esc(x.t)}</h3>${x.html}`).join('')}
@@ -194,9 +203,10 @@ function keksSeite(k) {
     <section class="kasten"><h2>Was bleibt bei den Schüler:innen?</h2>${k.bleibtHtml}</section>
     ${k.werkzeugHtml ? `<h2>Fertiges Werkzeug</h2>${k.werkzeugHtml}` : ''}
     ${k.kollegium.length ? `<section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => '<li>' + esc(q) + '</li>').join('')}</ul></section>` : ''}
+    ${k.quellenHtml ? `<h2>Quellen</h2>${k.quellenHtml}` : ''}
     ${k.demo ? demoHtml(k) : ''}`;
   }
-  h += `${k.t ? `<p class="herkunft">Aus Türchen ${k.t} von KI &amp; Kekse, für das Handbuch erweitert.</p>` : ''}
+  h += `${k.t || k.creditHtml ? `<p class="herkunft">${k.creditHtml ? k.creditHtml + '<br>' : ''}${k.t ? `Aus Türchen ${k.t} von KI &amp; Kekse, für das Handbuch erweitert.` : ''}</p>` : ''}
   <div class="nur-druck qr-zeile">${k.qr}<p><strong>Prompt zum Kopieren und Ausfüllen:</strong><br>${esc(D.basis)}#k-${esc(k.slug)}</p></div>
   <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · geprüft: ${esc(k.stand)}</p>
   </div></article>
@@ -229,7 +239,7 @@ function beamerZeichnen() {
   const s = B.k.schritte[B.i];
   $('#b-titel').textContent = B.k.titel;
   $('#b-nr').textContent = `Schritt ${B.i + 1} von ${B.k.schritte.length}`;
-  $('#b-h').textContent = s.t;
+  $('#b-h').textContent = s.t || `Schritt ${B.i + 1}`;
   $('#b-text').innerHTML = `<p>${s.html}</p>`;
   landAnwenden($('#beamer'));
   $('[data-tun="b-zurueck"]').disabled = B.i === 0;
@@ -277,9 +287,9 @@ document.addEventListener('click', (e) => {
   else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); keksSeite(k); }
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); }
   else if (tun === 'beispiel-einsetzen') {
-    const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0];
+    const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0]; if (!p) return;
     Z.felder[k.id] ??= {}; const hat = (n) => p.felder.some((f) => f.k === n);
-    const werte = Object.fromEntries(Object.entries(b.felder).map(([n, w]) => [n, w.replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, (_, at, de) => (Z.land === 'at' ? at : de))]));
+    const werte = Object.fromEntries(Object.entries(b.felder).map(([n, w]) => [n, landText(w)]));
     Z.felder[k.id][p.id] = { ...(Z.felder[k.id][p.id] || {}), ...werte, ...(hat('fach') ? { fach: fachName(t.dataset.fach) } : {}), ...(hat('stufe') ? { stufe: stufeText(b.stufe) } : {}) };
     merken(); keksSeite(k); $(`[data-prompt-box="${p.id}"]`).scrollIntoView({ block: 'center' });
   }

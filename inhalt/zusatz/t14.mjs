@@ -1,0 +1,23 @@
+// Zusatz zu „Der sokratische Tutor-Prompt“ (Türchen 14)
+export default {
+  beispiele: {
+    englisch: { md: `**Englisch.** Thema: „Past Simple oder Present Perfect“. Ergänz im Prompt: „Wir sprechen Deutsch, die Beispielsätze sind englisch.“ Sonst wechselt der Tutor mitten im Gespräch die Sprache.` },
+    physik: { md: `**Physik.** Thema: „Geschwindigkeit aus Weg und Zeit berechnen“. Ergänz: „Frag bei jeder Zahl nach der Einheit.“ Der Tutor rechnet sonst mit, ohne dass jemand merkt, dass Kilometer und Meter durcheinandergeraten.` },
+    deutsch: { md: `**Deutsch.** Thema: „Eine Erörterung gliedern“. Hier gibt es keine eine Lösung; ersetz Schritt 3 durch: „Wenn ich drei Argumente mit je einem Beispiel nennen kann, fass zusammen, was meiner Gliederung noch fehlt.“` },
+  },
+  klapptNicht: [
+    { p: 'Der Tutor verrät die Lösung doch.', l: `Nach langem Drängen passiert das. Sag es der Klasse vorher offen: Wer die Lösung erzwingt, hat sie, und die Übung ist weg. Der Satz fürs Heft am Ende zeigt dir, wer wirklich gearbeitet hat.` },
+    { p: 'Er stellt drei Fragen auf einmal.', l: `Schreib im Chat: „Eine Frage pro Nachricht.“ Kommt es wieder, beginn einen neuen Chat; in langen Gesprächen verliert der Chatbot die Regeln aus dem Blick.` },
+    { p: 'Die Schülerin schreibt nur „weiß nicht“.', l: `Der Tutor wird dann immer kleinschrittiger. Vereinbart: Nach dem dritten „weiß nicht“ holt man sich Hilfe bei dir oder einer Mitschülerin.` },
+    { p: 'Der Tutor bestätigt etwas Falsches.', l: `Das kommt vor, vor allem bei Rechnungen. Das Ergebnis der Übung wird deshalb am Lösungsblatt oder mit dir verglichen, nicht am Chat.` },
+  ],
+  weiter: [
+    { t: 'Die Klasse schreibt den Tutor selbst', md: `Gib der Klasse den Prompt als Text und lass sie in Gruppen drei Regeln ändern oder ergänzen. Danach testet jede Gruppe den Tutor einer anderen und notiert drei Schwächen. Eine 10. Klasse in Latein hat ihren Lernpartner so über mehrere Wochen selbst gebaut; den Bericht von Lisa Born (10.9.2026) findest du [bei Joscha Falck](https://joschafalck.de/lernpartner-latein/).` },
+    { t: 'Wenn deine Schule Microsoft 365 oder Google Workspace hat', md: `Beide bringen inzwischen einen Lern-Tutor mit, den du an eine Aufgabe hängst. In Microsoft 365 Education heißt er „Study and Learn“ und lässt sich laut Microsoft als Aufgabe in Teams zuweisen (Hilfeseite vom 13.10.2026; für 13- bis 17-Jährige muss die IT der Schule ihn freischalten). In Google Classroom gibt es die „Lernhilfe“ zur Aufgabe. Frag eure Administration, was freigeschaltet ist; diese Funktionen ändern sich schnell (Stand Dezember 2026).` },
+  ],
+  bleibt: `Der Rechenweg entsteht im Kopf der Schülerin, der Tutor stellt nur Fragen. Die drei Sätze im Heft (Was war mein Denkfehler, wie erkenne ich ihn wieder?) sind das, was von der Übung bleibt und was du einsammelst.`,
+  kollegium: [
+    'Welches freigegebene Tool haben wir, in dem die Klasse den Tutor ohne privates Konto nutzen kann?',
+    'Für welche Themen lohnt sich ein gemeinsamer Tutor-Prompt der Fachgruppe?',
+  ],
+};

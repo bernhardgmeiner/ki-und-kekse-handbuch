@@ -120,6 +120,9 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .text table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
 .text th,.text td{padding:6px 8px;border:1px solid var(--linie);text-align:left;vertical-align:top}
 .text th{background:var(--papier)}
+.tabelle{overflow-x:auto;margin:12px 0}.tabelle table{margin:0;min-width:480px}
+.text img{max-width:100%;height:auto}
+.text ul,.text ol:not(.schritte){padding-left:1.3em;margin:0 0 12px}
 .schritte{margin:0;padding:0;list-style:none;counter-reset:s}
 .schritte li{counter-increment:s;position:relative;padding:0 0 12px 44px}
 .schritte li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:var(--text);color:var(--creme);font-family:var(--pixel);font-size:18px}
