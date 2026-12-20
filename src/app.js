@@ -126,7 +126,7 @@ function promptText(k, p, alsHtml) {
     if (!m) return alsHtml ? esc(stueck) : stueck;
     const f = p.felder.find((x) => x.k === m[1]); if (!f) return '';
     const w = feldWert(k, p, f).trim();
-    const leer = `[${f.leer || f.label}]`;
+    const leer = `[${landText(f.leer || f.label)}]`;
     if (!alsHtml) return w || leer;
     return w ? `<mark>${esc(w)}</mark>` : `<span class="luecke">${esc(leer)}</span>`;
   }).join('');
@@ -134,7 +134,7 @@ function promptText(k, p, alsHtml) {
 function promptHtml(k, p, vor = '') {
   const felder = p.felder.map((f) => {
     const id = `f-${k.id}-${p.id}-${f.k}`; const w = esc(feldWert(k, p, f));
-    const label = f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : f.label;
+    const label = f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : landText(f.label);
     return f.typ === 'lang'
       ? `<label class="lang" for="${id}">${esc(label)}<textarea id="${id}" data-feld="${f.k}" data-prompt="${p.id}" rows="3">${w}</textarea></label>`
       : `<label for="${id}">${esc(label)}<input id="${id}" data-feld="${f.k}" data-prompt="${p.id}" value="${w}"></label>`;
@@ -186,7 +186,7 @@ function keksSeite(k) {
     h += `<p style="margin-top:24px"><span class="marke-klein">Text folgt</span></p>`;
     if (k.demo) h += demoHtml(k);
   } else {
-    const schritteHtml = () => `<ol class="schritte">${k.schritte.map((s) => `<li><p>${s.t ? `<strong>${esc(s.t)}.</strong> ` : ''}${s.html}</p></li>`).join('')}</ol>`;
+    const schritteHtml = () => `<ol class="schritte">${k.schritte.map((s) => `<li><p>${s.t ? `<strong>${esc(landText(s.t))}.</strong> ` : ''}${s.html}</p></li>`).join('')}</ol>`;
     if (k.teile) {
       h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel))).join('') + '</div>';
     } else {
@@ -196,13 +196,13 @@ function keksSeite(k) {
       ${k.hinweisHtml || ''}`;
     }
     h += `${k.beispiele ? `<div id="beispiel-block">${beispielHtml(k)}</div>` : ''}
-    ${(k.mehr || []).map((x) => `<h2>${esc(x.t)}</h2>${x.html}`).join('')}
-    <h2>Wenn es nicht klappt</h2>${k.klapptNicht.map((x) => `<details class="hilfe"><summary>${esc(x.p)}</summary><div class="innen">${x.html}</div></details>`).join('')}
-    <h2>Wenn du weitergehen willst</h2>${k.weiter.map((x) => `<h3>${esc(x.t)}</h3>${x.html}`).join('')}
+    ${(k.mehr || []).map((x) => `<h2>${esc(landText(x.t))}</h2>${x.html}`).join('')}
+    <h2>Wenn es nicht klappt</h2>${k.klapptNicht.map((x) => `<details class="hilfe"><summary>${esc(landText(x.p))}</summary><div class="innen">${x.html}</div></details>`).join('')}
+    <h2>Wenn du weitergehen willst</h2>${k.weiter.map((x) => `<h3>${esc(landText(x.t))}</h3>${x.html}`).join('')}
     ${k.probierHtml ? `<h2>Probier's aus</h2>${k.probierHtml}` : ''}
     <section class="kasten"><h2>Was bleibt bei den Schüler:innen?</h2>${k.bleibtHtml}</section>
     ${k.werkzeugHtml ? `<h2>Fertiges Werkzeug</h2>${k.werkzeugHtml}` : ''}
-    ${k.kollegium.length ? `<section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => '<li>' + esc(q) + '</li>').join('')}</ul></section>` : ''}
+    ${k.kollegium.length ? `<section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => '<li>' + esc(landText(q)) + '</li>').join('')}</ul></section>` : ''}
     ${k.quellenHtml ? `<h2>Quellen</h2>${k.quellenHtml}` : ''}
     ${k.demo ? demoHtml(k) : ''}`;
   }

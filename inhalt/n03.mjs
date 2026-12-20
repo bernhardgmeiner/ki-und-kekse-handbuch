@@ -8,7 +8,7 @@ export default {
     { t: 'Stresstest', md: `Gib deine Aufgabe so in einen Chatbot ein, wie die Klasse sie bekommt. Wie gut ist das Ergebnis nach einer Minute? Mehr dazu im [Keks „Stresstest für die Hausübung“](#k-stresstest-fuer-die-hausuebung).` },
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern; „einen Text über die Ursachen schreiben“ ist keiner.` },
     { t: 'Eine Spielart wählen', md: `Die fünf stehen unten. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen.` },
-    { t: 'Die Aufgabe umschreiben', md: `Meist ändern sich nur ein Satz in der Angabe und die Reihenfolge der Arbeit. Der Prompt unten hilft beim Entwurf.` },
+    { t: 'Die Aufgabe umschreiben', md: `Meist ändern sich nur ein Satz in der {{Angabe|Aufgabenstellung}} und die Reihenfolge der Arbeit. Der Prompt unten hilft beim Entwurf.` },
   ],
 
   mehr: [
@@ -30,7 +30,7 @@ Falck spielt alle fünf an einer Aufgabe zur Weimarer Republik durch; das lohnt 
       vorlage: `Ich unterrichte {fach}, {stufe}. Unten steht eine Aufgabe, die ein Chatbot in einer Minute lösen kann, und der Denkkern: das, was die Schüler:innen dabei selbst denken sollen.
 
 Schlag mir zwei Umbauten vor, einen nach dem Muster „{spielart1}“ und einen nach dem Muster „{spielart2}“. Zu jedem Umbau:
-- die neue Angabe, so wie die Klasse sie bekommt,
+- die neue {{Angabe|Aufgabenstellung}}, so wie die Klasse sie bekommt,
 - welcher Schritt ohne Gerät passiert,
 - woran ich am Ergebnis sehe, dass jemand selbst gedacht hat,
 - was sich auch an dieser Fassung noch an eine KI abgeben lässt.
@@ -70,7 +70,7 @@ Umbau mit Explizitierung: Sechs Gründe auf Kärtchen, zu zweit nach Gewicht rei
     deutsch: {
       stufe: 9,
       felder: {
-        aufgabe: 'Verfasse eine Erörterung zum Thema „Soll das Wahlalter auf 14 gesenkt werden?“',
+        aufgabe: 'Verfasse eine Erörterung zum Thema „Soll das Wahlalter auf {{14|16}} gesenkt werden?“',
         denkkern: 'Ein Gegenargument ernst nehmen und entkräften.',
       },
       md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: Die Stoffsammlung und die Entscheidung für eine Position entstehen in der Stunde auf Papier und werden abgegeben. Zu Hause wird ausformuliert. Bewertet wird, ob der Text zur Stoffsammlung passt.
@@ -88,10 +88,10 @@ Umbau mit Rollenumkehr: Die Klasse bekommt eine generierte Erörterung und sucht
   },
 
   klapptNicht: [
-    { p: 'Der Denkkern lässt sich nicht in einem Satz sagen.', l: `Dann hat die Aufgabe mehrere oder keinen. Frag dich: Was soll jemand nach dieser Aufgabe können, was er vorher nicht konnte? Bleibt die Antwort „den Stoff wiedergeben“, ist die Aufgabe eine Übung und braucht keine Provokation.` },
+    { p: 'Der Denkkern lässt sich nicht in einem Satz sagen.', l: `Dann hat die Aufgabe mehrere oder keinen. Frag dich: Was soll man nach dieser Aufgabe können, was vorher nicht ging? Bleibt die Antwort „den Stoff wiedergeben“, ist die Aufgabe eine Übung und braucht keine Provokation.` },
     { p: 'Die umgebaute Aufgabe dauert doppelt so lang.', l: `Kürz an anderer Stelle: Drei Sätze Begründung ersetzen eine Seite Text. Falck empfiehlt, nur den Denkkern einer Einheit so zu behandeln und nicht jede Übung.` },
     { p: 'Die Klasse generiert auch die Position.', l: `Unabschließbarkeit allein hält Falck selbst für schwach, weil sich Positionen generieren lassen. Kombinier sie mit Entzug oder Explizitierung: Die Position wird in der Stunde mündlich vertreten.` },
-    { p: 'Zu Hause wird trotzdem alles abgegeben.', l: `Das bleibt möglich; eine provozierende Aufgabe ist ein Angebot und keine Garantie. Leg den Schritt mit dem Denkkern in die Stunde.` },
+    { p: 'Zu Hause wird trotzdem alles abgegeben.', l: `Das bleibt möglich; eine provozierende Aufgabe garantiert nichts. Leg den Schritt mit dem Denkkern in die Stunde.` },
   ],
 
   weiter: [
@@ -101,7 +101,7 @@ Umbau mit Rollenumkehr: Die Klasse bekommt eine generierte Erörterung und sucht
 
   bleibt: `Die KI hilft dir beim Umbau. In der Klasse bleibt der Schritt, auf den es ankommt, bei den Schüler:innen: festlegen, prüfen, begründen. Bei Antizipation und Rollenumkehr sehen sie außerdem, wo die Maschine danebenliegt.`,
 
-  quellen: `Die fünf Spielarten stammen von Joscha Falck: [Spielarten der Provokation](https://joschafalck.de/spielarten-der-provokation/) (17.11.2026). Den Begriff Denkkern übernimmt er von Lucca Spohn, den Stresstest von Hauke Pölert. Die Beispiele und der Prompt hier sind neu geschrieben.`,
+  quellen: `Die fünf Spielarten stammen von Joscha Falck: [Spielarten der Provokation](https://joschafalck.de/spielarten-der-provokation/) (17.11.2026). Den Begriff Denkkern übernimmt er von Lucca Spohn, den Stresstest von Hauke Pölert. Die Kurzbeschreibungen der Spielarten folgen seiner Dialog-Datei (CC BY-SA 4.0). Die Beispiele und der Prompt hier sind neu geschrieben.`,
 
   kollegium: [
     'Welche Aufgabe stellen wir jedes Jahr, obwohl sie ein Chatbot in einer Minute löst?',

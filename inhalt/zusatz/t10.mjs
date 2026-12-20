@@ -1,15 +1,15 @@
 // Zusatz zu „Komplexes als Geschichte“ (Türchen 10)
 export default {
   beispiele: {
-    physik: { md: `**Physik.** Begriff: elektrische Spannung, Missverständnis: „Spannung ist dasselbe wie Strom.“ Als Welt eignet sich die Wasserrutsche im Freibad: Die Höhe des Turms ist die Spannung, die Kinder pro Minute sind die Stromstärke. Lass die Klasse suchen, wo das Bild hinkt (Wasser kann auslaufen, Ladung nicht).` },
+    physik: { md: `**Physik.** Begriff: elektrische Spannung, Missverständnis: „Spannung ist dasselbe wie Strom.“ Als Welt eignet sich die Wasserrutsche im Freibad: Die Höhe des Turms ist die Spannung, die Kinder pro Minute sind die Stromstärke. Lass die Klasse suchen, wo das Bild hinkt (Kinder können oben warten oder heimgehen, Ladung nicht; im Stromkreis gibt es kein Ende, die {{Stiege|Treppe}} zurück auf den Turm wäre die Batterie).` },
     mathematik: { md: `**Mathematik.** Begriff: negative Zahlen oder Variable. Schreib dazu: „Alle Zahlen in der Geschichte müssen stimmen; rechne sie am Ende vor.“ Rechne selbst nach, bevor du kopierst.` },
     biologie: { md: `**Biologie.** Begriff: Immunabwehr, erzählt als Schulfest mit Einlasskontrolle. Achte auf Sätze, in denen Zellen etwas „wollen“ oder „wissen“; solche Absichten gehören in die Liste der Stellen, an denen der Vergleich hinkt.` },
-    deutsch: { md: `**Deutsch.** Begriff: Konjunktiv oder Erzählperspektive. Hier ist die Geschichte selbst das Beispiel: Lass sie zweimal schreiben, einmal in Ich-Form und einmal mit Erzähler, der alles weiß, und die Klasse benennt den Unterschied.` },
+    deutsch: { md: `**Deutsch.** Begriff: Erzählperspektive. Hier ist die Geschichte selbst das Beispiel: Lass sie zweimal schreiben, einmal in der Ich-Form und einmal auktorial (die Erzählstimme weiß alles), und die Klasse benennt den Unterschied. Für den Konjunktiv: einmal in direkter, einmal in indirekter Rede.` },
   },
   klapptNicht: [
     { p: 'In der Geschichte steht doch ein Fachwort.', l: `Schreib: „Streich das Wort Inflation aus der Geschichte; es steht nur in der Zuordnung.“ Der Reiz liegt darin, dass die Klasse den Begriff selbst wiederfindet.` },
     { p: 'Die Geschichte erklärt das Missverständnis nicht.', l: `Gib die Wendung vor: „In der Geschichte glaubt eine Figur zuerst das Falsche und merkt an einer Zahl, dass es nicht stimmt.“` },
-    { p: 'Die Zahlen passen nicht zusammen.', l: `Lass nachrechnen: „Prüf jede Zahl der Geschichte und zeig die Rechnung.“ Im Beispiel reicht der Gutschein für fünf Semmeln zu zwei Euro und für vier zu 2,40 Euro; solche Stellen rechnet die Klasse gern selbst nach.` },
+    { p: 'Die Zahlen passen nicht zusammen.', l: `Lass nachrechnen: „Prüf jede Zahl der Geschichte und zeig die Rechnung.“ Im Beispiel reicht der Gutschein für fünf {{Semmeln|Brötchen}} zu zwei Euro und für vier zu 2,40 Euro; solche Stellen rechnet die Klasse gern selbst nach.` },
     { p: 'Die Welt ist der Klasse fremd.', l: `Frag sie. Zwei Minuten an der Tafel: Wo kennt ihr euch aus? Mit der Antwort schreibst du den Prompt neu.` },
   ],
   weiter: [

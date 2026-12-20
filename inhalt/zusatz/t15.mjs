@@ -2,7 +2,7 @@
 export default {
   beispiele: {
     mathematik: { md: `**Mathematik.** Nach einer Projektarbeit oder einem Portfolio: „Erklär mir Zeile 3 deiner Rechnung.“ „Was passiert mit dem Ergebnis, wenn sich diese Zahl verdoppelt?“ „Wo hattest du zuerst einen Fehler?“ Fünf Minuten an der Tafel oder am Platz.` },
-    englisch: { md: `**Englisch.** Das Gespräch läuft in der Fremdsprache und zählt als Sprechleistung. Zwei Fragen zum Inhalt des eigenen Textes, eine zu einer Entscheidung: „Why did you start with this example?“ Wer den Text selbst geschrieben hat, findet die Wörter dafür.` },
+    englisch: { md: `**Englisch.** Das Gespräch läuft in der Fremdsprache und kann, wenn du es so ankündigst, als Sprechleistung zählen. Zwei Fragen zum Inhalt des eigenen Textes, eine zu einer Entscheidung: „Why did you start with this example?“ Wer den Text selbst geschrieben hat, findet die Wörter dafür.` },
     geographie: { md: `**{{Geographie|Erdkunde}}.** Nach jeder Präsentation zwei Fragen: eine zum Fachwissen („Woher stammt diese Zahl, und von wann ist sie?“) und eine zum Arbeitsprozess („Welche Folie hast du gestrichen?“). Die Antworten kommen spontan und sind Teil des Bewertungsrasters.` },
   },
   klapptNicht: [

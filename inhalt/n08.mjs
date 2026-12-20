@@ -2,7 +2,7 @@
 export default {
   id: 'n08',
   brauchst: 'einen Chatbot, den alle in der Klasse gleich nutzen können, und eine Unterrichtsstunde',
-  einstieg: `Wenn KI bei einer Arbeit erlaubt ist, stellt sich die Frage, was dann noch beurteilt wird. In Bayern erproben berufliche Schulen seit August 2026 eine Antwort: Alle arbeiten mit demselben Werkzeug, und beurteilt wird, wie jemand damit umgeht und was er aus dem Ergebnis macht. Das Muster lässt sich im Kleinen ausprobieren, als Übung und ohne Note, bevor du es in eine Leistungsfeststellung nimmst.`,
+  einstieg: `Wenn KI bei einer Arbeit erlaubt ist, stellt sich die Frage, was dann noch beurteilt wird. In Bayern können berufliche Schulen seit August 2026 in einem Schulversuch eine Antwort erproben: Alle arbeiten mit demselben Werkzeug, und beurteilt wird, wie die Schüler:innen damit umgehen und was sie aus dem Ergebnis machen. Das Muster lässt sich im Kleinen ausprobieren, als Übung und ohne Note, bevor du es in eine Leistungsfeststellung nimmst.`,
 
   schritte: [
     { t: 'Eine Aufgabe wählen, die ein Rohprodukt verträgt', md: `Ein Sachtext, ein Konzept, ein Lösungsvorschlag: etwas, das die KI brauchbar, aber nicht fertig liefert.` },
@@ -20,7 +20,7 @@ export default {
 
 Du arbeitest mit {werkzeug}. Alle verwenden dasselbe Werkzeug.
 
-Beurteilt wird nicht, wie gut der Text der KI ist. Beurteilt wird:
+Beurteilt wird, was du mit dem Text der KI machst:
 1. Einsatz: Deine Eingaben. Hast du genau gesagt, was du brauchst? Hast du nachgefragt, wenn etwas gefehlt hat?
 2. Prüfung: Markiere im Text der KI mindestens drei Stellen: etwas Falsches, etwas, das fehlt, etwas Einseitiges. Schreib an den Rand, woher du es weißt.
 3. Weiterarbeit: Dein eigenes Endprodukt. Was hast du übernommen, was geändert, was gestrichen?
@@ -45,7 +45,7 @@ Weiterarbeit | KI-Text fast unverändert | erkennbar überarbeitet, Änderungen 
   beispiele: {
     geographie: {
       stufe: 10,
-      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{10. Schulstufe|10. Klasse}}.** Aufgabe: „Erstelle ein Infoblatt (eine Seite) zur Frage, ob unsere Gemeinde eine Leerstandsabgabe einführen soll.“ Die KI liefert Argumente aus Deutschland und den USA; wer prüft, merkt, dass Zahlen für die eigene Gemeinde fehlen, und holt sie von der Website der Gemeinde oder der Statistik.`,
+      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{10. Schulstufe|10. Klasse}}.** Aufgabe: „Erstelle ein Infoblatt (eine Seite) zur Frage, ob unsere Gemeinde eine Leerstandsabgabe einführen soll.“ Die KI liefert allgemeine Argumente aus anderen Ländern; wer prüft, merkt, dass Zahlen für die eigene Gemeinde fehlen, und holt sie von der Website der Gemeinde oder der Statistik.`,
     },
     deutsch: {
       stufe: 10,
@@ -65,7 +65,7 @@ Weiterarbeit | KI-Text fast unverändert | erkennbar überarbeitet, Änderungen 
   ],
 
   weiter: [
-    { t: 'Das Rohprodukt für alle gleich', md: `Du erzeugst vorher einen einzigen KI-Text und teilst ihn aus. Dann fällt die Zeile „Einsatz“ weg, und die Klasse braucht kein Gerät. Für den Einstieg und für die Unterstufe ist das die einfachere Form.` },
+    { t: 'Das Rohprodukt für alle gleich', md: `Du erzeugst vorher einen einzigen KI-Text und teilst ihn aus. Dann fällt die Zeile „Einsatz“ weg, und die Klasse braucht kein Gerät. Für den Einstieg und für die {{Unterstufe|Klassen 5 bis 8}} ist das die einfachere Form.` },
     { t: 'Prozess in zwei Stufen', md: `Erste Stunde: Entwurf mit KI und Prüfung. Zweite Stunde, eine Woche später: Überarbeitung ohne Gerät, mit dem markierten Ausdruck. Beurteilt wird die zweite Fassung im Vergleich zur ersten.` },
   ],
 

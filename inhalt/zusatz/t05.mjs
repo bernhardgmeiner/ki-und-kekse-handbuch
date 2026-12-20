@@ -8,7 +8,7 @@ export default {
   ],
   weiter: [
     { t: 'Regeln für die Gruppen', md: `Ergänz im Prompt: „Ich kann Paare angeben, die nicht in dieselbe Gruppe kommen.“ Trag dort Kürzel ein, keine Namen. Für einen ganzen Sitzplan mit Bedingungen gibt es einen eigenen [Keks](#k-sitzplan-mit-bedingungen).` },
-    { t: 'Erst der Teilweg, dann das Werkzeug', md: `Bevor du etwas baust, das die Klasse selbst öffnen soll, probier den Weg aus: Öffne den Link in einem privaten Browserfenster, in dem du nirgends angemeldet bist. Verlangt die Seite ein Konto, kommt die Klasse nicht hinein. Belegt ohne Konto sind derzeit veröffentlichte Claude-Artefakte und eine heruntergeladene HTML-Datei auf der Lernplattform (Stand Dezember 2026).` },
+    { t: 'Erst der Teilweg, dann das Werkzeug', md: `Bevor du etwas baust, das die Klasse selbst öffnen soll, probier den Weg aus: Öffne den Link in einem privaten Browserfenster, in dem du nirgends angemeldet bist. Verlangt die Seite ein Konto, kommt die Klasse nicht hinein. Ohne Konto zu öffnen sind laut Hersteller veröffentlichte Claude-Artefakte, solange sie reines HTML sind, und eine heruntergeladene HTML-Datei. Auf der Lernplattform brauchen die Schüler:innen ihr Schulkonto (Stand Dezember 2026).` },
   ],
   bleibt: `Hier lernt niemand etwas mit KI; die Klasse bekommt Gruppen und eine Uhr. Was du dabei lernst, trägt weiter: genau beschreiben, testen, eine Sache nach der anderen ändern.`,
   kollegium: [

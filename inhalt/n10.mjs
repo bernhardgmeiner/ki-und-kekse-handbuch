@@ -2,7 +2,7 @@
 export default {
   id: 'n10',
   brauchst: 'drei ausgedruckte Chat-Ausschnitte (du erzeugst sie vorher) und Textmarker; die Klasse braucht kein Gerät',
-  einstieg: `In der Jugendstudie von Saferinternet.at vom Februar 2026 sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI sei für sie eine Art Freund:in; 31 Prozent besprechen mit Chatbots Sorgen. Dass sich ein Chatbot nach einem Gegenüber anfühlt, liegt an seiner Bauweise. Diese Stunde macht sie sichtbar, an drei erfundenen Chats und ohne dass jemand über sich selbst reden muss.`,
+  einstieg: `In der Jugendstudie von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI sei für sie eine Art Freund:in; 31 Prozent besprechen mit Chatbots Sorgen. Dass sich ein Chatbot nach einem Gegenüber anfühlt, liegt an seiner Bauweise. Diese Stunde macht sie sichtbar, an drei erfundenen Chats und ohne dass jemand über sich selbst reden muss.`,
 
   schritte: [
     { t: 'Drei Ausschnitte erzeugen', md: `Mit dem Prompt unten, an deinem Gerät. Die Chats sind erfunden; die Jugendlichen darin haben Alltagssorgen (Streit, Prüfungsangst, Langeweile), nichts Schweres.` },
@@ -52,17 +52,17 @@ Die Zahlen sind unterschiedlich erhoben und nicht direkt vergleichbar. Für die 
 
   weiter: [
     { t: 'Einen Hilfe-Bot planen', md: `Eine zweite Stunde, weiterhin auf Papier: Gruppen entwerfen die Regeln für einen Chatbot, der Jugendlichen bei Sorgen antwortet. Bei welchen Wörtern muss er an Menschen verweisen? Was darf er nie sagen? An welche Stellen verweist er? Wer solche Regeln schreibt, merkt, wo ein Bot an seine Grenze kommt. Die Idee stammt aus dem Material [„KI and me“ von klicksafe](https://www.klicksafe.de/materialien/ki-and-me-wie-kuenstliche-intelligenz-unser-leben-praegt) (Projekt „mAIfriend?“, ab Klasse 7).` },
-    { t: 'Rat vom Chatbot, Rat vom Menschen', md: `Die Klasse bekommt eine erfundene Anfrage an eine Beratungsstelle. Du zeigst die Antwort eines Chatbots; danach schreibt jede:r eine eigene, persönliche Antwort. Im Vergleich wird sichtbar, was die eigene Antwort hat und die generierte nicht. Die Übung dazu heißt [„Verliebt in einen Chatbot“](https://www.saferinternet.at/zielgruppen/schulen/unterrichtsbeispiele/sexualitaet-gewalt-und-digitale-medien/uebung-verliebt-in-einen-chatbot) und stammt von Saferinternet.at (ab 11 Jahren, zwei Stunden).` },
+    { t: 'Rat vom Chatbot, Rat vom Menschen', md: `Die Klasse bekommt eine erfundene Anfrage an eine Beratungsstelle. Du zeigst die Antwort eines Chatbots; danach schreibt jede:r eine eigene, persönliche Antwort. Im Vergleich wird sichtbar, was die eigene Antwort hat und die generierte nicht. Die Vorlage ist die Übung [„Verliebt in einen Chatbot“](https://www.saferinternet.at/zielgruppen/schulen/unterrichtsbeispiele/sexualitaet-gewalt-und-digitale-medien/uebung-verliebt-in-einen-chatbot) von Saferinternet.at (ab 11 Jahren, zwei Stunden); dort handeln alle Anfragen von Verliebtheit in einen Chatbot, hier ist sie auf Alltagssorgen erweitert.` },
   ],
 
   bleibt: `Gearbeitet wird mit Papier und Textmarkern. Die Schüler:innen haben danach Wörter für das, was ein Chatbot mit Sprache tut, und einen eigenen Satz dazu, wann sie einen Menschen brauchen. Die Nummer an der Tafel bleibt stehen.`,
 
   hinweis: `Für Deutschland: Die Nummer gegen Kummer ist nicht rund um die Uhr erreichbar; die Online-Beratung per Nachricht schon ([nummergegenkummer.de](https://www.nummergegenkummer.de)). Für Österreich: Chatzeiten stehen auf [rataufdraht.at](https://www.rataufdraht.at).`,
 
-  quellen: `Zahlen: Saferinternet.at, [KI-Chatbots als Alltagsbegleiter für Jugendliche](https://www.saferinternet.at/news-detail/neue-studie-ki-chatbots-als-alltagsbegleiter-fuer-jugendliche) (9.2.2026); [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), S. 62 und 64. Eine englische Stunde mit ähnlichem Ziel bietet Common Sense Education: [Designed to Feel Human](https://www.commonsense.org/education/digital-literacy/designed-to-feel-human) (Klassen 9 bis 12, kostenlose Anmeldung nötig). Der Ablauf hier ist eigenständig ausgearbeitet.`,
+  quellen: `Zahlen: Saferinternet.at, [KI-Chatbots als Alltagsbegleiter für Jugendliche](https://www.saferinternet.at/news-detail/neue-studie-ki-chatbots-als-alltagsbegleiter-fuer-jugendliche) (9.2.2026); [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), S. 62 und 64. Eine englische Stunde mit ähnlichem Ziel bietet Common Sense Education: [Designed to Feel Human](https://www.commonsense.org/education/digital-literacy/designed-to-feel-human) (Klassen 9 bis 12, kostenlose Anmeldung nötig). Zwei der vier Mittel (Schmeicheln, gespieltes Interesse) benennt auch Common Sense; Ablauf und Material hier sind eigenständig.`,
 
   kollegium: [
     'Wer in unserem Haus ist Ansprechperson, wenn in so einer Stunde etwas Ernstes auftaucht?',
-    'In welchem Fach hat diese Stunde Platz: Digitale Grundbildung, Deutsch, Ethik, die Klassenstunde?',
+    'In welchem Fach hat diese Stunde Platz: {{Digitale Grundbildung|Informatik oder Medienbildung}}, Deutsch, Ethik, die {{Klassenstunde|Klassenleitungsstunde}}?',
   ],
 };

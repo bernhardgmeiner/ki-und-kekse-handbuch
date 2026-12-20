@@ -5,7 +5,7 @@ export default {
   einstieg: `Gibst du denselben Aufsatz zweimal in ein KI-Werkzeug, bekommst du zwei Rückmeldungen. Wie weit sie auseinanderliegen, wissen die wenigsten, weil niemand denselben Text zweimal einreicht. Rainer Mühlhoff und Sean Quägwer von der Universität Osnabrück haben es mit zehn Texten je zehnmal getan. Den Versuch kannst du in einer Viertelstunde mit deinem eigenen Werkzeug nachmachen.`,
 
   schritte: [
-    { t: 'Einen Text wählen', md: `Einen selbst geschriebenen oder einen aus der Klasse ohne Namen, mittelgut. Bei sehr guten und sehr schwachen Texten schwankt das Urteil weniger.` },
+    { t: 'Einen Text wählen', md: `Einen selbst geschriebenen oder einen aus der Klasse ohne Namen, mittelgut. An einem mittleren Text sieht man Schwankungen am ehesten.` },
     { t: 'Kriterien festhalten', md: `Dieselben Kriterien und derselbe Prompt in jedem Durchgang. Verlang zu jedem Kriterium eine Zahl; nur Zahlen lassen sich vergleichen.` },
     { t: 'Fünfmal einreichen', md: `Jedes Mal in einem neuen Chat oder als neue Abgabe. Zehn Durchgänge sind genauer, fünf reichen für einen ersten Eindruck.` },
     { t: 'Die Spanne notieren', md: `Niedrigster und höchster Wert pro Kriterium und insgesamt. Dazu: Welche Hinweise kommen in allen Durchgängen vor, welche nur einmal?` },
@@ -34,16 +34,16 @@ Text:
   ],
 
   mehr: [
-    { t: 'Was in Osnabrück herauskam', md: `Mühlhoff und Quägwer ließen zehn simulierte Schülertexte (eine Stellungnahme zum Wahlalter, 41 bis 280 Wörter) je zehnmal von zwei Werkzeugen bewerten: FelloFish im März 2025 und Edaira zwischen Juni 2025 und März 2026.
+    { t: 'Was in Osnabrück herauskam', md: `Mühlhoff und Quägwer ließen zehn simulierte Texte von Schüler:innen (eine Stellungnahme zum Wahlalter, 41 bis 280 Wörter) je zehnmal von zwei Werkzeugen bewerten: FelloFish im März 2025 und Edaira zwischen Juni 2025 und März 2026.
 
 | | FelloFish | Edaira |
 | --- | --- | --- |
-| Spanne zwischen niedrigster und höchster Gesamtbewertung desselben Textes | 4 bis 24 Prozentpunkte, im Schnitt 12 | bis 35 Prozentpunkte, im Schnitt 19 |
+| Spanne zwischen niedrigster und höchster Gesamtbewertung desselben Textes | 4 bis 24 Prozentpunkte, im Schnitt 12 (bei den von Menschen geschriebenen Texten) | bis 35 Prozentpunkte, im Schnitt 19 |
 | Durchschnitt für einen mit ChatGPT erzeugten Text | 79 Prozent (bester Text von Menschen: 78) | 90 Prozent (bester Text von Menschen: 85) |
 
-In einem weiteren Test brachte es bei FelloFish mehr Punkte, die Vorschläge wörtlich zu übernehmen (im Mittel 7,6 Prozentpunkte mehr als bei sinngemäßer Umsetzung), als den Text selbst zu überarbeiten. Die Autoren folgern: für eigenständige Leistungsbewertung ungeeignet, als Hilfe für erste Feedbackentwürfe brauchbar, wenn die Lehrperson die Schwankung kennt.
+In einem weiteren Test brachte es bei FelloFish mehr Punkte, die Vorschläge wörtlich zu übernehmen (im Mittel 7,6 Prozentpunkte mehr als bei sinngemäßer Umsetzung), als den Text selbst zu überarbeiten. Die beiden folgern: für eigenständige Leistungsbewertung ungeeignet, als Hilfe für erste Feedbackentwürfe brauchbar, wenn die Lehrperson die Schwankung kennt.
 
-Dazu gehört die andere Seite. Die Tests mit FelloFish sind vom März 2025; das Werkzeug wurde seither erweitert, wie der Aufsatz selbst anmerkt. Hendrik Haverkamp von FelloFish hat öffentlich widersprochen, unter anderem weil die Studie Feedback und Benotung vermische und nur zehn Texte umfasse. Mühlhoff hat am 1.9.2026 auf vierzehn Einwände geantwortet und drei Punkte eingeräumt. Die Zahlen beschreiben also zwei Werkzeuge zu einem früheren Zeitpunkt. Wie dein Werkzeug heute schwankt, zeigt nur dein eigener Versuch.
+Dazu gehört die andere Seite. Die Tests mit FelloFish sind vom März 2025; das Werkzeug wurde seither erweitert, wie der Aufsatz selbst anmerkt. Hendrik Haverkamp von FelloFish hat öffentlich widersprochen. Mühlhoffs Antwort vom 1.9.2026 geht auf vierzehn Einwände ein, darunter die Vermischung von Feedback und Note und die kleine Zahl der Texte, und räumt drei Punkte ein. Die Zahlen beschreiben also zwei Werkzeuge zu einem früheren Zeitpunkt. Wie dein Werkzeug heute schwankt, zeigt nur dein eigener Versuch.
 
 fobizz hat am 2.8.2026 mitgeteilt, dass Korrekturhilfe und KI-Feedback nicht mehr standardmäßig verfügbar sind; Schulen können sie für Gruppen freischalten. Die Begründung: Sprachmodelle liefern bei gleicher Eingabe und gleichen Kriterien unterschiedliche Bewertungen, und das sei eine Grenze der Technik.` },
   ],
@@ -53,22 +53,22 @@ fobizz hat am 2.8.2026 mitgeteilt, dass Korrekturhilfe und KI-Feedback nicht meh
     deutsch: {
       stufe: 8,
       felder: { textsorte: 'Leserbrief', kriterien: 'Die Position ist im ersten Absatz klar.\nJedes Argument hat ein Beispiel.\nDer Schluss enthält einen Appell.' },
-      md: `**Leserbrief, {{8. Schulstufe|8. Klasse}}.** Typisch ist, dass „Jedes Argument hat ein Beispiel“ stabil bewertet wird (man kann es abzählen) und „Die Position ist klar“ stark schwankt. Je zählbarer ein Kriterium, desto verlässlicher die Rückmeldung.`,
+      md: `**Leserbrief, {{8. Schulstufe|8. Klasse}}.** Notier, ob ein zählbares Kriterium wie „Jedes Argument hat ein Beispiel“ bei dir stabiler bewertet wird als „Die Position ist klar“.`,
     },
     englisch: {
       stufe: 10,
-      felder: { textsorte: 'Blog post', kriterien: 'All bullet points of the task are covered.\nThe text addresses the reader.\nLinking words connect the paragraphs.' },
-      md: `**Blog post, {{10. Schulstufe|10. Klasse}}.** Mach den Versuch einmal mit deutschen und einmal mit englischen Kriterien. Notier, ob sich die Spanne ändert; bei Sprachrichtigkeit schwanken die Urteile meist weniger als bei Inhalt und Aufbau.`,
+      felder: { textsorte: 'Blog post', kriterien: 'All bullet points of the task are covered.\nThe text addresses the reader.\nLinking words connect the paragraphs.\nGrammar and spelling are correct.' },
+      md: `**Blog post, {{10. Schulstufe|10. Klasse}}.** Mach den Versuch einmal mit deutschen und einmal mit englischen Kriterien. Notier, ob sich die Spanne ändert und ob das Urteil zur Sprachrichtigkeit stabiler ist als das zu Inhalt und Aufbau.`,
     },
     geschichte: {
       stufe: 9,
       felder: { textsorte: 'Quellenanalyse', kriterien: 'Verfasser:in und Entstehungszeit sind genannt.\nDie Absicht der Quelle ist benannt und belegt.\nEine Grenze der Quelle ist genannt.' },
-      md: `**Quellenanalyse, {{9. Schulstufe|9. Klasse}}.** Achte darauf, ob ein Durchgang fachlich Falsches lobt. Sprachlich sichere Texte mit Sachfehlern bekommen oft hohe Werte.`,
+      md: `**Quellenanalyse, {{9. Schulstufe|9. Klasse}}.** Bau in den Text einen Sachfehler ein und achte darauf, ob ein Durchgang ihn übersieht oder die Stelle sogar lobt.`,
     },
   },
 
   klapptNicht: [
-    { p: 'Die fünf Rückmeldungen sind fast gleich.', l: `Dann ist dein Text sehr gut oder sehr schwach, oder die Kriterien sind zählbar. Nimm einen mittleren Text und ein Kriterium wie „überzeugend“.` },
+    { p: 'Die fünf Rückmeldungen sind fast gleich.', l: `Gut für dein Werkzeug. Mach die Gegenprobe: Nimm einen mittleren Text und ein Kriterium wie „überzeugend“.` },
     { p: 'Mein Werkzeug gibt keine Zahlen aus.', l: `Vergleich die Hinweise: Schreib aus jedem Durchgang die zwei wichtigsten heraus und zähl, wie oft derselbe kommt.` },
     { p: 'Ich habe keine Zeit für fünf Durchgänge.', l: `Drei reichen, um zu sehen, ob etwas schwankt. Mach den Versuch einmal im Semester und nach jedem größeren Update deines Werkzeugs.` },
     { p: 'Das Ergebnis verunsichert mich.', l: `Zwei Lehrpersonen beurteilen denselben Aufsatz auch nicht gleich. Der Unterschied: Du kannst dein Urteil begründen und dafür einstehen. Deshalb bleibt die Note bei dir.` },

@@ -62,7 +62,7 @@ Was der Chatbot daraus macht (gekürzt):
 
 > **Fassung A:** Die äußere Schale der Erde ist hart. Sie besteht aus großen Teilen. Diese Teile heißen Platten. Die Platten bewegen sich sehr langsam, nur wenige Zentimeter pro Jahr. An den Plattengrenzen (Rändern der Platten) gibt es oft Erdbeben und Vulkane. Ein Beispiel ist Island.
 >
-> **Fassung C:** Die Lithosphäre gliedert sich in mehrere große und zahlreiche kleinere Platten, die sich mit wenigen Zentimetern pro Jahr gegeneinander verschieben. Angetrieben werden sie vor allem von schweren Plattenrändern, die in den Erdmantel abtauchen und den Rest der Platte nachziehen. Dazu kommen Strömungen im Erdmantel, in denen heißes Gestein aufsteigt und abgekühlt wieder absinkt.
+> **Fassung C:** Die äußere Gesteinshülle der Erde (Lithosphäre) besteht aus einigen großen und vielen kleinen Platten, die sich mit wenigen Zentimetern pro Jahr gegeneinander verschieben. Angetrieben werden sie vor allem von schweren Plattenrändern, die in den Erdmantel abtauchen und den Rest der Platte nachziehen. Dazu kommen Strömungen im Erdmantel, in denen heißes Gestein aufsteigt und abgekühlt wieder absinkt.
 
 | Wort | Erklärung | Türkisch |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Was der Chatbot daraus macht (gekürzt):
       stufe: 6,
       felder: {
         aspekt: 'der Aufgabe des Blattgrüns (Chlorophyll)',
-        kerninhalte: 'Pflanzen stellen ihre Nährstoffe selbst her. Dafür brauchen sie Licht, Wasser und Kohlenstoffdioxid. Dabei entstehen Traubenzucker und Sauerstoff. Die Fotosynthese läuft in den grünen Teilen der Pflanze ab.',
+        kerninhalte: 'Pflanzen stellen Traubenzucker selbst her. Dafür brauchen sie Licht, Wasser und Kohlenstoffdioxid. Dabei entsteht auch Sauerstoff. Die Fotosynthese läuft in den grünen Teilen der Pflanze ab.',
       },
       md: `**Fotosynthese, {{6. Schulstufe|6. Klasse}}.**
 
@@ -118,7 +118,7 @@ Was der Chatbot daraus macht (gekürzt):
         aspekt: 'einem Absatz mit einer Gegenposition',
         kerninhalte: 'Drei bis vier Sätze auf Englisch. Dazu die Zielvokabeln der Einheit: „Diese Wörter bleiben in allen drei Fassungen.“',
       },
-      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Statt der Satzlängen gibst du Niveaus vor: Fassung A auf A2, B auf B1, C auf B2. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
+      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Statt der Satzlängen gibst du Niveaus vor: Fassung A auf A1+, B auf A2, C auf B1. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
 
 **Darauf achtest du:** Beim Vereinfachen ersetzt der Chatbot gerade die Vokabeln, die deine Klasse lernen soll, und wechselt gern die Zeitform. Nenn die Zielvokabeln im Prompt und schreib dazu, in welcher Zeit der Text steht.`,
     },

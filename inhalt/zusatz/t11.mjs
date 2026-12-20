@@ -2,7 +2,7 @@
 export default {
   beispiele: {
     deutsch: { md: `**Deutsch.** Eine Figur aus der Klassenlektüre an einer bestimmten Stelle des Buchs: „Du bist Faber nach der Notlandung in der Wüste und weißt nicht, wie das Buch ausgeht.“ Der Faktencheck läuft am Text: Wo steht das? Was die Figur sagt und was nicht im Buch steht, ist Deutung der KI und Stoff für die Stunde.` },
-    physik: { md: `**Physik.** Marie Curie im Jahr 1911 oder Isaac Newton im Jahr 1687. Die Klasse fragt nach dem Versuch und danach, was die Figur noch nicht wissen kann. Geprüft wird zweierlei: die Lebensdaten am Schulbuch und die Physik an dem, was ihr gelernt habt.` },
+    physik: { md: `**Physik.** Marie Curie im Jahr 1911 oder Isaac Newton im Jahr 1687. Die Klasse fragt nach der Entdeckung und danach, was die Figur noch nicht wissen kann. Geprüft wird zweierlei: die Lebensdaten am Schulbuch und die Physik an dem, was ihr gelernt habt.` },
     geographie: { md: `**{{Geographie|Erdkunde}}.** Statt einer Person ein Ort oder ein Experte, wie der Gletscher-Experte oben. Ein Interview mit „einem Reisbauern in Vietnam“ lässt du weg: Eine erfundene Person steht dann für Millionen echte, und die Klasse kann ihre Antworten an keiner Quelle prüfen.` },
   },
   klapptNicht: [

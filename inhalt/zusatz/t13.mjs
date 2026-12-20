@@ -6,7 +6,7 @@ export default {
     mathematik: { md: `**Mathematik.** Für Rechenwege passt die Tabelle nicht. Brauchbar ist sie bei Begründungsaufgaben: Zitat, „Was fehlt in der Begründung?“, eine Rückfrage. Rechnungen prüfst du weiter selbst.` },
   },
   klapptNicht: [
-    { p: 'In der Tabelle stehen Fehler, die keine sind.', l: `Meist österreichische oder regionale Formen und Stilfragen. Schreib in die Projektanweisung: „Österreichisches Standarddeutsch ist richtig. Stil ist nur ein Fehler, wenn er zur Textsorte nicht passt.“` },
+    { p: 'In der Tabelle stehen Fehler, die keine sind.', l: `Meist regionale Formen und Stilfragen. Schreib in die Projektanweisung: „{{Österreichisches Standarddeutsch ist richtig.|Regionale Standardformen sind richtig.}} Stil ist nur ein Fehler, wenn er zur Textsorte nicht passt.“` },
     { p: 'Das Zitat steht so nicht im Text.', l: `Die Selbstprüfung am Ende des Prompts fängt das oft ab, aber nicht immer. Such jedes Zitat, bei dem du stutzt, mit Strg+F im Originaltext.` },
     { p: 'Beim 15. Text wird die Tabelle kürzer.', l: `Dann laufen die Texte doch im selben Chat. Ein neuer Chat pro Text im Projekt hält die Genauigkeit gleich.` },
     { p: 'Das Feedback klingt nach Maschine.', l: `Kopier zwei Rückmeldungen, die du selbst geschrieben hast, als Muster in die Projektanweisung. Lies jede Rückmeldung vor der Rückgabe und ändere mindestens einen Satz.` },

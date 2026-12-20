@@ -77,6 +77,6 @@ Text:
 
   kollegium: [
     'Welche Texte lesen alle Klassen einer Schulstufe, sodass sich ein gemeinsamer Satz schiefer Fassungen lohnt?',
-    'Wo verlangen wir noch Zusammenfassungen als Hausübung, und was wollen wir damit eigentlich sehen?',
+    'Wo verlangen wir noch Zusammenfassungen als {{Hausübung|Hausaufgabe}}, und was wollen wir damit eigentlich sehen?',
   ],
 };

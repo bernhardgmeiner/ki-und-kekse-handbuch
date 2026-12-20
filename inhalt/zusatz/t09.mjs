@@ -18,6 +18,6 @@ export default {
   bleibt: `Nach dem Umbau bleibt bei der Klasse der Teil, den eine KI nicht hat: die eigenen Notizen, der Zwischenstand aus der Stunde, das Gespräch darüber. Die Zeile, wofür KI verwendet wurde, ist ein Anlass zum Reden und kein Nachweis.`,
   kollegium: [
     'Welche unserer Standardaufgaben besteht den Stresstest nicht, und welche behalten wir trotzdem?',
-    'Schreiben wir auf jede Angabe, ob KI verboten, erlaubt oder verlangt ist?',
+    'Schreiben wir auf jede {{Angabe|Aufgabenstellung}}, ob KI verboten, erlaubt oder verlangt ist?',
   ],
 };

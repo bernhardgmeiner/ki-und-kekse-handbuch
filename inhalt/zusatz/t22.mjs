@@ -3,7 +3,7 @@ export default {
   beispiele: {
     mathematik: { md: `**Mathematik.** Statt vier Texten zeigst du vier Rechenwege zur selben Aufgabe. Die Falle ist ein typischer Fehler, etwa „Klammer aufgelöst, Vorzeichen vergessen“. Schreib dazu: „Rechne jede Lösung selbst nach und sag mir, an welcher Zeile die Falle kippt.“ Rechne trotzdem alle vier mit.` },
     geschichte: { md: `**Geschichte.** Aufgabe: eine Quelle in zwei Sätzen einordnen. Als Falle eignet sich die Antwort, die die Quelle nacherzählt, ohne zu sagen, wer sie wann und wozu verfasst hat. Sie klingt vollständig und beantwortet die Frage nicht.` },
-    englisch: { md: `**Englisch.** Vier Einleitungen zu einem Blogeintrag oder vier Antworten auf eine E-Mail. Die Falle trifft den Ton nicht (zu förmlich, zu salopp) oder übersieht einen Punkt der Angabe. Für Schreibaufgaben der Oberstufe macht das der Writing Room Schritt für Schritt.` },
+    englisch: { md: `**Englisch.** Vier Einleitungen zu einem Blogeintrag oder vier Antworten auf eine E-Mail. Die Falle trifft den Ton nicht (zu förmlich, zu salopp) oder übersieht einen Punkt der {{Angabe|Aufgabenstellung}}. Für Schreibaufgaben der Oberstufe macht das der Writing Room Schritt für Schritt.` },
     biologie: { md: `**Biologie.** Aufgabe: einen Versuch auswerten. Die Falle verwechselt Beobachtung und Deutung („Die Pflanze will zum Licht“). Lass zwei Stimmen aus der Klasse sagen, welcher Satz eine Beobachtung ist.` },
   },
   klapptNicht: [
@@ -18,7 +18,7 @@ export default {
   ],
   bleibt: `Die KI schreibt, die Klasse urteilt. Geübt wird, Kriterien anzuwenden und ein Urteil in einem Satz zu begründen. Das Schreiben selbst ersetzt die Methode nicht; plane danach eine Aufgabe ein, bei der alle ohne Vorlage formulieren.`,
   kollegium: [
-    'Welchen Fehler lesen wir in jeder Schularbeit wieder, und zu welcher Aufgabe passt er als Falle?',
+    'Welchen Fehler lesen wir in jeder {{Schularbeit|Klassenarbeit}} wieder, und zu welcher Aufgabe passt er als Falle?',
     'Wollen wir einen gemeinsamen Satz ABCD-Karten für die Fachgruppe drucken?',
   ],
 };

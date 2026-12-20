@@ -34,7 +34,7 @@ Gewürfelt entsteht zum Beispiel „der hund sieht den hund .“ Der Satz ist gr
   beispiele: {
     deutsch: {
       stufe: 7,
-      md: `**Deutsch, {{7. Schulstufe|7. Klasse}}.** Nimm vier Verse eines Gedichts oder drei Sätze aus der Klassenlektüre. Danach die Frage: Warum klingen die gewürfelten Sätze ein wenig nach dem Original? So lässt sich später erklären, warum ein Chatbot „im Stil von“ schreiben kann.`,
+      md: `**Deutsch, {{7. Schulstufe|7. Klasse}}.** Nimm einen Text mit vielen Wiederholungen: einen Abzählreim, einen Refrain oder einen Zungenbrecher. Drei Sätze aus der Klassenlektüre kürzt du, bis höchstens zehn verschiedene Wörter übrig sind. Danach die Frage: Warum klingen die gewürfelten Sätze ein wenig nach dem Original? So lässt sich später erklären, warum ein Chatbot „im Stil von“ schreiben kann.`,
     },
     englisch: {
       stufe: 8,
@@ -42,7 +42,7 @@ Gewürfelt entsteht zum Beispiel „der hund sieht den hund .“ Der Satz ist gr
     },
     mathematik: {
       stufe: 9,
-      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Aus den Strichen werden relative Häufigkeiten: Mit welcher Wahrscheinlichkeit folgt auf „sieht“ das Wort „den“? (2 von 3.) Wie wahrscheinlich ist der ganze Satz „der hund sieht den vogel .“, wenn mit „der“ begonnen wird? Das ist eine Pfadregel-Aufgabe mit echtem Anlass.`,
+      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Aus den Strichen werden relative Häufigkeiten: Mit welcher Wahrscheinlichkeit folgt auf „sieht“ das Wort „den“? (2 von 3.) Wie wahrscheinlich ist der ganze Satz „der hund sieht den vogel .“, wenn mit „der“ begonnen wird? (1/2 · 1/2 · 2/3 · 1/2 · 1/2 = 1/24.) Das ist eine Pfadregel-Aufgabe mit echtem Anlass.`,
     },
   },
 
@@ -55,7 +55,7 @@ Gewürfelt entsteht zum Beispiel „der hund sieht den hund .“ Der Satz ist gr
 
   weiter: [
     { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle so, dass jede Zeile aus zwei Wörtern besteht („der hund“, „hund sieht“ …). Die gewürfelten Sätze bleiben näher am Original und sind seltener unsinnig. So wird greifbar, was „mehr Kontext“ bewirkt.` },
-    { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, von einer Kurzübung per Handzeichen (ab {{5. Schulstufe|Klasse 5}}, 10 bis 30 Minuten) bis zu einer vierstündigen Einheit über das Formen eines Modells; zur Hauptstunde gibt es Folien, Sprechnotizen und Druckvorlagen. Die Lizenz ist CC BY-SA 4.0, Übersetzen und Anpassen sind also erlaubt.` },
+    { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, von einer Kurzübung per Handzeichen (ab {{5. Schulstufe|Klasse 5}}, 10 bis 30 Minuten) bis zu einer vierstündigen Einheit über das Formen eines Modells; zur Hauptstunde gibt es Folien, Sprechnotizen und Druckvorlagen. Das Material steht, sofern dort nicht anders angegeben, unter CC BY-SA 4.0.` },
   ],
 
   bleibt: `Die Schüler:innen haben ein Sprachmodell mit der Hand trainiert und damit Text erzeugt. Sie können danach in eigenen Worten sagen, warum ein Chatbot flüssig formuliert und trotzdem Falsches schreibt. Dafür war kein Bildschirm nötig.`,

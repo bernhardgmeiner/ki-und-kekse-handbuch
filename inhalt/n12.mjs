@@ -2,7 +2,7 @@
 export default {
   id: 'n12',
   brauchst: 'vier Bildschirmfotos von Suchergebnissen mit KI-Übersicht (du machst sie vorher) und einen Beamer',
-  einstieg: `Über den Suchergebnissen steht bei Google immer öfter ein fertiger Absatz: die „Übersicht mit KI“, oft KI-Übersicht genannt. Laut JIM-Studie 2026 verlässt sich ein Viertel der Jugendlichen allein auf diesen Absatz; nur etwa ein Fünftel klickt eine der Quellen an. In dieser halben Stunde klickt die Klasse alle an und prüft, ob im Absatz steht, was in den Quellen steht.`,
+  einstieg: `Über den Suchergebnissen steht bei Google immer öfter ein fertiger Absatz: die „Übersicht mit KI“, oft KI-Übersicht genannt. Laut JIM-Studie 2026 verlässt sich ein Viertel der Jugendlichen in Deutschland allein auf diesen Absatz; nur etwa ein Fünftel klickt eine der Quellen an. In dieser halben Stunde klickt die Klasse alle an und prüft, ob im Absatz steht, was in den Quellen steht.`,
 
   schritte: [
     { t: 'Vier Suchanfragen vorbereiten', md: `Zwei aus deinem Stoff, eine aus dem Alltag der Klasse, eine zu einem Thema, bei dem es verschiedene Meinungen gibt. Mach am Vortag von jeder ein Bildschirmfoto mit der Übersicht und den Quellen-Links daneben. Die Übersicht erscheint nicht bei jeder Anfrage und sieht am nächsten Tag oft anders aus.` },
@@ -45,18 +45,18 @@ Abschalten lässt sich die Übersicht nicht. Der Filter „Web“ unter dem Such
       md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{8. Schulstufe|8. Klasse}}.** Anfragen mit Zahlen eignen sich gut: „Wie viele Menschen leben in Lagos?“ Die Übersicht nennt eine Zahl; die Quellen nennen drei verschiedene, je nachdem, ob die Stadt oder der Ballungsraum gemeint ist. Die Klasse lernt nebenbei, dass eine Zahl ohne Abgrenzung und Jahr wenig wert ist.`,
     },
     geschichte: {
-      stufe: 9,
-      md: `**Geschichte und Politische Bildung, {{9. Schulstufe|9. Klasse}}.** Nimm eine Frage, auf die es mehrere begründete Antworten gibt („Warum scheiterte die Weimarer Republik?“). Die Übersicht macht daraus eine Liste. Auftrag: Welche Quelle würde der Liste widersprechen, und welche Ursache fehlt?`,
+      stufe: 8,
+      md: `**{{Geschichte und Politische Bildung|Geschichte}}, {{8. Schulstufe|9. Klasse}}.** Nimm eine Frage, auf die es mehrere begründete Antworten gibt ({{„Warum scheiterte die Erste Republik?“|„Warum scheiterte die Weimarer Republik?“}}). Die Übersicht macht daraus eine Liste. Auftrag: Welche Quelle würde der Liste widersprechen, und welche Ursache fehlt?`,
     },
     biologie: {
       stufe: 8,
-      md: `**Biologie, {{8. Schulstufe|8. Klasse}}.** Gesundheits- und Ernährungsfragen aus dem Alltag („Ist Zucker schädlich?“). Hier lohnt der Blick auf die Betreiber der Seiten: Behörde, Zeitung, Hersteller, Privatperson? Dieselbe Behauptung wiegt je nach Absender anders.`,
+      md: `**Biologie, {{8. Schulstufe|8. Klasse}}.** Gesundheits- und Ernährungsfragen aus dem Alltag („Ist Zucker schädlich?“). Hier lohnt die Frage, wer die Seite betreibt: Behörde, Zeitung, Firma, Privatperson? Dieselbe Behauptung wiegt je nach Absender anders.`,
     },
   },
 
   klapptNicht: [
     { p: 'Bei meiner Anfrage erscheint keine Übersicht.', l: `Das kommt vor, je nach Thema, Konto und Gerät. Formulier die Anfrage als Frage („Warum …“, „Wie funktioniert …“) und probier es am Vortag aus. Ob die Übersicht an Schulgeräten und für Konten von Jugendlichen erscheint, ist unterschiedlich; deshalb die Bildschirmfotos.` },
-    { p: 'Alles ist grün.', l: `Dann war die Anfrage zu einfach, und auch das ist ein Ergebnis. Bei Faktenfragen mit einer klaren Antwort stimmen die Übersichten meist. Nimm eine Anfrage dazu, bei der es auf Abgrenzung, Jahr oder Standpunkt ankommt.` },
+    { p: 'Alles ist grün.', l: `Dann war die Anfrage zu einfach, und auch das ist ein Ergebnis. Nimm eine Anfrage dazu, bei der es auf Abgrenzung, Jahr oder Standpunkt ankommt.` },
     { p: 'Die Klasse findet die Stelle in der Quelle nicht.', l: `Zeig einmal Strg+F am Beamer. Für viele ist das neu, und es ist die Technik, die sie am häufigsten brauchen werden.` },
     { p: 'Die Quellen sind Videos.', l: `Das ist laut AlgorithmWatch häufig. Auftrag: „Wer spricht in dem Video, und woher weiß die Person das?“ Ganz anschauen müsst ihr es dafür nicht.` },
   ],

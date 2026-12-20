@@ -12,7 +12,7 @@ export default {
     { p: 'Ein Team scheidet aus und stört.', l: `Wer draußen ist, tippt mit den eigenen Karten mit; führ eine Strichliste für die beste Zuschauer:innen-Reihe. Bei 16 Jugendlichen spielst du lieber zwei kleine Turniere.` },
   ],
   weiter: [
-    { t: 'Das Quiz direkt aus dem Chat anlegen', md: `Kahoot und Mentimeter lassen sich inzwischen mit Claude und ChatGPT verbinden: Du schreibst die Fragen im Chat und lässt das Quiz dort anlegen, ohne Import-Tabelle. Dafür brauchst du ein Konto beim jeweiligen Dienst, und die Gratis-Tarife sind eng (Stand Dezember 2026). Lass über die Verbindung nur anlegen; Ergebnisse der Klasse rufst du im Dienst selbst ab.` },
+    { t: 'Das Quiz direkt aus dem Chat anlegen', md: `Kahoot und Mentimeter lassen sich inzwischen mit Claude verbinden (für ChatGPT bieten beide ebenfalls eine App an; ob sie in der EU verfügbar ist, ist nicht bestätigt): Du schreibst die Fragen im Chat und lässt das Quiz dort anlegen, ohne Import-Tabelle. Dafür brauchst du ein Konto beim jeweiligen Dienst, und die Gratis-Tarife sind eng (Stand Dezember 2026). Lass über die Verbindung nur anlegen; Ergebnisse der Klasse rufst du im Dienst selbst ab.` },
     { t: 'Die Klasse schreibt die Fragen', md: `Jede Gruppe liefert fünf Fragen mit drei Antworten auf Papier, du prüfst und tippst sie ein. Fragen der eigenen Gruppe kommen nur in Duellen der anderen vor.` },
   ],
   bleibt: `Gespielt wird ohne Geräte der Klasse, mit Karten in der Hand. Wiederholt wird der Stoff aus deinen Unterlagen. Die Liste der Fragen, bei denen beide Teams falsch lagen, zeigt dir, was vor der nächsten Prüfung noch einmal drankommt.`,

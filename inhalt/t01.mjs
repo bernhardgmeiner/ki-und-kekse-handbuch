@@ -26,7 +26,7 @@ Bevor du anfängst: Stell mir zuerst die drei bis fünf wichtigsten Fragen, die 
   beispiele: {
     geschichte: {
       stufe: 7,
-      felder: { anliegen: 'Ich brauche einen Einstieg für eine Geschichtestunde zur Industrialisierung, {{7. Schulstufe|8. Klasse}}.' },
+      felder: { anliegen: 'Ich brauche einen Einstieg für eine {{Geschichtestunde|Geschichtsstunde}} zur Industrialisierung, {{7. Schulstufe|8. Klasse}}.' },
       md: `**Einstieg zur Industrialisierung, {{7. Schulstufe|8. Klasse}}.**
 
 Was der Chatbot zurückfragt (gekürzt):

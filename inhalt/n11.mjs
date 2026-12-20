@@ -10,7 +10,7 @@ export default {
     { t: 'Beim Schauen: ein Beobachtungsauftrag', md: `Die Klasse wird in drei Gruppen geteilt, jede achtet auf etwas anderes: Was kann die Technik? Wer verdient daran? An welcher Stelle hätte die Hauptfigur aussteigen können?` },
     { t: 'Nach dem Schauen: erst schreiben, dann reden', md: `Fünf Minuten still: „Der Moment, an dem es kippt, ist für mich …“ Danach Austausch in den Beobachtungsgruppen, dann im Plenum.` },
     { t: 'Die Streitfrage', md: `Eine Frage, zu der man sich im Raum aufstellen kann (eine Ecke Ja, eine Ecke Nein), und die Schätzfrage vom Anfang noch einmal. Hat sich die Zahl geändert?` },
-    { t: 'Der Abgleich mit heute', md: `Als Hausübung oder in der nächsten Stunde: „Was davon gibt es schon? Bring einen Beleg mit.“` },
+    { t: 'Der Abgleich mit heute', md: `Als {{Hausübung|Hausaufgabe}} oder in der nächsten Stunde: „Was davon gibt es schon? Bring einen Beleg mit.“` },
   ],
 
   prompts: [],
@@ -19,7 +19,7 @@ export default {
     { t: 'Drei Folgen, die sich eignen', md: `| Folge | Worum es geht | Streitfrage |
 | --- | --- | --- |
 | „Nosedive“ (Staffel 3, Folge 1) | Alle bewerten einander nach jeder Begegnung mit ein bis fünf Sternen. Der Punktestand entscheidet über Wohnung, Flug und Freundeskreis. | Wo bewerten wir einander schon, und wer sieht die Zahl? |
-| „Be Right Back“ (Staffel 2, Folge 1) | Nach dem Tod ihres Partners lässt eine Frau aus seinen Nachrichten und Videos eine Nachbildung erzeugen, zuerst als Chat, dann mit Stimme. | Dürfen Angehörige einen Menschen aus seinen Daten nachbauen lassen? |
+| „Be Right Back“ (Staffel 2, Folge 1) | Nach dem Tod ihres Partners lässt eine Frau aus seinen Nachrichten und Videos eine Nachbildung erzeugen, zuerst als Chat, dann mit Stimme, schließlich als Körper. | Dürfen Angehörige einen Menschen aus seinen Daten nachbauen lassen? |
 | „Joan Is Awful“ (Staffel 6, Folge 1) | Eine Frau entdeckt, dass ein Streamingdienst ihren Alltag noch am selben Tag als Serie zeigt. Zugestimmt hat sie in den Nutzungsbedingungen. | Was habt ihr mit einem Klick erlaubt, ohne es zu lesen? |
 
 „Nosedive“ ist die zugänglichste der drei und kommt ohne Vorwissen aus. „Be Right Back“ handelt von Trauer; klär vorher, ob jemand in der Klasse gerade einen Todesfall erlebt hat. „Joan Is Awful“ ist eine Satire mit derben Szenen und passt am besten in die letzten Jahre der Oberstufe.` },
@@ -29,7 +29,7 @@ export default {
   beispiele: {
     englisch: {
       stufe: 11,
-      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch; als Schreibauftrag danach eine Rezension oder ein Kommentar: „Would you live in this world? Give two reasons from the episode.“ Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
+      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch; als Schreibauftrag danach ein Blog-Kommentar (blog comment): „Would you live in this world? Give two reasons from the episode.“ Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
     },
     deutsch: {
       stufe: 10,
@@ -37,12 +37,12 @@ export default {
     },
     geschichte: {
       stufe: 11,
-      md: `**Politische Bildung, Ethik, Religion.** Stell neben „Nosedive“ einen Text zu Bewertungssystemen aus der Wirklichkeit (Fahrdienste, Kreditauskunft, Plattformen) und lass die Klasse eine Regel formulieren: Wer darf wen bewerten, und was darf von der Zahl abhängen?`,
+      md: `**{{Politische Bildung|Politik}}, Ethik, Religion.** Stell neben „Nosedive“ einen Text zu Bewertungssystemen aus der Wirklichkeit (Fahrdienste, Kreditauskunft, Plattformen) und lass die Klasse eine Regel formulieren: Wer darf wen bewerten, und was darf von der Zahl abhängen?`,
     },
   },
 
   klapptNicht: [
-    { p: 'Die Folge ist zu lang für eine Stunde.', l: `Die drei Folgen dauern je etwa 50 bis 65 Minuten. Plan eine Doppelstunde ein oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
+    { p: 'Die Folge ist zu lang für eine Stunde.', l: `Die drei Folgen dauern je etwa 45 bis 65 Minuten. Plan eine Doppelstunde ein oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
     { p: 'Nach dem Abspann will niemand reden.', l: `Deshalb zuerst schreiben. Fünf stille Minuten mit einem Satzanfang bringen mehr als die Frage „Wie hat es euch gefallen?“.` },
     { p: 'Die Diskussion bleibt bei „Die Technik ist schuld“.', l: `Die Gruppe mit dem Auftrag „Wer verdient daran?“ kommt als erste dran. Danach: „Welche Regel hätte die Geschichte verhindert?“` },
     { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `Ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen, klärst du mit deiner Schulleitung; das hängt vom Land und vom Abo ab. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },

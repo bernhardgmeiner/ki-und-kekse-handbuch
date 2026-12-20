@@ -42,7 +42,7 @@ Aufgabe:
       stufe: 6,
       felder: {
         fehler: 'Prozentwert und Grundwert verwechselt; 15 % als 0,015 gerechnet',
-        aufgabe: 'Eine Jacke kostet 80 Euro. Im Abverkauf wird sie um 15 % billiger. Wie viel kostet sie jetzt?',
+        aufgabe: 'Eine Jacke kostet 80 Euro. Im {{Abverkauf|Schlussverkauf}} wird sie um 15 % billiger. Wie viel kostet sie jetzt?',
       },
       md: `**Prozentrechnung, {{6. Schulstufe|6. Klasse}}.**
 
@@ -74,7 +74,7 @@ Aus dem Lösungsbeispiel (gekürzt): links „15 % von 80 € = 0,15 · 80 € =
 
   klapptNicht: [
     { p: 'Das Lösungsbeispiel überspringt Schritte.', l: `Schreib: „Jede Umformung bekommt eine eigene Zeile. Kein Schritt im Kopf.“ Für schwächere Gruppen lässt du zusätzlich jede Zeile nummerieren.` },
-    { p: 'Die rechte Spalte wiederholt nur die linke in Worten.', l: `Gib ein Muster vor: „Rechts steht, warum ich diesen Schritt mache oder was ich vorher prüfe, nicht was ich rechne.“` },
+    { p: 'Die rechte Spalte wiederholt nur die linke in Worten.', l: `Gib ein Muster vor: „Rechts steht, warum ich diesen Schritt mache oder was ich vorher prüfe. Was ich rechne, steht schon links.“` },
     { p: 'Die Lückenaufgaben sind alle gleich schwer.', l: `Verlang andere Zahlen und einen anderen Zusammenhang für jede Aufgabe und zähl die vorgegebenen Schritte selbst nach.` },
     { p: 'In einem Fach ohne Rechenweg passt die Form nicht.', l: `Sie taugt für alles, was in festen Schritten läuft: Gleichungen, Bilanzen, Grammatikregeln, Versuchsauswertung. Für eine Gedichtinterpretation nimm sie nicht.` },
   ],

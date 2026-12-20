@@ -1,7 +1,7 @@
 // Zusatz zu „Feedback nach deinen Kriterien“ (Türchen 16)
 export default {
   beispiele: {
-    englisch: { md: `**Englisch.** Kriterien für einen Blogeintrag, etwa: Der erste Absatz macht neugierig. Jeder Punkt der Angabe kommt vor. Der Text spricht die Leser:innen an. Ergänz: „Rückmeldung auf Deutsch, Textstellen auf Englisch zitieren.“` },
+    englisch: { md: `**Englisch.** Kriterien für einen Blogeintrag, etwa: Der erste Absatz macht neugierig. Jeder Punkt der {{Angabe|Aufgabenstellung}} kommt vor. Der Text spricht die Leser:innen an. Ergänz: „Rückmeldung auf Deutsch, Textstellen auf Englisch zitieren.“` },
     biologie: { md: `**Biologie und andere Naturwissenschaften.** Für ein Versuchsprotokoll: Die Beobachtung ist von der Deutung getrennt. Jede Messung hat eine Einheit. Die Deutung bezieht sich auf die Frage vom Anfang. Die Rückfragen der KI prüfst du fachlich, bevor du den Prompt freigibst.` },
     geschichte: { md: `**Geschichte.** Für eine Quellenanalyse: Wer hat die Quelle wann verfasst? Was will sie erreichen? Was erfährt man aus ihr nicht? Die KI fragt dann nach, wo einer dieser Punkte fehlt, und schreibt die Analyse nicht selbst.` },
   },
@@ -15,7 +15,7 @@ export default {
     { t: 'Zuerst einschätzen, dann fragen', md: `Vor der Rückmeldung der KI kreuzen alle bei jedem Kriterium an: gelungen, teils, noch nicht. Danach vergleichen sie ihre Einschätzung mit der Rückmeldung. Wo beide auseinanderliegen, lohnt das Gespräch mit dir.` },
     { t: 'Wie stabil ist die Rückmeldung?', md: `KI-Feedback schwankt: Derselbe Text bekommt bei mehreren Durchläufen unterschiedliche Urteile. Wie du das für dein Werkzeug in 15 Minuten prüfst, steht im [Keks „Zehnmal derselbe Text“](#k-zehnmal-derselbe-text). Deshalb gilt hier: nur für Entwürfe, nie für Noten.` },
   ],
-  bleibt: `Geschrieben wird zweimal und beide Male selbst. Die KI stellt Fragen; welche davon jemand aufgreift und welche er verwirft, steht begründet unter der zweiten Fassung. Diese Begründung liest du mit.`,
+  bleibt: `Geschrieben wird zweimal und beide Male selbst. Die KI stellt Fragen; welche davon aufgegriffen und welche verworfen werden, steht begründet unter der zweiten Fassung. Diese Begründung liest du mit.`,
   kollegium: [
     'Welche drei Kriterien gelten bei uns für die häufigste Textsorte, in Sätzen, die die Klasse versteht?',
     'Wofür setzen wir KI-Rückmeldung ein, und wofür ausdrücklich nicht?',

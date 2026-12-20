@@ -9,7 +9,7 @@ const PAARE = [
   ['Schulbuffet (der Schulkiosk)', '{{Schulbuffet|Schulkiosk}}'], ['Matura (das Abitur)', '{{Matura|Abitur}}'],
   ['Geographie (Erdkunde)', '{{Geographie|Erdkunde}}'], ['Elternverein (Förderverein)', '{{Elternverein|Förderverein}}'],
   ['Angabe (Aufgabenblatt)', '{{Angabe|Aufgabenblatt}}'], ['AHS-Oberstufe (gymnasiale Oberstufe)', '{{AHS-Oberstufe|gymnasiale Oberstufe}}'],
-  ['Jänner (Januar)', 'Jänner'], ['ich nehme Claude; ', ''], [' (ich nehme Claude)', ''],
+  ['Jänner (Januar)', 'Jänner'], ['ich nehme Claude; ', ''], ['; ich nehme Claude)', ')'], [' (ich nehme Claude)', ''],
 ];
 const sauber = (s) => PAARE.reduce((t, [a, b]) => t.split(a).join(b), s);
 
