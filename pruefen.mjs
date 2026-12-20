@@ -14,27 +14,31 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceSc
 const p = await ctx.newPage();
 p.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
 p.on('pageerror', (e) => fehler.push(String(e)));
-await p.goto(U); await p.waitForSelector('.karte');
-pruef(await p.locator('.karte').count() === 37, '37 Karten auf der Startseite');
-pruef(await p.locator('.kapitel').count() === 9, 'acht Kapitel und ein Anhang');
+await p.goto(U); await p.waitForSelector('.kachel');
+pruef(await p.locator('#einstieg .karte').count() === 6, 'Startseite: sechs Einstiegs-Kekse');
+pruef(await p.locator('.kachel').count() === 9, 'Startseite: neun Kacheln');
+await p.click('[data-tun="alle"]'); await p.waitForSelector('#liste .kapitel');
+pruef(await p.locator('#liste .karte').count() === 37, '37 Karten auf der Startseite');
+pruef(await p.locator('#liste .kapitel').count() === 9, 'acht Kapitel und ein Anhang');
 pruef((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Startseite ragt am Handy nicht über den Rand');
 await p.screenshot({ path: 'bilder/01-start.png' });
 
 // Suche und Filter
-await p.fill('#q', 'plattengrenzen'); pruef(await p.locator('.karte').count() === 1, 'Suche findet den Muster-Keks über ein Wort aus dem Text');
+await p.fill('#q', 'plattengrenzen'); pruef(await p.locator('#liste .karte').count() === 1, 'Suche findet den Muster-Keks über ein Wort aus dem Text');
 await p.fill('#q', '');
-await p.click('[data-filter="zeit"][data-wert="15"]'); const n15 = await p.locator('.karte').count(); pruef(n15 > 0 && n15 < 37, 'Zeitfilter schränkt ein');
-await p.click('[data-filter="kapitel"][data-wert="bauen"]'); pruef(await p.locator('.kapitel').count() === 1, 'Kapitelfilter');
+await p.click('[data-tun="filter-auf"]'); await p.click('[data-filter="zeit"][data-wert="15"]'); const n15 = await p.locator('#liste .karte').count(); pruef(n15 > 0 && n15 < 37, 'Zeitfilter schränkt ein');
+await p.click('[data-filter="kapitel"][data-wert="bauen"]'); pruef(await p.locator('#liste .kapitel').count() === 1, 'Kapitelfilter');
 await p.screenshot({ path: 'bilder/02-filter.png' });
 await p.click('[data-filter="kapitel"][data-wert="bauen"]'); await p.click('[data-filter="zeit"][data-wert="15"]');
-pruef(await p.locator('.karte').count() === 37, 'Filter lassen sich wieder lösen');
+pruef(await p.locator('#liste .karte').count() === 37, 'Filter lassen sich wieder lösen');
 
 // Dose
-await p.click('.karte:nth-child(1) [data-tun="dose"]'); pruef(await p.textContent('#zahl-dose') === '1', 'Dose zählt');
+await p.click('#liste .karte:nth-child(1) [data-tun="dose"]'); pruef(await p.textContent('#zahl-dose') === '1', 'Dose zählt');
 
 // Fach- und Länderschalter
-await p.selectOption('[data-schalter="fach"]', 'geographie'); await p.selectOption('[data-schalter="stufe"]', '5');
-await p.click('[data-land="de"]');
+await p.goto(U + '#seiten'); await p.waitForSelector('#ansicht [data-schalter="fach"]');
+await p.selectOption('#ansicht [data-schalter="fach"]', 'geographie'); await p.selectOption('#ansicht [data-schalter="stufe"]', '5');
+await p.click('#ansicht [data-land="de"]');
 pruef((await p.locator('#ansicht [data-schalter="fach"] option:checked').textContent()) === 'Erdkunde', 'Länder-Schalter benennt das Fach um');
 
 // Keks-Seite
@@ -47,7 +51,7 @@ await p.click('[data-tun="beispiel-einsetzen"]');
 prompt = await p.locator('[data-prompt-box="fassungen"] pre').textContent();
 pruef(prompt.includes('Antrieb der Platten') && prompt.includes('Island'), 'Beispiel füllt den Prompt');
 await p.fill('#f-t03-fassungen-text', 'Die Erde ist in Schalen aufgebaut.');
-await p.click('[data-tun="prompt-kopieren"][data-prompt="fassungen"]');
+await p.click('.prompt-box [data-tun="prompt-kopieren"][data-prompt="fassungen"], [data-prompt-box="fassungen"] [data-tun="prompt-kopieren"]');
 const zwischen = await p.evaluate(() => navigator.clipboard.readText());
 pruef(zwischen.includes('Die Erde ist in Schalen aufgebaut.') && !zwischen.includes('<mark>'), 'Kopierknopf legt den ausgefüllten Prompt als reinen Text ab');
 pruef((await p.locator('#beispiel').textContent()).includes('5. Klasse'), 'Beispiel zeigt deutsche Begriffe');
@@ -58,13 +62,14 @@ await p.locator('#beispiel-block').scrollIntoViewIfNeeded(); await p.screenshot(
 await p.locator('.kasten').scrollIntoViewIfNeeded(); await p.screenshot({ path: 'bilder/06-keks-unten.png' });
 
 // Abhaken
-await p.click('[data-tun="getan"]'); pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Abhaken');
+await p.click('[data-tun="mehr"]'); await p.click('[data-tun="getan"]'); pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Abhaken');
 await p.reload(); await p.waitForSelector('.keks-kopf');
 pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Häkchen übersteht das Neuladen');
 pruef((await p.locator('#f-t03-fassungen-text').inputValue()) === '', 'Lange Felder (eingefügte Texte) werden nicht gespeichert');
 
 // Beamer
 await p.setViewportSize({ width: 1280, height: 720 });
+if (!(await p.locator('[data-tun="beamer"]').isVisible())) await p.click('[data-tun="mehr"]');
 await p.click('[data-tun="beamer"]'); pruef(await p.locator('#beamer').isVisible(), 'Beamer-Modus öffnet');
 await p.keyboard.press('ArrowRight'); pruef((await p.textContent('#b-nr')) === 'Schritt 2 von 5', 'Pfeiltaste blättert');
 await p.selectOption('#b-min', '2'); await p.click('[data-tun="b-uhr"]'); await p.waitForTimeout(2100);
@@ -83,7 +88,7 @@ await p.click('[data-tun="dose-uebernehmen"]'); await p.waitForTimeout(200);
 pruef(await p.textContent('#zahl-dose') === '4', 'Übernehmen ergänzt die eigene Dose');
 
 // Zufall, Demo-Werkzeug, Stub
-await p.goto(U + '#start'); await p.waitForSelector('.karte'); await p.click('[data-tun="zufall"]'); await p.waitForSelector('.keks-kopf');
+await p.goto(U + '#start'); await p.waitForSelector('.kachel'); await p.click('[data-tun="zufall"]'); await p.waitForSelector('.keks-kopf');
 pruef(p.url().includes('#k-'), 'Zufallskeks führt zu einem Keks');
 await p.goto(U + '#k-gruppen-zufall-und-timer'); await p.waitForSelector('iframe.demo');
 const rahmen = p.frameLocator('iframe.demo'); pruef((await rahmen.locator('body').textContent()).length > 50, 'Demo-Werkzeug lädt im Rahmen');
