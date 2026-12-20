@@ -28,7 +28,7 @@ Text:
 {text}`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'woerter', label: 'Länge je Fassung in Wörtern', typ: 'kurz', vorgabe: '80' },
         { k: 'text', label: 'Dein Text', typ: 'lang', leer: 'Text' },
       ],

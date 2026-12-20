@@ -5,7 +5,7 @@ export default {
   einstieg: `„Dürfen wir da KI verwenden?“ Wenn die Antwort jedes Mal mündlich kommt, weiß nach zwei Wochen niemand mehr, was bei welcher Aufgabe galt. Eine Zeile im Kopf jeder {{Angabe|Aufgabenstellung}} klärt das, bevor die Frage gestellt wird. Vier Signale reichen dafür.`,
 
   schritte: [
-    { t: 'Vier Signale festlegen', md: `Zum Beispiel: KI verlangt, KI erlaubt, ohne KI, ohne KI unter Aufsicht. Die Textbausteine stehen unten.` },
+    { t: 'Vier Signale festlegen', md: `Zum Beispiel: KI verlangt, KI erlaubt, ohne KI, ohne KI in der Stunde. Die Textbausteine stehen unten.` },
     { t: 'Die Zeile auf die nächsten drei {{Angaben|Aufgabenstellungen}} setzen', md: `Immer an dieselbe Stelle, gleich unter den Titel. Bei „KI erlaubt“ steht dabei, wofür.` },
     { t: 'Der Klasse einmal erklären', md: `Fünf Minuten: die vier Signale an einer alten Aufgabe durchgehen. Was hätte bei jedem Signal anders ausgesehen?` },
     { t: 'Die Auskunft über den Einsatz dazunehmen', md: `Bei „erlaubt“ und „verlangt“ füllen die Schüler:innen am Ende eine kleine Tabelle aus: welches Werkzeug, wofür, an welchem Teil der Arbeit, Bemerkung.` },
@@ -19,7 +19,7 @@ export default {
 
 KI erlaubt: Du darfst KI verwenden für: {zweck}. Den Text schreibst du selbst. Gib an, wofür du sie verwendet hast.
 
-Ohne KI: Diese Aufgabe machst du ohne KI. Sie ist Übung für {ziel}; wer sie abgibt, übt nicht.
+Ohne KI: Diese Aufgabe machst du ohne KI. Sie ist Übung für {ziel}. Wer sie von einer KI machen lässt, übt nicht.
 
 Ohne KI, in der Stunde: Diese Aufgabe entsteht in der Schule, mit der Hand, ohne Gerät.`,
       felder: [

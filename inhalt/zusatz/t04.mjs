@@ -1,5 +1,8 @@
 // Zusatz zu „Echt oder KI?“ (Türchen 4)
 export default {
+  ersetze: [
+    [" Wer in der EU Deepfakes veröffentlicht, muss sie seit 2. August 2026 kennzeichnen ([Überblick zum AI Act](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august)).", ""],
+  ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Die Strichliste aus Teil 1 und die Tabelle aus Teil 2 sind Daten. Die Klasse rechnet Anteile aus („Bei wie viel Prozent der Bilder lag die Mehrheit falsch?“) und stellt die Frage, ob acht Bilder für eine Aussage über das Tool reichen.` },
     geographie: { md: `**{{Geographie|Erdkunde}}.** Nimm für Teil 2 Orte statt Berufe: „eine Straße in Lagos“, „ein Dorf in den Alpen“, „eine Schule in Indien“. Die Klasse vergleicht die Bilder mit Fotos aus dem Schulbuch oder aus einem Bildarchiv und benennt, was das Tool weglässt.` },

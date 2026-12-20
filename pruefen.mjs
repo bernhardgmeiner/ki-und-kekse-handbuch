@@ -61,7 +61,7 @@ await p.locator('.kasten').scrollIntoViewIfNeeded(); await p.screenshot({ path: 
 await p.click('[data-tun="getan"]'); pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Abhaken');
 await p.reload(); await p.waitForSelector('.keks-kopf');
 pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Häkchen übersteht das Neuladen');
-pruef((await p.locator('#f-t03-fassungen-text').inputValue()).includes('Schalen'), 'Prompt-Felder überstehen das Neuladen');
+pruef((await p.locator('#f-t03-fassungen-text').inputValue()) === '', 'Lange Felder (eingefügte Texte) werden nicht gespeichert');
 
 // Beamer
 await p.setViewportSize({ width: 1280, height: 720 });

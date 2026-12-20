@@ -53,7 +53,7 @@ An Material brauchst du Karopapier und Würfel für den Einstieg, die ausgedruck
 
 ## Die Karte am Schluss
 
-Jede Person schreibt einen Satz: „Bis zum … probiere ich den Keks … in der Klasse … aus.“ Die Karten bleiben im Konferenzzimmer hängen. Nach vier Wochen fragst du in der Konferenz zwei Minuten lang nach: Wer hat es gemacht, was ist passiert? Diese zwei Minuten entscheiden, ob vom Nachmittag etwas bleibt.
+Jede Person schreibt einen Satz: „Bis zum … probiere ich den Keks … in der Klasse … aus.“ Die Karten bleiben im Konferenzzimmer hängen. Die Karten sind freiwillig. Nach sechs Wochen fragst du in der Konferenz zwei Minuten lang nach: Wer mag erzählen, was passiert ist? Diese zwei Minuten entscheiden, ob vom Nachmittag etwas bleibt.
 
 ## Wenn du weniger Zeit hast
 
@@ -63,9 +63,9 @@ Jede Person schreibt einen Satz: „Bis zum … probiere ich den Keks … in der
 
 ## Womit du rechnen musst
 
-**Zwei oder drei Kolleg:innen wollen nicht.** Setz sie in die Gruppe ohne Geräte: {{keks:n04}} und {{keks:n13}} funktionieren mit Papier, und der Blick von außen tut dem Marktplatz gut.
+**Zwei oder drei Kolleg:innen wollen kein Gerät anfassen.** Müssen sie nicht: {{keks:n04}} und {{keks:n13}} funktionieren mit Papier, und der Blick von außen tut der Runde danach gut.
 
-**Die Gruppenphase wird zur Tool-Vorführung.** Deshalb das eigene Material und der dritte Schritt. Wer nur zuschaut, wie jemand anderer promptet, nimmt nichts mit.
+**Die Gruppenphase wird zur Tool-Vorführung.** Deshalb das eigene Material und das Gegenlesen danach. Wer nur zuschaut, wie jemand anderer promptet, nimmt nichts mit.
 
 **Jemand fragt, ob das alles erlaubt ist.** Die Antwort kennt eure Schulleitung oder die Schulaufsicht. Schreib die Frage auf eine Karte und gib sie nach dem Nachmittag weiter; der Ablauf für die Schulleitung steht auf der nächsten Seite.
 

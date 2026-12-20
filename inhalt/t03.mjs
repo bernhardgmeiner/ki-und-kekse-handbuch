@@ -32,7 +32,7 @@ Text:
 {text}`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'prozent', label: 'Länge von Fassung A in Prozent', typ: 'kurz', vorgabe: '60' },
         { k: 'aspekt', label: 'Vertiefung in Fassung C', typ: 'kurz', leer: 'Aspekt' },
         { k: 'kerninhalte', label: 'Kerninhalte (3 bis 4 Sätze)', typ: 'lang', leer: '3 bis 4 Sätze' },

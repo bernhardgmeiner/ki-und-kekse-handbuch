@@ -28,7 +28,7 @@ In jedem Ausschnitt kommen diese vier Mittel vor, ohne dass sie benannt werden:
 
 Die Jugendlichen heißen A, B und C. Gib danach getrennt eine Lösung für mich aus: welche Nachricht welches Mittel zeigt.`,
       felder: [
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'themen', label: 'Themen der drei Chats', typ: 'kurz', vorgabe: 'Streit mit einer Freundin, Angst vor einem Referat, Langeweile am Sonntag' },
       ],
     },

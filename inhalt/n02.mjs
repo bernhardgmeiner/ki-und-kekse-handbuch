@@ -28,7 +28,7 @@ Aufgabe:
 {aufgabe}`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'anzahl', label: 'Zahl der Fehler', typ: 'kurz', vorgabe: '2' },
         { k: 'fehler', label: 'Typische Fehler', typ: 'lang', leer: 'typische Fehler' },
         { k: 'aufgabe', label: 'Deine Aufgabe', typ: 'lang', leer: 'Aufgabe' },

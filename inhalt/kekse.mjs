@@ -41,7 +41,7 @@ export const KEKSE = [
   tuer(11, 'klasse', 50),
   tuer(14, 'klasse', 20, { konto: 'klasse' }),
   tuer(18, 'klasse', 15),
-  tuer(23, 'klasse', 50, { konto: 'klasse' }),
+  tuer(23, 'klasse', 50),
   tuer(24, 'klasse', 300, { stufe: 'ober' }),
   // Rückmelden und korrigieren
   tuer(13, 'rueckmelden', 20),
@@ -57,7 +57,7 @@ export const KEKSE = [
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte über die Tricks, mit denen Chatbots Nähe erzeugen.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
   neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'zwei Unterrichtsstunden pro Folge', { konto: 'niemand', stufe: 'ober' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 25, '25 Minuten', { konto: 'niemand' }),
-  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Vier aktuelle Zahlen, eine Frage: Was ist gemessen und was nur erwartet?', 30, '30 Minuten', { konto: 'niemand', stufe: 'ober' }),
+  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Vier aktuelle Zahlen, eine Frage: Was ist gemessen und was nur erwartet?', 45, '30 bis 50 Minuten', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
   tuer(5, 'bauen', 10),
   tuer(12, 'bauen', 60),

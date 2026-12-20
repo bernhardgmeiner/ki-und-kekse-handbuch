@@ -2,7 +2,7 @@
 export default {
   beispiele: {
     deutsch: { md: `**Deutsch.** Vorlage ist ein kurzer Text statt eines Bildes: eine Durchsage am Bahnhof, ein Klappentext, eine Entschuldigung an die Nachbarin. Die Teams rekonstruieren Textsorte, Adressat:in und Ton. Gewonnen hat der Prompt, dessen Ergebnis sich am Beamer am wenigsten vom Original unterscheidet.` },
-    mathematik: { md: `**Mathematik.** Vorlage ist eine Textaufgabe mit Lösung. Die Teams schreiben den Prompt, der genau diese Aufgabe erzeugt: Thema, Zahlenraum, Kontext, eine oder zwei Rechenschritte. Wer „Aufgabe zu Prozent“ schreibt, sieht am Ergebnis, wie viel offen geblieben ist.` },
+    mathematik: { md: `**Mathematik.** Vorlage ist eine Textaufgabe mit Lösung. Die Teams schreiben den Prompt, der genau diese Aufgabe erzeugt: Thema, Zahlenraum, Kontext, ein oder zwei Rechenschritte. Wer „Aufgabe zu Prozent“ schreibt, sieht am Ergebnis, wie viel offen geblieben ist.` },
     englisch: { md: `**Englisch.** Das Battle läuft auf Englisch: Die Teams schreiben den Prompt in der Fremdsprache. Wer das Wort für „Linolschnitt“ nicht kennt, muss umschreiben, und genau das ist die Sprachübung.` },
   },
   klapptNicht: [

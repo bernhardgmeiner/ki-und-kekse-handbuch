@@ -1,6 +1,7 @@
 // Baut das Handbuch nach dist/ (mehrere Dateien, installierbar) und dist/ki-und-kekse-handbuch.html (eine Datei, offline).
 // Aufruf: node build.mjs   (Pixelraster, Schriften und Demo-Werkzeuge aus dem Kalender liegen in fremd/)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync, cpSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
 import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER } from './inhalt/kekse.mjs';
@@ -34,7 +35,7 @@ const roh = KEKSE.map((r, i) => {
   return k;
 });
 const nachTuer = Object.fromEntries(roh.filter((k) => k.t).map((k) => [k.t, k]));
-const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[${z.nr} („${z.titel}“)](#k-${z.slug})`; };
+const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[${z.nr} „${z.titel}“](#k-${z.slug})`; };
 
 const kekse = []; const demoNamen = new Set(); let grafikNoetig = false;
 for (const k of roh) {
@@ -57,7 +58,7 @@ for (const k of roh) {
     k.brauchstHtml = mdZeile(d.brauchst || t.kopf.brauchst || '');
     if (t.kopf.credit) k.creditHtml = mdZeile(t.kopf.credit);
     k.prompts = t.prompts.map((p) => ({ ...p, titel: '' }));
-    if (t.schritte) k.schritte = t.schritte.map((s) => ({ t: s.t, html: mdZeile(s.md) }));
+    if (t.schritte) k.schritte = t.schritte.map((s) => ({ t: s.t, z: s.z, html: mdZeile(s.md) }));
     const text = t.text.replace(/\{\{\s*werkzeug:\s*([a-z0-9-]+)\s*(?:\|\s*([^}]*))?\}\}/g, (_, n, titel) => `@@DEMO:${n}:${(titel || '').trim()}@@`).replace(/\{\{\s*grafik:\s*([a-z0-9-]+)\s*\}\}/g, '@@GRAFIK:$1@@');
     const html = mdT(text);
     k.teile = html.split(/<p>(@@[A-Z]+[^@]*@@)<\/p>/).filter((x) => x.trim()).map((x) => {
@@ -124,8 +125,13 @@ const seite = ({ css, js, datenJson, einzeln }) => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI &amp; Kekse – das Handbuch</title>
-<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe, geordnet nach Aufgaben wie Vorbereiten, Differenzieren, Rückmelden und Prüfen. Man sucht und filtert, kopiert Prompts, hakt Ausprobiertes ab und sammelt eine Auswahl zum Weitergeben. Gestrickter marineblauer Kopf, Pixel-Kekse mit farbigem Zuckerguss je Kapitel.">
-<meta name="description" content="${kekse.length} Kekse KI für die Schule: das Handbuch zu KI &amp; Kekse von Bernhard Gmeiner.">
+${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe.">\n` : ''}<meta name="description" content="${kekse.length} Kekse KI für die Schule: Prompts, Abläufe und Druckvorlagen für Lehrer:innen der Sekundarstufe. Gratis, ohne Anmeldung. Von Bernhard Gmeiner.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KI &amp; Kekse – das Handbuch">
+<meta property="og:description" content="${kekse.length} Kekse KI für die Schule. Gratis, ohne Anmeldung.">
+<meta property="og:url" content="${BASIS}">
+<meta property="og:image" content="${BASIS}icon-512.png">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#27405e">
 ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">'}
 ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
@@ -140,7 +146,7 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
 <main id="ansicht"><noscript><p>Das Handbuch braucht JavaScript.</p></noscript></main>
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
-  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.</p>
+  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''}</p>
   <p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>
 </div></footer>
 <dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Dein Fach, deine Begriffe</h2><p>Beispiele und Prompts im ganzen Handbuch stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
@@ -174,24 +180,35 @@ for (const name of demoNamen) {
   demos[name] = h;
 }
 if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync('dist/werkzeuge/gemeinsam.css', readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/\.\.\/statisch\/schrift\//g, '../schrift/'));
-for (const f of ['icon-192.png', 'icon-512.png']) if (existsSync(`statisch/${f}`)) copyFileSync(`statisch/${f}`, `dist/${f}`);
+for (const f of ['icon-192.png', 'icon-512.png']) { if (!existsSync(`statisch/${f}`)) throw new Error('Icon fehlt: ' + f); copyFileSync(`statisch/${f}`, `dist/${f}`); }
+if (demoNamen.has('echt-oder-ki') && !existsSync(`${KAL}werkzeuge/echt-oder-ki/bilder/bild-01.jpg`)) throw new Error('Bilder von „Echt oder KI“ fehlen');
 if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, 'dist/zaehler.js');
 if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, 'dist/grafiken/dateien', { recursive: true });
 
 writeFileSync('dist/index.html', seite({ datenJson: JSON.stringify(daten), einzeln: false }));
 writeFileSync('dist/manifest.webmanifest', JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
-const dateien = ['./', 'index.html', 'stil.css', 'app.js', 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`)];
-writeFileSync('dist/sw.js', `// Offline-Speicher. Version = Bauzeit; ein neuer Bau ersetzt den alten.
-const V = 'kk-handbuch-${Date.now()}';
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(${JSON.stringify(dateien)})).then(() => self.skipWaiting())); });
+const dateien = ['./', 'stil.css', 'app.js', 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
+const swVersion = createHash('sha1').update(JSON.stringify(daten) + css + js).digest('hex').slice(0, 10);
+writeFileSync('dist/sw.js', `// Offline-Speicher. Version = Prüfsumme des Inhalts; ein neuer Stand ersetzt den alten.
+const V = 'kk-handbuch-${swVersion}';
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(${JSON.stringify(dateien)}.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request).then((r) => { const kopie = r.clone(); caches.open(V).then((c) => c.put(e.request, kopie)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))); });
+self.addEventListener('fetch', (e) => {
+  const q = e.request; if (q.method !== 'GET') return;
+  if (new URL(q.url).origin !== location.origin) return;
+  e.respondWith(fetch(q, { cache: 'no-cache' }).then((r) => {
+    if (r.status === 200) { const kopie = r.clone(); e.waitUntil(caches.open(V).then((c) => c.put(q, kopie)).catch(() => {})); }
+    return r;
+  }).catch(() => caches.match(q, { ignoreSearch: true }).then((r) => r || (q.mode === 'navigate' ? caches.match('./') : Response.error()))));
+});
 `);
 
 // Eine Datei für offline: Schriften, Stil, Skript und Demo-Werkzeuge eingebettet
 const b64 = (p) => readFileSync(p).toString('base64');
 const schriftEin = (s, pfad) => s.replace(new RegExp(`url\\("${pfad}figtree\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/figtree.woff2`)}")`).replace(new RegExp(`url\\("${pfad}pixelify\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/pixelify.woff2`)}")`);
-const datenEinzeln = { ...daten, demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, schriftEin(h, '\\.\\./\\.\\./schrift/')])) };
-writeFileSync('dist/ki-und-kekse-handbuch.html', seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/g, '<\\/script'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
+const gemeinsamCss = existsSync(`${KAL}werkzeuge/gemeinsam.css`) ? schriftEin(readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8'), '\\.\\./\\.\\./statisch/schrift/') : '';
+const demoEin = (n, h) => schriftEin(h, '\\.\\./\\.\\./schrift/').replace(/<link rel="stylesheet" href="\.\.\/gemeinsam\.css">/, () => `<style>${gemeinsamCss}</style>`).replace("b.src = 'bilder/bild-' + (i < 9 ? '0' : '') + (i + 1) + '.jpg';", () => `b.src = ${JSON.stringify(Array.from({ length: 12 }, (_, i) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/bild-${String(i + 1).padStart(2, '0')}.jpg`)}`))}[i];`).replace(/bilder\/(bild-\d+\.jpg)/g, (_, b) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/${b}`)}`);
+const datenEinzeln = { ...daten, demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, demoEin(n, h)])) };
+writeFileSync('dist/ki-und-kekse-handbuch.html', seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
 
 console.log(`Gebaut: ${kekse.length} Kekse, davon ${kekse.filter((k) => k.fertig).length} mit Text. Kapitel: ${KAPITEL.map((k) => `${KURZ[k.id]} ${kekse.filter((x) => x.kapitel === k.id).length}`).join(', ')}`);

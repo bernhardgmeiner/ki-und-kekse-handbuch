@@ -1,5 +1,8 @@
 // Zusatz zu „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“ (Türchen 12)
 export default {
+  ersetze: [
+    ["Claude (Gemini Canvas oder ChatGPT gehen auch;", "Claude (Gemini Canvas geht auch;"],
+  ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Bereiche etwa: Terme, Gleichungen, Textaufgaben, Geometrie. Lass getippte Antworten nur als Zahl zu und gib vor, wie Brüche und Kommazahlen einzugeben sind. Jede Aufgabe rechnest du selbst nach; in generierten Lösungen stecken Rechenfehler häufiger als in Sprachaufgaben.` },
     deutsch: { md: `**Deutsch.** Für Rechtschreibung und Grammatik geht die App gut (Lücken, Auswahl). Für den Aufsatz taugt sie nicht: Was sich nicht in einer Datei prüfen lässt, bleibt bei dir. Nimm dafür den Knopf „Weiterlernen“ mit einem Prompt, der drei Fragen zum eigenen Text stellt.` },

@@ -28,7 +28,7 @@ Regeln: große Schrift, ruhige Farben, deutsche Beschriftung, Dezimalkomma. Nich
 Rechne nur nach der angegebenen Formel. Wenn sie für einen Teil des Wertebereichs nicht gilt, sag es mir, statt etwas anzunehmen.`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'thema', label: 'Thema', typ: 'kurz', leer: 'Thema' },
         { k: 'formel', label: 'Formel oder Regel', typ: 'lang', leer: 'Formel' },
         { k: 'regler', label: 'Schieberegler mit Bereich und Einheit', typ: 'lang', leer: 'Regler: Name, von, bis, Einheit' },

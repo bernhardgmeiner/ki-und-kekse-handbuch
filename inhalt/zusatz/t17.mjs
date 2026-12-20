@@ -1,5 +1,8 @@
 // Zusatz zu „Protokoll aus Kritzelnotizen“ (Türchen 17)
 export default {
+  ersetze: [
+    ["die Notizen sind erfunden (EV ist der Elternverein, in Deutschland der Förderverein; Turnsaal heißt Turnhalle, Jänner Januar)", "{{die Notizen sind erfunden|die Notizen sind erfunden und stammen aus Österreich: EV ist der Elternverein, Turnsaal die Turnhalle, Jänner der Januar}}"],
+  ],
   klapptNicht: [
     { p: 'Im Protokoll steht ein Beschluss, den niemand gefasst hat.', l: `Vergleich jeden fett gedruckten Satz mit deinen Notizen. Steht er dort nicht, streich ihn und schreib im Chat: „Markiere jeden Satz, der nicht aus meinen Stichworten folgt.“` },
     { p: 'Es gibt keine Fragezeichen, obwohl vieles unklar war.', l: `Dann hat die KI geraten. Schick die Stichworte in einem neuen Chat noch einmal und stell den Satz „Wo etwas unklar ist, setz (?)“ an den Anfang.` },

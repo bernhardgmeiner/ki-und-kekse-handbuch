@@ -29,7 +29,7 @@ Transkript:
       { k: 'titel', label: 'Titel des Videos', typ: 'kurz', leer: 'Titel' },
       { k: 'laenge', label: 'Länge in Minuten', typ: 'kurz', leer: 'Länge' },
       { k: 'fach', label: 'Fach', typ: 'fach' },
-      { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+      { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
       { k: 'ziel', label: 'Ziel der Stunde', typ: 'lang', leer: 'Ziel' },
       { k: 'fragen', label: 'Zahl der Fragen', typ: 'kurz', vorgabe: '6' },
       { k: 'luecken', label: 'Lücken im Lückentext', typ: 'kurz', vorgabe: '8' },

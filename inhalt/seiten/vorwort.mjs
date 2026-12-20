@@ -5,7 +5,7 @@ export default {
   nutzen: 'Was dieses Buch ist, wie es entstanden ist und was du damit machen darfst.',
   md: `Dieses Buch ist ein Nachschlagewerk. Du musst es nicht von vorn nach hinten lesen. Such dir aus, was du morgen brauchst: einen Text auf drei Niveaus, eine Hausübung, die ein Chatbot nicht in einer Minute erledigt, eine Stunde über KI ganz ohne Geräte.
 
-Die 37 Einheiten heißen Kekse, weil sie klein sind. Die meisten probierst du in zehn bis zwanzig Minuten aus. 24 davon sind im Dezember 2026 auf Instagram erschienen, einer pro Tag; für das Buch habe ich sie erweitert. 13 sind neu.
+Die 37 Einheiten heißen Kekse, weil sie klein sind. Wie lange einer dauert, steht dabei: von fünf Minuten bis zu einer Projektwoche. 24 davon sind im Dezember 2026 auf Instagram erschienen, einer pro Tag; für das Buch habe ich sie erweitert. 13 sind neu.
 
 ## So ist jeder Keks gebaut
 
@@ -15,7 +15,7 @@ Oben auf der Startseite stellst du dein Fach und dein Land ein. Dann zeigen die 
 
 ## Wie das Buch entstanden ist
 
-Mit KI, und das soll hier stehen. Recherchiert, entworfen und gebaut habe ich dieses Buch gemeinsam mit Claude von Anthropic; auch die Website dazu ist so entstanden. Ich habe jeden Keks gelesen, geändert und verantworte jeden Satz. Die Links wurden geöffnet, die Zahlen an den Quellen geprüft. Bei den neuen Keksen steht dabei, von wem die Idee stammt.
+Mit KI, und das soll hier stehen. Recherchiert, entworfen und gebaut habe ich dieses Buch gemeinsam mit Claude von Anthropic; auch die Website dazu ist so entstanden. Ich habe jeden Keks gelesen, geändert und verantworte jeden Satz. Die Links wurden geöffnet; wo eine Zahl aus zweiter Hand stammt, steht das dabei. Wo eine Idee von jemand anderem kommt, steht der Name beim Keks.
 
 Sechs Kekse gehen auf meinen Kollegen Alexander Starkl zurück: {{keks:t07}}, {{keks:t09}}, {{keks:t13}}, {{keks:t17}}, {{keks:t20}} und {{keks:t21}}. Danke dafür.
 
@@ -25,7 +25,7 @@ Sechs Kekse gehen auf meinen Kollegen Alexander Starkl zurück: {{keks:t07}}, {{
 
 **Das Buch gibt keine Rechtsauskunft.** Welche Werkzeuge deine Klasse verwenden darf und was als Leistung zählt, regeln dein Land und deine Schule. In einen frei verfügbaren Chatbot gehören keine Namen und keine Arbeiten von Schüler:innen.
 
-**Du darfst alles weitergeben und verändern.** Das Buch steht unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de): Nenn meinen Namen und gib deine Fassung unter derselben Lizenz weiter. Kopier es für dein Kollegium, bau es um, übersetz es.
+**Du darfst das Buch weitergeben und verändern.** Soweit nichts anderes dabeisteht (etwa bei den Fotos im Bilderquiz), steht es unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de): Nenn meinen Namen und gib deine Fassung unter derselben Lizenz weiter. Kopier es für dein Kollegium, bau es um, übersetz es.
 
 Wenn ein Keks bei dir funktioniert hat oder gescheitert ist, schreib mir auf Instagram: [@bernhard_gmeiner](https://www.instagram.com/bernhard_gmeiner/).
 

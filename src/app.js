@@ -2,16 +2,34 @@
 const D = JSON.parse(document.getElementById('daten').textContent);
 const $ = (s, w = document) => w.querySelector(s);
 const $$ = (s, w = document) => [...w.querySelectorAll(s)];
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const KAP = Object.fromEntries(D.kapitel.map((k) => [k.id, k]));
-const KEKS = Object.fromEntries(D.kekse.map((k) => [k.id, k]));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tabelle = (paare) => Object.assign(Object.create(null), Object.fromEntries(paare));
+const KAP = tabelle(D.kapitel.map((k) => [k.id, k]));
+const KEKS = tabelle(D.kekse.map((k) => [k.id, k]));
+const falten = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { return true; } })();
+
+D.kekse.forEach((k) => { k.such = falten(k.such); }); (D.seiten || []).forEach((s) => { s.such = falten(s.such); });
 
 // ---------- Zustand ----------
 const SCHLUESSEL = 'kk-handbuch-v1';
 const Z = { fach: '', stufe: '', land: 'at', getan: [], dose: [], felder: {} };
-try { Object.assign(Z, JSON.parse(localStorage.getItem(SCHLUESSEL) || '{}')); } catch {}
-const merken = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(Z)); } catch {} };
+try {
+  // Nur übernehmen, was die erwartete Form hat; ein kaputter Speicher darf die Seite nicht lahmlegen.
+  const r = JSON.parse(localStorage.getItem(SCHLUESSEL) || '{}');
+  const ids = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string' && KEKS[x]))] : []);
+  if (r && typeof r === 'object') {
+    if (r.land === 'at' || r.land === 'de') Z.land = r.land;
+    if (typeof r.fach === 'string') Z.fach = r.fach;
+    if (typeof r.stufe === 'string' || typeof r.stufe === 'number') Z.stufe = String(r.stufe);
+    Z.getan = ids(r.getan); Z.dose = ids(r.dose);
+    if (r.felder && typeof r.felder === 'object') for (const [kid, ps] of Object.entries(r.felder)) { if (!KEKS[kid] || !ps || typeof ps !== 'object') continue; for (const [pid, fs] of Object.entries(ps)) { if (!fs || typeof fs !== 'object') continue; for (const [f, w] of Object.entries(fs)) if (typeof w === 'string') ((Z.felder[kid] ??= {})[pid] ??= {})[f] = w; } }
+  }
+} catch {}
+// Lange Felder (eingefügte Texte, etwa von Schüler:innen) bleiben nur im Arbeitsspeicher und werden nie gespeichert.
+const LANG = new Set(D.kekse.flatMap((k) => (k.prompts || []).flatMap((p) => p.felder.filter((f) => f.typ === 'lang').map((f) => `${k.id}|${p.id}|${f.k}`))));
+const felderZumSpeichern = () => Object.fromEntries(Object.entries(Z.felder).map(([kid, ps]) => [kid, Object.fromEntries(Object.entries(ps).map(([pid, fs]) => [pid, Object.fromEntries(Object.entries(fs).filter(([f]) => !LANG.has(`${kid}|${pid}|${f}`)))]))]));
+const merken = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ ...Z, felder: felderZumSpeichern() })); } catch {} };
 const F = { q: '', zeit: 0, kapitel: '', ohneKlasse: false, offen: false, unter: false };
 
 // ---------- Kleinteile ----------
@@ -39,7 +57,8 @@ function landAnwenden(w = document) {
 }
 function kopieren(text, knopf, meldung = 'Kopiert') {
   const fertig = (ok) => { const alt = knopf.textContent; knopf.textContent = ok ? meldung : 'Bitte von Hand kopieren'; setTimeout(() => { knopf.textContent = alt; }, 1800); };
-  try { navigator.clipboard.writeText(text).then(() => fertig(true), () => fertig(false)); } catch { fertig(false); }
+  const alt = () => { try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); knopf.focus(); fertig(ok); } catch { fertig(false); } };
+  try { navigator.clipboard.writeText(text).then(() => fertig(true), alt); } catch { alt(); }
 }
 
 // ---------- Kopf ----------
@@ -55,7 +74,7 @@ function passt(k) {
   if (F.ohneKlasse && k.konto === 'klasse') return false;
   if (F.unter && k.stufe === 'ober') return false;
   if (F.offen && getan(k.id)) return false;
-  if (F.q) { const w = F.q.toLowerCase().split(/\s+/).filter(Boolean); if (!w.every((x) => k.such.includes(x))) return false; }
+  if (F.q) { const w = falten(F.q).split(/\s+/).filter(Boolean); if (!w.every((x) => k.such.includes(x))) return false; }
   return true;
 }
 function karte(k) {
@@ -78,7 +97,7 @@ function listeZeichnen() {
     if (!ks.length) return;
     h += `<section class="kapitel" style="--guss:${kap.guss}"><h2>${esc(kap.titel)} <small>${ks.length} ${ks.length === 1 ? 'Keks' : 'Kekse'}</small></h2><ul class="karten">${ks.map(karte).join('')}</ul></section>`;
   });
-  if (F.q) { const w = F.q.toLowerCase().split(/\s+/).filter(Boolean); const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x))); if (ss.length) h += `<section class="kapitel" style="--guss:#e6ddcf"><h2>Rund ums Buch <small>${ss.length}</small></h2><ul class="karten">${ss.map((s) => `<li class="karte" style="--guss:#e6ddcf">${keksSvg('#e6ddcf')}<h3><a href="#s-${s.id}">${esc(s.titel)}</a></h3><p class="nutzen">${s.nutzenHtml}</p></li>`).join('')}</ul></section>`; }
+  if (F.q) { const w = falten(F.q).split(/\s+/).filter(Boolean); const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x))); if (ss.length) h += `<section class="kapitel" style="--guss:#e6ddcf"><h2>Rund ums Buch <small>${ss.length}</small></h2><ul class="karten">${ss.map((s) => `<li class="karte" style="--guss:#e6ddcf">${keksSvg('#e6ddcf')}<h3><a href="#s-${s.id}">${esc(s.titel)}</a></h3><p class="nutzen">${s.nutzenHtml}</p></li>`).join('')}</ul></section>`; }
   $('#liste').innerHTML = h || '<p class="leer">Kein Keks passt zu dieser Auswahl.</p>';
   $('#treffer').textContent = treffer.length === D.kekse.length ? `${D.kekse.length} Kekse in ${D.kapitel.length - 1} Kapiteln und einem Anhang` : `${treffer.length} von ${D.kekse.length} Keksen`;
   landAnwenden($('#liste'));
@@ -110,7 +129,8 @@ function schalterHtml() {
     <label>Dein Fach<select data-schalter="fach"><option value="">alle Fächer</option>${D.faecher.map((f) => `<option value="${f.id}" ${Z.fach === f.id ? 'selected' : ''}>${esc(f[Z.land] || f.name)}</option>`).join('')}</select></label>
     <label>${Z.land === 'at' ? 'Schulstufe' : 'Klasse'}<select data-schalter="stufe"><option value="">alle</option>${[5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => `<option value="${n}" ${String(Z.stufe) === String(n) ? 'selected' : ''}>${n}.</option>`).join('')}</select></label>
     <div class="land"><span id="land-label">Begriffe aus</span><span class="umschalter" role="group" aria-labelledby="land-label"><button data-land="at" aria-pressed="${Z.land === 'at'}">Österreich</button><button data-land="de" aria-pressed="${Z.land === 'de'}">Deutschland</button></span></div>
-  </div>`;
+  </div>
+  <p class="klein-hinweis">Fach, Häkchen, Dose und kurze Prompt-Felder liegen nur in diesem Browser. Eingefügte lange Texte werden nicht gespeichert. <button class="knopf klein" data-tun="alles-loeschen">Alles auf diesem Gerät löschen</button></p>`;
 }
 
 // ---------- Keks-Seite ----------
@@ -127,8 +147,8 @@ function promptText(k, p, alsHtml) {
     const m = stueck.match(/^⟦(\w+)⟧$/);
     if (!m) return alsHtml ? esc(stueck) : stueck;
     const f = p.felder.find((x) => x.k === m[1]); if (!f) return '';
-    const w = feldWert(k, p, f).trim();
-    const leer = `[${landText(f.leer || f.label)}]`;
+    const w = landText(String(feldWert(k, p, f))).trim();
+    const leer = `[${landText(f.leer || f.label)}]`.replace('[Schulstufe]', Z.land === 'at' ? '[Schulstufe]' : '[Klasse]');
     if (!alsHtml) return w || leer;
     return w ? `<mark>${esc(w)}</mark>` : `<span class="luecke">${esc(leer)}</span>`;
   }).join('');
@@ -157,7 +177,8 @@ function beispielHtml(k) {
     <div id="beispiel">${b.html}${Object.keys(b.felder).length ? `<p class="kein-druck"><button class="knopf klein" data-tun="beispiel-einsetzen" data-fach="${wahl}">Dieses Beispiel in den Prompt einsetzen</button></p>` : ''}</div>`;
 }
 const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen"></iframe>`;
-const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}`;
+const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein Werkzeug zum Ausprobieren: ${esc(D.basis)}#k-${esc(k.slug)}</p>`;
+const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 function keksHtml(k, buch) {
   const kap = KAP[k.kapitel];
   const i = D.kekse.indexOf(k); const vor = D.kekse[i - 1]; const nach = D.kekse[i + 1];
@@ -188,9 +209,9 @@ function keksHtml(k, buch) {
     h += `<p style="margin-top:24px"><span class="marke-klein">Text folgt</span></p>`;
     if (k.demo) h += demoHtml(k);
   } else {
-    const schritteHtml = () => `<ol class="schritte">${k.schritte.map((s) => `<li><p>${s.t ? `<strong>${esc(landText(s.t))}.</strong> ` : ''}${s.html}</p></li>`).join('')}</ol>`;
+    const schritteHtml = () => `<ol class="schritte">${k.schritte.map((s) => `<li><p>${s.t ? `<strong>${esc(landText(s.t))}${s.z || (/[?!]$/.test(s.t) || /^[,;:(]/.test(s.html.trim()) ? '' : '.')}</strong>${/^[,;:]/.test(s.html.trim()) ? '' : ' '}` : ''}${s.html}</p></li>`).join('')}</ol>`;
     if (k.teile) {
-      h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel))).join('') + '</div>';
+      h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel) + demoDruck(k))).join('') + '</div>';
     } else {
       h += `<div style="margin-top:22px">${k.einstiegHtml}</div>
       <h2>So geht's</h2>${schritteHtml()}
@@ -216,7 +237,7 @@ function keksHtml(k, buch) {
   return h;
 }
 function keksSeite(k) { $('#ansicht').innerHTML = keksHtml(k, false); landAnwenden($('#ansicht')); }
-const SEITE = Object.fromEntries((D.seiten || []).map((s) => [s.id, s]));
+const SEITE = tabelle((D.seiten || []).map((s) => [s.id, s]));
 function seiteHtml(s, buch) {
   const i = D.seiten.indexOf(s); const vor = D.seiten[i - 1]; const nach = D.seiten[i + 1];
   return `${buch ? '' : '<a class="zurueck" href="#start">← Zur Übersicht</a>'}
@@ -270,7 +291,7 @@ function beamerZeichnen() {
   $('#b-titel').textContent = B.k.titel;
   $('#b-nr').textContent = `Schritt ${B.i + 1} von ${B.k.schritte.length}`;
   $('#b-h').textContent = (s.t && landText(s.t)) || `Schritt ${B.i + 1}`;
-  $('#b-text').innerHTML = `<p>${s.html}</p>`;
+  $('#b-text').innerHTML = `<p>${s.html.replace(/^\s*[,;:]\s*/, "")}</p>`;
   landAnwenden($('#beamer'));
   $('[data-tun="b-zurueck"]').disabled = B.i === 0;
   $('[data-tun="b-weiter"]').disabled = B.i === B.k.schritte.length - 1;
@@ -288,23 +309,30 @@ function beamerZu() { uhrStop(); $('#beamer').hidden = true; document.body.style
 
 // ---------- Wege ----------
 let aktuell = null;
-function weg() {
+function weg(springen = true) {
+  const oben = () => { if (springen) window.scrollTo(0, 0); };
+  if (!$('#beamer').hidden) beamerZu();
   const h = location.hash.replace(/^#/, '');
   aktuell = null;
-  if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); window.scrollTo(0, 0); document.title = `${k.titel} – KI & Kekse`; return; } }
-  if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? h.slice(5).split('-').filter((id) => KEKS[id]) : null); window.scrollTo(0, 0); document.title = 'Keksdose – KI & Kekse'; return; }
-  if (h.startsWith('s-') && SEITE[h.slice(2)]) { const s = SEITE[h.slice(2)]; $('#ansicht').innerHTML = seiteHtml(s, false); landAnwenden($('#ansicht')); window.scrollTo(0, 0); document.title = `${s.titel} – KI & Kekse`; return; }
-  if (h === 'buch') { buchAnsicht(); window.scrollTo(0, 0); document.title = 'KI & Kekse – das Handbuch'; return; }
+  if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); oben(); document.title = `${k.titel} – KI & Kekse`; return; } }
+  if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? [...new Set(h.slice(5).split('-').filter((id) => KEKS[id]))] : null); oben(); document.title = 'Keksdose – KI & Kekse'; return; }
+  if (h.startsWith('s-') && SEITE[h.slice(2)]) { const s = SEITE[h.slice(2)]; $('#ansicht').innerHTML = seiteHtml(s, false); landAnwenden($('#ansicht')); oben(); document.title = `${s.titel} – KI & Kekse`; return; }
+  if (h === 'buch') { buchAnsicht(); oben(); document.title = 'KI & Kekse – das Handbuch'; return; }
   start(); document.title = 'KI & Kekse – das Handbuch';
 }
-function zaehlen() { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'handbuch/' + (location.hash.replace(/^#/, '').replace(/^dose-.*/, 'dose-geteilt') || 'start') }); } catch {} }
-addEventListener('hashchange', zaehlen);
-addEventListener('hashchange', weg);
+// Gezählt werden nur bekannte Seiten; alles andere landet unter „sonstige“. Die Suche in der Adresse wird nicht mitgeschickt.
+function zaehlen() { try {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  const h = location.hash.replace(/^#/, '') || 'start';
+  const bekannt = /^(start|dose|buch)$/.test(h) || (h.startsWith('k-') && D.kekse.some((k) => k.slug === h.slice(2))) || (h.startsWith('s-') && SEITE[h.slice(2)]);
+  window.goatcounter.count({ path: 'handbuch/' + (h.startsWith('dose-') ? 'dose-geteilt' : bekannt ? h : 'sonstige') });
+} catch {} }
+addEventListener('hashchange', () => { weg(); zaehlen(); });
 
 // ---------- Ereignisse ----------
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-tun],[data-filter],[data-land]'); if (!t) return;
-  if (t.dataset.land) { Z.land = t.dataset.land; merken(); weg(); if ($('#einstellungen').open) einstellungenFuellen(); return; }
+  if (t.dataset.land) { Z.land = t.dataset.land; merken(); weg(false); if ($('#einstellungen').open) einstellungenFuellen(); return; }
   if (t.dataset.filter) {
     const f = t.dataset.filter; let w = t.dataset.wert; if (f === 'zeit') w = Number(w); else if (w === 'true') w = true;
     F[f] = F[f] === w ? (f === 'zeit' ? 0 : f === 'kapitel' ? '' : false) : w;
@@ -312,6 +340,7 @@ document.addEventListener('click', (e) => {
     listeZeichnen(); return;
   }
   const tun = t.dataset.tun; const k = aktuell;
+  if (!k && /^(prompt-|beispiel|beamer)/.test(tun)) return;
   if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'In der Dose' : 'In die Dose'; if (location.hash === '#dose') doseSeite(null); }
   else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); kopfZeichnen(); keksSeite(KEKS[id]); }
   else if (tun === 'zufall') { const l = D.kekse.filter(passt).filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse.filter(passt); if (pool.length) location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
@@ -323,13 +352,17 @@ document.addEventListener('click', (e) => {
   else if (tun === 'beispiel-einsetzen') {
     const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0]; if (!p) return;
     Z.felder[k.id] ??= {}; const hat = (n) => p.felder.some((f) => f.k === n);
-    const werte = Object.fromEntries(Object.entries(b.felder).map(([n, w]) => [n, landText(w)]));
-    Z.felder[k.id][p.id] = { ...(Z.felder[k.id][p.id] || {}), ...werte, ...(hat('fach') ? { fach: fachName(t.dataset.fach) } : {}), ...(hat('stufe') ? { stufe: stufeText(b.stufe) } : {}) };
+    // Fach und Stufe wandern in die Einstellungen (und folgen damit dem Länder-Schalter), der Rest in die Felder
+    const alt = { ...(Z.felder[k.id][p.id] || {}) }; p.felder.forEach((f) => { if (f.typ === 'fach' || f.typ === 'stufe') delete alt[f.k]; });
+    if (p.felder.some((f) => f.typ === 'fach')) Z.fach = t.dataset.fach;
+    if (p.felder.some((f) => f.typ === 'stufe') && b.stufe) Z.stufe = String(b.stufe);
+    Z.felder[k.id][p.id] = { ...alt, ...b.felder };
     merken(); keksSeite(k); $(`[data-prompt-box="${p.id}"]`).scrollIntoView({ block: 'center' });
   }
   else if (tun === 'dose-leeren') { Z.dose = []; merken(); kopfZeichnen(); doseSeite(null); }
   else if (tun === 'dose-uebernehmen') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); location.hash = 'dose'; }
   else if (tun === 'einstellungen') { einstellungenFuellen(); $('#einstellungen').showModal(); }
+  else if (tun === 'alles-loeschen') { try { localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
   else if (tun === 'dialog-zu') { $('#einstellungen').close(); $('#einstellungen-innen').innerHTML = ''; }
   else if (tun === 'beamer') beamerAuf(k);
   else if (tun === 'b-zu') beamerZu();
@@ -339,12 +372,13 @@ document.addEventListener('click', (e) => {
     if (typeof B.laeuft === 'number') { uhrStop(); return; }
     if (B.rest === 0) B.rest = Number($('#b-min').value) * 60;
     t.textContent = 'Pause'; uhrZeichnen();
-    B.laeuft = setInterval(() => { B.rest = Math.max(0, B.rest - 1); if (B.rest === 0) { clearInterval(B.laeuft); B.laeuft = 'ende'; t.textContent = 'Start'; } uhrZeichnen(); }, 1000);
+    B.ende = Date.now() + B.rest * 1000;
+    B.laeuft = setInterval(() => { B.rest = Math.max(0, Math.round((B.ende - Date.now()) / 1000)); if (B.rest === 0) { clearInterval(B.laeuft); B.laeuft = 'ende'; t.textContent = 'Start'; } uhrZeichnen(); }, 1000);
   }
 });
 document.addEventListener('change', (e) => {
   const s = e.target.dataset.schalter;
-  if (s) { Z[s] = e.target.value; merken(); weg(); }
+  if (s === 'fach' || s === 'stufe') { Z[s] = e.target.value; merken(); weg(false); }
   if (e.target.id === 'b-min') { uhrStop(); B.rest = Number(e.target.value) * 60; uhrZeichnen(); }
 });
 document.addEventListener('input', (e) => {
@@ -361,5 +395,5 @@ addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.ope
 function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalterHtml(); }
 
 kopfZeichnen(); weg(); zaehlen();
-if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch {} }
+if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} }
 if (!IM_RAHMEN) $$('.nur-echt').forEach((e) => { e.hidden = false; });

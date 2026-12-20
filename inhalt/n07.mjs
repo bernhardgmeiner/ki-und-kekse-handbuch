@@ -28,7 +28,7 @@ Jede Frage ist in zwei Sätzen beantwortbar, ohne Unterlagen. Gib mir zu jeder F
 {aufgabe}`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'aufgabe', label: 'Die Aufgabe von gestern', typ: 'lang', leer: 'Aufgabe von gestern' },
       ],
     },

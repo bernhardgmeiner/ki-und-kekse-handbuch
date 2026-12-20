@@ -24,7 +24,7 @@ export default {
 
 ## Was gleich geblieben ist
 
-Diffit, Glasp, Brisk Teaching und Suno gibt es weiter unter ihrem Namen. Geändert haben sich dort die Grenzen der Gratis-Tarife; bei Suno lassen sich Lieder im Gratis-Tarif nicht mehr herunterladen.
+Diffit, Glasp, Brisk Teaching und Suno gibt es weiter unter ihrem Namen. Geändert haben sich dort die Grenzen der Gratis-Tarife; bei Suno gibt es im Gratis-Tarif nur noch wenige Probe-Downloads.
 
 ## Eine Gewohnheit, die hilft
 

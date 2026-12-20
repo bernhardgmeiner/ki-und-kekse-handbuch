@@ -2,7 +2,7 @@
 export default {
   beispiele: {
     biologie: { md: `**Biologie.** Quellen: deine Arbeitsblätter zu einem Kapitel und das Versuchsprotokoll der Klasse (ohne Namen). Frag: „Welche Aussagen im Protokoll widersprechen den Arbeitsblättern?“ Die Antwort mit Fundstellen ist der Einstieg in die Besprechung.` },
-    geschichte: { md: `**Geschichte.** Lad zwei Quellen zum selben Ereignis hoch, die einander widersprechen, und frag nach den Unterschieden als Tabelle. Die Klasse prüft jede Zeile über den Verweis. Wem das Notebook glaubt, fragst du nicht; es bewertet Quellen nicht.` },
+    geschichte: { md: `**Geschichte.** Lad zwei Quellen zum selben Ereignis hoch, die einander widersprechen, und frag nach den Unterschieden als Tabelle. Die Klasse prüft jede Zeile über den Verweis. Welcher Quelle es glaubt, fragst du das Notebook nicht; es bewertet Quellen nicht.` },
     englisch: { md: `**Englisch.** Für eine Lektüre: Kapitelzusammenfassungen, die du selbst geschrieben hast, als Quelle. Die Klasse lässt sich auf Englisch abfragen („Quiz me on these chapters in English.“). Der Roman selbst gehört nicht ins Notebook, wenn er urheberrechtlich geschützt ist.` },
   },
   klapptNicht: [

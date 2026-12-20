@@ -32,7 +32,7 @@ Der schwierige Schritt:
 {schritt}`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'aufgabe', label: 'Deine Aufgabe', typ: 'lang', leer: 'Aufgabe' },
         { k: 'schritt', label: 'Der schwierige Schritt', typ: 'lang', leer: 'Schritt' },
       ],

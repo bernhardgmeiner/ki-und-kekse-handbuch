@@ -1,6 +1,9 @@
 // Zusatz zu „Fehlertabelle statt Rotstift“ (Türchen 13)
 export default {
-  ersetze: [[`Eine Note lässt du dir nicht vorschlagen: Forschende der Universität Osnabrück gaben 2026 dieselben Texte je zehnmal in zwei KI-Korrekturtools ein, und die Bewertung schwankte teils um mehr als eine Note ([netzpolitik.org](https://netzpolitik.org/2026/ki-korrekturhilfe-fuer-die-schule-lerne-schreiben-wie-ein-chatbot/)).`, `Eine Note lässt du dir nicht vorschlagen; sie bleibt deine Entscheidung.`]],
+  ersetze: [
+    ["Punkt 2 und 3 in Du-Form.", "Punkte 2 und 3 in Du-Form."],
+    ["danach etwa 5 pro getipptem Text", "danach etwa 5 Minuten pro getipptem Text"],
+    [`Eine Note lässt du dir nicht vorschlagen: Forschende der Universität Osnabrück gaben 2026 dieselben Texte je zehnmal in zwei KI-Korrekturtools ein, und die Bewertung schwankte teils um mehr als eine Note ([netzpolitik.org](https://netzpolitik.org/2026/ki-korrekturhilfe-fuer-die-schule-lerne-schreiben-wie-ein-chatbot/)).`, `Eine Note lässt du dir nicht vorschlagen; sie bleibt deine Entscheidung.`]],
   beispiele: {
     englisch: { md: `**Englisch.** Korrekturzeichen etwa: Sp Spelling, Gr Grammar, T Tense, WO Word order, V Vocabulary. Schreib dazu: „Erklärungen auf Deutsch, Zitate und Korrekturen auf Englisch.“ Bei Zeitenfehlern lässt du die Regel in einem Satz und ein zweites Beispiel angeben.` },
     geschichte: { md: `**Geschichte und andere Sachfächer.** Die Tabelle taugt für Sprache und Aufbau. Fachliche Fehler markiert die KI unzuverlässig und erfindet gelegentlich welche. Nimm als Korrekturzeichen nur „F? fachlich prüfen“ auf und entscheide jede dieser Zeilen selbst.` },

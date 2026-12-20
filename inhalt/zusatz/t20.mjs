@@ -1,5 +1,8 @@
 // Zusatz zu „Sitzplan mit Bedingungen“ (Türchen 20)
 export default {
+  ersetze: [
+    ["findet sie in unter einer Sekunde", "findet sie in weniger als einer Sekunde"],
+  ],
   klapptNicht: [
     { p: 'Ein Kürzel kommt zweimal vor oder fehlt.', l: `Zähl nach, bevor du die Bedingungen prüfst. Schreib: „S11 steht zweimal im Plan, S16 fehlt. Korrigiere und prüf alle Bedingungen neu.“` },
     { p: 'Die KI setzt ein Häkchen, obwohl die Bedingung nicht erfüllt ist.', l: `Das passiert. Geh die Prüfliste am Plan Zeile für Zeile durch. Verlässlicher wird es mit dem Zusatz aus „Für Profis“: Die KI schreibt Code und gibt nur einen Plan aus, den der Code bestätigt.` },

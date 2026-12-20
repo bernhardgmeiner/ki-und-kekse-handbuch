@@ -44,7 +44,7 @@ Denkkern:
 {denkkern}`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
-        { k: 'stufe', label: 'Schulstufe', typ: 'stufe' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'spielart1', label: 'Erste Spielart', typ: 'kurz', vorgabe: 'Antizipation: erst selbst festlegen, dann mit der KI vergleichen' },
         { k: 'spielart2', label: 'Zweite Spielart', typ: 'kurz', vorgabe: 'Explizitierung: Kriterien und Gründe aussprechen' },
         { k: 'aufgabe', label: 'Deine Aufgabe', typ: 'lang', leer: 'Aufgabe' },

@@ -14,7 +14,7 @@ Zum Keks {{keks:n05}}. Ausschneiden oder abtippen; eine Zeile kommt unter den Ti
 
 **KI erlaubt für:** ______________________________ Den Text schreibst du selbst. Gib an, wofür du KI verwendet hast.
 
-**Ohne KI.** Diese Aufgabe ist Übung. Wer sie abgibt, übt nicht.
+**Ohne KI.** Diese Aufgabe ist Übung. Wer sie von einer KI machen lässt, übt nicht.
 
 **Ohne KI, in der Stunde.** Diese Aufgabe entsteht in der Schule, mit der Hand, ohne Gerät.
 
@@ -92,7 +92,7 @@ Meine Schlagzeile (höchstens 12 Wörter, sie muss stimmen): <span class="linie"
 
 ### 7. Karte für den Schluss der Fortbildung
 
-<div class="kartenbogen zwei"><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name:</small> ____________</div><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name:</small> ____________</div><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name:</small> ____________</div><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name:</small> ____________</div></div>
+<div class="kartenbogen zwei"><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name (wenn du magst):</small> ____________</div><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name (wenn du magst):</small> ____________</div><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name (wenn du magst):</small> ____________</div><div><strong>Bis zum</strong> ____________ <strong>probiere ich den Keks</strong><span class="linie"></span><strong>in der Klasse</strong> ________ <strong>aus.</strong><br><small>Name (wenn du magst):</small> ____________</div></div>
 
 </div>
 

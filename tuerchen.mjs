@@ -8,7 +8,7 @@ const PAARE = [
   ['Rotkrautsaft (Rotkohlsaft)', '{{Rotkrautsaft|Rotkohlsaft}}'], ['Stationenbetriebs (Stationenlernen)', '{{Stationenbetriebs|Stationenlernens}}'],
   ['Schulbuffet (der Schulkiosk)', '{{Schulbuffet|Schulkiosk}}'], ['Matura (das Abitur)', '{{Matura|Abitur}}'],
   ['Geographie (Erdkunde)', '{{Geographie|Erdkunde}}'], ['Elternverein (Förderverein)', '{{Elternverein|Förderverein}}'],
-  ['Angabe (Aufgabenblatt)', '{{Angabe|Aufgabenblatt}}'], ['AHS-Oberstufe (gymnasiale Oberstufe)', '{{AHS-Oberstufe|gymnasiale Oberstufe}}'],
+  ['Angabe (Aufgabenblatt)', '{{Angabe|Aufgabenblatt}}'], ['in der AHS-Oberstufe (gymnasiale Oberstufe)', 'in der {{AHS-Oberstufe|gymnasialen Oberstufe}}'], ['AHS-Oberstufe (gymnasiale Oberstufe)', '{{AHS-Oberstufe|gymnasiale Oberstufe}}'],
   ['Jänner (Januar)', 'Jänner'], ['ich nehme Claude; ', ''], ['; ich nehme Claude)', ')'], [' (ich nehme Claude)', ''],
 ];
 const sauber = (s) => PAARE.reduce((t, [a, b]) => t.split(a).join(b), s);
@@ -20,7 +20,13 @@ export function tuerchenLesen(nr, verweis, ersetze = []) {
   const [, kopfText, ...rest] = roh.split(/^---$/m);
   const kopf = {}; kopfText.split('\n').forEach((z) => { const m = z.match(/^(\w+):\s*(.*)$/); if (m) kopf[m[1]] = sauber(m[2]); });
   let text = sauber(rest.join('---').trim());
-  for (const [a, b] of ersetze) { if (!text.includes(a)) throw new Error(`Türchen ${nr}: Ersetzung nicht gefunden: ${a.slice(0, 50)}`); text = text.split(a).join(b); }
+  for (const [a, b] of ersetze) {
+    const imKopf = Object.keys(kopf).filter((f) => kopf[f].includes(a));
+    if (!text.includes(a) && !imKopf.length) throw new Error(`Türchen ${nr}: Ersetzung nicht gefunden: ${a.slice(0, 50)}`);
+    text = text.split(a).join(b); imKopf.forEach((f) => { kopf[f] = kopf[f].split(a).join(b); });
+  }
+  // Verschachtelte Klammern bei Verweisen vermeiden: (Keks 23 („Titel“)) wird (Keks 23, „Titel“)
+
   // Verweise auf andere Türchen werden Verweise auf Kekse
   text = text.replace(/(den )?Türchen (\d+(?:, \d+)*(?: und \d+)?)/g, (_, den, zahlen) => { const viele = /,| und /.test(zahlen); return `${den || viele ? (den ? 'den Keksen' : 'Kekse') : 'Keks'} ${zahlen.replace(/\d+/g, (n) => verweis(Number(n), viele))}`; });
 
@@ -34,7 +40,7 @@ export function tuerchenLesen(nr, verweis, ersetze = []) {
         const zeileAllein = new RegExp(`^\\s*\\[${name.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')}\\]\\s*$`, 'm').test(code);
         const danach = alles.slice(pos + ganz.length).match(/^\s+([A-Za-zÄÖÜäöüß\-]+)/);
         if (/^Fach$/i.test(name)) felder.push({ k, label: 'Fach', typ: 'fach' });
-        else if (/^(Schulstufe\/Klasse|Schulstufe|Klasse)$/i.test(name)) felder.push({ k, label: 'Schulstufe', typ: 'stufe' });
+        else if (/^(Schulstufe\/Klasse|Schulstufe|Klasse)$/i.test(name)) felder.push({ k, label: '{{Schulstufe|Klasse}}', typ: 'stufe' });
         else if (/^\d+$/.test(name)) felder.push({ k, label: danach ? `Zahl: ${danach[1]}` : 'Zahl', typ: 'kurz', vorgabe: name });
         else felder.push({ k, label: name.charAt(0).toUpperCase() + name.slice(1), typ: zeileAllein || name.length > 28 ? 'lang' : 'kurz', leer: name });
       }
@@ -48,7 +54,7 @@ export function tuerchenLesen(nr, verweis, ersetze = []) {
     schritte = liste.trim().split(/\n(?=\d+\.\s)/).map((z, i) => {
       const inhalt = z.replace(/^\d+\.\s+/, '').replace(/\n\s+/g, ' ').trim();
       const m = inhalt.match(/^\*\*(.+?)\*\*\s*(.*)$/s);
-      return m ? { t: m[1].replace(/[.:]$/, ''), md: m[2] } : { t: '', md: inhalt };
+      return m ? { t: m[1].replace(/[.:]$/, ''), z: (m[1].match(/[.:]$/) || [''])[0], md: m[2] } : { t: '', md: inhalt };
     });
     return '## So geht\'s\n\n@@SCHRITTE@@\n\n';
   });

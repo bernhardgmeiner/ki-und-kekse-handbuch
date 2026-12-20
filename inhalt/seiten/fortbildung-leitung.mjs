@@ -24,8 +24,8 @@ Eine Arbeit wirkt generiert, Eltern beschweren sich, zwei Kolleg:innen handhaben
 | --- | --- | --- |
 | 0 bis 15 | Standort. Jede:r klebt verdeckt einen Punkt: Wo steht unsere Schule? Dann fünf Minuten zu zweit: Woran mache ich das fest? | Rollen aus {{keks:t06}}, Stufen aus der Kolumne [Blindflug oder Kompass](https://www.derstandard.at/story/3000000341361/blindflug-oder-kompass-wo-steht-ihre-schule-bei-ki) |
 | 15 bis 30 | Ein gemeinsamer Befund. Alle sehen dieselben Zahlen und beantworten eine Frage: Was sagt die Note auf eine Hausübung bei uns noch aus? | Tabelle aus {{keks:n07}} |
-| 30 bis 55 | Fachgruppen. Jede Gruppe ordnet fünf ihrer Aufgaben den vier Signalen zu: KI verlangt, erlaubt, ohne KI, ohne KI unter Aufsicht. | {{keks:n05}} |
-| 55 bis 75 | Plenum. Wo sind sich die Fächer einig, wo nicht? Die Leitung hält fest, was ab wann für alle gilt, und was den Fächern überlassen bleibt. | Flipchart |
+| 30 bis 55 | Fachgruppen. Jede Gruppe ordnet fünf ihrer Aufgaben den vier Signalen zu: KI verlangt, erlaubt, ohne KI, ohne KI in der Stunde. | {{keks:n05}} |
+| 55 bis 75 | Plenum. Wo sind sich die Fächer einig, wo nicht? Die Leitung hält fest, was ab wann für alle gilt und was den Fächern überlassen bleibt. | Flipchart |
 | 75 bis 90 | Drei Zusagen der Leitung (siehe unten) und der Termin für die Nachschau. | Protokoll |
 
 </div>
