@@ -159,9 +159,10 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
 <a class="sprung" href="#ansicht">Zum Inhalt</a>
 <header class="kopf pulli"><div class="kopf-innen">
   <a class="marke" href="#start">${zeichen}<span class="worte">${schriftzug}<span class="unterzeile">DAS HANDBUCH</span></span></a>
-  <span class="kopf-knopf nur-breit" title="Probierte Kekse">Probiert <b id="zahl-getan"></b></span>
+  <nav class="oben-nav nur-breit" aria-label="Hauptnavigation"><a href="#start">Kekse</a><a href="#s-lesepfade">Wege</a><a href="#seiten">Buch</a></nav>
+  <span class="nur-vorlesen">Probiert <b id="zahl-getan"></b></span>
   <button class="kopf-knopf" data-tun="einstellungen">Fach</button>
-  <a class="kopf-knopf" href="#dose">Dose <b id="zahl-dose">0</b></a>
+  <a class="kopf-knopf nur-breit" href="#dose">Dose <b id="zahl-dose">0</b></a>
 </div></header>
 <main id="ansicht" tabindex="-1"><noscript><p>Das Handbuch braucht JavaScript.</p></noscript></main>
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
@@ -171,6 +172,7 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
   <p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>
 </div></footer>
 <p id="meldung" class="nur-vorlesen" role="status" aria-live="polite"></p>
+<nav class="unten-nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start"><b>Kekse</b></a><a href="#s-lesepfade" data-nav="wege"><b>Wege</b></a><a href="#seiten" data-nav="seiten"><b>Buch</b></a><a href="#dose" data-nav="dose"><b>Dose</b> <i id="zahl-dose-unten"></i></a></nav>
 <dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Dein Fach, deine Begriffe</h2><p>Beispiele und Prompts im ganzen Handbuch stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
 <div id="beamer" class="pulli" hidden role="dialog" aria-modal="true" aria-label="Beamer-Modus">
   <div class="b-kopf"><span class="titel" id="b-titel"></span><button class="knopf klein" data-tun="b-zu">Schließen</button></div>
