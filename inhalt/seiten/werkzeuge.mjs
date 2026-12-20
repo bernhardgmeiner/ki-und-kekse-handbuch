@@ -1,10 +1,10 @@
 export default {
   titel: 'Werkzeuge im Überblick',
   kurz: 'Werkzeuge',
-  nutzen: '39 Werkzeuge mit Kosten, Mindestalter und der Frage, ob die Klasse ein Konto braucht. Anbieterangaben, gelesen am 13. Dezember 2026.',
+  nutzen: '44 Werkzeuge und Angebote mit Kosten, Mindestalter und der Frage, ob die Klasse ein Konto braucht. Anbieterangaben, gelesen am 13. und 20. Dezember 2026.',
   md: `Die Kekse in diesem Buch funktionieren fast alle mit jedem Chatbot. Diese Übersicht hilft, wenn du wissen willst, was es sonst gibt, was es kostet und ab welchem Alter es der Anbieter erlaubt.
 
-**So liest du die Tabellen.** Alle Angaben stammen von den Seiten der Anbieter und wurden am 13. Dezember 2026 dort gelesen. „Nicht genannt“ heißt: Die geöffnete Seite sagt dazu nichts; es heißt nicht, dass es keine Regel gibt. Preise stehen in der Währung der Seite. Die Liste ist keine Empfehlung und keine Rechtsauskunft: Ob ein Werkzeug an deiner Schule verwendet werden darf, entscheiden Schulerhalter und Schulaufsicht. Preise, Namen und Altersgrenzen ändern sich; prüf vor einer Anschaffung die Seite des Anbieters.
+**So liest du die Tabellen.** Alle Angaben stammen von den Seiten der Anbieter und wurden am 13. Dezember 2026 dort gelesen, der Abschnitt „Aus Österreich: Plattformen und Fortbildung“ am 20. Dezember. „Nicht genannt“ heißt: Die geöffnete Seite sagt dazu nichts; es heißt nicht, dass es keine Regel gibt. Preise stehen in der Währung der Seite. Die Liste ist keine Empfehlung und keine Rechtsauskunft: Ob ein Werkzeug an deiner Schule verwendet werden darf, entscheiden Schulerhalter und Schulaufsicht. Preise, Namen und Altersgrenzen ändern sich; prüf vor einer Anschaffung die Seite des Anbieters.
 
 **Drei Faustregeln.** Für die Arbeit mit der Klasse zählt zuerst die letzte Spalte: Werkzeuge, bei denen Schüler:innen per Link oder Code ohne eigenes Konto beitreten, sind am einfachsten einzuführen. Ein Mindestalter von 18 heißt, dass Schüler:innen das Werkzeug nicht selbst nutzen. Und was gratis ist, hat Grenzen, die sich ohne Ankündigung ändern.
 
@@ -94,9 +94,23 @@ export default {
 | **Marktplatz Lernapps** (BMB, Support OeAD) | Schulen bestellen Lizenzen für geprüfte Lern-Apps | 26 € Budget pro Schüler:in für eine Jahreslizenz; Lizenzen bis 31.8.2027 | Sek I und II | hängt von der App ab, auf der Seite nicht gesagt |
 | **eEducation Austria** | Schulnetzwerk: Lernstrecken, eTapas, KI-Lernstrecke Sek I, Bundeswettbewerb KI | Kosten nicht genannt (Mitgliedschaft der Schule, Login-Bereich) | bis 8. Schulstufe | Login-Bereich vorhanden, Details nicht gesagt |
 
+## Aus Österreich: Plattformen und Fortbildung
+
+Diese fünf Zeilen wurden am 20. Dezember 2026 auf den Seiten der Anbieter gelesen.
+
+| Werkzeug | Wofür | Kosten für Lehrpersonen | Mindestalter laut Anbieter | Brauchen Schüler:innen ein Konto? |
+| --- | --- | --- | --- | --- |
+| **Teachino** (teachino.io) | Unterricht planen, Material erstellen, dokumentieren; eine KI-Assistenz arbeitet in der Planung mit | Registrierung gratis, 7 Tage alles testen. Danach pro Monat 7,95 € (24 Monate), 9,95 € (12 Monate) oder 12,95 € (6 Monate). Schul- und Trägerlizenz auf Anfrage | nicht genannt | Zugang für Schüler:innen gehört zum bezahlten Tarif; deren Daten erst nach einem Vertrag mit der Schule |
+| **Lumivara** (lumivara.ai, Kufstein) | Für Oberstufen und Hochschulen: Prüfungstrainer mit Rückmeldung, Chat als Tutor, Karteikarten. Laut Anbieter Verarbeitung nur in der EU | auf der Seite für Schulen nicht genannt; Erstgespräch | nicht genannt | nicht gesagt |
+| **lörn** (loern.at, lörn Lernplattform GmbH, Wien) | Online-Fortbildungen für Lehrer:innen, Lehrgänge, fertige Unterrichtseinheiten und Lernstrecken für Schüler:innen ab der 7. Schulstufe | Fortbildungen ab 11,26 €, Unterrichtseinheiten meist 2,50 €, Lernstrecken etwa 25 bis 40 €. Jahreszugang „lörn 365“: auf der Startseite ohne Preis, laut Dominik Freinhofer 225 € pro Person (Juni 2026). Schullizenz auf Anfrage | Lernstrecken ab der 7. Schulstufe | Selbstlernstrecken bestellt die Schule über den Marktplatz Lernapps |
+| **BIVIO** (bivio.at) | Fortbildung für Lehrer:innen in kleinen Portionen: höchstens 15 Minuten pro Monat, Kurse zu KI, Digitalisierung und Schulentwicklung | Einzeln 5,99 € pro Monat. Schulen pro Monat 49 € (bis 10 Lehrer:innen), 149 € (bis 40) oder 249 € (unbegrenzt); drei Monate Probezeit für das Kollegium | richtet sich an Lehrer:innen | entfällt |
+| **Der KI-Lehrgang für Lehrkräfte** (Dominik Freinhofer mit lörn) | Sechs Module von den Grundlagen bis Ethik und Recht, dazu zwei Lernstrecken und zwei Unterrichtseinheiten; zum Selbstlernen, mit Zertifikat | 175 € für das ganze Paket (Angabe des Autors, Juni 2026) | richtet sich an Lehrer:innen | entfällt |
+
+Dominik Freinhofer ist KI-Trainer, Autor und Lehrbeauftragter. Sein Newsletter [„KI verstehen – nicht nur benutzen“](https://freinhofer.substack.com/) erklärt Werkzeuge und Prompts für die Schule; 2026 sind von ihm „KI in Lehre, Weiterbildung und Training“ (Rheinwerk) und „Generative KI für den Englischunterricht“ (Persen) erschienen. Kurse und Fortbildungen für Schulen stehen auf [dominikfreinhofer.com](https://www.dominikfreinhofer.com/); den Lehrgang gibt es bei [lörn](https://loern.at/ki-lehrgang).
+
 ## Selbst bauen
 
-Für kleine Werkzeuge und Lernspiele (siehe das Kapitel „Selbst bauen“) reichen die Assistenten oben: Claude, Gemini und ChatGPT zeigen eine gebaute Seite neben dem Chat an. Canva hat mit „Canva Code“ eine eigene Funktion dafür. Die Angaben zu Kosten und Alter der spezialisierten Dienste (Lovable, Bolt, Replit, v0) wurden für dieses Buch nicht an den Anbieterseiten geprüft.
+Für kleine Werkzeuge und Lernspiele (siehe das Kapitel „Selbst bauen“) reichen die Assistenten oben: Claude und Gemini zeigen eine gebaute Seite neben dem Chat an. Canva hat mit „Canva Code“ eine eigene Funktion dafür. Die Angaben zu Kosten und Alter der spezialisierten Dienste (Lovable, Bolt, Replit, v0) wurden für dieses Buch nicht an den Anbieterseiten geprüft.
 
 ## Neue Namen
 

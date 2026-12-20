@@ -1,5 +1,9 @@
 // Zusatz zu „Interview mit einer Figur“ (Türchen 11)
 export default {
+  ersetze: [
+    ["In den meisten deutschen Bundesländern gibt es an Schulen [AIS.chat](https://ais-chat.schule/)", "In 13 deutschen Bundesländern (laut Anbieter, Dezember 2026) gibt es an Schulen [AIS.chat](https://ais-chat.schule/)"],
+    ["bietet Klassenräume mit einer KI für Personen;", "bietet Klassenräume mit KI-Chat;"],
+  ],
   beispiele: {
     deutsch: { md: `**Deutsch.** Eine Figur aus der Klassenlektüre an einer bestimmten Stelle des Buchs: „Du bist Faber nach der Notlandung in der Wüste und weißt nicht, wie das Buch ausgeht.“ Der Faktencheck läuft am Text: Wo steht das? Was die Figur sagt und was nicht im Buch steht, ist Deutung der KI und Stoff für die Stunde.` },
     physik: { md: `**Physik.** Marie Curie im Jahr 1911 oder Isaac Newton im Jahr 1687. Die Klasse fragt nach der Entdeckung und danach, was die Figur noch nicht wissen kann. Geprüft wird zweierlei: die Lebensdaten am Schulbuch und die Physik an dem, was ihr gelernt habt.` },

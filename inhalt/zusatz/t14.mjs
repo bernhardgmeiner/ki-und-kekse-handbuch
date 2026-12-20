@@ -2,6 +2,7 @@
 export default {
   ersetze: [
     ["ChatGPT ab 13 und unter 18 nur mit Erlaubnis der Eltern, Claude ab 18.", "ChatGPT ab 13 oder ab dem Einwilligungsalter des Landes (in Österreich 14, in Deutschland 16) und unter 18 nur mit Erlaubnis der Eltern, Claude ab 18."],
+    ["seit November 2026 an Aufgaben in Google Classroom ([Ankündigung von Google]", "seit November 2026 an Aufgaben in Google Classroom ([Ankündigung von Google vom 4.11.2026]"],
   ],
   beispiele: {
     englisch: { md: `**Englisch.** Thema: „Past Simple oder Present Perfect“. Ergänz im Prompt: „Wir sprechen Deutsch, die Beispielsätze sind englisch.“ Sonst wechselt der Tutor mitten im Gespräch die Sprache.` },

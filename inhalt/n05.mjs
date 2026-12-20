@@ -47,6 +47,7 @@ Oder: Ich habe bei dieser Arbeit keine KI verwendet.`,
   ],
 
   klapptNicht: [
+    { p: 'Jemand hat bei „ohne KI“ erkennbar KI verwendet.', l: `Dann hat die Person nicht geübt, und das sagst du ihr unter vier Augen. Ein Verfahren machst du daraus nicht: Was zu Hause entsteht, kannst du nicht kontrollieren. Deshalb entsteht alles, was für die Note zählt, „ohne KI in der Stunde“ oder wird im Gespräch gezeigt.` },
     { p: 'Die Zeile steht da, und niemand liest sie.', l: `Lass sie in den ersten Wochen zu Beginn der Arbeit von jemandem vorlesen. Nach einem Monat fragt die Klasse selbst nach, wenn sie fehlt.` },
     { p: '„KI erlaubt“ wird als „KI macht alles“ gelesen.', l: `Deshalb steht dabei, wofür. „Erlaubt für Ideen und Rechtschreibung“ ist eine Regel; „erlaubt“ allein ist keine.` },
     { p: 'Die Tabelle bleibt leer oder wird erfunden.', l: `Das lässt sich nicht verhindern. Frag bei zwei oder drei Arbeiten mündlich nach („Zeig mir, was die KI vorgeschlagen hat und was du geändert hast“); dann wird die Tabelle ernst genommen.` },

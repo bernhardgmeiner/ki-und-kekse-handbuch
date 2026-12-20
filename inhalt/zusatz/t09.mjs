@@ -1,5 +1,8 @@
 // Zusatz zu „Stresstest für die Hausübung“ (Türchen 9)
 export default {
+  ersetze: [
+    ["Auffällig wäre höchstens, dass der Text für Zwölfjährige zu glatt klingt.", "Von einer selbst geschriebenen wäre sie kaum zu unterscheiden."],
+  ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Übungsaufgaben aus dem Buch löst jede Foto-App samt Rechenweg. Der Stresstest zeigt das in Sekunden. Brauchbare Umbauten: Die Klasse bekommt eine fertige Lösung mit einem Fehler und sucht ihn; oder sie erklärt in der nächsten Stunde eine Aufgabe ohne Unterlagen an der Tafel.` },
     englisch: { md: `**Englisch.** Schreibaufträge für zu Hause besteht die KI auf jedem Niveau. Was sie nicht hat: den Text, den ihr in der Stunde gelesen habt, und den Entwurf, der in der Schule entstanden ist. Erste Fassung im Unterricht, Überarbeitung zu Hause, zwei Sätze dazu, was geändert wurde.` },
@@ -13,7 +16,7 @@ export default {
   ],
   weiter: [
     { t: 'Die Klasse entscheidet mit: der Offloading-Swipe', md: `Bevor die Klasse an einer Aufgabe mit KI arbeitet, zeigst du drei Karten mit je einem Arbeitsschritt, etwa „Rechtschreibung prüfen“, „Gliederung entwerfen“, „Schluss formulieren“. Alle zeigen gleichzeitig: links heißt „mache ich selbst“, rechts „darf die KI“. Zwei Begründungen pro Karte, dann notiert jede:r einen Satz dazu, was heute selbst gemacht wird. Die Methode beschreibt [Lucca Spohn](https://luccaspohn.substack.com/p/offloading-swipe-wurdest-du-diesen) (30.11.2026); sie braucht kein Gerät und drei bis fünf Minuten.` },
-    { t: 'Was Agenten für Online-Aufgaben bedeuten', md: `KI-Agenten bedienen Webseiten selbst: Sie öffnen einen Kurs, lesen die Aufgabe und geben ab. Wie weit das auf Lernplattformen geht, beschreibt Barbara Geyer im Interview [„Die Hausübung macht mein KI-Agent“](https://www.derstandard.at/story/3000000314084/die-hausuebung-macht-mein-ki-agent). Für Aufgaben, die nur aus Klicken und Abgeben bestehen, gilt dasselbe wie für die Beethoven-Biografie: Der Teil, der zählt, gehört in die Stunde.` },
+    { t: 'Was Agenten für Online-Aufgaben bedeuten', md: `KI-Agenten bedienen Webseiten selbst: Sie öffnen einen Kurs, lesen die Aufgabe und geben ab. Wie weit das auf Lernplattformen geht, beschreibt Barbara Geyer im STANDARD-Interview [„Die Hausübung macht mein KI-Agent“](https://www.derstandard.at/story/3000000314084/die-hausuebung-macht-mein-ki-agent). Für Aufgaben, die nur aus Klicken und Abgeben bestehen, gilt dasselbe wie für die Beethoven-Biografie: Der Teil, der zählt, gehört in die Stunde.` },
   ],
   bleibt: `Nach dem Umbau bleibt bei der Klasse der Teil, den eine KI nicht hat: die eigenen Notizen, der Zwischenstand aus der Stunde, das Gespräch darüber. Die Zeile, wofür KI verwendet wurde, ist ein Anlass zum Reden und kein Nachweis.`,
   kollegium: [

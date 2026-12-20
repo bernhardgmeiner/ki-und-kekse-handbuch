@@ -2,6 +2,7 @@
 export default {
   ersetze: [
     [" Wer in der EU Deepfakes veröffentlicht, muss sie seit 2. August 2026 kennzeichnen ([Überblick zum AI Act](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august)).", ""],
+    ["(ich nehme Gemini; an deutschen Schulen hat [AIS.chat](https://ais-chat.schule/) meist einen eingebaut)", "(ich nehme Gemini; ob euer Schul-Tool einen eingebaut hat, probierst du vorher aus)"],
   ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Die Strichliste aus Teil 1 und die Tabelle aus Teil 2 sind Daten. Die Klasse rechnet Anteile aus („Bei wie viel Prozent der Bilder lag die Mehrheit falsch?“) und stellt die Frage, ob acht Bilder für eine Aussage über das Tool reichen.` },
