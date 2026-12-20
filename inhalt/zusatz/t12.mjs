@@ -5,6 +5,7 @@ export default {
     ["Stell mir zuerst bis zu fünf Rückfragen.", "Stell mir zuerst bis zu fünf Rückfragen und warte auf meine Antworten."],
     ["laut dem [Code Security Report von Veracode (Oktober 2026)]", "laut einem Herstellerbericht, dem [Code Security Report von Veracode (Oktober 2026)]"],
     ["[Code Security Report von Veracode (Oktober 2026)]", "[Code Security Report von Veracode (Oktober 2026), nach der Pressemitteilung vom 29.10.2026]"],
+    ["[mein Bericht im STANDARD](https://www.derstandard.at/story/3000000309176/ich-habe-eine-app-gebaut-ich-kann-nicht-programmieren)", "[mein Bericht im STANDARD, Februar 2026](https://www.derstandard.at/story/3000000309176/ich-habe-eine-app-gebaut-ich-kann-nicht-programmieren)"],
   ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Bereiche etwa: Terme, Gleichungen, Textaufgaben, Geometrie. Lass getippte Antworten nur als Zahl zu und gib vor, wie Brüche und Kommazahlen einzugeben sind. Jede Aufgabe rechnest du selbst nach; in generierten Lösungen stecken Rechenfehler häufiger als in Sprachaufgaben.` },

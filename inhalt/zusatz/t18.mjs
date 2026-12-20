@@ -3,6 +3,7 @@ export default {
   ersetze: [
     ["([Google-Blog](https://blog.google/feed/notebooklm-is-now-available-to-younger-users/))", "([Google-Blog zu NotebookLM, 4.8.2025](https://blog.google/feed/notebooklm-is-now-available-to-younger-users/))"],
     ["ist Gemini Notebook ein Kerndienst, den die Administration der Schule freischalten kann; Daten aus diesen Konten werden laut Google nicht fürs Training verwendet", "ist Gemini Notebook laut Google ein Kerndienst für alle Altersgruppen; ob er an deiner Schule eingeschaltet ist, weiß die Administration. Eingaben werden laut Google nicht fürs Training verwendet"],
+    ["[Vom Text zum Podcast](https://www.derstandard.at/story/3000000241882/ki-im-englischunterricht-vom-text-zum-podcast)", "[Vom Text zum Podcast, Oktober 2024](https://www.derstandard.at/story/3000000241882/ki-im-englischunterricht-vom-text-zum-podcast)"],
   ],
   beispiele: {
     biologie: { md: `**Biologie.** Quellen: deine Arbeitsblätter zu einem Kapitel und das Versuchsprotokoll der Klasse (ohne Namen). Frag: „Welche Aussagen im Protokoll widersprechen den Arbeitsblättern?“ Die Antwort mit Fundstellen ist der Einstieg in die Besprechung.` },

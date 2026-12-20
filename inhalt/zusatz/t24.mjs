@@ -11,6 +11,7 @@ export default {
     ["([Suno-Hilfe](https://help.suno.com/en/articles/13876865-how-do-downloads-work))", "([Suno-Hilfe, Stand 25.11.2026](https://help.suno.com/en/articles/13876865-how-do-downloads-work))"],
     ["([Lehrplanverordnung](https://ris.bka.gv.at/Dokument.wxe?Abfrage=BGBLAUTH&Dokumentnummer=BGBLA_2026_II_323))", "([Lehrplanverordnung, BGBl. II Nr. 323/2026 vom 6.11.2026](https://ris.bka.gv.at/Dokument.wxe?Abfrage=BGBLAUTH&Dokumentnummer=BGBLA_2026_II_323))"],
     ["ein Lernkurs auf [zebis](https://www.zebis.ch),", "ein Lernkurs auf [zebis](https://www.zebis.ch) (nicht nachgeprüft),"],
+    ["[Eine Woche KI im Klassenzimmer](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren)", "[Eine Woche KI im Klassenzimmer, Februar 2025](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren)"],
   ],
   klapptNicht: [
     { p: 'Der umgebaute Plan verliert einen der vier Grundsätze.', l: `Prüf die Tabelle gegen die Liste: eigenes Ergebnis pro Tag, durchlaufendes Projekt, Termin außerhalb oder Gast, kein Vortrag über 20 Minuten. Fehlt einer, schreib: „Tag 2 hat kein eigenes Ergebnis der Klasse. Ergänze eines.“` },

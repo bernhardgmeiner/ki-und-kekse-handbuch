@@ -5,6 +5,7 @@ export default {
     ["(ich nehme Gemini; an deutschen Schulen hat [AIS.chat](https://ais-chat.schule/) meist einen eingebaut)", "(ich nehme Gemini; ob euer Schul-Tool einen eingebaut hat, probierst du vorher aus)"],
     ["([Google-Hilfe](https://support.google.com/gemini/answer/16722517?hl=de))", "([Google-Hilfe „KI-generierte Bilder, Videos und Audioinhalte überprüfen“, ohne Datum, gelesen am 20.12.2026](https://support.google.com/gemini/answer/16722517?hl=de))"],
     ["[Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf)", "[Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf) (Juni 2025)"],
+    ["[mein Bericht im STANDARD](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren)", "[mein Bericht im STANDARD, Februar 2025](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren)"],
   ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Die Strichliste aus Teil 1 und die Tabelle aus Teil 2 sind Daten. Die Klasse rechnet Anteile aus („Bei wie viel Prozent der Bilder lag die Mehrheit falsch?“) und stellt die Frage, ob acht Bilder für eine Aussage über das Tool reichen.` },
