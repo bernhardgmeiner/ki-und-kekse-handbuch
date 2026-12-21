@@ -17,6 +17,6 @@ for (const id of D.s) for (const land of ['at', 'de']) {
   if (land === 'at') { const n = r.t.split(/\s+/).length; w += n; console.log(id, n); }
 }
 await p.goto(`http://localhost:${process.env.PORT || 8770}/#alle`); await p.waitForSelector('#q'); await p.fill('#q', 'Detektiv'); console.log('Suche findet Seite:', await p.locator('#liste a[href^="#s-"]').count());
-await p.goto(`http://localhost:${process.env.PORT || 8770}/#buch`); await p.waitForSelector('.buch'); console.log('Buch-Artikel:', await p.locator('.buch > article').count());
+await p.goto(`http://localhost:${process.env.PORT || 8770}/#buch`); await p.waitForSelector('.buch'); console.log('Buch-Artikel:', await p.locator('.buch article').count());
 console.log('Wörter Seiten:', w, 'Fehler:', fehler.length, fehler.slice(0, 3));
 await b.close();

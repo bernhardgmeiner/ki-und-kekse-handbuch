@@ -7,6 +7,7 @@ import QRCode from 'qrcode';
 import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER, ZIELE, KONTOTEXT, ZEIT_KARTE, OHNE_GERAETE, JEDES_FACH, AM_BEAMER, STICHWORTE } from './inhalt/kekse.mjs';
 import { RASTER, svg } from './fremd/pixel.mjs';
 import { tuerchenLesen } from './tuerchen.mjs';
+import { KURZ_SCHRITTE } from './inhalt/kurz.mjs';
 
 const KAL = './fremd/';
 const ZIEL = process.env.ZIEL || 'dist';                // eigener Zielordner, damit mehrere Bauten nebeneinander laufen
@@ -121,6 +122,7 @@ for (const k of roh) {
     if (d.bleibt) k.bleibtHtml = mdT(d.bleibt);
     if (d.werkzeug) k.werkzeugHtml = mdT(d.werkzeug);
     if (d.quellen) k.quellenHtml = mdT(d.quellen);
+    if (d.druckbogen) k.druckbogenHtml = land(d.druckbogen);   // Vorlage zum Ausfüllen, nur im Druck
     k.kollegium = d.kollegium || [];
     for (const f of ['klapptNicht', 'weiter', 'bleibt']) if (!d[f]) throw new Error(`Keks ${k.id}: ${f} fehlt`);
     such = such.concat(Object.keys(d.beispiele || {}).map((id) => { const f = FAECHER.find((x) => x.id === id); return f ? [f.name, f.at, f.de].filter(Boolean).join(' ') : ''; }), Object.values(d.beispiele || {}).map((b) => b.md + ' ' + Object.values(b.felder || {}).join(' ')), (d.mehr || []).map((x) => x.t + ' ' + x.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.probier, d.quellen, d.kollegium);
@@ -139,6 +141,11 @@ for (const k of roh) {
   k.fertig = !!k.fertig;
   k.such = klartext(such.flat().filter(Boolean).join(' ')).toLowerCase().replace(/@@[^@]*@@|⟦\w+⟧/g, ' ').replace(/\s+/g, ' ');
   k.qr = (await QRCode.toString(`${BASIS}k/${k.slug}/`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
+  // Kurzfassung für Das Heft: eigener Text aus inhalt/kurz.mjs, sonst die Überschriften der Schritte
+  const kurz = KURZ_SCHRITTE[k.id] || (k.schritte || []).map((s) => s.t).filter(Boolean).slice(0, 4).map((t) => (/[.?!]$/.test(t) ? t : t + '.'));
+  const woerter = kurz.join(' ').split(/\s+/).length;
+  if (!KURZ_SCHRITTE[k.id]) console.log(`Hinweis: ${k.id} hat keinen Kurztext in inhalt/kurz.mjs`); else if (woerter > 45) console.log(`Hinweis: Kurztext von ${k.id} hat ${woerter} Wörter (höchstens 45)`);
+  k.kurzHtml = kurz.map(mdZeile);
   NUTZEN[k.id] = k.nutzen; delete k.nutzen;
   kekse.push(k);
 }
@@ -152,16 +159,21 @@ const seiten = [];
 for (const id of SEITEN) {
   const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
   const md1 = keksLinks(d.md).replace(/\{\{paket:([\w,]+)\}\}/g, (_, ids) => { const l = ids.split(','); for (const x of l) if (!nachId[x]) throw new Error(`Paket verweist auf unbekannten Keks ${x}`); return `<div class="paket" data-ids="${l.join('-')}"></div>`; });
-  seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), ...(d.stichworte ? { stich: d.stichworte } : {}), such: klartext([d.titel, d.nutzen, d.stichworte || '', md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
+  const qr = (await QRCode.toString(`${BASIS}s/${id}/`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
+  seiten.push({ id, qr, ...(d.stichworte ? { stich: d.stichworte } : {}), titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, d.stichworte || '', md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
 }
 // Folien für den Beamer auf der Fortbildungsseite
 let ablauf = null;
 if (existsSync('./inhalt/ablauf.mjs')) { const a = (await import('./inhalt/ablauf.mjs')).default; ablauf = { ablauf: true, titel: a.titel, schritte: a.schritte.map((s) => ({ t: auto(s.t), html: md(s.md || ''), min: s.min, notizHtml: s.notiz ? mdZeile(s.notiz) : '' })) }; }
 // Dateien zum Herunterladen (statisch/pdf/, erzeugt mit buchpdf.mjs)
 const PDFS = [['KI-und-Kekse_Das-Handbuch.pdf', 'Das ganze Handbuch als PDF'], ['KI-und-Kekse_Das-Heft.pdf', 'Das Heft: alle Kekse auf wenigen Seiten']];
-const downloads = PDFS.filter(([d]) => existsSync(`statisch/pdf/${d}`)).map(([d, titel]) => ({ datei: `pdf/${d}`, titel, text: `PDF, A4${SEITENZAHL[d] ? `, ${SEITENZAHL[d]} Seiten` : ''}` }));
+// Gibt es eine Fassung für Deutschland (…_DE.pdf), zeigt die Seite je nach Länder-Schalter die eine oder die andere.
+const deName = (d) => d.replace('.pdf', '_DE.pdf'); const pdfDa = (d) => existsSync(`statisch/pdf/${d}`);
+const eintrag = (d, titel, fuer) => ({ datei: `pdf/${d}`, titel, text: `PDF, A4${SEITENZAHL[d] ? `, ${SEITENZAHL[d]} Seiten` : ''}`, ...(fuer ? { land: fuer } : {}) });
+const downloads = PDFS.filter(([d]) => pdfDa(d)).flatMap(([d, titel]) => (pdfDa(deName(d)) ? [eintrag(d, titel, 'at'), eintrag(deName(d), titel, 'de')] : [eintrag(d, titel)]));
 downloads.push({ datei: 'ki-und-kekse-handbuch.html', titel: 'Alles als eine Datei, läuft ohne Internet', text: 'HTML, öffnet sich im Browser' });
-const daten = { basis: BASIS, ablauf, downloads, stand: STAND, zaehler: VORSCHAU ? '' : ZAEHLER, seiten, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12 } };
+const qrBuch = (await QRCode.toString(BASIS, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
+const daten = { basis: BASIS, qr: qrBuch, ablauf, downloads, stand: STAND, zaehler: VORSCHAU ? '' : ZAEHLER, seiten, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12, schriftzug: RASTER.schriftzug } };
 
 const zeichen = svg(RASTER.zeichen).replace('<svg ', '<svg class="px zeichen" aria-hidden="true" ');
 const schriftzug = svg(RASTER.schriftzug).replace('<svg ', '<svg class="px schriftzug" role="img" aria-label="KI &amp; Kekse" ');
@@ -222,8 +234,8 @@ ${einzeln ? `<script type="application/json" id="daten">${datenJson.replace(/</g
 
 rmSync(ZIEL, { recursive: true, force: true });
 mkdirSync(`${ZIEL}/schrift`, { recursive: true });
-let css = readFileSync('src/stil.css', 'utf8') + '\n\n';
-const js = readFileSync('src/app.js', 'utf8');
+let css = readFileSync('src/stil.css', 'utf8') + '\n' + readFileSync('src/druck.css', 'utf8');
+const js = readFileSync('src/druck.js', 'utf8') + readFileSync('src/app.js', 'utf8');
 writeFileSync(`${ZIEL}/stil.css`, css);
 writeFileSync(`${ZIEL}/app.js`, js);
 for (const f of ['figtree.woff2', 'pixelify.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt']) copyFileSync(`${KAL}schrift/${f}`, `${ZIEL}/schrift/${f}`);
@@ -274,7 +286,7 @@ if (!VORSCHAU) {
   for (const o of orte) { mkdirSync(`${ZIEL}/${o.pfad}`, { recursive: true }); writeFileSync(`${ZIEL}/${o.pfad}/index.html`, fertigSeite({ ...o, inhalt: w.kkWeg(o.hash) })); }
   w.close();
 }
-if (existsSync('statisch/pdf')) for (const [d] of PDFS) if (existsSync(`statisch/pdf/${d}`)) { mkdirSync(`${ZIEL}/pdf`, { recursive: true }); copyFileSync(`statisch/pdf/${d}`, `${ZIEL}/pdf/${d}`); }
+for (const d of PDFS.flatMap(([d]) => [d, deName(d)])) if (pdfDa(d)) { mkdirSync(`${ZIEL}/pdf`, { recursive: true }); copyFileSync(`statisch/pdf/${d}`, `${ZIEL}/pdf/${d}`); }
 writeFileSync(`${ZIEL}/robots.txt`, process.env.GESPERRT === '1' ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${BASIS}sitemap.xml\n`);
 if (process.env.GESPERRT !== '1') writeFileSync(`${ZIEL}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...orte.map((o) => o.pfad + '/')].map((p) => `<url><loc>${BASIS}${p}</loc></url>`).join('')}</urlset>\n`);
 

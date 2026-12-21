@@ -122,7 +122,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .merken:hover{background:var(--gelb)}
 .merken[aria-pressed="true"]{background:var(--teig);text-decoration:none}
 .marke-klein{font-family:var(--pixel);font-size:13px;padding:1px 6px;background:var(--guss);white-space:nowrap}
-.leer{margin:28px 0;padding:20px;background:var(--papier);border:2px dashed var(--linie);text-align:center}
+p.leer{margin:28px 0;padding:20px;background:var(--papier);border:2px dashed var(--linie);text-align:center}
 
 /* Keks-Seite */
 .zurueck{display:inline-block;margin:6px 0 0;padding:10px 0 8px;font-weight:700}
@@ -229,21 +229,10 @@ dialog h2{font-size:22px;font-weight:800;margin-bottom:6px}
 .buntes{display:none}
 @media (min-width:860px){.auftakt-innen{display:grid;grid-template-columns:1fr auto;gap:0 40px;align-items:center}.auftakt h1,.auftakt .unter{grid-column:1}.buntes{display:grid;grid-template-columns:repeat(4,52px);gap:14px;grid-column:2;grid-row:1/3}.buntes .keks{width:52px;height:52px}}
 
-/* Druck: ein Keks auf A4 */
-@page{size:A4;margin:14mm 15mm 16mm}
 .rundum{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .rundum .chip{display:inline-flex;align-items:center;text-decoration:none;background:#e6ddcf;border-color:var(--text)}
 .seite .keks-kopf{background:#e6ddcf}
 .fach-druck{margin:0 0 10px;padding:0 0 0 12px;border-left:4px solid var(--guss)}
-.buch-titel,.buch-kapitel,.buch-inhalt{margin:24px 0;padding:28px 20px}
-.buch-titel{color:#fff;text-align:center;min-height:420px;display:grid;place-items:center}
-.buch-titel .keks{width:120px;height:120px}
-.buch-titel .reihe{font-family:var(--pixel);font-size:34px;letter-spacing:.06em;margin:18px 0 0}
-.buch-titel h1{font-size:54px;margin:6px 0 10px}.buch-titel .autor{font-size:22px;font-weight:700;margin-top:28px}.buch-titel .klein{font-size:14px;opacity:.9}
-.buch-kapitel{background:var(--guss);border:2px solid var(--text)}
-.buch-kapitel .keks{width:72px;height:72px}.buch-kapitel h1{font-size:36px;margin:10px 0 4px}
-.buch-kapitel ol,.buch-inhalt ol,.buch-inhalt ul{margin:10px 0 0;padding-left:28px;line-height:1.7}
-.buch-inhalt h2{font-size:18px;margin:16px 0 0}
 .vorlage{border:2px solid var(--text);padding:14px 16px;margin:18px 0;background:#fff}
 .vorlage h3{margin-top:0}
 .vorlage .linie{display:block;border-bottom:1px solid #000;height:26px}
@@ -255,54 +244,9 @@ table.raster td{width:10%;height:34px}
 .kartenbogen.zwei{grid-template-columns:1fr 1fr}
 .kartenbogen>div{border:1px dashed #000;padding:10px;min-height:120px}
 .vorlage p{line-height:2}
-@media print{
-  .rundum{display:none!important}
-  .buch>article,.buch>.buch-kapitel,.buch>.buch-inhalt,.buch>.druckkopf{break-before:page}
-  .buch>.druckkopf+article{break-before:auto}
-  .buch-titel{min-height:250mm;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .buch-kapitel{min-height:120mm;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .buch-inhalt{margin:0;padding:0}
-  .seite .keks-kopf,.fach-druck,.vorlage{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .vorlage{break-inside:avoid}.vorlage.seite-neu{break-before:page}
-  .text table{font-size:9pt}
-  body{background:#fff;font-size:10pt;line-height:1.4}
-  .zusammen{break-inside:avoid}
-  .text h3{break-after:avoid}
-  .text a[href^="#dose"]::after{content:" (im Web-Buch unter „Pakete“ oder „Fortbildung“)";font-size:8.5pt}
-  .tabelle::before,.sprung{display:none!important}
-  .buch-inhalt li{break-inside:avoid}.sz{float:right;font-variant-numeric:tabular-nums}
-  .text a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt}
-  .kopf,.fuss,.leiste,.zurueck,.blaettern,.fachwahl,.prompt .felder,.prompt .unten .knopf,.demo,#beamer,dialog,.kein-druck{display:none!important}
-  main{max-width:none;padding:0}
-  .nur-druck{display:block}
-  .druckkopf{display:flex;align-items:center;gap:10px;padding:0 0 6px;margin:0 0 8px;border-bottom:2px solid #000;font-family:var(--pixel);font-size:11pt}
-  .druckkopf .keks{width:26px;height:26px}.druckkopf .rechts{margin-left:auto;font-size:9pt}
-  .keks-kopf{margin:0;padding:10px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .keks-kopf h1{font-size:22pt}.keks-kopf .nutzen{font-size:11.5pt}
-  .kasten,.text blockquote,.schritte li::before,.text h2::after,.marke-klein,.prompt pre mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .text{max-width:none}
-  .text h2{margin:14pt 0 5pt;font-size:14pt;break-after:avoid}
-  .schritte li,.kasten,.text blockquote{break-inside:avoid}
-  .text table{break-inside:auto}.text tr{break-inside:avoid}.text thead{display:table-header-group}
-  .text h2,.text h3,.text h4,details.hilfe summary{break-after:avoid}
-  .buch .druckfuss{display:none!important}
-  .buch article{display:flow-root}
-  .buch .qr-zeile p{font-size:7.5pt;overflow-wrap:anywhere;word-break:break-all}.buch .qr-zeile{float:right;width:62mm;margin:0 0 6pt 10pt;padding:5px 7px;font-size:8pt}.buch .qr-zeile svg{width:18mm;height:18mm}
-  .text p,.text li{orphans:2;widows:2}
-  .prompt pre{max-height:none;overflow:visible;font-size:9pt}
-  .prompt .unten{display:none}
-  details.hilfe{border-width:1px} details.hilfe summary{min-height:0;padding:5px 8px;list-style:none} details.hilfe .innen{padding:5px 8px}
-  details.hilfe:not([open]) .innen{display:block}
-  .qr-zeile{display:flex!important;align-items:center;gap:12px;margin:10pt 0 0;padding:8px 10px;border:1px solid #000;break-inside:avoid}
-  .qr-zeile svg{width:25mm;height:25mm;flex:none}
-  .qr-zeile p{margin:0;font-size:9.5pt}
-  .druckfuss{margin-top:10pt;padding-top:5pt;border-top:1px solid #000;font-size:8.5pt}
-  a{text-decoration:none}
-}
 
 .klein-hinweis{margin:14px 0 0;font-size:14px;color:var(--leise)}
 .wisch{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.buch .prompt .felder,.buch .prompt .unten{display:none}
 .sprung{position:absolute;left:-999px;top:0;z-index:60;padding:10px 14px;background:var(--gelb);color:var(--text);font-weight:700}
 .sprung:focus{left:8px;top:8px}
 #ansicht:focus,#ansicht h1:focus{outline:none}
@@ -338,7 +282,6 @@ table.raster td{width:10%;height:34px}
   body.im-keks .mehr-menue{top:auto;bottom:calc(100% + 6px);right:10px}
   .oben-nav{display:none}
 }
-@media print{.aktion,.sprung-zeile,.unten-nav{display:none!important}}
 
 /* Tabellen am Handy: vier und mehr Spalten werden zu Karten */
 .tabelle table.schmal{min-width:0}
@@ -359,28 +302,7 @@ table.leer{width:calc(100% - 2px);padding:0;background:#fff;border:0;text-align:
 .aushang p{margin:0 0 14px;padding:12px 14px;border:2px solid var(--text);font-size:19px;line-height:1.4}
 .aushang strong{display:block;font-size:1.35em}
 .blatt-leiste{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-@media print{
-  body:not(:has(.buch)) .druckkopf:has(+article #blatt-1),article:has(#blatt-1)>.keks-kopf,article:has(#blatt-1) .druckfuss,article:has(#blatt-1) .text>p:not(.nur-druck){display:none}
-  .vorlage.seite-neu{display:flex;flex-direction:column;min-height:248mm;margin:0;border:0;padding:0;font-size:12pt}
-  article:has(#blatt-1){break-before:auto}#blatt-1{break-before:auto!important}
-  .seite-neu h3{font-size:18pt;margin:0 0 8mm}
-  .seite-neu p{line-height:1.6}
-  .seite-neu .linie{height:11mm}
-  .seite-neu .fuellt{flex:1;display:flex;flex-direction:column}
-  .seite-neu .tabelle{overflow:visible}
-  .seite-neu table.leer th,.seite-neu table.leer td{font-size:11pt}
-  .seite-neu table.leer tr{height:15mm!important}.seite-neu table.leer thead tr{height:auto!important}
-  .seite-neu table.hoch tr{height:26mm!important}
-  .seite-neu table.raster tr,.seite-neu table.raster td{height:16mm!important}
-  .seite-neu .kartenbogen{flex:1;grid-auto-rows:1fr;margin:0 0 8mm}.kartenbogen.sechs{grid-template-columns:1fr 1fr}
-  .seite-neu .kartenbogen>div{padding:6mm}
-  .aushang{justify-content:space-between}.aushang p{margin:0;padding:7mm 9mm;font-size:18pt;line-height:1.35}
-  .aushang strong{font-size:32pt;margin:0 0 3mm}
-  body.ein-blatt .vorlage:not(.gewaehlt),body.ein-blatt .druckkopf,body.ein-blatt .druckfuss{display:none!important}
-  body.ein-blatt .vorlage.gewaehlt{break-before:auto}
-}
 
-@media print{main{padding:0!important}}
 [id^="blatt-"]{scroll-margin-top:140px}
 .nr{display:none}@media print{.nr{display:inline}.text h2,.text h3{break-inside:avoid}}
 /* Niedrige Fenster (Zoom ab 200 %, Handy quer): Leisten kleben nicht, sonst bleibt kein Platz zum Lesen */

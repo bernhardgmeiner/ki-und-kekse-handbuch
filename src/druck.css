@@ -1,0 +1,221 @@
+
+/* ==================== Druck ====================
+   Gilt für einen einzelnen Keks oder eine Buchseite („Als A4 drucken“), für das ganze Buch (#buch) und für Das Heft (#heft).
+   Satzspiegel A4, zwei Spalten. Wie dicht ein Keks gesetzt ist, steuern drei Werte (--fs, --zh, --ab); buchpdf.mjs wählt
+   für jeden Keks die lockerste Stufe, mit der er auf ein Blatt (zwei Seiten) passt. */
+
+/* Am Bildschirm (Ansichten #buch und #heft) */
+.deckblatt{position:relative;overflow:hidden;margin:24px 0;aspect-ratio:210/297;max-width:560px;background:#1f3550;color:#fff;text-align:center}
+.deckblatt .strick{position:absolute;inset:0;width:100%;height:100%}
+.deckblatt .deck-text{position:absolute;left:0;right:0;top:65%}
+.deckblatt h1{display:inline-block;font-size:44px;font-weight:800;margin:0}.deckblatt p{margin:4px 0}.deckblatt .autor{font-weight:700}.deckblatt .klein{font-size:12px}
+.buch-inhalt h2{font-size:18px;margin:16px 0 4px;border-left:8px solid var(--guss);padding-left:8px}
+.buch-inhalt ul{list-style:none;margin:0;padding:0}.buch-inhalt li a{display:flex;gap:8px;text-decoration:none}.buch-inhalt li b{min-width:1.6em;text-align:right}.buch-inhalt li em{font-style:normal;color:var(--leise);margin-left:auto}.buch-inhalt .sz{font-style:normal}
+.kap-streifen{display:flex;align-items:center;gap:12px;margin:40px 0 0;padding:10px 14px;background:var(--pulli);color:var(--creme)}
+.kap-streifen .keks{width:32px;height:32px}.kap-streifen span{margin-left:auto;white-space:nowrap}
+.buch .prompt .felder,.buch .prompt .unten{display:none}
+.kap-streifen h2{font-size:20px}
+.heft-seite{display:flex;flex-direction:column;gap:14px;margin:0 0 14px}
+.heft-keks{display:grid;grid-template-columns:auto 1fr auto;border:2px solid var(--linie);background:#fff}
+.hk-rand{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:var(--guss)}.hk-rand .keks{width:36px;height:36px}.hk-rand b{font-size:26px;line-height:1}.hk-rand span{font-size:13px}
+.hk-text{padding:12px}.hk-text ol{padding-left:1.3em;margin:8px 0}.hk-nutzen{margin:4px 0;font-weight:600}.hk-klein{grid-column:2/4;grid-row:2;margin:0;padding:0 12px 12px;font-size:14px;color:var(--leise)}
+.hk-qr{grid-column:3;grid-row:1;width:112px;padding:12px;text-align:center;font-size:12px}.hk-qr svg{display:block;width:100%;height:auto}
+.heft-mehr>div{display:grid;gap:12px}.heft-mehr a{display:flex;gap:12px;text-decoration:none}.heft-mehr svg{width:64px;height:64px;flex:none}.heft-mehr b{display:block}
+.ha-keks{display:inline-block;margin:0 12px 4px 0;padding-left:6px;border-left:6px solid var(--guss)}.ha-kasten{padding:12px;background:var(--gelb)}.ha-kasten.hell{background:#e6ddcf}.ha-prompt{padding:10px;background:#fff;border:2px solid var(--text)}
+.rueckseite .rs-kasten{position:absolute;left:12%;right:12%;top:20%;padding:24px;background:var(--grund);color:var(--text)}.rs-qr svg{display:block;width:50%;height:auto;margin:0 auto 14px}
+
+@page{
+  size:A4;margin:15mm 14mm 14mm;
+  @top-left{content:"KI & Kekse – das Handbuch";font:700 8pt "Figtree",sans-serif;color:#2a211b;vertical-align:bottom;padding-bottom:2.4mm;white-space:nowrap}
+  @top-right{content:"";font:600 8pt "Figtree",sans-serif;color:#6a5c50;vertical-align:bottom;padding-bottom:2.4mm;white-space:nowrap}
+  @bottom-left{font:600 8pt "Figtree",sans-serif;color:#6a5c50;vertical-align:top;padding-top:2.6mm;white-space:nowrap}
+  @bottom-right{font:600 8pt "Figtree",sans-serif;color:#6a5c50;vertical-align:top;padding-top:2.6mm;white-space:nowrap}
+}
+@page:left{@bottom-left{content:counter(page);font:800 9.5pt "Figtree",sans-serif;color:#2a211b}@bottom-right{content:"kiundkekse.bernhardgmeiner.com"}}
+@page:right{@bottom-right{content:counter(page);font:800 9.5pt "Figtree",sans-serif;color:#2a211b}@bottom-left{content:"kiundkekse.bernhardgmeiner.com"}}
+@page titel{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+@page titel:right{@bottom-left{content:none}@bottom-right{content:none}}
+@page titel:left{@bottom-left{content:none}@bottom-right{content:none}}
+@page heft{margin:12mm 14mm 13mm;@top-left{content:none}@top-right{content:none}}
+@page heft:left{@bottom-right{content:"KI & Kekse – das Heft"}}
+@page heft:right{@bottom-left{content:"KI & Kekse – das Heft"}}
+@page seiten{@top-right{content:"Rund ums Buch"}}
+
+@media print{
+  /* Weg, was nur am Bildschirm Sinn hat */
+  .kopf,.fuss,.leiste,.aktion,.sprung-zeile,.unten-nav,.zurueck,.blaettern,.fachwahl,.rundum,.prompt .felder,.prompt .unten,.demo,#beamer,dialog,.kein-druck,.nur-vorlesen,.stempel,.passt,.geprueft,.nachfrage,.text .knopf,.sprung,.tabelle::before{display:none!important}
+  *,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:9.5pt;line-height:1.38;color:#1f1813;--fs:9.6pt;--zh:1.39;--ab:1mm;--neben:.96em;--tab:8.6pt}
+  main{max-width:none;margin:0;padding:0}
+  .nur-druck{display:block}
+  a{color:inherit;text-decoration:none}
+  .text p a,.text li a,.text td a,.text .herkunft a{text-decoration:underline;text-decoration-thickness:.4pt;text-underline-offset:1.6pt;text-decoration-color:#a8692f}
+  .text a[href^="#b-"]{text-decoration:none}
+
+  /* Satzdichte */
+  .satz-weit{--fs:10pt;--zh:1.45;--ab:1.2mm}
+  .satz-normal{--fs:9.6pt;--zh:1.39;--ab:1mm}
+  .satz-eng{--fs:9.4pt;--zh:1.34;--ab:.86mm}
+  .satz-knapp{--fs:9.3pt;--zh:1.29;--ab:.68mm}
+  .satz-dicht{--fs:9.3pt;--zh:1.26;--ab:.52mm;--neben:.9em;--tab:8pt}
+
+  /* Kopf eines Kekses: Gussfläche, rechts der QR-Code */
+  .keks-kopf{display:grid;grid-template-columns:1fr auto;column-gap:6mm;margin:0;padding:3mm 3mm 3mm 4mm;break-inside:avoid;break-after:avoid;background-image:none}
+  .keks-kopf>*{grid-column:1}
+  .keks-kopf .oben{gap:2mm;font-size:11pt}.keks-kopf .oben .keks{width:7mm;height:7mm}.keks-kopf .oben b{font:800 13pt/1 "Figtree",sans-serif}
+  .keks-kopf h1{margin:1mm 0 0;font-size:21pt;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+  .keks-kopf .nutzen{margin:1.2mm 0 0;font-size:10.5pt;line-height:1.3;font-weight:600}
+  .satz-dicht .keks-kopf{padding:2mm 3mm 2mm 4mm}.satz-dicht .keks-kopf h1{font-size:19pt;margin:.6mm 0 0}.satz-dicht .keks-kopf .nutzen{font-size:9.6pt;margin-top:.6mm}.satz-dicht .kopf-qr{width:21.5mm}
+  .kopf-qr{grid-column:2;grid-row:1/5;align-self:center;width:23.5mm;padding:2mm 2mm 1.2mm;background:#fff;text-align:center}
+  .kopf-qr svg{display:block;width:100%;height:auto}
+  .kopf-qr span{display:block;margin-top:1mm;font:700 6.2pt/1.1 "Figtree",sans-serif}
+
+  /* Datenleiste: Begriff oben, Angabe darunter */
+  .daten{grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:var(--spalten);gap:0 5mm;margin:0;padding:1.8mm 4mm 1.8mm;border:0;border-bottom:.8pt solid var(--text);background:none;font-size:8.6pt;line-height:1.3;break-inside:avoid;break-after:avoid}
+  .daten dt{grid-row:1;font-size:8pt;font-weight:800;color:#7a4718}.daten dd{grid-row:2}.daten dt.lang{grid-area:3/1;margin-top:1.2mm;line-height:1.4}.daten dd.lang{grid-area:3/1/4/-1;margin-top:1.2mm;padding-left:25mm}
+
+  .text{max-width:none;columns:2;column-gap:7mm;padding-top:calc(var(--ab)*3.2);font-size:var(--fs);line-height:var(--zh);orphans:2;widows:2;hyphens:auto;hyphenate-limit-chars:8 4 3}
+  .text>div[style]{margin-top:0!important}
+  .text>:first-child,.text>div:first-child>:first-child{margin-top:0}
+  .text p{margin:0 0 calc(var(--ab)*1.8)}
+  .text ul,.text ol:not(.schritte){margin:0 0 calc(var(--ab)*1.8);padding-left:4.4mm}
+  .text li{margin:0 0 calc(var(--ab)*.5)}
+  .text h2,.text h3,.text h4{hyphens:manual;break-after:avoid;break-inside:avoid}
+  .text h2{margin:calc(var(--ab)*3.8) 0 calc(var(--ab)*1.2);padding-top:calc(var(--ab)*1.2);border-top:2.4pt solid var(--guss);font-size:11.5pt;line-height:1.2}
+  .text h2::after{display:none}
+  .text h3{margin:calc(var(--ab)*2.4) 0 calc(var(--ab)*.6);font-size:1.02em;line-height:1.25}
+  .text h2+h3{margin-top:0}
+
+  .text .schritte{margin-bottom:calc(var(--ab)*1.6)}
+  .schritte li{padding:0 0 calc(var(--ab)*1.1) 7mm;break-inside:avoid}
+  .text .schritte li p{margin:0}
+  .satz-knapp .schritte li,.satz-dicht .schritte li{break-inside:auto}
+  .schritte li::before{top:.2mm;width:4.6mm;height:4.6mm;font:800 8.5pt/1 "Figtree",sans-serif}
+
+  .zusammen{break-inside:avoid}
+  .prompt{margin:.8mm 0 calc(var(--ab)*2.2);border:1pt solid var(--text);background:#fff;break-inside:avoid}
+  .prompt pre{max-height:none;overflow:visible;padding:2mm 2.4mm;font:400 var(--neben)/var(--zh) "Figtree",sans-serif;hyphens:none}
+  .prompt .absatz{display:block}.prompt .absatz+.absatz{margin-top:.55em}
+  .text p:has(+.zusammen),.text p:has(+blockquote),.text p:has(+ul),.text p:has(+ol){break-after:avoid}
+  .fach-druck>p:first-child:not(:last-child){break-after:avoid}
+  .text p:has(>a[href*="#dose-"]:only-child){break-before:avoid}
+  .text blockquote{margin:0 0 calc(var(--ab)*2);padding:1.6mm 2.4mm;border-left:2pt solid var(--guss);background:#faf5ec}
+  .fach-druck{margin:0 0 calc(var(--ab)*2);padding:0 0 0 2.4mm;border-left:2pt solid var(--guss)}
+  .fach-druck blockquote{border-left:0}
+  .fach-druck>:last-child,.text blockquote>:last-child{margin-bottom:0}
+  .fach-druck p{margin-bottom:calc(var(--ab)*1)}
+  .fach-druck,details.hilfe{font-size:var(--neben)}
+
+  details.hilfe{margin:0 0 calc(var(--ab)*1.6);border:0;background:none;break-inside:avoid}
+  details.hilfe summary,details.hilfe[open] summary{min-height:0;padding:0;border:0;list-style:none;font-weight:700}
+  details.hilfe .innen,details.hilfe:not([open]) .innen{display:block;padding:0}
+  .kasten{margin:calc(var(--ab)*3.8) 0 calc(var(--ab)*2);padding:2.2mm 2.8mm;break-inside:avoid}
+  .kasten h2{margin:0 0 .8mm;padding:0;border:0;font-size:11pt}
+
+  .tabelle{overflow:visible;margin:0 0 calc(var(--ab)*2.4)}.tabelle table{min-width:0;margin:0}
+  .breit{column-span:all;margin:calc(var(--ab)*3.4) 0 calc(var(--ab)*3.4)}.breit .tabelle{margin:0}
+  .breit>h2{margin-top:0}.breit>p,.breit>h2,.breit>h3{break-after:avoid}.breit>p{break-inside:avoid}
+  .tabelle.eng table{font-size:8pt}.tabelle.eng th,.tabelle.eng td{padding:.8mm 1mm}
+  .tabelle.klein table{table-layout:fixed;font-size:7.8pt;line-height:1.27}
+  .text table{font-size:var(--tab);line-height:1.3;hyphens:auto}
+  .text th,.text td{padding:.9mm 1.6mm;border:0;border-bottom:.5pt solid #cdbfa9}
+  .text th{background:var(--guss);border-bottom:0}
+  .text tr{break-inside:avoid}.text thead{display:table-header-group}
+  .herkunft{margin:calc(var(--ab)*3) 0 0;font-size:8.4pt}
+  /* „So sieht das aus“: Eingabe und Ergebnis nebeneinander über beide Spalten */
+  .probe{column-span:all;display:grid;grid-template-columns:1fr 1.25fr;margin:0 0 calc(var(--ab)*3.2);border:1pt solid var(--text);break-inside:avoid;font-size:var(--neben)}
+  .probe>div{padding:1.8mm 2.6mm}.probe .ein{border:0;background:#faf5ec}.probe .aus{border:0;border-left:2pt solid var(--guss)}.probe .aus:first-child{grid-column:1/-1}
+  .text .probe h2{margin:0 0 .8mm;padding:0;border:0;font-size:8.6pt;color:#7a4718}
+  .probe p,.probe ul,.probe ol{margin:0 0 1mm;font-size:inherit;line-height:inherit}.probe .von{grid-column:1/-1;margin:0;padding:.9mm 2.6mm;border:0;border-top:.5pt solid #cdbfa9;font-size:8pt}
+  /* Pakete: Liste der Kekse */
+  .paket{break-inside:avoid;margin:0 0 calc(var(--ab)*2)}.zeilen.rahmen{border:0;background:none}.text .zeilen li{margin:0;border:0!important}
+  .zeile{display:flex;align-items:flex-start;gap:2mm;min-height:0;padding:.5mm 0;font-size:inherit}.zeile .keks{width:4.4mm;height:4.4mm;margin-top:.3mm}.zeile b{display:inline;font-size:inherit;font-weight:600}.zeile small{display:inline;margin-left:1.6mm;font-size:8pt}.zeile::after{display:none}
+
+  /* Vorlagen und Kästen zum Ausfüllen */
+  .vorlage{column-span:all;margin:0 0 5mm;padding:3.5mm 4.5mm;border:1pt solid var(--text);break-inside:avoid;hyphens:manual;font-size:9.6pt}
+  .vorlage p{line-height:1.6}
+  .vorlage table.leer{margin:2mm 0}.vorlage table.leer th{background:#f3ece0}.vorlage table.leer th,.vorlage table.leer td{border:.6pt solid #000;font-size:9pt}
+  /* Die Seite „Druckvorlagen“ einzeln gedruckt: ein Blatt = eine A4-Seite */
+  #seite:has(#blatt-1) .text{columns:auto;padding:0}
+  #seite:has(#blatt-1)>.keks-kopf,#seite:has(#blatt-1)>.druckfuss,#seite:has(#blatt-1) .text>p:not(.nur-druck){display:none}
+  #seite .vorlage.seite-neu{display:flex;flex-direction:column;min-height:262mm;margin:0;border:0;padding:0;font-size:12pt;break-before:page}
+  #seite #blatt-1{break-before:auto!important}
+  #seite .seite-neu h3{font-size:18pt;margin:0 0 8mm}
+  #seite .seite-neu p{line-height:1.6}
+  #seite .seite-neu .linie{height:11mm}
+  #seite .seite-neu .fuellt{flex:1;display:flex;flex-direction:column}
+  #seite .seite-neu table.leer th,#seite .seite-neu table.leer td{font-size:11pt}
+  #seite .seite-neu table.leer tr{height:15mm!important}#seite .seite-neu table.leer thead tr{height:auto!important}
+  #seite .seite-neu table.hoch tr{height:26mm!important}
+  #seite .seite-neu table.raster tr,#seite .seite-neu table.raster td{height:16mm!important}
+  #seite .seite-neu .kartenbogen{flex:1;grid-auto-rows:1fr;margin:0 0 8mm}.kartenbogen.sechs{grid-template-columns:1fr 1fr}
+  #seite .seite-neu .kartenbogen>div{padding:6mm}
+  #seite .aushang{justify-content:space-between}#seite .aushang p{margin:0;padding:7mm 9mm;font-size:18pt;line-height:1.35}
+  #seite .aushang strong{font-size:32pt;margin:0 0 3mm}
+  body.ein-blatt .vorlage:not(.gewaehlt),body.ein-blatt .druckfuss{display:none!important}
+  body.ein-blatt #seite .vorlage.gewaehlt{break-before:auto}
+  /* Im ganzen Buch stehen mehrere Vorlagen auf einer Seite */
+  .buch .aushang{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.buch .aushang p{margin:0;padding:2.4mm 3mm;border:.8pt solid var(--text);font-size:9.6pt;line-height:1.4}.buch .aushang strong{font-size:12pt}
+  .buch .vorlage{font-size:9pt;padding:2.6mm 3.6mm;margin-bottom:3mm}.buch .vorlage p{line-height:1.45}
+  .buch{counter-reset:blatt}.buch .vorlage[id^="blatt-"]{counter-increment:blatt;position:relative}.buch .vorlage[id^="blatt-"]::before{content:"Blatt " counter(blatt);position:absolute;right:3.6mm;top:2.4mm;font-size:8pt;font-weight:700;color:#6a5c50}
+  .buch .vorlage[style*="min-height"],.buch .vorlage [style*="min-height:222mm"]{min-height:0!important}
+  .buch .vorlage .linie{height:4.9mm}.buch .kartenbogen{margin:1.5mm 0}.buch .kartenbogen>div{min-height:0;padding:1.6mm 3mm}
+  .buch .vorlage table.leer tr{height:7mm!important}.buch .vorlage table.leer thead tr{height:auto!important}.buch .vorlage table.hoch tr{height:9mm!important}.buch .vorlage table.raster tr,.buch .vorlage table.raster td{height:6.3mm!important}
+  .vorlage+p{column-span:all}
+  .grafik{margin:0;break-inside:avoid}.grafik img{display:block;width:100%}.grafik figcaption{font-size:8pt}
+  .notizen{margin:5mm 0 0;break-inside:avoid;overflow:hidden;font-size:9pt}
+  .notizen p{display:flex;gap:3mm;margin:0;height:8mm;align-items:flex-end;font-weight:700}
+  .notizen i{flex:1;border-bottom:.5pt solid #a99a88}.notizen i.kurz{flex:0 0 40mm}
+  .druckbogen{break-before:page}.druckbogen h2{margin:0 0 3mm;font-size:16pt;font-weight:800}.druckbogen p{margin:0 0 3mm}
+  .druckbogen table{width:100%;border-collapse:collapse;table-layout:fixed}.druckbogen th,.druckbogen td{border:.6pt solid var(--text);padding:1.4mm 2mm;text-align:left;vertical-align:top}
+  .druckbogen th{background:var(--guss)}.druckbogen th:first-child{width:16%}.druckbogen tbody tr{height:35mm}
+  .druckfuss{margin:4mm 0 0;padding-top:1.5mm;border-top:.5pt solid #000;font-size:7.8pt;line-height:1.4;color:#6a5c50}
+
+  /* Ganzes Buch */
+  .buch .druckfuss,.buch .oben-kap{display:none}
+  .deckblatt{page:titel;width:210.2mm;height:297mm;break-inside:avoid;max-width:none;margin:0}
+  .deckblatt h1{font-size:44pt}.deckblatt .deck-unter{font-size:16pt}.deckblatt .autor{margin-top:16mm;font-size:14pt}.deckblatt .klein{font-size:9pt}
+  .buch-inhalt{page:seiten;break-before:page}
+  .buch-inhalt h1{font-size:26pt;font-weight:800;margin:0 0 4mm}
+  .buch-inhalt .spalten{columns:2;column-gap:9mm}
+  .buch-inhalt .block{break-inside:avoid;margin:0 0 4.2mm}
+  .blatt-hinweis{margin:4mm 0 0;padding:3mm 4mm;background:#f3ece0}
+  .buch-inhalt h2{margin:0 0 1mm;padding:1.2mm 0 0;border:0;border-top:2.4pt solid var(--guss);font-size:10.6pt}
+  .buch-inhalt li a{gap:2mm;padding:.35mm 0;font-size:9.7pt;line-height:1.3}
+  .buch-inhalt li b{min-width:5mm;font-weight:800}.buch-inhalt li em{font-size:8.4pt;white-space:nowrap;align-self:baseline}
+  .buch-inhalt .sz{min-width:6mm;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.buch-inhalt li span+.sz{margin-left:auto}
+  .buch-teil.vorn,.buch-teil.hinten{page:seiten;break-before:page}
+  .buch-teil.kap{break-before:page}
+  .buch-teil.kap article+article{break-before:page}
+  .seite+.seite{margin-top:7mm}
+  .vorn .seite:nth-child(2),.hinten .seite.blatt+.seite.blatt{margin-top:0;break-before:page}
+  .kap-streifen{margin:0 0 2.2mm;padding:1.4mm 4mm;gap:3mm;break-after:avoid;break-inside:avoid}
+  .kap-streifen .keks{width:6mm;height:6mm}.kap-streifen h1{font-size:13pt;font-weight:800}.kap-streifen span{font-size:9pt;font-weight:600}
+
+  /* Das Heft: drei Kekse pro Seite, einmal vier, wenn sonst ein einzelner übrig bliebe */
+  .heft{font-size:10pt;line-height:1.4}
+  .heft-seite{page:heft;break-before:page;break-inside:avoid;height:271.5mm;margin:0;gap:4mm;overflow:hidden}
+  .heft .kap-streifen{margin:0;padding:1.6mm 4mm}.heft .kap-streifen h2{font-size:12.5pt;font-weight:800}
+  .heft-keks{flex:1 1 0;grid-template-columns:27mm 1fr 35mm;grid-template-rows:1fr auto;border:0;border-bottom:.8pt solid var(--text);break-inside:avoid}
+  .hk-rand{grid-row:1/3;gap:2.4mm;padding:4mm 2mm;justify-content:flex-start}.hk-rand .keks{width:13mm;height:13mm}.hk-rand b{font-size:30pt;font-weight:800}.hk-rand span{font-size:9.6pt;font-weight:700;text-align:center}
+  .hk-text{padding:3mm 5mm 0}.hk-text h3{font-size:16.5pt;font-weight:800;line-height:1.12;text-wrap:balance}
+  .hk-nutzen{margin:1.6mm 0 0;font-size:10pt;line-height:1.35}
+  .hk-text ol{margin:2.4mm 0 2mm;padding:0;list-style:none;counter-reset:h}.hk-text li{position:relative;margin:0 0 1.1mm;padding-left:6.4mm;counter-increment:h;font-size:10pt;line-height:1.36}
+  .heft-seite.weit .hk-nutzen,.heft-seite.weit .hk-text li{font-size:10.6pt}
+  .hk-text li::before{content:counter(h);position:absolute;left:0;top:.2mm;width:4.4mm;height:4.4mm;display:grid;place-items:center;background:var(--text);color:#fff;font:800 8pt/1 "Figtree",sans-serif}
+  .hk-klein{grid-column:2/4;grid-row:2;margin:0;padding:0 0 2mm 5mm;font-size:8.4pt;line-height:1.36}.hk-klein b{color:#7a4718}
+  .hk-qr{grid-column:3;grid-row:1;width:auto;padding:4mm 0 0 4mm;font-size:8.4pt;font-weight:700}.hk-qr span{display:block;margin-top:1.4mm}
+  .heft-seite.vier{gap:3mm}.vier .hk-rand{gap:1.4mm;padding:3mm 2mm}.vier .hk-rand .keks{width:10mm;height:10mm}.vier .hk-rand b{font-size:24pt}.vier .hk-text{padding-top:2mm}.vier .hk-text h3{font-size:14pt}.vier .hk-nutzen,.vier .hk-text li{font-size:9.6pt!important;line-height:1.3}.vier .hk-text ol{margin:1.6mm 0 1mm}.vier .hk-text li{margin-bottom:.6mm}.vier .hk-klein{font-size:8pt;line-height:1.28;padding-bottom:1mm}.vier .hk-qr{padding:3mm 0 0 7mm}.vier .heft-keks{grid-template-columns:27mm 1fr 34mm}
+  .heft-mehr{flex:1 1 0;padding-top:4mm}.heft-mehr h2{margin:0 0 5mm;font-size:16.5pt;font-weight:800}
+  .heft-mehr>div{grid-template-columns:1fr 1fr;gap:9mm 8mm}.heft-mehr a{gap:4mm;font-size:9.4pt;line-height:1.36}.heft-mehr svg{width:27mm;height:27mm}.heft-mehr b{font-size:11pt;line-height:1.2;margin-bottom:1mm}
+  .heft-anfang{gap:0}.heft-anfang h1{font-size:25pt;font-weight:800;line-height:1.1;margin:0 0 3.4mm}.heft-anfang h2{font-size:13pt;font-weight:800;margin:0 0 1.6mm}.heft-anfang p{margin:0 0 1.6mm}.heft-anfang p:last-child{margin:0}
+  .ha-schritte{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 8mm;margin:0 0 4mm;padding:0;list-style:none;counter-reset:h}
+  .ha-schritte li{position:relative;padding-left:12mm;counter-increment:h}.ha-schritte li b{display:block;font-size:11.5pt}
+  .ha-schritte li::before{content:counter(h);position:absolute;left:0;top:.4mm;width:8.4mm;height:8.4mm;display:grid;place-items:center;background:var(--text);color:#fff;font:800 14pt/1 "Figtree",sans-serif}
+  .ha-kasten{margin:0 0 2.6mm;padding:2.6mm 5mm}.ha-prompt{padding:3mm 4mm;border:1pt solid var(--text);font-size:10.5pt}.heft-anfang>h2{margin-top:3mm}
+  .ha-zeit{display:grid;grid-template-columns:34mm 1fr;gap:1.6mm 4mm;margin:0;padding-top:1.6mm;border-top:.8pt solid var(--text)}.ha-zeit dt{font-weight:800}.ha-zeit dd{margin:0;font-size:8.7pt;line-height:1.3}
+  .ha-keks{margin:0 3.4mm .6mm 0;padding-left:1.6mm;border-left:2mm solid var(--guss)}
+  .deckblatt.rueckseite{break-before:page}
+  .rueckseite .rs-kasten{left:30mm;right:30mm;top:62mm;padding:14mm 12mm 10mm;font-size:11pt}.rs-qr svg{width:62mm;margin-bottom:8mm}.rs-kasten h2{font-size:17pt;font-weight:800;margin:0 0 6mm;white-space:nowrap}.rs-kasten p{margin:0 0 4mm}.rs-kasten .klein{margin:0}
+}

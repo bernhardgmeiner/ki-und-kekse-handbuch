@@ -80,7 +80,11 @@ Grundsätze, die für alles Neue gelten:
 4. Mit der Tastatur bedienbar, Fokus sichtbar (3 px Rahmen), Kontrast mindestens 4,5 : 1.
 5. Wer Bewegung reduziert hat, bekommt keine Animation.
 6. Keine Konten, keine Cookies, keine fremden Skripte oder Schriften. Was jemand eintippt, bleibt im Browser. Gezählt wird nur mit GoatCounter.
-7. Jede Seite muss sich auf A4 drucken lassen.
+7. Jede Seite muss sich auf A4 drucken lassen. Ein Keks passt auf ein Blatt, beidseitig bedruckt.
+
+## 6a. Druck
+
+Satzspiegel A4, zwei Spalten, Figtree 9,3 bis 10 pt, Nebentexte ab 8 pt. Guss als Fläche im Kopf, als Linie über jeder Überschrift und als Griffregister am Außenrand. Prompts stehen in einem Kasten mit dunklem Rahmen und werden nie umbrochen. Links behalten ihren Text; die Adresse steht nicht dabei, der QR-Code im Kopf führt zum Keks. Gestricktes ist im Druck gezeichnet (eine Masche ist ein V), nie ein Rasterbild.
 
 ## 7. Sprache der Oberfläche
 

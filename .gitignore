@@ -3,3 +3,4 @@ dist/
 /bilder/
 *.pdf
 /fuer-alex/
+!/statisch/pdf/*.pdf

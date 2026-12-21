@@ -16,4 +16,8 @@ export default {
     'Welche Woche im Schuljahr eignet sich, und welche drei Fächer geben ihre Stunden dafür her?',
     'Wer kennt jemanden, der als Gast kommen würde?',
   ],
+  // Leeres Raster zum Ausfüllen; erscheint nur im Druck, auf einer eigenen Seite
+  druckbogen: `<h2>Unsere Projektwoche</h2>
+<table><thead><tr><th scope="col">Tag</th><th scope="col">Gemeinsam</th><th scope="col">Selbst machen</th><th scope="col">Das liegt am Abend vor</th></tr></thead><tbody><tr><th scope="row">Montag</th><td></td><td></td><td></td></tr><tr><th scope="row">Dienstag</th><td></td><td></td><td></td></tr><tr><th scope="row">Mittwoch</th><td></td><td></td><td></td></tr><tr><th scope="row">Donnerstag</th><td></td><td></td><td></td></tr><tr><th scope="row">Freitag</th><td></td><td></td><td></td></tr></tbody></table>
+<div class="notizen"><p>Projekt, das durchläuft <i></i></p><p>Gast oder Ausflug <i></i></p><p>Wer macht mit? <i></i></p><p>Bis wann muss was fertig sein? <i></i></p><p><i></i></p></div>`,
 };
