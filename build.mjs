@@ -168,35 +168,36 @@ const schriftzug = svg(RASTER.schriftzug).replace('<svg ', '<svg class="px schri
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges"><rect width="18" height="18" fill="#27405e"/><g transform="translate(2 2)">${svg(RASTER.zeichen).replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
 
 const pruefsumme = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
-const seite = ({ css, js, datenJson, einzeln }) => `<!DOCTYPE html>
-<html lang="de">
-<head>
+// ort: { wurzel, hash, titel, text, bild, adresse, inhalt, klasse } für die vorgerechneten Seiten k/<slug>/ und s/<id>/
+const seite = ({ css, js, datenJson, einzeln, ort = {} }) => `<!DOCTYPE html>
+<html lang="de"${ort.wurzel ? ` data-hash="${ort.hash}"` : ''}>
+<head>${ort.wurzel ? `\n<base href="${ort.wurzel}">` : ''}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<title>KI &amp; Kekse – das Handbuch</title>
-${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe.">\n` : ''}<meta name="description" content="${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren und Beispielen nach Fach. Für Lehrer:innen der Sekundarstufe, gratis und ohne Anmeldung. Von Bernhard Gmeiner.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="KI &amp; Kekse – das Handbuch">
-<meta property="og:description" content="${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren. Gratis, ohne Anmeldung.">
-<meta property="og:url" content="${BASIS}">
-<meta property="og:image" content="${BASIS}teilen/start.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KI &amp; Kekse – das Handbuch"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${BASIS}">
+<title>${ort.titel ? `${esc(ort.titel)} – KI &amp; Kekse` : 'KI &amp; Kekse – das Handbuch'}</title>
+${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe.">\n` : ''}<meta name="description" content="${esc(ort.text || `${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren und Beispielen nach Fach. Für Lehrer:innen der Sekundarstufe, gratis und ohne Anmeldung.`)}">
+<meta property="og:type" content="${ort.titel ? 'article' : 'website'}"><meta property="og:site_name" content="KI &amp; Kekse – das Handbuch"><meta property="og:locale" content="de_AT">
+<meta property="og:title" content="${ort.titel ? esc(ort.titel) : 'KI &amp; Kekse – das Handbuch'}">
+<meta property="og:description" content="${esc(ort.text || `${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren. Gratis, ohne Anmeldung.`)}">
+<meta property="og:url" content="${ort.adresse || BASIS}">
+<meta property="og:image" content="${ort.bild || `${BASIS}teilen/start.png`}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${ort.titel ? esc(ort.titel) : 'KI &amp; Kekse – das Handbuch'}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${ort.adresse || BASIS}">
 ${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#27405e">
 ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">'}
-${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">`}
+${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">\n<script src="daten.js?v=${pruefsumme(datenJson)}" defer></script><script src="app.js?v=${pruefsumme(js)}" defer></script>`}
 </head>
-<body>
+<body${ort.klasse ? ` class="${ort.klasse}"` : ''}>
 <a class="sprung" href="#ansicht">Zum Inhalt</a>
 <header class="kopf pulli"><div class="kopf-innen">
   <a class="marke" href="#start">${zeichen}<span class="worte">${schriftzug}<span class="unterzeile">DAS HANDBUCH</span></span></a>
   <nav class="oben-nav nur-breit" aria-label="Hauptnavigation"><a href="#start" data-nav="start">Kekse</a><a href="#s-lesepfade" data-nav="wege">Pakete</a><a href="#seiten" data-nav="seiten">Extras</a><a href="#dose" data-nav="dose">Gemerkt <i class="zahl-dose"></i></a></nav>
   <button class="kopf-knopf" data-tun="suchen">Suchen</button>
 </div></header>
-<main id="ansicht" tabindex="-1"><noscript><p>Das Handbuch braucht JavaScript.</p></noscript></main>
+<main id="ansicht" tabindex="-1">${ort.inhalt || '<noscript><p>Das Handbuch braucht JavaScript.</p></noscript>'}</main>${ort.inhalt && !ort.wurzel ? `<script>if(location.hash&&location.hash!=='#start')document.getElementById('ansicht').innerHTML=''</script>` : ''}
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
   <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
@@ -213,9 +214,8 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
   <div class="b-fuss"><button class="knopf" data-tun="b-zurueck">← Zurück</button><button class="knopf" data-tun="b-weiter">Weiter →</button><button class="knopf" data-tun="b-notiz" aria-pressed="false" hidden>Notiz (N)</button>
     <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option><option value="20">20 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr">5:00</output></div></div>
 </div>
-<script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>
-${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js"></script>\n` : ''}${einzeln ? `<script>${js}</script>` : `<script src="app.js?v=${pruefsumme(js)}"></script>`}
-<script>if(!window.KK_DA)document.getElementById('ansicht').innerHTML='<h1>Dein Browser ist zu alt für dieses Handbuch</h1><p>Auf einem neueren Handy oder am Computer öffnet es sich. Schick dir dazu diesen Link: kiundkekse.bernhardgmeiner.com</p>'</script>
+${einzeln ? `<script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>\n<script>${js}</script>` : ''}${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js" defer></script>` : ''}
+<script>addEventListener('DOMContentLoaded',function(){if(!window.KK_DA){var p=document.createElement('p');p.className='leer';p.textContent='Dein Browser ist zu alt für die Knöpfe in diesem Handbuch. Lesen geht, zum Kopieren und Ausfüllen öffne kiundkekse.bernhardgmeiner.com auf einem neueren Gerät.';document.getElementById('ansicht').prepend(p)}})</script>
 </body>
 </html>
 `;
@@ -252,33 +252,36 @@ for (const k of daten.kekse) {
   if (Array.isArray(k.kollegium)) k.kollegium = k.kollegium.map((x) => (typeof x === 'string' ? auto(x) : x));
   for (const b of Object.values(k.beispiele || {})) for (const n of Object.keys(b.felder || {})) b.felder[n] = auto(b.felder[n]);
 }
-writeFileSync(`${ZIEL}/index.html`, seite({ css, js, datenJson: JSON.stringify(daten), einzeln: false }));
-// Jeder Keks hat eine eigene Adresse k/<slug>/ mit eigener Vorschau (Titel, Satz, Bild) und führt dann ins Buch.
-const teilSeite = (titel, text, bild, adresse, hash) => `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(titel)} – KI &amp; Kekse</title><meta name="description" content="${esc(text)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="KI &amp; Kekse – das Handbuch"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(text)}"><meta property="og:url" content="${adresse}"><meta property="og:image" content="${bild}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow">' : ''}<script>location.replace('../../#${hash}');</script></head>
-<body><h1>${esc(titel)}</h1><p>${esc(text)}</p><p><a href="../../#${hash}">Im Handbuch öffnen</a></p></body></html>`;
+const datenJson = JSON.stringify(daten);
+writeFileSync(`${ZIEL}/daten.js`, `window.KK_DATEN=${datenJson.replace(/</g, '\\u003c')};\n`);
+const fertigSeite = (ort) => seite({ css, js, datenJson, einzeln: false, ort });
+writeFileSync(`${ZIEL}/index.html`, fertigSeite({}));
 const klartextHtml = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
 const ohneSchalter = (t) => auto(t).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1');
 if (existsSync('statisch/teilen')) cpSync('statisch/teilen', `${ZIEL}/teilen`, { recursive: true });
-for (const k of kekse) {
-  const bild = existsSync(`statisch/teilen/${k.id}.png`) ? `${BASIS}teilen/${k.id}.png` : `${BASIS}teilen/start.png`;
-  mkdirSync(`${ZIEL}/k/${k.slug}`, { recursive: true });
-  writeFileSync(`${ZIEL}/k/${k.slug}/index.html`, teilSeite(k.titel, ohneSchalter(NUTZEN[k.id]), bild, `${BASIS}k/${k.slug}/`, `k-${k.slug}`));
-}
-for (const s of seiten) {
-  mkdirSync(`${ZIEL}/s/${s.id}`, { recursive: true });
-  writeFileSync(`${ZIEL}/s/${s.id}/index.html`, teilSeite(ohneSchalter(s.titel), ohneSchalter(klartextHtml(s.nutzenHtml)), `${BASIS}teilen/start.png`, `${BASIS}s/${s.id}/`, `s-${s.id}`));
+// Start, jeder Keks und jede Buchseite liegen als fertiges HTML da (k/<slug>/, s/<id>/): sofort lesbar, auch ohne JavaScript.
+// Beim Bauen rechnet app.js sie in jsdom vor; im Browser übernimmt danach dieselbe app.js.
+const orte = [
+  ...kekse.map((k) => ({ pfad: `k/${k.slug}`, wurzel: '../../', hash: `k-${k.slug}`, titel: k.titel, text: ohneSchalter(NUTZEN[k.id]), bild: existsSync(`statisch/teilen/${k.id}.png`) ? `${BASIS}teilen/${k.id}.png` : '', adresse: `${BASIS}k/${k.slug}/`, klasse: 'im-keks' })),
+  ...seiten.map((s) => ({ pfad: `s/${s.id}`, wurzel: '../../', hash: `s-${s.id}`, titel: ohneSchalter(s.titel), text: ohneSchalter(klartextHtml(s.nutzenHtml)), adresse: `${BASIS}s/${s.id}/` })),
+];
+if (!VORSCHAU) {
+  const { JSDOM } = await import('jsdom');
+  const dom = new JSDOM(fertigSeite({}).replace(/<script[\s\S]*?<\/script>|<link[^>]*>/g, ''), { url: BASIS, runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window; w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false }); w.Element.prototype.scrollIntoView = () => {}; w.KK_VORRECHNEN = true;
+  w.eval(`window.KK_DATEN=${datenJson};`); w.eval(`${js}\nwindow.kkWeg = (h) => { history.replaceState(null, '', '#' + h); weg(); return document.getElementById('ansicht').innerHTML; };`);
+  writeFileSync(`${ZIEL}/index.html`, fertigSeite({ inhalt: w.kkWeg('start') }));
+  for (const o of orte) { mkdirSync(`${ZIEL}/${o.pfad}`, { recursive: true }); writeFileSync(`${ZIEL}/${o.pfad}/index.html`, fertigSeite({ ...o, inhalt: w.kkWeg(o.hash) })); }
+  w.close();
 }
 if (existsSync('statisch/pdf')) for (const [d] of PDFS) if (existsSync(`statisch/pdf/${d}`)) { mkdirSync(`${ZIEL}/pdf`, { recursive: true }); copyFileSync(`statisch/pdf/${d}`, `${ZIEL}/pdf/${d}`); }
-if (process.env.GESPERRT === '1') writeFileSync(`${ZIEL}/robots.txt`, 'User-agent: *\nDisallow: /\n');
+writeFileSync(`${ZIEL}/robots.txt`, process.env.GESPERRT === '1' ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${BASIS}sitemap.xml\n`);
+if (process.env.GESPERRT !== '1') writeFileSync(`${ZIEL}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...orte.map((o) => o.pfad + '/')].map((p) => `<url><loc>${BASIS}${p}</loc></url>`).join('')}</urlset>\n`);
 
 writeFileSync(`${ZIEL}/manifest.webmanifest`, JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
 // Seite für unbekannte Adressen (GitHub Pages liefert 404.html aus)
 writeFileSync(`${ZIEL}/404.html`, `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nicht gefunden – KI &amp; Kekse</title><meta name="robots" content="noindex"></head><body style="margin:0;padding:24px;font:17px/1.5 system-ui,sans-serif;background:#fbf7ef;color:#2a211b"><h1>Diese Seite gibt es nicht</h1><p><a style="color:inherit" href="${BASIS}#alle">Alle Kekse im Handbuch ansehen</a></p></body></html>`);
-const dateien = ['./', `stil.css?v=${pruefsumme(css)}`, `app.js?v=${pruefsumme(js)}`, 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
+const dateien = ['./', `stil.css?v=${pruefsumme(css)}`, `app.js?v=${pruefsumme(js)}`, `daten.js?v=${pruefsumme(datenJson)}`, 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
 const swVersion = createHash('sha1').update(JSON.stringify(daten) + css + js).digest('hex').slice(0, 10);
 writeFileSync(`${ZIEL}/sw.js`, `// Offline-Speicher. Version = Prüfsumme des Inhalts; ein neuer Stand ersetzt den alten.
 const V = 'kk-handbuch-${swVersion}';

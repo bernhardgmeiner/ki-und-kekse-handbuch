@@ -1,5 +1,7 @@
 // KI & Kekse – das Handbuch. Alles läuft im Browser; gespeichert wird nur lokal.
-const D = JSON.parse(document.getElementById('daten').textContent);
+const D = window.KK_DATEN || JSON.parse(document.getElementById('daten').textContent);
+// Die fertigen Seiten k/<slug>/ und s/<id>/ gehen hier in das Buch über: gleiche Ansicht, Adresse ab jetzt mit #
+if (document.documentElement.dataset.hash) { const w = new URL(document.baseURI); const h = '#' + document.documentElement.dataset.hash; try { history.replaceState(null, '', w.pathname + h); document.querySelector('base').remove(); } catch { location.replace(w.href + h); } }
 const $ = (s, w = document) => w.querySelector(s);
 const $$ = (s, w = document) => [...w.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -567,6 +569,7 @@ document.addEventListener('keydown', (e) => {
 addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.open = true; }));
 function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalterHtml(); }
 
-kopfZeichnen(); weg(); navZeichnen(); zaehlen(); window.KK_DA = true;
+const FERTIG = !!document.documentElement.dataset.hash;   // Inhalt steht schon da: nicht an den Anfang springen
+kopfZeichnen(); weg(!FERTIG && location.hash.length > 1); navZeichnen(); zaehlen(); window.KK_DA = true;
 if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} }
 if (!IM_RAHMEN) $$('.nur-echt').forEach((e) => { e.hidden = false; });
