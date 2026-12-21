@@ -1,22 +1,21 @@
 // Zusatz zu „Prompt-Baukasten für Lernspiele“ (Türchen 19)
 export default {
-  promptOptionen: { p0: { fragt: false } },
   beispiele: {
-    mathematik: { md: `**Mathematik.** Spielform „Paare zuordnen“: Term und vereinfachter Term, Bruch und Dezimalzahl. Gib alle Paare selbst vor und schreib dazu: „Kein Paar darf zu einem zweiten passen.“ Sonst gibt es zwei richtige Lösungen, und das Spiel wertet eine davon als falsch.` },
+    mathematik: { md: `**Mathematik.** Vor dem Test „Rechentrainer“ statt „Paare zuordnen“: Bruch gegeben, Dezimalzahl getippt. Umgekehrt wird es heikel, denn zu 0,5 passen 1/2 und 3/6. Bei Paaren darf deshalb jeder Eintrag nur ein Gegenstück haben.` },
     geschichte: { md: `**Geschichte.** Spielform „Reihenfolge“: acht Ereignisse in die richtige Abfolge bringen. Schreib die Jahreszahlen in die Inhalte, lass sie im Spiel aber erst in der Auflösung anzeigen.` },
-    biologie: { md: `**Biologie.** Spielform „Zuordnen“: Organ und Aufgabe, Fachbegriff und Erklärung. Bilder lässt du weg oder lieferst sie selbst; generierte Abbildungen von Zellen und Organen sind oft falsch beschriftet.` },
+    biologie: { md: `**Biologie.** Am Anfang „Paare zuordnen“ mit Organ und Aufgabe, vor dem Test dieselbe Liste als „Lernkarten“. Bilder lässt du weg oder lieferst sie selbst. Generierte Abbildungen von Zellen und Organen sind oft falsch beschriftet.` },
   },
   klapptNicht: [
-    { p: 'Im Spiel tauchen Inhalte auf, die ich nicht eingegeben habe.', l: `Schreib: „Entferne alle Inhalte, die nicht in meiner Liste stehen, und zeig mir die Liste, die du verwendest.“ Der Prompt verbietet das Erfinden; kontrollieren musst du es trotzdem.` },
-    { p: 'Die Vorschau erscheint nicht.', l: `In Canva und in Chatbots mit Vorschau hängt das vom Konto ab und ändert sich. Geht es bei dir nicht, nimm einen anderen der genannten Wege; der Prompt bleibt derselbe (Stand Dezember 2026).` },
+    { p: 'Im Spiel tauchen Inhalte auf, die ich nicht eingegeben habe.', l: `Schreib: „Entferne alle Inhalte, die nicht in meiner Liste stehen, und zeig mir die Liste, die du verwendest.“ Der Prompt verbietet das Erfinden, trotzdem kommt es vor.` },
+    { p: 'Die Vorschau erscheint nicht.', l: `Nimm denselben Prompt in einem der anderen genannten Werkzeuge. Ob die Vorschau erscheint, hängt vom Konto ab und ändert sich (Stand Dezember 2026).` },
     { p: 'Das Spiel läuft am Beamer, am Handy nicht.', l: `Schreib im Folgeauftrag, auf welchem Gerät was nicht geht: „Am Handy im Hochformat sind die Karten zu klein zum Antippen.“ Je genauer die Beschreibung, desto eher stimmt die Korrektur.` },
-    { p: 'Nach fünf Runden ist es schlechter als nach zwei.', l: `Zurück zum letzten guten Stand: neuer Chat, Prompt einfügen, dazu die zwei Änderungen, die sich bewährt haben.` },
+    { p: 'Nach fünf Runden ist es schlechter als nach zwei.', l: `Fang einen neuen Chat an, füg den Prompt ein und schreib dazu, welche zwei Änderungen sich bewährt haben und was schiefging. Dasselbe hilft, wenn ein Fehler dreimal wiederkommt.` },
   ],
   weiter: [
     { t: 'Die Klasse liefert die Inhalte', md: `Jede Gruppe schreibt acht Paare oder Fragen zum Stoff auf Papier, du prüfst sie und baust daraus das Spiel für die Parallelgruppe. Beim Schreiben der Aufgaben wiederholen die Gruppen den Stoff.` },
     { t: 'Eine Simulation statt eines Spiels', md: `Wo es um Zusammenhänge geht, passt ein Modell mit Schiebereglern besser als ein Quiz. Wie das geht, steht im [Keks „Eine Simulation mit Schiebereglern“](#k-eine-simulation-mit-schiebereglern).` },
   ],
-  bleibt: `Gespielt wird zum Üben, mit zwei Versuchen pro Aufgabe und einer Übersicht am Ende, die nur die spielende Person sieht. Die Inhalte kommen von dir oder von der Klasse; die KI baut nur die Form.`,
+  bleibt: `Nach dem Spiel sieht jede:r in der Übersicht, was beim ersten Versuch richtig war und was noch offen ist. Die offenen Einträge schreiben die Schüler:innen ohne Gerät noch einmal aus dem Kopf auf. Kommen sie beim Zuordnen auf alles und beim Aufschreiben auf nichts, haben sie nur wiedererkannt. Dann ist es Zeit für „Lückentext“ oder „Lernkarten“.`,
   kollegium: [
     'Für welche Inhalte lohnt ein Spiel, und wofür reicht ein Arbeitsblatt?',
     'Sammeln wir fertige Spiele an einem Ort, nach Fach und Schulstufe?',

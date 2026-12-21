@@ -55,7 +55,7 @@ export const KEKSE = [
   // KI verstehen und kritisch prüfen
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
-  neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '20 Minuten oder eine ganze Stunde', { konto: 'niemand' }),
+  neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '30 Minuten, mit der Vertiefung eine ganze Stunde', { konto: 'niemand' }),
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
   neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 30, '30 Minuten', { konto: 'niemand' }),
@@ -65,7 +65,7 @@ export const KEKSE = [
   tuer(12, 'bauen', 60),
   tuer(19, 'bauen', 15),
   tuer(21, 'bauen', 50),
-  neu('n14', 'bauen', 'Eine Simulation mit Schiebereglern', 'Ein Zusammenhang aus deinem Fach wird zum Modell, an dem die Klasse dreht.', 15, '15 Minuten'),
+  neu('n14', 'bauen', 'Eine Simulation mit Schiebereglern', 'Du lässt dir zu einer Formel aus deinem Fach ein Modell mit Schiebereglern bauen. Die Klasse sagt vorher, was passiert.', 15, '15 Minuten zum Bauen und Nachrechnen'),
   // Organisieren, Eltern, Kollegium
   neu('n17', 'anhang', 'Eine heikle Nachricht an Eltern', 'Aus deinen Stichworten wird eine kurze, ruhige Nachricht, und du siehst vor dem Absenden, welcher Satz falsch ankommen könnte.', 10, '10 Minuten'),
   tuer(17, 'anhang', 5),

@@ -11,11 +11,11 @@ export default {
 
 ## 2. Nutzen heißt noch nicht können
 
-Meine Aufgabe ist es nicht, aus Schüler:innen professionelle Konsument:innen von Big-Tech-Produkten zu machen. Sie sollen diese Werkzeuge verstehen, hinterfragen und kontrollieren können. Wer in der Klasse ohne Anleitung mit einem Chatbot allein gelassen wird, lernt Bequemlichkeit und übernimmt nebenbei die Annahme, dass die Maschine schon recht haben wird. Jeder neue Tool-Rollout wird als Kompetenzoffensive verkauft; Kompetenz entsteht erst, wenn jemand erklärt, begleitet und nachfragt.
+Meine Aufgabe ist es nicht, aus Schüler:innen professionelle Konsument:innen von Big-Tech-Produkten zu machen. Sie sollen diese Werkzeuge verstehen, hinterfragen und kontrollieren können. Wer in der Klasse ohne Anleitung mit einem Chatbot allein gelassen wird, lernt Bequemlichkeit und übernimmt nebenbei die Annahme, dass die Maschine schon recht haben wird. Jeder neue Tool-Rollout wird als Kompetenzoffensive verkauft. Kompetenz entsteht erst, wenn jemand erklärt und nachfragt.
 
 ## 3. Lernen braucht Widerstand
 
-Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer schreiben kann, hat schlechte Texte verfasst und selbst überarbeitet. Wer den Widerstand auslagert, lagert das Lernen mit aus. Das ist meine Überzeugung; die Forschung dazu ist jung, einen ersten Hinweis gibt der Keks {{keks:n07}}. Für die Kekse heißt das: Die KI darf dir Arbeit abnehmen. Den Schüler:innen nimmt sie nur ab, was nicht das Lernziel ist.
+Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer schreiben kann, hat schlechte Texte verfasst und selbst überarbeitet. Wer den Widerstand auslagert, lagert das Lernen mit aus. Das ist meine Überzeugung. Die Forschung dazu ist jung, einen ersten Hinweis gibt der Keks {{keks:n07}}. Für die Kekse heißt das: Die KI darf dir Arbeit abnehmen. Den Schüler:innen nimmt sie nur ab, was nicht das Lernziel ist.
 
 ## 4. Wissen zuerst
 
@@ -23,15 +23,17 @@ Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer 
 
 ## 5. Lehrer:innen sind keine Detektiv:innen
 
-Es kann nicht der Kern unserer Arbeit sein, Schüler:innen den unerlaubten Einsatz von KI nachzuweisen. KI-Detektoren liefern keinen Beweis, und ein falscher Verdacht richtet Schaden an. Wir prüfen, was jemand verstanden hat, und nicht, woher ein Text kommt. Wo in den Keksen nachgefragt wird, dient das diesem Zweck. Die Frage, die bleibt, ist die nach der Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort steckt in der Aufgabenstellung: mehr mündliche und spontane Leistungen, den Weg beurteilen und nicht nur das Ergebnis, Aufträge stellen, deren Zusammenhang keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
+Es kann nicht der Kern unserer Arbeit sein, Schüler:innen den unerlaubten Einsatz von KI nachzuweisen. KI-Detektoren liefern keinen Beweis, und ein falscher Verdacht richtet Schaden an. Wir prüfen, was jemand verstanden hat, und nicht, woher ein Text kommt. So sind auch die Nachfragen in den Keksen gemeint.
+
+Offen bleibt die Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort ist die Aufgabenstellung: mehr mündliche und spontane Leistungen verlangen, neben dem Ergebnis auch den Weg beurteilen und Aufträge stellen, deren Kontext keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
 
 ## 6. Transparenz gilt für alle
 
-Wer von Schüler:innen verlangt, den Einsatz von KI offenzulegen, legt ihn selbst offen. Das gilt für ein Arbeitsblatt genauso wie für dieses Buch; im Vorwort steht, wie es entstanden ist. Darüber verhandle ich nicht. Transparenz ist die Voraussetzung dafür, dass wir in der Klasse ehrlich darüber reden können, wer was wofür verwendet.
+Wer von Schüler:innen verlangt, den Einsatz von KI offenzulegen, legt ihn selbst offen. Das gilt für ein Arbeitsblatt genauso wie für dieses Buch. Wie es entstanden ist, steht im [Vorwort](#s-vorwort). Darüber verhandle ich nicht. Erst wenn alle das tun, können wir in der Klasse ehrlich darüber reden, wer was wofür verwendet.
 
 ## 7. Haltung kommt vor dem Tool
 
-Niemand muss jedes neue Werkzeug beherrschen. Jugendliche brauchen neugierige und gesprächsbereite Lernbegleiter:innen, die sie in dieser Welt nicht allein lassen. Ich weiß selbst nicht jeden Tag, wann ich Gas geben und wann ich bremsen soll. In manchen Stunden bleibt die KI draußen, in anderen sitzt die Klasse vor einem Sprachmodell, weil genau diese Erfahrung wichtig ist. Welche Rolle du dabei einnimmst, zeigt dir der Keks {{keks:t06}}.
+Niemand muss jedes neue Werkzeug beherrschen. Jugendliche brauchen neugierige und gesprächsbereite Lernbegleiter:innen, die sie mit der Technik nicht allein lassen. Ich weiß selbst nicht jeden Tag, wann ich Gas geben und wann ich bremsen soll. In manchen Stunden bleibt die KI draußen, in anderen sitzt die Klasse vor einem Sprachmodell, weil genau diese Erfahrung wichtig ist. Welche Rolle du dabei einnimmst, zeigt dir der Keks {{keks:t06}}.
 
 ## 8. Das System muss mitziehen
 

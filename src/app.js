@@ -49,6 +49,8 @@ function keksSvg(guss, angebissen) {
 }
 const fachName = (id) => { const f = D.faecher.find((x) => x.id === id); return f ? (f[Z.land] || f.name) : ''; };
 const stufeText = (n) => (n ? `${n}. ${Z.land === 'at' ? 'Schulstufe' : 'Klasse'}` : '');
+const fachKurz = (id) => { const f = D.faecher.find((x) => x.id === id); return f ? (Z.land === 'de' && f.de ? f.de : f.name) : ''; };
+const OBER = () => (Z.land === 'at' ? 'Oberstufe' : 'ab Klasse 9');   // in Deutschland meint „Oberstufe“ erst ab Klasse 11
 const zeitKurz = (k) => (k.zeit >= 300 ? 'Projekt' : k.zeit >= 45 ? 'eine Stunde' : `${k.zeit} Min.`);
 const getan = (id) => Z.getan.includes(id);
 const inDose = (id) => Z.dose.includes(id);
@@ -122,8 +124,10 @@ function start() {
     </section>
     <section><h2 class="frage">Alle ${n} nach Thema</h2>
       <ul class="zeilen themen">${D.kapitel.map((k) => `<li><a href="#thema-${k.id}" style="--guss:${k.guss}"><span>${esc(k.titel)}</span><i>${D.kekse.filter((x) => x.kapitel === k.id).length}</i></a></li>`).join('')}</ul>
-      <p class="leiste"><a class="knopf" href="#alle">Alle durchsuchen</a><button class="knopf" data-tun="zufall">Zufallskeks</button></p>
-      <p class="neben">Du unterrichtest in Deutschland? <button class="textknopf" data-tun="einstellungen">Begriffe umstellen</button></p>
+      <h3 class="frage klein">Mit Beispiel für dein Fach</h3>
+      <p class="faecher">${D.faecher.map((f) => `<a class="chip" href="#fach-${f.id}">${esc(fachKurz(f.id))}</a>`).join('')}</p>
+      <p class="leiste"><a class="knopf" href="#alle">Alle durchsuchen</a><button class="knopf" data-tun="zufall">Zufällig einen öffnen</button></p>
+      <p class="neben">${Z.land === 'de' ? 'Begriffe wie in Deutschland.' : 'Du unterrichtest in Deutschland?'} <button class="textknopf" data-tun="einstellungen">${Z.land === 'de' ? 'Ändern' : 'Begriffe umstellen'}</button></p>
     </section>
   </div>`;
   landAnwenden($('#ansicht'));
@@ -146,7 +150,7 @@ function karte(k) {
     ${keksSvg(kap.guss, getan(k.id))}
     <div><h3><a href="#k-${k.slug}">${esc(k.titel)}</a></h3>
     <p class="nutzen">${k.nutzenHtml}</p>
-    <p class="zeit">${zeitKurz(k)}${k.stufe === 'ober' ? ' · Oberstufe' : ''}${k.konto === 'niemand' ? ' · ohne Konto' : ''}</p></div>
+    <p class="zeit">${zeitKurz(k)}${k.stufe === 'ober' ? ' · ' + OBER() : ''}${k.konto === 'niemand' ? ' · ohne Konto' : ''}</p></div>
     <button class="merken" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}" aria-label="${esc(k.titel)} merken">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button></li>`;
 }
 const filterZahl = () => [F.zeit, F.ohneKlasse, F.unter, F.offen, F.fach && Z.fach].filter(Boolean).length;
@@ -156,7 +160,8 @@ function listeZeichnen() {
   const w = falten(F.q).split(/\s+/).filter(Boolean);
   let h = '';
   if (w.length) {
-    const wert = (k) => (w.every((x) => falten(k.titel).includes(x)) ? 0 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(x)) ? 1 : 2);
+    const fach = D.faecher.find((f) => w.some((x) => x.length > 3 && [f.name, f.at, f.de].some((n) => n && falten(n).startsWith(x))));
+    const wert = (k) => (w.every((x) => falten(k.titel).includes(x)) ? 0 : fach && k.beispiele?.[fach.id] ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(x)) ? 2 : 3);
     const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || a[1].nr - b[1].nr).map((x) => x[1]);
     if (ks.length) h += `<ul class="karten">${ks.map(karte).join('')}</ul>`;
     const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x)));
@@ -166,20 +171,21 @@ function listeZeichnen() {
     if (ks.length) h += `<section class="kapitel" style="--guss:${kap.guss}">${F.kapitel ? '' : `<h2>${esc(kap.titel)}</h2>`}<ul class="karten">${ks.map(karte).join('')}</ul></section>`;
   });
   $('#liste').innerHTML = h || `<p class="leer">Dazu gibt es keinen Keks. <button class="textknopf" data-tun="filter-reset">Suche und Filter löschen</button></p>`;
-  $('#treffer').textContent = w.length || filterZahl() ? `${treffer.length} von ${D.kekse.length} Keksen` : '';
+  const nurFach = F.fach && Z.fach && !w.length && filterZahl() === 1 && !F.kapitel;
+  $('#treffer').innerHTML = nurFach ? `${treffer.length} von ${D.kekse.length} haben ein eigenes Beispiel für ${esc(fachKurz(Z.fach))}. Die übrigen lassen sich übertragen. <button class="textknopf" data-tun="filter-reset">Alle zeigen</button>` : w.length || filterZahl() ? `${treffer.length} von ${D.kekse.length} Keksen` : '';
   landAnwenden($('#liste'));
   return treffer;
 }
 const seitenKarte = (s) => `<li class="karte" style="--guss:${GRAU}">${BLATT}<div><h3><a href="#s-${s.id}">${esc(landText(s.titel))}</a></h3><p class="nutzen">${s.nutzenHtml}</p></div></li>`;
-function alle(kapitel) {
+function alle(kapitel, ausFach) {
   F.kapitel = kapitel || '';
   const kap = KAP[F.kapitel];
-  const chips = [['zeit', 15, 'bis 15 Minuten'], ['zeit', 60, 'bis eine Stunde'], ['ohneKlasse', true, 'ohne Konto für die Klasse'], ['unter', true, 'auch für die Unterstufe'], ...(Z.getan.length ? [['offen', true, 'noch nicht probiert']] : [])];
+  const chips = [['zeit', 15, 'bis 15 Minuten'], ['zeit', 60, 'bis eine Stunde'], ['ohneKlasse', true, 'ohne Konto für die Klasse'], ['unter', true, Z.land === 'at' ? 'auch für die Unterstufe' : 'auch für Klasse 5 bis 8'], ...(Z.getan.length ? [['offen', true, 'noch nicht probiert']] : [])];
   $('#ansicht').innerHTML = `<a class="zurueck" href="#start">← Start</a>
-  <section class="seiten-kopf"><h1>${kap ? esc(kap.titel) : `Alle ${D.kekse.length} Kekse`}</h1></section>
+  <section class="seiten-kopf"><h1>${kap ? esc(kap.titel) : ausFach ? esc(fachKurz(Z.fach)) : `Alle ${D.kekse.length} Kekse`}</h1></section>
   <div class="suche"><label class="nur-vorlesen" for="q">Suche</label><input id="q" type="search" placeholder="Quiz, Elternbrief, Chemie …" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></div>
   <div class="filter" role="group" aria-label="Filter">
-    <label class="chip fachfilter"><span class="nur-vorlesen">Beispiel für mein Fach</span><select data-schalter="fachfilter"><option value="">jedes Fach</option>${D.faecher.map((f) => `<option value="${f.id}" ${F.fach && Z.fach === f.id ? 'selected' : ''}>${esc(f[Z.land] || f.name)}</option>`).join('')}</select></label>
+    <label class="chip fachfilter"><span class="nur-vorlesen">Beispiel für mein Fach</span><select data-schalter="fachfilter"><option value="">jedes Fach</option>${D.faecher.map((f) => `<option value="${f.id}" ${F.fach && Z.fach === f.id ? 'selected' : ''}>${esc(fachKurz(f.id))}</option>`).join('')}</select></label>
     ${chips.map(([f, w, t]) => `<button class="chip" data-filter="${f}" data-wert="${w}" aria-pressed="${F[f] === w}">${t}</button>`).join('')}</div>
   <p class="treffer" id="treffer" aria-live="polite"></p>
   <div id="liste"></div>
@@ -211,7 +217,7 @@ function schalterHtml() {
     <label>${Z.land === 'at' ? 'Schulstufe' : 'Klasse'}<select data-schalter="stufe"><option value="">alle</option>${[5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => `<option value="${n}" ${String(Z.stufe) === String(n) ? 'selected' : ''}>${n}.</option>`).join('')}</select></label>
     <div class="land"><span id="land-label">Begriffe aus</span><span class="umschalter" role="group" aria-labelledby="land-label"><button data-land="at" aria-pressed="${Z.land === 'at'}">Österreich</button><button data-land="de" aria-pressed="${Z.land === 'de'}">Deutschland</button></span></div>
   </div>
-  <p class="klein-hinweis">Fach, Häkchen, Dose und kurze Prompt-Felder liegen nur in diesem Browser. Eingefügte lange Texte werden nicht gespeichert. <button class="knopf klein" data-tun="alles-loeschen">Alles auf diesem Gerät löschen</button></p>`;
+  <p class="klein-hinweis">Fach, Häkchen, Gemerktes und kurze Prompt-Felder liegen nur in diesem Browser. Eingefügte lange Texte werden nicht gespeichert. <button class="knopf klein" data-tun="alles-loeschen">Alles auf diesem Gerät löschen</button></p>`;
 }
 
 // ---------- Keks-Seite ----------
@@ -299,7 +305,7 @@ function keksHtml(k, buch) {
     ${k.danachHtml ? `<dt>Danach hast du</dt><dd>${k.danachHtml}</dd>` : ''}
     <dt>Zeit</dt><dd>${esc(k.zeitText)}</dd>
     ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
-    ${k.stufe === 'ober' ? '<dt>Für</dt><dd>Oberstufe</dd>' : ''}
+    ${k.stufe === 'ober' ? `<dt>Für</dt><dd><span class="land-wort" data-at="Oberstufe" data-de="ab Klasse 9">Oberstufe</span></dd>` : ''}
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
   </dl>
   ${buch ? '' : `<div class="aktion">
@@ -323,6 +329,7 @@ function keksHtml(k, buch) {
       h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel) + demoDruck(k))).join('') + '</div>';
     } else {
       h += `<div style="margin-top:22px">${k.einstiegHtml}</div>
+      ${k.demo && k.demoOben ? `<h2>${esc(k.demoOben)}</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}` : ''}
       <h2>So geht’s</h2>${schritteHtml()}
       ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}
       ${k.hinweisHtml || ''}`;
@@ -336,7 +343,7 @@ function keksHtml(k, buch) {
     ${k.werkzeugHtml ? `<h2>Fertiges Werkzeug</h2>${k.werkzeugHtml}` : ''}
     ${k.kollegium.length ? `<section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => '<li>' + esc(landText(q)) + '</li>').join('')}</ul></section>` : ''}
     ${k.quellenHtml ? `<h2>Quellen</h2>${k.quellenHtml}` : ''}
-    ${k.demo ? demoHtml(k) : ''}`;
+    ${k.demo && !k.demoOben ? demoHtml(k) : ''}`;
   }
   h += `${k.creditHtml ? `<p class="herkunft">${k.creditHtml}</p>` : ''}
   <p class="herkunft geprueft">Werkzeuge und Links geprüft: ${esc(k.stand)}</p>
@@ -414,7 +421,7 @@ function beamerZeichnen() {
 }
 const beamerNotiz = () => { const s = B.k.schritte[B.i]; $('#b-notiz').hidden = !B.notiz || !s.notizHtml; };
 const uhrText = () => { const m = Math.floor(B.rest / 60); const s = B.rest % 60; return `${m}:${String(s).padStart(2, '0')}`; };
-function uhrZeichnen() { const o = $('#b-uhr'); o.textContent = uhrText(); o.classList.toggle('aus', B.rest === 0 && B.laeuft === 'ende'); }
+function uhrZeichnen() { const o = $('#b-uhr'); const aus = B.rest === 0 && B.laeuft === 'ende'; o.textContent = aus ? 'Zeit ist um' : uhrText(); o.classList.toggle('aus', aus); $('#beamer').classList.toggle('zeit-um', aus); }
 function uhrStop() { if (typeof B.laeuft === 'number') clearInterval(B.laeuft); B.laeuft = null; $('[data-tun="b-uhr"]').textContent = 'Start'; }
 function beamerAuf(k) {
   $('#beamer .uhr').hidden = false; $('#b-notiz').hidden = true; B.notiz = false; $('[data-tun="b-notiz"]').hidden = !k.ablauf;
@@ -430,15 +437,17 @@ function beamerZu() { $$('header.kopf, main, footer.fuss').forEach((e) => { e.in
 let aktuell = null;
 function weg(springen = true) {
   document.body.classList.remove('im-keks');
-  const oben = () => { if (springen) window.scrollTo(0, 0); };
+  const oben = () => { if (springen) window.scrollTo({ top: 0, behavior: 'instant' }); };
   if (!$('#beamer').hidden) beamerZu();
   const h = location.hash.replace(/^#/, '');
   aktuell = null;
   if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); oben(); document.title = `${k.titel} – KI & Kekse`; return; } }
   if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? [...new Set(h.slice(5).split('-').filter((id) => KEKS[id]))] : null); oben(); document.title = 'Gemerkt – KI & Kekse'; return; }
+  if (/^blatt-\d+$/.test(h) && SEITE.vorlagen) { const s = SEITE.vorlagen; $('#ansicht').innerHTML = seiteHtml(s, false); landAnwenden($('#ansicht')); document.title = `${s.titel} – KI & Kekse`; const z = document.getElementById(h); if (z && springen) z.scrollIntoView({ behavior: 'instant', block: 'start' }); else oben(); return; }
   if (h === 's-namen') { location.replace('#s-glossar'); return; }
   if (h.startsWith('s-') && SEITE[h.slice(2)]) { const s = SEITE[h.slice(2)]; $('#ansicht').innerHTML = seiteHtml(s, false); paketeFuellen($('#ansicht')); landAnwenden($('#ansicht')); oben(); document.title = `${s.titel} – KI & Kekse`; return; }
   if (h === 'alle' || (h.startsWith('thema-') && KAP[h.slice(6)])) { alle(h === 'alle' ? '' : h.slice(6)); oben(); document.title = `${h === 'alle' ? 'Alle Kekse' : KAP[h.slice(6)].titel} – KI & Kekse`; return; }
+  if (h.startsWith('fach-') && D.faecher.some((f) => f.id === h.slice(5))) { Z.fach = h.slice(5); Object.assign(F, { q: '', zeit: 0, ohneKlasse: false, offen: false, unter: false, fach: true }); merken(); alle('', true); oben(); document.title = `${fachKurz(Z.fach)} – KI & Kekse`; return; }
   if (h === 'seiten') { buchMenue(); oben(); document.title = 'Extras – KI & Kekse'; return; }
   if (h === 'buch') { buchAnsicht(); oben(); document.title = 'KI & Kekse – das Handbuch'; return; }
   start(); oben(); document.title = 'KI & Kekse – das Handbuch';
@@ -447,12 +456,12 @@ function weg(springen = true) {
 function zaehlen() { try {
   if (!window.goatcounter || !window.goatcounter.count) return;
   const h = location.hash.replace(/^#/, '') || 'start';
-  const bekannt = /^(start|alle|dose|buch|seiten)$/.test(h) || (h.startsWith('thema-') && KAP[h.slice(6)]) || (h.startsWith('k-') && D.kekse.some((k) => k.slug === h.slice(2))) || (h.startsWith('s-') && SEITE[h.slice(2)]);
+  const bekannt = /^(start|alle|dose|buch|seiten)$/.test(h) || (h.startsWith('thema-') && KAP[h.slice(6)]) || (h.startsWith('fach-') && D.faecher.some((f) => f.id === h.slice(5))) || (h.startsWith('k-') && D.kekse.some((k) => k.slug === h.slice(2))) || (h.startsWith('s-') && SEITE[h.slice(2)]);
   window.goatcounter.count({ path: 'handbuch/' + (h.startsWith('dose-') ? 'dose-geteilt' : bekannt ? h : 'sonstige') });
 } catch {} }
 function navZeichnen() {
   const h = location.hash.replace(/^#/, '') || 'start';
-  const ort = h === 's-lesepfade' ? 'wege' : h === 'seiten' || h === 'buch' || h.startsWith('s-') ? 'seiten' : h.startsWith('dose') ? 'dose' : 'start';
+  const ort = h === 's-lesepfade' ? 'wege' : h === 'seiten' || h === 'buch' || h.startsWith('s-') || h.startsWith('blatt-') ? 'seiten' : h.startsWith('dose') ? 'dose' : 'start';
   $$('[data-nav]').forEach((a) => { if (a.dataset.nav === ort) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 addEventListener('hashchange', () => { weg(); navZeichnen(); zaehlen(); const h = $('#ansicht h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
@@ -498,7 +507,7 @@ document.addEventListener('click', (e) => {
   else if (tun === 'dose-uebernehmen') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); location.hash = 'dose'; }
   else if (tun === 'einstellungen') { einstellungenFuellen(); $('#einstellungen').showModal(); }
   else if (tun === 'alles-loeschen') { try { localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
-  else if (tun === 'dialog-zu') { $('#einstellungen').close(); $('#einstellungen-innen').innerHTML = ''; }
+  else if (tun === 'dialog-zu') { $('#einstellungen').close(); $('#einstellungen-innen').innerHTML = ''; hinweis(`<b>Eingestellt:</b> Begriffe aus ${Z.land === 'at' ? 'Österreich' : 'Deutschland (Titel bleiben österreichisch)'}${Z.fach ? `, Beispiele für ${esc(fachKurz(Z.fach))}` : ''}${Z.stufe ? `, ${stufeText(Z.stufe)}` : ''}.`); }
   else if (tun === 'beamer') beamerAuf(k);
   else if (tun === 'ablauf') { if (D.ablauf) beamerAuf(D.ablauf); }
   else if (tun === 'b-notiz') { B.notiz = !B.notiz; t.setAttribute('aria-pressed', String(B.notiz)); beamerNotiz(); }
@@ -516,7 +525,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const s = e.target.dataset.schalter;
   if (s === 'fachfilter') { F.fach = !!e.target.value; if (e.target.value) Z.fach = e.target.value; merken(); listeZeichnen(); }
-  if (s === 'fach' || s === 'stufe') { Z[s] = e.target.value; merken(); weg(false); }
+  if (s === 'fach' || s === 'stufe') { Z[s] = e.target.value; if (s === 'fach') F.fach = !!Z.fach; merken(); weg(false); }
   if (e.target.id === 'b-min') { uhrStop(); B.rest = Number(e.target.value) * 60; uhrZeichnen(); }
 });
 document.addEventListener('input', (e) => {

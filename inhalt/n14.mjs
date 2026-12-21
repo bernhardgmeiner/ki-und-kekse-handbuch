@@ -1,37 +1,42 @@
 // Keks „Eine Simulation mit Schiebereglern“ (neu)
 export default {
   id: 'n14',
-  brauchst: 'einen Chatbot, der Webseiten bauen und anzeigen kann, und einen Beamer',
-  einstieg: `Manche Zusammenhänge versteht man erst, wenn man an ihnen drehen kann: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie verändert der Zinssatz ein Sparguthaben nach dreißig Jahren? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit zwei oder drei Schiebereglern.`,
+  demo: 'anhalteweg', demoOben: 'Zum Ausprobieren: das Ergebnis für Physik',
+  brauchst: 'einen Chatbot, der Webseiten bauen und anzeigen kann (Claude oder Gemini mit Canvas), einen Taschenrechner und einen Beamer',
+  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie wirkt der Zinssatz auf ein Sparguthaben nach dreißig Jahren? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit zwei oder drei Schiebereglern.
+
+Für viele klassische Themen gibt es fertige Simulationen, etwa bei PhET oder GeoGebra. Such zuerst dort. Selbst bauen lohnt sich, wenn du Formel, Werte und Beschriftung bestimmen willst.`,
 
   schritte: [
     { t: 'Einen Zusammenhang wählen', md: `Eine Größe, die von zwei oder drei anderen abhängt, und eine Formel, die du kennst und selbst nachrechnen kannst.` },
     { t: 'Prompt abschicken', md: `Mit Formel, Wertebereichen und Einheiten. Nach etwa einer Minute erscheint die Simulation neben dem Chat.` },
-    { t: 'Drei Werte nachrechnen', md: `Stell die Regler auf Werte, deren Ergebnis du kennst oder mit dem Taschenrechner prüfen kannst. Stimmt eines nicht, schreib dem Chatbot, welches.` },
+    { t: 'Nachrechnen', md: `Der Chatbot rechnet dir zwei Einstellungen vor. Prüf sie mit dem Taschenrechner und stell dieselben Werte an den Reglern ein. Stimmt etwas nicht überein, schreib dem Chatbot, was.` },
     { t: 'In der Klasse: erst vorhersagen', md: `Ergebnis und Diagramm sind noch verdeckt. Jede:r schreibt auf: „Wenn sich die Geschwindigkeit verdoppelt, wird der Bremsweg …“ Dann klickst du auf „Zeigen“ und „Merken“, stellst die doppelte Geschwindigkeit ein und merkst noch einmal.` },
-    { t: 'Nach den Grenzen fragen', md: `„Was hat dieses Modell weggelassen?“ Jede Simulation vereinfacht. Die Klasse findet zwei Dinge, die in der Wirklichkeit mitwirken und im Modell fehlen.` },
+    { t: 'Nach den Grenzen fragen', md: `„Was hat dieses Modell weggelassen?“ Die Klasse sucht zwei Dinge, die in der Wirklichkeit mitwirken und im Modell fehlen. Dann klappst du den Kasten unter dem Diagramm auf und vergleichst.` },
   ],
 
   prompts: [
     {
       id: 'simulation',
       titel: 'Der Prompt',
-      vorlage: `Bau eine interaktive Simulation für den Beamer als eine einzige HTML-Seite, für {fach}, {stufe}.
+      vorlage: `Bau eine interaktive Simulation als eine einzige HTML-Seite, für {fach}, {stufe}.
 
 Thema: {thema}
 Formel oder Regel, nach der gerechnet wird: {formel}
 Schieberegler: {regler}
-Anzeige: das Ergebnis groß als Zahl mit Einheit, dazu ein Diagramm mit fester Skala, Achsen mit Einheiten. Ergebnis und Diagramm sind anfangs verdeckt; der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt die eingestellten Werte samt Ergebnis in eine Tabelle und lässt die Kurve blass stehen.
 
-Unter der Simulation steht in einem Satz, nach welcher Formel gerechnet wird, und ein Kasten „Was dieses Modell weglässt“ mit zwei Punkten.
+Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle und lässt Kurve und Punkt blass stehen. Alle Kurven im Bild haben dieselbe Skala, sie reicht bis zur höchsten.
+
+Darunter ein zugeklappter Kasten „Formel, und was dieses Modell weglässt“: in einem Satz, wonach gerechnet wird, und zwei Punkte, die im Modell fehlen. Verrate außerhalb des Kastens nichts davon.
 Regeln: für Beamer und Handy, große Schrift, ruhige Farben, deutsche Beschriftung, Dezimalkomma. Nichts speichern, verschicken oder nachladen.
-Rechne nur nach der angegebenen Formel. Wenn sie für einen Teil des Wertebereichs nicht gilt, sag es mir, statt etwas anzunehmen.`,
+Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für einen Teil des Wertebereichs nicht, sag es mir, statt etwas anzunehmen. Rechne mir im Chat zwei Einstellungen Schritt für Schritt vor, damit ich die Simulation damit prüfen kann.`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'thema', label: 'Thema', typ: 'kurz', leer: 'Thema' },
         { k: 'formel', label: 'Formel oder Regel', typ: 'lang', leer: 'Formel' },
         { k: 'regler', label: 'Schieberegler mit Bereich und Einheit', typ: 'lang', leer: 'Regler: Name, von, bis, Einheit' },
+        { k: 'achse', label: 'Waagrechte Achse', typ: 'kurz', leer: 'Größe, die sich ändert, etwa die Zeit' },
       ],
     },
   ],
@@ -44,12 +49,11 @@ Rechne nur nach der angegebenen Formel. Wenn sie für einen Teil des Wertebereic
         thema: 'Anhalteweg eines Autos',
         formel: 'Reaktionsweg = Geschwindigkeit (in m/s) mal Reaktionszeit. Bremsweg = Geschwindigkeit (in m/s) zum Quadrat, geteilt durch (2 mal Bremsverzögerung). Anhalteweg = Reaktionsweg + Bremsweg. Zeig alle drei an.',
         regler: 'Geschwindigkeit 10 bis 130 km/h; Reaktionszeit 0,5 bis 2,5 s; Bremsverzögerung 2 bis 9 m/s² (Schnee etwa 2 bis 3, nass etwa 5, trocken etwa 8)',
+        achse: 'die Geschwindigkeit, je eine Linie für Reaktionsweg, Bremsweg und Anhalteweg',
       },
-      md: `**Anhalteweg, {{9. Schulstufe|9. Klasse}}.** Die Formel gibst du vor; die Klasse untersucht, wie der Bremsweg von der Geschwindigkeit abhängt.
+      md: `**Anhalteweg, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Bei doppelter Geschwindigkeit ist der Bremsweg …?“ Naheliegend ist „doppelt so lang“. In der Tabelle stehen dann 13,8 m und 55,1 m, also das Vierfache. Warum, klärt ihr an der Formel. Der ganze Anhalteweg wächst nur auf das Dreifache (27,7 m und 82,9 m), weil sich der Reaktionsweg bloß verdoppelt. Das ist eine gute zweite Frage.
 
-Vorhersage vor dem Drehen: „Bei doppelter Geschwindigkeit ist der Bremsweg …?“ Die meisten schreiben „doppelt so lang“. Der Regler zeigt das Vierfache; darüber lohnt sich die nächste Viertelstunde.
-
-**Darauf achtest du:** Die Umrechnung von km/h in m/s ist die häufigste Fehlerquelle im Code. Prüf einen Wert von Hand: 50 km/h, 1 s Reaktionszeit, 7 m/s² ergeben rund 13,9 m Reaktionsweg und 13,8 m Bremsweg.`,
+**Darauf achtest du:** Die Umrechnung von km/h in m/s ist die häufigste Fehlerquelle im Code. Zum Prüfen: 50 km/h, 1 s Reaktionszeit und 7 m/s² ergeben rund 13,9 m Reaktionsweg und 13,8 m Bremsweg.`,
     },
     mathematik: {
       stufe: 9,
@@ -57,10 +61,11 @@ Vorhersage vor dem Drehen: „Bei doppelter Geschwindigkeit ist der Bremsweg …
         thema: 'Sparen mit Zinseszins',
         formel: 'Endkapital = Startkapital mal (1 + Zinssatz/100) hoch Jahre',
         regler: 'Startkapital 100 bis 10.000 Euro; Zinssatz 0 bis 8 % pro Jahr; Laufzeit 1 bis 40 Jahre',
+        achse: 'die Jahre',
       },
-      md: `**Exponentielles Wachstum, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und entdecken die Faustregel selbst (70 geteilt durch den Zinssatz).
+      md: `**Exponentielles Wachstum, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und leiten daraus eine Faustregel ab (etwa 70 geteilt durch den Zinssatz).
 
-**Darauf achtest du:** Das Modell kennt weder Inflation noch Steuern. Das gehört in den Kasten „Was dieses Modell weglässt“.`,
+**Darauf achtest du:** Inflation und Steuern fehlen im Modell. Beides gehört in den Kasten unter dem Diagramm.`,
     },
     geographie: {
       stufe: 8,
@@ -68,6 +73,7 @@ Vorhersage vor dem Drehen: „Bei doppelter Geschwindigkeit ist der Bremsweg …
         thema: 'Bevölkerungsentwicklung eines Landes',
         formel: 'Bevölkerung im nächsten Jahr = Bevölkerung + Geburten − Sterbefälle + Wanderungssaldo; Geburten und Sterbefälle als Rate pro 1.000 Einwohner:innen',
         regler: 'Bevölkerung am Anfang 1 bis 150 Millionen; Geburtenrate 5 bis 45 pro 1.000; Sterberate 5 bis 20 pro 1.000; Wanderungssaldo −10 bis +10 pro 1.000; Zeitraum 10 bis 80 Jahre',
+        achse: 'die Jahre',
       },
       md: `**Bevölkerung, {{8. Schulstufe|8. Klasse}}.** Die Klasse stellt die Werte eines Landes aus dem Atlas ein, klickt auf „Merken“ und vergleicht mit einem zweiten Land. Frage danach: Warum bleiben die Raten in Wirklichkeit nicht 80 Jahre gleich?`,
     },
@@ -77,24 +83,25 @@ Vorhersage vor dem Drehen: „Bei doppelter Geschwindigkeit ist der Bremsweg …
         thema: 'Räuber und Beute',
         formel: 'einfaches Lotka-Volterra-Modell. Hasen wachsen um 0,6 pro Jahr, Füchse sterben mit 0,5 pro Jahr. Gefangen werden Fangrate mal Hasen mal Füchse; vier gefangene Hasen ergeben einen Fuchs. Zeitraum 40 Jahre',
         regler: 'Startzahl Hasen 0 bis 200; Startzahl Füchse 0 bis 50; Fangrate 0 bis 0,06',
+        achse: 'die Zeit in Jahren, je eine Linie für Hasen und Füchse',
       },
-      md: `**Ökologie, {{9. Schulstufe|9. Klasse}}.** Hier kannst du die Formel nicht mit dem Taschenrechner prüfen. Prüf stattdessen das Verhalten: Ohne Füchse müssen die Hasen ungebremst wachsen, ohne Hasen müssen die Füchse aussterben. Mit beiden müssen die Kurven gleichmäßig schwingen, die Füchse leicht versetzt nach den Hasen. Werden die Ausschläge von Runde zu Runde größer oder rutscht eine Kurve unter null, rechnet der Code zu grob. Schreib dann: „Rechne mit kleineren Zeitschritten.“`,
+      md: `**Ökologie, {{9. Schulstufe|9. Klasse}}.** Mit dem Taschenrechner kommst du hier nicht weit, also prüf das Verhalten: Ohne Füchse müssen die Hasen ungebremst wachsen, ohne Hasen müssen die Füchse aussterben. Mit beiden müssen die Kurven gleichmäßig schwingen, die Füchse leicht versetzt nach den Hasen. Werden die Ausschläge von Runde zu Runde größer oder rutscht eine Kurve unter null, rechnet der Code zu grob. Schreib dann: „Rechne mit kleineren Zeitschritten.“`,
     },
   },
 
   klapptNicht: [
     { p: 'Es erscheint nur Code, keine Simulation.', l: `Schreib: „Zeig das als Vorschau.“ Nicht jeder Chatbot kann das in jedem Tarif. Sonst: „Gib mir das als HTML-Datei zum Herunterladen.“ Ein Doppelklick öffnet sie im Browser.` },
     { p: 'Die Zahlen stimmen nicht mit meiner Rechnung überein.', l: `Nenn dem Chatbot ein konkretes Wertepaar und das richtige Ergebnis: „Bei 50 km/h und 7 m/s² muss der Bremsweg rund 13,8 m sein, du zeigst 179.“ Meist ist es eine Einheit.` },
-    { p: 'Das Diagramm ist am Beamer nicht lesbar.', l: `Schreib: „Schrift im Diagramm mindestens 20 Pixel, Linien 4 Pixel dick, heller Hintergrund.“ Probier es im Klassenraum aus, nicht am Laptop.` },
-    { p: 'Die Klasse will selbst drehen.', l: `Lad die Datei herunter. Wie sie auf die Geräte der Klasse kommt, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit); ein Konto beim Chatbot braucht niemand.` },
+    { p: 'Das Diagramm ist am Beamer nicht lesbar.', l: `Schreib: „Schrift im Diagramm mindestens 20 Pixel, Linien 4 Pixel dick, heller Hintergrund.“ Prüf es danach im Klassenraum aus der letzten Reihe.` },
+    { p: 'Die Klasse will die Regler selbst bewegen.', l: `Lad die Datei herunter. Wie sie auf die Geräte der Klasse kommt, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“.` },
   ],
 
   weiter: [
-    { t: 'Die Klasse sucht den Fehler im Modell', md: `Bitte den Chatbot um eine zweite Fassung mit einem eingebauten fachlichen Fehler (etwa: Bremsweg wächst linear). Die Klasse bekommt beide Fassungen und findet durch Ausprobieren heraus, welche falsch ist, und begründet es mit einer Messung oder einer Rechnung.` },
-    { t: 'Simulationen direkt aus der Antwort', md: `Die Gemini-App erzeugt auf Fragen wie „Zeig mir, wie …“ inzwischen selbst interaktive Modelle mit Reglern: für Privatkonten seit April 2026 mit dem Modell „Pro“, in Workspace-Konten seit Ende August 2026, wenn die Organisation Gemini freigeschaltet hat. Ob das für Schulkonten gilt, sagt Google nicht. Dort gibst du keine Formel vor; umso wichtiger ist das Nachrechnen (Stand Dezember 2026).` },
+    { t: 'Die Klasse sucht den Fehler im Modell', md: `Bitte den Chatbot um eine zweite Fassung mit einem eingebauten fachlichen Fehler (etwa: Bremsweg wächst linear). Die Klasse findet durch Ausprobieren heraus, welche der beiden falsch ist, und begründet es mit einer Rechnung.` },
+    { t: 'Simulationen direkt aus der Antwort', md: `Die Gemini-App baut auf Fragen wie „Zeig mir, wie …“ selbst Modelle mit Reglern: für Privatkonten seit April 2026 mit dem Modell „Pro“, in Workspace-Konten seit Ende August 2026, wenn die Organisation Gemini freigeschaltet hat. Ob das für Schulkonten gilt, sagt Google nicht. Dort gibst du keine Formel vor, also rechne besonders genau nach (Stand Dezember 2026).` },
   ],
 
-  bleibt: `Die Schüler:innen sagen vorher, was passieren wird, sehen dann, was passiert, und suchen, was das Modell weglässt. Die KI hat das Werkzeug gebaut; gerechnet wird nach deiner Formel, und die Erklärung für die Kurve kommt aus der Klasse.`,
+  bleibt: `Jede:r hat eine eigene Vorhersage auf Papier und schreibt darunter, warum die Kurve anders oder genauso verläuft, mit der passenden Stelle in der Formel. Die nächste Vorhersage, etwa für die dreifache Geschwindigkeit, sollte dann stimmen.`,
 
   kollegium: [
     'Welche drei Zusammenhänge in unserem Fach wären mit Reglern leichter zu zeigen als an der Tafel?',

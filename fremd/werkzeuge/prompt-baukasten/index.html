@@ -96,13 +96,13 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
   var FORMEN = {
     quiz: { name: 'Quiz mit vier Antworten', ablauf: 'Es erscheint immer genau eine Frage mit vier Antwortmöglichkeiten. Nach jeder Rückmeldung kommt eine Erklärung in einem Satz.' },
     wahr: { name: 'Stimmt oder stimmt nicht', ablauf: 'Es erscheint immer genau eine Aussage, darunter zwei große Knöpfe: „Stimmt“ und „Stimmt nicht“. Zur Rückmeldung gehört eine Erklärung in einem Satz.' },
-    zuordnen: { name: 'Paare zuordnen', ablauf: 'Links stehen Begriffe, rechts die passenden Gegenstücke in gemischter Reihenfolge. Man tippt erst links, dann rechts, um ein Paar zu bilden.' },
+    zuordnen: { name: 'Paare zuordnen', ablauf: 'Links stehen Begriffe, rechts die passenden Gegenstücke in gemischter Reihenfolge. Man tippt erst links, dann rechts, um ein Paar zu bilden. Passt ein Eintrag zu zwei Gegenstücken, sag es mir, bevor du baust.' },
     sortieren: { name: 'In Kategorien sortieren', ablauf: 'Oben stehen die Kategorien als große Felder. Darunter erscheint immer ein Begriff; man tippt die Kategorie an, in die er gehört. Bei einem Fehler nennt die Rückmeldung die richtige Kategorie.' },
     reihe: { name: 'In die richtige Reihenfolge bringen', ablauf: 'Die Einträge erscheinen gemischt als Karten untereinander. Mit Pfeilen nach oben und unten bringt man sie in die richtige Reihenfolge. „Prüfen“ markiert richtige Positionen grün und falsche rot.' },
     karten: { name: 'Lernkarten zum Umdrehen', ablauf: 'Jede Karte zeigt vorne die Frage und dreht sich beim Antippen um. Danach wählt man „Gewusst“ oder „Noch einmal“; Karten mit „Noch einmal“ kommen am Ende wieder.' },
-    luecke: { name: 'Lückentext', ablauf: 'Pro Aufgabe ein Satz mit einer Lücke und einem Eingabefeld. Großschreibung, Satzzeichen und die Form des Apostrophs zählen nicht. Fehlt nur ein Akzent oder Umlautzeichen, kommt ein Hinweis statt „falsch“.' },
-    memory: { name: 'Memory', ablauf: 'Verdeckte Karten, immer zwei aufdecken. Ein Paar besteht aus Begriff und passendem Gegenstück. Gefundene Paare bleiben offen; das Spiel zählt die Züge.' },
-    rechnen: { name: 'Rechentrainer mit Rechenweg', ablauf: 'Pro Aufgabe gibt es ein Eingabefeld und den Knopf „Prüfen“. Bei einem Fehler zeigt der Knopf „Rechenweg“ die Lösung Schritt für Schritt.', erzeugt: true }
+    luecke: { name: 'Lückentext', ablauf: 'Pro Aufgabe ein Satz mit einer Lücke und einem Eingabefeld. Großschreibung, ein Punkt am Ende und die Form des Apostrophs zählen nicht. Fehlt nur ein Akzent oder Umlautzeichen, kommt ein Hinweis statt „falsch“.' },
+    memory: { name: 'Memory', ablauf: 'Verdeckte Karten, immer zwei aufdecken. Ein Paar besteht aus Begriff und passendem Gegenstück. Gefundene Paare bleiben offen; das Spiel zählt die Züge. Passt ein Eintrag zu zwei Gegenstücken, sag es mir, bevor du baust.' },
+    rechnen: { name: 'Rechentrainer mit Rechenweg', ablauf: 'Pro Aufgabe gibt es ein Eingabefeld und den Knopf „Prüfen“. 0,5 und 0.50 gelten gleich; bei Brüchen zählt die verlangte Form. Bei einem Fehler zeigt der Knopf „Rechenweg“ die Lösung Schritt für Schritt.', erzeugt: true }
   };
   // Beispiele nach der GRG-23-Seite; Französisch wie im Türchen
   var BEISPIELE = [

@@ -1,16 +1,17 @@
 // Zusatz zu „Gruppen-Zufall und Timer“ (Türchen 5)
 export default {
+  promptFelder: { p0: { f0: { label: 'Gruppengröße am Anfang' }, f1: { label: 'Farbe in der letzten Minute', vorgabe: 'orange' }, f2: { vorgabe: 'Dunkelgrün und Creme' } } },
   klapptNicht: [
-    { p: 'Neben dem Chat erscheint kein Werkzeug, nur Code.', l: `Schreib: „Zeig mir das als Vorschau.“ In manchen Chatbots musst du die Vorschau erst einschalten (bei Gemini heißt der Bereich Canvas). Geht es gar nicht, schreib: „Gib mir das als HTML-Datei zum Herunterladen.“ Ein Doppelklick auf die Datei öffnet sie im Browser.` },
-    { p: 'Nach einer Änderung geht etwas anderes kaputt.', l: `Eine Änderung pro Runde, und nach jeder Runde alles einmal durchklicken. Ist ein Fehler nach drei Versuchen noch da, beginn einen neuen Chat mit dem Prompt und einer Zeile dazu, was schiefging.` },
-    { p: 'Der Gong ist nicht zu hören.', l: `Browser spielen Ton erst nach einem Klick ab. Das Werkzeug muss den Ton beim Start des Timers freischalten; schreib genau das als Änderungswunsch.` },
-    { p: 'Am Schul-PC lässt sich die Datei nicht öffnen.', l: `Manche Schulnetze blockieren heruntergeladene HTML-Dateien. Dann hilft einer der Wege aus dem [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit).` },
+    { p: 'Neben dem Chat erscheint kein Werkzeug, nur Code.', l: `Schreib: „Zeig mir das als Vorschau.“ In manchen Chatbots musst du die Vorschau erst einschalten (bei Gemini heißt der Bereich Canvas). Geht es gar nicht, lass dir die HTML-Datei zum Herunterladen geben und öffne sie mit einem Doppelklick.` },
+    { p: 'Nach einer Änderung geht etwas anderes kaputt.', l: `Verlang nur eine Änderung pro Runde und klick danach alles einmal durch. Ist ein Fehler nach drei Versuchen noch da, beginn einen neuen Chat mit dem Prompt und einer Zeile dazu, was schiefging.` },
+    { p: 'Der Gong ist nicht zu hören.', l: `Schreib: „Spiel beim Klick auf Start einen kurzen Probeton.“ Hörst du ihn, kommt später auch der Gong. Bleibt es still, ist der Ton am PC aus oder geht an ein anderes Gerät.` },
+    { p: 'Am Schul-PC lässt sich die Datei nicht öffnen.', l: `Nimm das fertige Werkzeug von dieser Seite oder stell deines als Webseite ins Netz. Wie das geht, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“. Manche Schulnetze blockieren heruntergeladene HTML-Dateien.` },
   ],
   weiter: [
     { t: 'Regeln für die Gruppen', md: `Ergänz im Prompt: „Ich kann Paare angeben, die nicht in dieselbe Gruppe kommen.“ Trag dort Kürzel ein, keine Namen. Für einen ganzen Sitzplan mit Bedingungen gibt es einen eigenen [Keks](#k-sitzplan-mit-bedingungen).` },
-    { t: 'Erst den Weg zur Klasse testen, dann bauen', md: `Soll die Klasse etwas selbst öffnen, probier den Weg zuerst mit irgendeiner HTML-Datei an einem Gerät der Klasse aus. Welche Wege es gibt, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit).` },
+    { t: 'Erst den Weg zur Klasse testen, dann bauen', md: `Soll die Klasse später etwas selbst öffnen, probier zuerst mit dieser kleinen Datei aus, ob sie an einem Gerät der Klasse aufgeht. Klappt das nicht, brauchst du einen Link, und den richtest du besser vor dem Bauen ein.` },
   ],
-  bleibt: `Für die Klasse ist das nur ein praktisches Werkzeug. Du selbst übst beim Bauen, genau zu beschreiben, zu testen und immer nur eine Sache zu ändern.`,
+  bleibt: `Wer mit wem arbeitet, was zu tun ist und wie lange noch, steht für alle sichtbar vorn. Mehr als ein praktisches Werkzeug ist das für die Klasse nicht. Du selbst übst beim Bauen, genau zu beschreiben, zu testen und immer nur eine Sache zu ändern.`,
   kollegium: [
     'Welches kleine Werkzeug fehlt uns im Alltag am meisten?',
     'Wo legen wir selbst gebaute Werkzeuge ab, damit alle sie finden?',

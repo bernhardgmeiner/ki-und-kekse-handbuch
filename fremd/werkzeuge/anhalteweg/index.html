@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- Gebaut von Claude mit dem Prompt aus dem Keks „Eine Simulation mit Schiebereglern“ (KI & Kekse, Bernhard Gmeiner), Dezember 2026, CC BY-SA 4.0 -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhalteweg eines Autos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f1f4f5;color:#22313a;font-size:clamp(17px,1.7vw,26px);line-height:1.35}
+main{max-width:1500px;margin:0 auto;padding:14px 18px;display:grid;gap:14px 22px;grid-template-columns:minmax(300px,5fr) 7fr}
+h1{grid-column:1/-1;margin:0;font-size:1.4em}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;margin-bottom:12px}label output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:#2b6777}
+.knoepfe{display:flex;gap:10px;margin:4px 0 12px}
+button{flex:1;font:inherit;font-weight:700;padding:12px;border:0;border-radius:10px;background:#2b6777;color:#fff;cursor:pointer}
+button:disabled{opacity:.4}
+.gross{font-size:2.6em;font-weight:800;line-height:1.05}.teile{margin:4px 0 0;padding:0;list-style:none}
+.teile i{display:inline-block;width:1em;height:.35em;vertical-align:middle;margin-right:.4em}
+.flaeche{position:relative;background:#fff;border:1px solid #c5d0d4;border-radius:10px;min-height:300px}
+canvas{display:block;width:100%}
+.zu #ergebnis>*,.zu canvas{visibility:hidden}
+.zu .flaeche::after,.zu #ergebnis::after{content:"Zuerst vorhersagen";position:absolute;inset:0;display:grid;place-items:center;background:#dfe6e8;border-radius:10px;font-weight:600}
+#ergebnis{position:relative;min-height:7.2em}
+.breit{grid-column:1/-1;overflow-x:auto}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #9db0b6;padding:5px 10px;text-align:right;font-variant-numeric:tabular-nums}th{background:#dfe6e8}
+@media(max-width:800px){td,th{padding:4px 5px;font-size:13px}}
+summary{font-weight:700;cursor:pointer;padding:8px 0}
+</style>
+</head>
+<body class="zu"><main>
+<h1>Anhalteweg eines Autos</h1>
+<div>
+<label>Geschwindigkeit <output id="ov"></output><input type="range" id="v" min="10" max="130" step="5" value="50"></label>
+<label>Reaktionszeit <output id="ot"></output><input type="range" id="t" min="0.5" max="2.5" step="0.1" value="1"></label>
+<label>Bremsverzögerung <output id="oa"></output><input type="range" id="a" min="2" max="9" step="0.5" value="7"></label>
+<div class="knoepfe"><button id="zeigen" aria-pressed="false">Zeigen</button><button id="merken" disabled>Merken</button></div>
+<div id="ergebnis"><div>Anhalteweg</div><div class="gross" id="es"></div><ul class="teile"><li><i style="background:#c9861a"></i>Reaktionsweg <b id="er"></b></li><li><i style="background:#b03a2e"></i>Bremsweg <b id="eb"></b></li></ul></div>
+</div>
+<div class="flaeche"><canvas id="c" role="img" aria-label="Weg in Metern, abhängig von der Geschwindigkeit"></canvas></div>
+<div class="breit"><table id="tab" hidden><thead><tr><th>Geschw.</th><th>Reaktion</th><th>Verzög.</th><th>Reaktionsweg</th><th>Bremsweg</th><th>Anhalteweg</th></tr></thead><tbody></tbody></table></div>
+<div class="breit"><details><summary>Formel, und was dieses Modell weglässt</summary><p>Anhalteweg = v · t + v² : (2 · a), mit der Geschwindigkeit v in m/s (km/h geteilt durch 3,6).</p><ul><li>Die Bremse wirkt nicht sofort mit voller Kraft.</li><li>Steigung, Reifen und Zustand der Straße bleiben während der ganzen Bremsung gleich.</li></ul></details></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const z = (x, n = 1) => x.toLocaleString('de-AT', { minimumFractionDigits: n, maximumFractionDigits: n });
+const rechne = (kmh, t, a) => { const v = kmh / 3.6; const r = v * t, b = v * v / (2 * a); return { r, b, s: r + b }; };
+const FARBE = { r: '#c9861a', b: '#b03a2e', s: '#2b6777' };
+const gemerkt = [];
+const stand = () => ({ v: +$('v').value, t: +$('t').value, a: +$('a').value });
+function zeichne() {
+  const w = stand(), e = rechne(w.v, w.t, w.a);
+  $('ov').textContent = `${w.v} km/h`; $('ot').textContent = `${z(w.t)} s`; $('oa').textContent = `${z(w.a)} m/s²`;
+  $('es').textContent = `${z(e.s)} m`; $('er').textContent = `${z(e.r)} m`; $('eb').textContent = `${z(e.b)} m`;
+  const c = $('c'), g = c.getContext('2d'), breit = c.parentElement.clientWidth, hoch = Math.max(300, Math.min(innerHeight * .62, breit * .72)), d = devicePixelRatio || 1;
+  c.width = breit * d; c.height = hoch * d; c.style.height = hoch + 'px'; g.scale(d, d);
+  const px = Math.max(15, Math.min(24, breit / 34)), L = px * 3.6, U = px * 3.4, R = 14, O = 16;
+  // Dieselbe Skala für alle Kurven im Bild, bis zur höchsten
+  const hoechste = Math.max(rechne(130, w.t, w.a).s, ...gemerkt.map((m) => rechne(130, m.t, m.a).s));
+  const schritt = [10, 20, 25, 50, 100].find((s) => hoechste / s <= 6) || 100, max = Math.ceil(hoechste / schritt) * schritt;
+  const X = (v) => L + (v - 10) / 120 * (breit - L - R), Y = (m) => hoch - U - m / max * (hoch - U - O);
+  g.font = `${px}px system-ui, sans-serif`; g.fillStyle = '#22313a'; g.strokeStyle = '#d3dcdf'; g.lineWidth = 1;
+  g.textAlign = 'right'; for (let m = 0; m <= max; m += schritt) { g.beginPath(); g.moveTo(L, Y(m)); g.lineTo(breit - R, Y(m)); g.stroke(); g.fillText(m, L - 8, Y(m) + px * .35); }
+  g.textAlign = 'center'; for (let v = 10; v <= 130; v += 20) g.fillText(v, X(v), hoch - U + px * 1.2);
+  g.fillText('Geschwindigkeit in km/h', (L + breit) / 2, hoch - px * .6);
+  g.save(); g.translate(px * .9, (hoch - U) / 2); g.rotate(-Math.PI / 2); g.fillText('Weg in m', 0, 0); g.restore();
+  const kurve = (m, was, blass) => { g.globalAlpha = blass ? .28 : 1; g.strokeStyle = g.fillStyle = FARBE[was]; g.lineWidth = 4; g.beginPath(); for (let v = 10; v <= 130; v += 2) g[v === 10 ? 'moveTo' : 'lineTo'](X(v), Y(rechne(v, m.t, m.a)[was])); g.stroke(); g.beginPath(); g.arc(X(m.v), Y(rechne(m.v, m.t, m.a)[was]), 8, 0, 7); g.fill(); g.globalAlpha = 1; };
+  for (const m of gemerkt) for (const was of ['r', 'b', 's']) kurve(m, was, true);
+  for (const was of ['r', 'b', 's']) kurve(w, was, false);
+}
+for (const id of ['v', 't', 'a']) $(id).oninput = zeichne;
+$('zeigen').onclick = () => { const zu = document.body.classList.toggle('zu'); $('zeigen').textContent = zu ? 'Zeigen' : 'Verdecken'; $('zeigen').setAttribute('aria-pressed', !zu); $('merken').disabled = zu; };
+$('merken').onclick = () => { const w = stand(), e = rechne(w.v, w.t, w.a); gemerkt.push(w); $('tab').hidden = false; $('tab').tBodies[0].insertRow().innerHTML = [`${w.v} km/h`, `${z(w.t)} s`, `${z(w.a)} m/s²`, `${z(e.r)} m`, `${z(e.b)} m`, `${z(e.s)} m`].map((x) => `<td>${x}</td>`).join(''); zeichne(); };
+addEventListener('resize', zeichne); zeichne();
+</script>
+</body></html>

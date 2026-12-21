@@ -14,6 +14,8 @@ export default {
 | Halluzination | Eine Antwort, die flüssig klingt und falsch ist: ein erfundenes Zitat, eine falsche Jahreszahl, eine Quelle, die es nicht gibt. |
 | Token | Die Textstücke, in denen ein Sprachmodell rechnet; ein Wort besteht aus einem oder mehreren. Anbieter messen Limits und Preise in Token. |
 | Canvas, Artefakt | Ein Bereich neben dem Chat, in dem der Chatbot ein Dokument oder ein kleines Programm anzeigt, das du gleich ausprobieren kannst. Bei Gemini heißt er Canvas, bei Claude Artefakt. |
+| Temporärer Chat | Ein Chat, der nichts aus früheren Gesprächen verwendet. In Claude heißt er Inkognito-Chat. |
+| Denkmodus | Der Chatbot rechnet länger, bevor er antwortet. Das hilft bei Aufgaben mit mehreren Bedingungen, etwa in {{keks:t20}}. |
 | Projekt | Ein Ordner im Chatbot mit einer festen Anweisung und eigenen Dateien. Jeder Chat darin beginnt mit diesem Wissen. |
 | Sprachmodus | Du sprichst mit dem Chatbot, und er antwortet hörbar. |
 | Freigegebenes Tool, Schul-Tool | Ein KI-Werkzeug, das deine Schule oder dein Land für den Unterricht zugelassen hat. Nur dort arbeiten Schüler:innen selbst, und nur dorthin gehören ihre Texte. |
@@ -30,7 +32,7 @@ Für alle, die eine Anleitung aus 2025 vor sich haben und einen Knopf suchen, de
 | --- | --- | --- |
 | NotebookLM | **Gemini Notebook**; bleibt ein eigenes Produkt, die alte Adresse leitet weiter | 16.7.2026 |
 | Gems (Gemini) | **Skills**. In privaten Konten ab 18 wurden Gems ab 17.11.2026 automatisch umgewandelt und am 17.12.2026 entfernt. In Schulkonten (Workspace for Education) bleiben Gems bis frühestens 1.6.2027 | 2026/27 |
-| Custom GPTs, GPT Store (ChatGPT) | werden durch **Plugins** ersetzt; die Abschaltung der GPTs war für 11.12.2026 geplant | Herbst 2026 |
+| Custom GPTs, GPT Store (ChatGPT) | werden durch **Plugins** ersetzt; für Enterprise-Konten hat OpenAI den 11.12.2026 als Ende der GPTs angekündigt, andere Tarife können folgen | Herbst 2026 |
 | ChatGPT Canvas | aus den Standardmodellen entfernt; am nächsten kommt **ChatGPT Sites**, das es in den Gratis-Tarifen nicht gibt | 28.5.2026 |
 | Le Chat (Mistral) | **Mistral Vibe**; Adresse und Konten bleiben | 2026 |
 | Quizizz | **Wayground** | Juni 2025 |

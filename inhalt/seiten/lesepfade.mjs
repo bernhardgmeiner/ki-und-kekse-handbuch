@@ -37,7 +37,7 @@ In dieser Reihenfolge: sehen, was ein Chatbot aus deiner Aufgabe macht, die Aufg
 
 ## KI zum Thema machen
 
-Sechs Stunden, in denen die Klasse versteht, wie die Technik arbeitet und was sie mit ihr macht. Für eine ganze Woche gibt es {{keks:t24}}.
+Sechs Einheiten, in denen die Klasse versteht, wie die Technik arbeitet und was sie mit ihr macht. Die kürzeste dauert 15 Minuten. Für eine ganze Woche gibt es {{keks:t24}}.
 
 {{paket:n09,t04,n12,n10,n13,n11}}
 

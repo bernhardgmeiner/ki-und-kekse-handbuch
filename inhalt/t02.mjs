@@ -42,7 +42,18 @@ Transkript:
   beispiele: {
     chemie: {
       stufe: 8,
-      felder: { ziel: 'Die Klasse kann mit dem pH-Wert angeben, ob ein Stoff sauer oder basisch ist.' },
+      felder: { ziel: 'Die Klasse kann mit dem pH-Wert angeben, ob ein Stoff sauer oder basisch ist.', transkript: `0:00 hallo heute geht es um säuren und basen und zwar um solche die ihr in der küche und im bad findet
+0:20 zitronensaft schmeckt sauer weil zitronensäure drin ist im essig steckt essigsäure
+0:45 seife ist das gegenteil von sauer sie ist basisch eine basische lösung fühlt sich oft glitschig an
+1:20 wie sauer oder basisch etwas ist sagt uns der pH-Wert die skala reicht von 0 bis 14
+1:50 alles unter 7 ist sauer alles über 7 ist basisch reines wasser liegt genau bei 7 das nennen wir neutral
+2:30 und wie misst man das mit einem indikator das ist ein stoff der seine farbe ändert
+2:52 der bekannteste ist lack muss der wird in säuren rot und in basen blau
+3:15 wir nehmen heute {{rotkrautsaft|rotkohlsaft}} in das erste glas kommt nur wasser der saft bleibt violett
+3:40 in das zweite glas kommt zitronensaft und er wird rot
+4:02 in das dritte glas kommt seifenlauge was glaubt ihr welche farbe kommt jetzt
+4:14 er wird blau bis grün
+4:35 also unter 7 sauer 7 neutral über 7 basisch bis zum nächsten mal` },
       md: `**„Säuren und Basen im Alltag“, {{8. Schulstufe|8. Klasse}}**, ein erfundenes Video mit fünf Minuten. Weitere Teile aus dem Ergebnis:
 
 > **Frage 4** Welche Farbe hat {{Rotkrautsaft|Rotkohlsaft}} in Zitronensaft, welche in Seifenlauge?

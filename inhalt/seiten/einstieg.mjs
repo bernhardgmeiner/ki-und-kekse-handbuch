@@ -7,32 +7,37 @@ export default {
 
 ## 1. Einen Chatbot öffnen
 
-Frag zuerst an deiner Schule, ob es ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} gibt. Dann nimm das; ein privates Konto brauchst du damit nicht.
+Hat deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}}, nimm das. Weißt du es nicht, frag bei Gelegenheit nach und probier es inzwischen privat mit einem dieser vier. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen.
 
-Gibt es keines, nimm privat einen dieser vier. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen. Wenn du schon ein Google-Konto hast, nimm Gemini; dort meldest du dich damit an.
+Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Bei den anderen legst du beim ersten Mal ein Konto an. Dafür brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
+
+Bist du über Instagram hierhergekommen, öffne diese Seite zuerst im Browser deines Handys (über das Menü mit den drei Punkten). Innerhalb von Instagram kann die Anmeldung beim Chatbot scheitern.
 
 - Gemini: [gemini.google.com](https://gemini.google.com)
 - ChatGPT: [chatgpt.com](https://chatgpt.com)
 - Claude: [claude.ai](https://claude.ai)
 - Mistral Vibe: [chat.mistral.ai](https://chat.mistral.ai)
 
-Der Gratis-Tarif genügt. Bietet dir die Seite ein Abo an, klick das weg.
+Der Chatbot öffnet sich in einem neuen Tab, das Buch bleibt daneben offen. Am Handy wechselst du mit dem Quadrat-Symbol des Browsers zwischen den beiden.
 
 ## 2. Den ersten Auftrag abschicken
 
-Der Auftrag an einen Chatbot heißt Prompt. Dieser hier funktioniert ohne Ausfüllen, weil der Chatbot dich fragt:
+Der Auftrag an einen Chatbot heißt Prompt. In diesem hier musst du nichts ausfüllen, weil der Chatbot dich fragt:
 
 <blockquote id="erster-prompt"><p>Hilf mir, meine nächste Unterrichtsstunde vorzubereiten. Frag mich zuerst nach Fach, {{Schulstufe|Klasse}}, Thema und der Zeit, die ich habe. Stell alle Fragen auf einmal und warte auf meine Antworten. Mach mir danach einen Vorschlag für die ersten zehn Minuten.</p></blockquote>
 
 <p><button class="knopf voll" data-tun="block-kopieren" data-block="erster-prompt">Prompt kopieren</button></p>
 
-Wechsle zum Chatbot, tipp lang in das Eingabefeld und wähl „Einfügen“ (am Computer Strg + V). Schick den Prompt ab und beantworte die Fragen in Stichworten. Namen von Schüler:innen schreibst du nie dazu.
+1. Tipp auf „Prompt kopieren“. Dein Gerät merkt sich den Text.
+2. Wechsle zum Chatbot und tipp in das Feld zum Schreiben. Am Handy hältst du den Finger darauf, bis „Einfügen“ erscheint. Am Computer drückst du Strg + V, am Mac cmd + V.
+3. Schick den Text ab, mit dem Pfeil oder dem Papierflieger neben dem Feld.
+4. Der Chatbot stellt dir jetzt Fragen. Stichworte genügen, zum Beispiel: „Englisch, {{7. Schulstufe|7. Klasse}}, Past Simple wiederholen, {{50|45}} Minuten“. Namen von Schüler:innen schreibst du nie dazu.
 
 ## 3. Lesen und nachbessern
 
-Lies die Antwort wie einen Entwurf von jemandem, den du nicht kennst: Rechne nach und streich, was nicht stimmt. Chatbots schreiben auch Falsches in überzeugendem Ton.
+Nach ein paar Sekunden steht ein Vorschlag da. Lies ihn wie einen ersten Entwurf, denn Chatbots schreiben auch Falsches in überzeugendem Ton. Schlag nach, was du nicht sicher weißt, und streich, was nicht passt.
 
-Was dir fehlt, schreibst du einfach darunter: „kürzer“, „mit einem Beispiel aus dem Alltag“, „die dritte Frage ist zu leicht“. Der Chatbot weiß, was im selben Chat vorher stand. Für ein neues Thema beginnst du einen neuen Chat.
+Was dir fehlt, schreibst du in dasselbe Feld: „kürzer“, „mit einem Beispiel aus dem Alltag“ oder „das kann meine Klasse schon“. Der Chatbot weiß, was im selben Chat vorher stand. Für ein neues Thema beginnst du einen neuen Chat. Das Zeichen dafür ist meist ein Plus oder ein Stift.
 
 ## Welcher Keks danach?
 

@@ -19,6 +19,7 @@ const AUTO = [
   [/Kunst und Gestaltung \(Kunst\)/g, '{{Kunst und Gestaltung|Kunst}}'], [/Digitale Grundbildung \(Medienbildung\)/g, '{{Digitale Grundbildung|Informatik}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Kunst und Gestaltung/g, '{{Kunst und Gestaltung|Kunst}}'], [/(?<![A-Za-zÄÖÜäöüß])Digitale Grundbildung/g, '{{Digitale Grundbildung|Informatik}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Bewegung und Sport/g, '{{Bewegung und Sport|Sport}}'], [/(?<![A-Za-zÄÖÜäöüß])Politische Bildung/g, '{{Politische Bildung|Politik}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])(eine|einer) Klasse der (\d+)\. Schulstufe(?![a-zäöü])/g, '{{$1 Klasse der $2. Schulstufe|$1 $2. Klasse}}'], [/(?<![A-Za-zÄÖÜäöüß])einer Schulstufe(?![a-zäöü])/g, '{{einer Schulstufe|eines Jahrgangs}}'], [/(?<![A-Za-zÄÖÜäöüß])welcher Schulstufe(?![a-zäöü])/g, '{{welcher Schulstufe|welchem Jahrgang}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Schulstufen(?![a-zäöü])/g, '{{Schulstufen|Klassen}}'], [/(?<![A-Za-zÄÖÜäöüß])Schulstufe(?![a-zäöü])/g, '{{Schulstufe|Klasse}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Hausübungs(?=[a-zäöü])/g, '{{Hausübungs|Hausaufgaben}}'], [/(?<![A-Za-zÄÖÜäöüß])Hausübungen(?![a-zäöü])/g, '{{Hausübungen|Hausaufgaben}}'], [/(?<![A-Za-zÄÖÜäöüß])Hausübung(?![a-zäöü])/g, '{{Hausübung|Hausaufgabe}}'],
   [/(?<![A-Za-zÄÖÜäöüß-])Schularbeiten(?![a-zäöü])/g, '{{Schularbeiten|Klassenarbeiten}}'], [/(?<![A-Za-zÄÖÜäöüß-])Schularbeit(?![a-zäöü])/g, '{{Schularbeit|Klassenarbeit}}'], [/-Schularbeit(?![a-zäöü])/g, '-{{Schularbeit|Klassenarbeit}}'],
@@ -74,7 +75,7 @@ for (const k of roh) {
   let d = null;
   if (existsSync(datei)) {
     d = (await import(datei)).default;
-    k.fertig = true; k.brauchstHtml = mdZeile(d.brauchst);
+    k.fertig = true; k.brauchstHtml = mdZeile(d.brauchst); if (d.demo) { k.demo = d.demo; k.demoOben = d.demoOben || ''; }
     k.einstiegHtml = mdT(d.einstieg);
     k.schritte = d.schritte.map((s) => ({ t: s.t, html: mdZeile(s.md) }));
     k.prompts = d.prompts.map((p) => ({ ...p, vorlage: feldTausch(p.vorlage) }));
@@ -121,7 +122,7 @@ for (const k of roh) {
     if (d.quellen) k.quellenHtml = mdT(d.quellen);
     k.kollegium = d.kollegium || [];
     for (const f of ['klapptNicht', 'weiter', 'bleibt']) if (!d[f]) throw new Error(`Keks ${k.id}: ${f} fehlt`);
-    such = such.concat(Object.values(d.beispiele || {}).map((b) => b.md + ' ' + Object.values(b.felder || {}).join(' ')), (d.mehr || []).map((x) => x.t + ' ' + x.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.probier, d.quellen, d.kollegium);
+    such = such.concat(Object.keys(d.beispiele || {}).map((id) => { const f = FAECHER.find((x) => x.id === id); return f ? [f.name, f.at, f.de].filter(Boolean).join(' ') : ''; }), Object.values(d.beispiele || {}).map((b) => b.md + ' ' + Object.values(b.felder || {}).join(' ')), (d.mehr || []).map((x) => x.t + ' ' + x.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.probier, d.quellen, d.kollegium);
   }
   // inhalt/extra/<id>.mjs: { danach, probe: { einTitel, ein, ausTitel, aus, von }, passt: [[id, grund], …] }
   const extraDatei = `./inhalt/extra/${k.id}.mjs`;
@@ -150,7 +151,7 @@ const seiten = [];
 for (const id of SEITEN) {
   const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
   const md1 = keksLinks(d.md).replace(/\{\{paket:([\w,]+)\}\}/g, (_, ids) => { const l = ids.split(','); for (const x of l) if (!nachId[x]) throw new Error(`Paket verweist auf unbekannten Keks ${x}`); return `<div class="paket" data-ids="${l.join('-')}"></div>`; });
-  seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
+  seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, d.stichworte || '', md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
 }
 // Folien für den Beamer auf der Fortbildungsseite
 let ablauf = null;

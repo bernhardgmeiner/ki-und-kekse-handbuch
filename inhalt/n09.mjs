@@ -66,6 +66,6 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
 
   kollegium: [
     'In welchem Fach und welcher Schulstufe machen alle Klassen diese Übung einmal?',
-    'Wer probiert sie zuerst im Kollegium aus, zehn Minuten in der nächsten Konferenz?',
+    'Wer zeigt die Übung in der nächsten Konferenz vor, mit fertiger Tabelle und einem Würfel?',
   ],
 };
