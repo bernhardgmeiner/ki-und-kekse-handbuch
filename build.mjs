@@ -253,12 +253,17 @@ const teilSeite = (titel, text, bild, adresse, hash) => `<!DOCTYPE html>
 <meta property="og:type" content="article"><meta property="og:site_name" content="KI &amp; Kekse – das Handbuch"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(text)}"><meta property="og:url" content="${adresse}"><meta property="og:image" content="${bild}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow">' : ''}<script>location.replace('../../#${hash}');</script></head>
 <body><h1>${esc(titel)}</h1><p>${esc(text)}</p><p><a href="../../#${hash}">Im Handbuch öffnen</a></p></body></html>`;
+const klartextHtml = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
 const ohneSchalter = (t) => auto(t).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1');
 if (existsSync('statisch/teilen')) cpSync('statisch/teilen', `${ZIEL}/teilen`, { recursive: true });
 for (const k of kekse) {
   const bild = existsSync(`statisch/teilen/${k.id}.png`) ? `${BASIS}teilen/${k.id}.png` : `${BASIS}teilen/start.png`;
   mkdirSync(`${ZIEL}/k/${k.slug}`, { recursive: true });
   writeFileSync(`${ZIEL}/k/${k.slug}/index.html`, teilSeite(k.titel, ohneSchalter(NUTZEN[k.id]), bild, `${BASIS}k/${k.slug}/`, `k-${k.slug}`));
+}
+for (const s of seiten) {
+  mkdirSync(`${ZIEL}/s/${s.id}`, { recursive: true });
+  writeFileSync(`${ZIEL}/s/${s.id}/index.html`, teilSeite(ohneSchalter(s.titel), ohneSchalter(klartextHtml(s.nutzenHtml)), `${BASIS}teilen/start.png`, `${BASIS}s/${s.id}/`, `s-${s.id}`));
 }
 if (existsSync('statisch/pdf')) for (const [d] of PDFS) if (existsSync(`statisch/pdf/${d}`)) { mkdirSync(`${ZIEL}/pdf`, { recursive: true }); copyFileSync(`statisch/pdf/${d}`, `${ZIEL}/pdf/${d}`); }
 if (process.env.GESPERRT === '1') writeFileSync(`${ZIEL}/robots.txt`, 'User-agent: *\nDisallow: /\n');

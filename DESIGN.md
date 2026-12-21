@@ -41,7 +41,7 @@ Regeln: Text steht immer in `--text` auf hellem Grund oder in `--creme` auf Pull
 
 ## 3. Schrift
 
-Figtree (300 bis 900) für alles Lesbare, Pixelify Sans nur für kurze Etiketten: Unterzeile der Marke, Zähler, Stempel, Navigation, „Keks 5 · 10 Min.“. Beide liegen lokal in `schrift/`; es wird nichts von fremden Servern geladen.
+Figtree (300 bis 900) für alles Lesbare, Pixelify Sans nur für ganz kurze Etiketten (Unterzeile der Marke, Beamer, Demo-Werkzeuge). Ziffern der Pixelschrift sind nicht zu lesen (5 wie S, 2 wie 8); `unicode-range` nimmt sie deshalb aus Figtree. Beide Schriften liegen lokal in `schrift/`; es wird nichts von fremden Servern geladen.
 
 Fließtext 17 px, Zeilenhöhe 1,58. Seitentitel `clamp(28px, 7vw, 44px)` in 800. Überschrift im Text 24 px in 800 mit einem 56 × 6 px breiten Gussbalken darunter. Kartentitel 18 px in 800. Pixelschrift nie kleiner als 13 px und nie für ganze Sätze.
 
@@ -54,20 +54,23 @@ Bilder gibt es zwei Arten: den Pixel-Keks (SVG, harte Kanten, `image-rendering: 
 ## 5. Bausteine
 
 - **Knopf** (`.knopf`): mindestens 44 px hoch, Papier mit dunklem Rahmen. Variante `.voll` (dunkel) gibt es pro Ansicht genau einmal; das ist die Hauptaktion.
-- **Karte** (`.karte`): Keks links, Titel, ein Satz Nutzen, unten „Keks 5 · 10 Min.“ und „In die Dose“. Die ganze Karte ist klickbar.
-- **Kachel** (`.kachel`): Kapitel als Einstieg, 8 px Guss am linken Rand, rechts die Anzahl.
-- **Keks-Kopf** (`.keks-kopf`): Gussfläche mit Strick, Titel, Nutzen in einem Satz, darunter Zeit, Material, Stufe, Konto.
-- **Prompt-Kasten**: Felder oben, fertiger Prompt darunter, ein Knopf „Prompt kopieren“.
+- **Zeile** (`.zeilen.rahmen .zeile`): Keks links, fett das Anliegen oder der Titel, darunter klein Titel und Zeit. Für die Startseite, Pakete und „Passt dazu“.
+- **Themenzeile** (`.themen a`): Kapitel mit 10 px Guss am linken Rand und Anzahl rechts.
+- **Karte** (`.karte`): Keks, Titel, ein Satz Nutzen, Zeit, rechts oben „Merken“. Nur in der Liste.
+- **Keks-Kopf** (`.keks-kopf`): Gussfläche mit Strick, Titel und Nutzen. Darunter die Daten: Danach hast du, Zeit, Du brauchst, Konto.
+- **Probe** (`.probe`): Kasten direkt unter dem Kopf mit einem echten Stück Vorlage und Ergebnis, samt Herkunft.
+- **Prompt-Kasten**: Felder oben, fertiger Prompt darunter, ein Knopf „Prompt kopieren“. Sind Felder leer, hängt der Prompt eine Bitte um Nachfrage an.
 - **Kasten** (`.kasten`): Gussfläche für „Was bleibt bei den Schüler:innen?“ und für Hinweise.
-- **Stempel**: „geprüft: Dezember 2026“, leicht gedreht, Pixelschrift.
 
 ## 6. Bedienung
 
-Vier Orte, immer erreichbar: Kekse, Wege, Buch, Dose. Am Handy liegen sie unten in Daumenhöhe, ab 721 px im Kopf.
+Vier Orte, immer erreichbar: Kekse, Pakete, Extras, Gemerkt. Am Handy liegen sie unten in Daumenhöhe, ab 721 px im Kopf. „Suchen“ steht immer rechts oben und führt zur Liste.
 
-Die Startseite beantwortet drei Fragen in dieser Reihenfolge: Was suche ich (Suchfeld), womit fange ich an (sechs Kekse), was habe ich vor (neun Kacheln). Filter liegen hinter einem Knopf. Die ganze Liste erscheint erst nach einer Auswahl.
+Die Startseite sagt in einer Zeile, was das ist. Darunter steht „Ich brauche …“ mit acht Anliegen in Alltagsworten, dann alle Kekse nach Thema. Suche und Filter liegen auf einer eigenen Seite (`#alle`, pro Kapitel `#thema-<id>`).
 
-Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Als probiert abhaken“), daneben „In die Dose“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt.
+Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Als probiert abhaken“), daneben „Merken“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt. Am Ende stehen zwei Kekse, die dazu passen, mit einem Grund.
+
+Jeder Keks hat eine eigene Adresse (`k/<slug>/`) mit eigenem Vorschaubild (`teilbilder.mjs`); sie führt ins Buch.
 
 Grundsätze, die für alles Neue gelten:
 

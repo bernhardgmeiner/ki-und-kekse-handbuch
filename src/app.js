@@ -358,9 +358,9 @@ function seiteHtml(s, buch) {
   <div class="nur-druck druckkopf">${keksSvg('#e6ddcf')}<span>KI &amp; Kekse – das Handbuch</span><span class="rechts">${esc(s.titel)}</span></div>
   <article id="${buch ? 'b-s-' + s.id : 'seite'}" class="seite" style="--guss:#e6ddcf">
   <header class="keks-kopf"><h1>${esc(s.titel)}</h1><p class="nutzen">${s.nutzenHtml}</p></header>
-  ${buch || IM_RAHMEN || s.id === 'lesepfade' ? '' : '<div class="leiste"><button class="knopf" data-tun="drucken">Als A4 drucken</button><button class="knopf" data-tun="teilen" data-link="' + D.basis + '#s-' + s.id + '" data-titel="' + esc(landText(s.titel)) + '">Weiterschicken</button></div>'}
   <div class="text">${s.html}
-  <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · Stand: ${esc(D.stand)}</p></div></article>`;
+  <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · Stand: ${esc(D.stand)}</p></div></article>
+  ${buch || IM_RAHMEN || s.id === 'lesepfade' ? '' : '<div class="leiste"><button class="knopf" data-tun="drucken">Als A4 drucken</button><button class="knopf" data-tun="teilen" data-link="' + D.basis + 's/' + s.id + '/" data-titel="' + esc(landText(s.titel)) + '">Weiterschicken</button></div>'}`;
 }
 function buchAnsicht() {
   const vorn = D.seiten.filter((s) => s.ort === 'vorn'); const hinten = D.seiten.filter((s) => s.ort !== 'vorn');
