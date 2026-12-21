@@ -86,7 +86,7 @@ for (const k of roh) {
     k.fertig = true;
     k.brauchstHtml = mdZeile(d.brauchst || t.kopf.brauchst || '');
     if (t.kopf.credit) k.creditHtml = mdZeile(t.kopf.credit);
-    k.prompts = t.prompts.map((p) => ({ ...p, titel: '', ...(d.promptOptionen?.[p.id] || {}), felder: p.felder.map((f) => ({ ...f, ...(d.promptFelder?.[p.id]?.[f.k] || {}) })) }));
+    k.prompts = t.prompts.map((p) => { const q = { ...p, titel: '', ...(d.promptOptionen?.[p.id] || {}) }; return { ...q, felder: q.felder.map((f) => ({ ...f, ...(d.promptFelder?.[p.id]?.[f.k] || {}) })) }; });
     if (t.schritte) k.schritte = t.schritte.map((s) => ({ t: s.t, z: s.z, html: mdZeile(s.md) }));
     const text = t.text.replace(/\{\{\s*werkzeug:\s*([a-z0-9-]+)\s*(?:\|\s*([^}]*))?\}\}/g, (_, n, titel) => `@@DEMO:${n}:${(titel || '').trim()}@@`).replace(/\{\{\s*grafik:\s*([a-z0-9-]+)\s*\}\}/g, '@@GRAFIK:$1@@');
     const html = mdT(text);

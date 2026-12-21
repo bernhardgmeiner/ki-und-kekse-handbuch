@@ -35,9 +35,9 @@ export const KEKSE = [
   neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Aus einer Aufgabe entstehen drei Übungsformen für Mathematik und Naturwissenschaften.', 20, '15 bis 25 Minuten'),
   // Aufgaben stellen, die Denken verlangen
   tuer(9, 'aufgaben', 10),
-  neu('n03', 'aufgaben', 'Fünf Spielarten der Provokation', 'Eine bestehende Aufgabe in drei Schritten so umbauen, dass das Denken bei der Klasse bleibt.', 20, '20 Minuten pro Aufgabe'),
-  neu('n04', 'aufgaben', 'Drei schiefe Zusammenfassungen', 'Die Klasse vergleicht drei absichtlich einseitige KI-Zusammenfassungen desselben Textes.', 10, '10 Minuten Vorbereitung, 20 im Unterricht'),
-  neu('n05', 'aufgaben', 'Eine Zeile auf jeder Angabe', 'Auf jedem Arbeitsauftrag steht, welche Hilfsmittel erlaubt sind und wie viel KI.', 10, '10 Minuten, einmal für alle Angaben', { konto: 'niemand' }),
+  neu('n03', 'aufgaben', 'Fünf Spielarten der Provokation', 'Aus einer Aufgabe, die ein Chatbot sofort löst, wird eine, bei der die Klasse selbst abwägen muss.', 20, '20 Minuten pro Aufgabe'),
+  neu('n04', 'aufgaben', 'Drei schiefe Zusammenfassungen', 'Drei kurze KI-Zusammenfassungen, jede führt anders in die Irre. Die Klasse sucht im Original den Beweis.', 35, '10 Minuten Vorbereitung, 25 im Unterricht'),
+  neu('n05', 'aufgaben', 'Eine Zeile auf jeder Angabe', 'Auf jedem Arbeitsauftrag steht, ob KI erlaubt ist, wofür und warum.', 10, '10 Minuten für drei Aufgaben, 10 mit der Klasse', { konto: 'niemand' }),
   // Mit der Klasse mit KI arbeiten
   tuer(11, 'klasse', 50),
   tuer(23, 'klasse', 50),
@@ -56,10 +56,10 @@ export const KEKSE = [
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '20 Minuten oder eine ganze Stunde', { konto: 'niemand' }),
-  neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte über die Tricks, mit denen Chatbots Nähe erzeugen.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
+  neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
   neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
-  neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 25, '25 Minuten', { konto: 'niemand' }),
-  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Vier aktuelle Zahlen, eine Frage: Was ist gemessen und was nur erwartet?', 45, '30 bis 50 Minuten', { konto: 'niemand', stufe: 'ober' }),
+  neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 30, '30 Minuten', { konto: 'niemand' }),
+  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Zahlen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichtsstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
   tuer(5, 'bauen', 10),
   tuer(12, 'bauen', 60),
@@ -90,7 +90,7 @@ export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildu
 export const ZIELE = {
   t24: 'Die Klasse prüft KI-Ergebnisse an Quellen und begründet eine eigene Position zu einer Streitfrage.',
   t23: 'Die Klasse beschreibt einen Auftrag so genau, dass jemand anderer dasselbe darunter versteht.',
-  t04: 'Die Klasse unterscheidet das Prüfen am Bild vom Prüfen der Herkunft und weiß, warum das zweite verlässlicher ist.',
+  t04: 'Die Klasse weiß, warum man besser nachschaut, woher ein Bild kommt, als im Bild nach Fehlern zu suchen.',
   n11: 'Die Klasse befragt eine technische Entwicklung danach, wem sie nützt, wer sie kontrolliert und ob man aussteigen kann.',
   t12: 'Jede:r übt gezielt den Bereich, in dem die meisten Punkte gefehlt haben.',
   t19: 'Du legst vor dem Bauen fest, was das Spiel üben soll: wiedererkennen, anwenden oder erklären.',

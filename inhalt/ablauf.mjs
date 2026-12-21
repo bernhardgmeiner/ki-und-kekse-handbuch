@@ -1,0 +1,33 @@
+// Folien für den Beamer zur Fortbildung (Seiten „Fortbildung“ und „Skript zum Ablesen“).
+// min = Minuten, auf die sich die Uhr stellt; ohne min läuft keine Uhr. notiz = was man dazu sagt (Taste N).
+export default {
+  titel: 'Fortbildung in 90 Minuten',
+  schritte: [
+    { t: 'Willkommen', md: 'Setz dich neben jemanden aus deinem Fach oder einem verwandten. Zwei Paare teilen sich einen Tisch. Auf dem Blatt kannst du bei Nummer 1 anfangen.',
+      notiz: 'Setz dich bitte neben jemanden aus deinem Fach oder einem verwandten. Auf dem Blatt kannst du bei Nummer 1 gleich anfangen.' },
+    { t: 'Eine Aufgabe, zwei Fassungen', md: 'Nummer 1: Schreib deine Aufgabe in Stichworten auf. Was sollen die Schüler:innen dabei selbst denken?', min: 3,
+      notiz: 'Einen Vortrag gibt es heute nicht. In neunzig Minuten habt ihr eine bessere Fassung eurer Aufgabe und wisst, in welcher Stunde ihr sie ausprobiert.' },
+    { t: 'Wie gut löst das ein Chatbot?', md: '„Schreib eine Biografie von Ludwig van Beethoven (eine Seite).“\n\nZeig es mit den Fingern, null bis fünf.',
+      notiz: 'Das ist eine {{Hausübung|Hausaufgabe}} aus Musik, {{sechste Schulstufe|sechste Klasse}}. Wie gut löst das ein Chatbot, null bis fünf?' },
+    { t: 'Das kam heraus', md: 'Dreh das Blatt um und lies.\n\nZu zweit: Welchen Teil der Aufgabe hat die KI ganz übernommen?', min: 3,
+      notiz: 'Dreht das Blatt um, dort steht, was herausgekommen ist. Überlegt zu zweit, welchen Teil der Aufgabe die KI ganz übernommen hat.' },
+    { t: 'Eure erste Aufgabe', md: '1. Prompt öffnen (Tischschild) und in den Chatbot kopieren\n2. Aufgabe einsetzen, Antwort lesen\n3. Umbau wählen, neue Aufgabe aufschreiben', min: 12,
+      notiz: 'Zu zweit an einem Gerät, zuerst die eine Aufgabe, nach zwölf Minuten die andere. Schreibt die neue Fassung so auf, dass andere sie lösen können.' },
+    { t: 'Eure zweite Aufgabe', md: 'Wechselt.\n\nAm Ende steht auf beiden Blättern bei Nummer 3 eine neue Aufgabe, auch wenn sie halb fertig ist.', min: 12,
+      notiz: 'Wechsel. Jetzt ist die zweite Aufgabe dran.' },
+    { t: 'Klassenprobe, erstes Blatt', md: 'Tauscht die Blätter mit dem Paar gegenüber.\n\n**Person 1** sucht mit KI den bequemsten Weg.\n\n**Person 2** löst die Aufgabe wie jemand, der sich schwertut.', min: 5,
+      notiz: 'Ihr seid jetzt die Klasse. Schreibt bei Nummer 4 auf, was euch auffällt.' },
+    { t: 'Klassenprobe, zweites Blatt', md: 'Nehmt das andere Blatt und tauscht die Rollen.', min: 5,
+      notiz: 'Nächstes Blatt, andere Rolle.' },
+    { t: 'Zwei Sätze zurück', md: '„Hier musste ich nicht denken.“\n\n„Hier bin ich hängen geblieben.“', min: 4,
+      notiz: 'Gebt die Blätter zurück. Sagt einander zu jeder Aufgabe diese zwei Sätze.' },
+    { t: 'Eine Stelle ändern', md: 'Danach bei Nummer 5 ankreuzen, was gilt: KI verlangt, KI erlaubt, ohne KI oder ohne KI in der Stunde.', min: 9,
+      notiz: 'Ändert nur eine Stelle. Die Zeile bei Nummer 5 kommt auch auf {{die Angabe|das Aufgabenblatt}} für die Klasse.' },
+    { t: 'Rundgang', md: 'Leg dein Blatt offen hin und geh herum. Mach bei zwei Aufgaben, die du auch stellen würdest, unten einen Strich.', min: 8,
+      notiz: 'Legt euer Blatt offen auf den Tisch und geht herum. Macht bei zwei Aufgaben, die ihr selbst stellen würdet, unten einen Strich.' },
+    { t: 'In welcher Stunde?', md: 'Schau in deinen Stundenplan und füll die Karte aus.\n\nDen unteren Teil gibst du beim Hinausgehen ab, ohne Namen.', min: 7,
+      notiz: 'In welcher Stunde kommt die neue Aufgabe dran? Sagt sie der Person neben euch, die fragt danach, wie es war.' },
+    { t: 'Danke', md: 'In sechs Wochen reden wir zehn Minuten darüber, was in den Klassen passiert ist. „Hat nicht funktioniert“ zählt auch.',
+      notiz: 'Eure Zettel gehen morgen weiter, und was zurückkommt, schicke ich euch. Danke fürs Mitmachen.' },
+  ],
+};
