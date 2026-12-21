@@ -9,7 +9,10 @@ const KEKS = tabelle(D.kekse.map((k) => [k.id, k]));
 const falten = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { return true; } })();
 
-D.kekse.forEach((k) => { k.such = falten(k.such); }); (D.seiten || []).forEach((s) => { s.such = falten(s.such); });
+// Der Suchtext entsteht erst bei der ersten Suche aus den Daten; so bleibt die Seite beim Laden klein.
+const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard']);
+const texte = (x) => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(texte).join(' ') : x && typeof x === 'object' ? Object.entries(x).map(([s, w]) => (NICHT_SUCHEN.has(s) ? '' : texte(w))).join(' ') : '');
+[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...Object.keys(k.beispiele || {}).map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
 
 // ---------- Zustand ----------
 const SCHLUESSEL = 'kk-handbuch-v1';
@@ -58,14 +61,19 @@ function landAnwenden(w = document) {
   $$('.land-wort', w).forEach((e) => { e.textContent = e.dataset[Z.land]; });
 }
 let hinweisUhr = 0;
-function hinweis(html) {
+function hinweis(html, bleibt = false) {
   const h = $('#hinweis'); if (!h) return;
-  h.innerHTML = html; h.hidden = false; clearTimeout(hinweisUhr); hinweisUhr = setTimeout(() => { h.hidden = true; }, 9000);
+  h.innerHTML = html + (bleibt ? '<button data-tun="hinweis-zu">Schließen</button>' : ''); h.hidden = false; clearTimeout(hinweisUhr);
+  const weg = () => { if (h.contains(document.activeElement)) hinweisUhr = setTimeout(weg, 3000); else h.hidden = true; };
+  if (!bleibt) hinweisUhr = setTimeout(weg, 9000);
 }
+// Der Knopf merkt sich seine Beschriftung; sonst bleibt er nach zweimal Tippen auf „Kopiert“ stehen.
+function kopiert(knopf) { knopf.dataset.text ??= knopf.textContent; knopf.textContent = 'Kopiert ✓'; clearTimeout(knopf.uhr); knopf.uhr = setTimeout(() => { knopf.textContent = knopf.dataset.text; }, 2200); }
 function kopieren(text, knopf, danach = 'Kopiert.') {
   const fertig = (ok) => {
-    if (ok) { const alt = knopf.textContent; knopf.textContent = 'Kopiert ✓'; setTimeout(() => { knopf.textContent = alt; }, 2200); }
-    hinweis(ok ? danach : `Dein Browser lässt das Kopieren nicht zu. Markiere den Text und kopier ihn von Hand:<textarea readonly rows="4">${esc(text)}</textarea>`);
+    if (ok) { kopiert(knopf); hinweis(danach); return; }
+    hinweis(`Dein Browser lässt das Kopieren nicht zu. Der Text ist markiert, kopier ihn von Hand:<textarea readonly rows="4" aria-label="Text zum Kopieren">${esc(text)}</textarea>`, true);
+    const t = $('#hinweis textarea'); t.focus(); t.setSelectionRange(0, t.value.length);
   };
   const alt = () => { try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); t.remove(); knopf.focus({ preventScroll: true }); fertig(ok); } catch { fertig(false); } };
   try { navigator.clipboard.writeText(text).then(() => fertig(true), alt); } catch { alt(); }
@@ -80,7 +88,7 @@ function alsHtml(text) {
 function kopierenTabelle(text, knopf, danach) {
   try {
     const teil = new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([alsHtml(text)], { type: 'text/html' }) });
-    navigator.clipboard.write([teil]).then(() => { const alt = knopf.textContent; knopf.textContent = 'Kopiert ✓'; setTimeout(() => { knopf.textContent = alt; }, 2200); hinweis(danach); }, () => kopieren(text, knopf, danach));
+    navigator.clipboard.write([teil]).then(() => { kopiert(knopf); hinweis(danach); }, () => kopieren(text, knopf, danach));
   } catch { kopieren(text, knopf, danach); }
 }
 function weiterschicken(url, titel, knopf) {
@@ -168,7 +176,7 @@ function listeZeichnen() {
     if (ss.length) h += `<section class="kapitel" style="--guss:${GRAU}"><h2>Außerdem im Handbuch</h2><ul class="karten">${ss.map(seitenKarte).join('')}</ul></section>`;
   } else D.kapitel.forEach((kap) => {
     const ks = treffer.filter((k) => k.kapitel === kap.id);
-    if (ks.length) h += `<section class="kapitel" style="--guss:${kap.guss}">${F.kapitel ? '' : `<h2>${esc(kap.titel)}</h2>`}<ul class="karten">${ks.map(karte).join('')}</ul></section>`;
+    if (ks.length) h += `<section class="kapitel" style="--guss:${kap.guss}"><h2${F.kapitel ? ' class="nur-vorlesen"' : ''}>${esc(kap.titel)}</h2><ul class="karten">${ks.map(karte).join('')}</ul></section>`;
   });
   if (nurFach) {
     const jedes = D.kekse.filter((k) => k.jedesFach && !treffer.includes(k));
@@ -442,6 +450,7 @@ function weg(springen = true) {
   document.body.classList.remove('im-keks');
   const oben = () => { if (springen) window.scrollTo({ top: 0, behavior: 'instant' }); };
   if (!$('#beamer').hidden) beamerZu();
+  if (springen && $('#einstellungen').open) dialogZu();
   const h = location.hash.replace(/^#/, '');
   aktuell = null;
   if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); oben(); document.title = `${k.titel} – KI & Kekse`; return; } }
@@ -454,7 +463,15 @@ function weg(springen = true) {
   if (h === 'seiten') { buchMenue(); oben(); document.title = 'Extras – KI & Kekse'; return; }
   if (h === 'buch') { buchAnsicht(); oben(); document.title = 'KI & Kekse – das Handbuch'; return; }
   start(); oben(); document.title = 'KI & Kekse – das Handbuch';
+  if (h && h !== 'start') hinweis('Unter dieser Adresse gibt es keinen Keks. <a href="#alle">Alle Kekse ansehen</a>');
 }
+// Nach dem Neuzeichnen steht der Fokus wieder auf demselben Knopf
+const fokusAuf = (sel) => { const e = ($('#einstellungen').open && $('#einstellungen ' + sel)) || $('#ansicht ' + sel); if (e) e.focus({ preventScroll: true }); };
+function dialogAuf() { const d = $('#einstellungen'); einstellungenFuellen(); if (d.showModal) d.showModal(); else { d.setAttribute('open', ''); d.style.cssText = 'position:fixed;top:10vh;z-index:60'; } }
+function dialogZu() { const d = $('#einstellungen'); if (d.close) d.close(); else d.removeAttribute('open'); $('#einstellungen-innen').innerHTML = ''; }
+function mehrZu(fokus) { const m = $('#mehr-menue'); if (!m || m.hidden) return; m.hidden = true; const b = $('[data-tun="mehr"]'); b.setAttribute('aria-expanded', 'false'); if (fokus) b.focus(); }
+// Instagram und Facebook öffnen Links in ihrem eigenen Browser; dort gibt es kein Drucken.
+const IN_APP = /Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
 // Gezählt werden nur bekannte Seiten; alles andere landet unter „sonstige“. Die Suche in der Adresse wird nicht mitgeschickt.
 function zaehlen() { try {
   if (!window.goatcounter || !window.goatcounter.count) return;
@@ -471,8 +488,9 @@ addEventListener('hashchange', () => { weg(); navZeichnen(); zaehlen(); const h 
 
 // ---------- Ereignisse ----------
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-tun],[data-filter],[data-land]'); if (!t) return;
-  if (t.dataset.land) { Z.land = t.dataset.land; merken(); weg(false); if ($('#einstellungen').open) einstellungenFuellen(); return; }
+  if (e.target.closest('.sprung')) { e.preventDefault(); $('#ansicht').focus(); $('#ansicht').scrollIntoView(); return; }
+  const t = e.target.closest('[data-tun],[data-filter],[data-land]'); if (!e.target.closest('#mehr-menue,[data-tun="mehr"]')) mehrZu(); if (!t) return;
+  if (t.dataset.land) { Z.land = t.dataset.land; merken(); weg(false); if ($('#einstellungen').open) einstellungenFuellen(); fokusAuf(`[data-land="${Z.land}"]`); return; }
   if (t.dataset.filter) {
     const f = t.dataset.filter; let w = t.dataset.wert; if (f === 'zeit') w = Number(w); else if (w === 'true') w = true;
     F[f] = F[f] === w ? (f === 'zeit' ? 0 : f === 'kapitel' ? '' : false) : w;
@@ -482,19 +500,21 @@ document.addEventListener('click', (e) => {
   const tun = t.dataset.tun; const k = aktuell;
   if (!k && /^(prompt-|beispiel|beamer)/.test(tun)) return;
   if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'Gemerkt' : 'Merken'; if (location.hash === '#dose') doseSeite(null); }
-  else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); kopfZeichnen(); keksSeite(KEKS[id]); }
+  else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); $$(`[data-tun="getan"][data-id="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', getan(id)); b.textContent = getan(id) ? 'Probiert ✓' : 'Als probiert abhaken'; }); const bild = $('.keks-kopf .keks'); if (bild) bild.outerHTML = keksSvg(KAP[KEKS[id].kapitel].guss, getan(id)); }
   else if (tun === 'filter-reset') { Object.assign(F, { q: '', zeit: 0, ohneGeraete: false, offen: false, fach: false }); if (location.hash === '#alle') alle(''); else location.hash = 'alle'; }
   else if (tun === 'suchen') { const da = () => { const q = $('#q'); if (q) q.focus(); }; if ($('#q')) da(); else { location.hash = 'alle'; setTimeout(da, 60); } }
-  else if (tun === 'sprung') { const z = $$('#ansicht .text h2')[Number(t.dataset.ziel)]; if (z) { const y = z.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: y, behavior: 'smooth' }); } }
+  else if (tun === 'sprung') { const z = $$('#ansicht .text h2')[Number(t.dataset.ziel)]; if (z) { z.tabIndex = -1; z.focus({ preventScroll: true }); z.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } }
   else if (tun === 'mehr') { const m = $('#mehr-menue'); m.hidden = !m.hidden; t.setAttribute('aria-expanded', String(!m.hidden)); }
   else if (tun === 'zufall') { const l = D.kekse.filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse; location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
   else if (tun === 'teilen') weiterschicken(t.dataset.link, t.dataset.titel, t);
   else if (tun === 'blatt') { const v = $('#' + t.dataset.blatt); v.classList.add('gewaehlt'); document.body.classList.add('ein-blatt'); addEventListener('afterprint', () => { v.classList.remove('gewaehlt'); document.body.classList.remove('ein-blatt'); }, { once: true }); try { window.print(); } catch {} }
   else if (tun === 'block-kopieren') kopieren($('#' + t.dataset.block).innerText.trim(), t);
+  else if (tun === 'hinweis-zu') { $('#hinweis').hidden = true; }
+  else if (tun === 'drucken' && (IN_APP || typeof window.print !== 'function')) { mehrZu(); hinweis('Diese App kann nicht drucken. Öffne die Seite über das Menü (⋯) im Browser und druck sie dort.', true); }
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
   else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(', '))}${offen.length > 3 ? ' …' : ''}.` : ''} <a href="#s-einstieg">Welcher Chatbot?</a>`); }
-  else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); keksSeite(k); }
-  else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); }
+  else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); const p = k.prompts.find((x) => x.id === t.dataset.prompt); p.felder.forEach((f) => { const e = document.getElementById(`f-${k.id}-${p.id}-${f.k}`); if (e) e.value = landText(String(feldWert(k, p, f))); }); promptNeu(k, p.id); }
+  else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); fokusAuf(`[data-tun="beispiel"][data-fach="${beispielFach}"]`); }
   else if (tun === 'beispiel-einsetzen') {
     const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0]; if (!p) return;
     Z.felder[k.id] ??= {}; const hat = (n) => p.felder.some((f) => f.k === n);
@@ -508,9 +528,9 @@ document.addEventListener('click', (e) => {
   else if (tun === 'dose-leeren') { Z.dose = []; merken(); kopfZeichnen(); doseSeite(null); }
   else if (tun === 'paket-merken') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); t.textContent = 'Gemerkt ✓'; }
   else if (tun === 'dose-uebernehmen') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); location.hash = 'dose'; }
-  else if (tun === 'einstellungen') { einstellungenFuellen(); $('#einstellungen').showModal(); }
+  else if (tun === 'einstellungen') dialogAuf();
   else if (tun === 'alles-loeschen') { try { localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
-  else if (tun === 'dialog-zu') { $('#einstellungen').close(); $('#einstellungen-innen').innerHTML = ''; hinweis(`<b>Eingestellt:</b> Begriffe aus ${Z.land === 'at' ? 'Österreich' : 'Deutschland (Titel bleiben österreichisch)'}${Z.fach ? `, Beispiele für ${esc(fachKurz(Z.fach))}` : ''}${Z.stufe ? `, ${stufeText(Z.stufe)}` : ''}.`); }
+  else if (tun === 'dialog-zu') { dialogZu(); hinweis(`<b>Eingestellt:</b> Begriffe aus ${Z.land === 'at' ? 'Österreich' : 'Deutschland (Titel bleiben österreichisch)'}${Z.fach ? `, Beispiele für ${esc(fachKurz(Z.fach))}` : ''}${Z.stufe ? `, ${stufeText(Z.stufe)}` : ''}.`); }
   else if (tun === 'beamer') beamerAuf(k);
   else if (tun === 'ablauf') { if (D.ablauf) beamerAuf(D.ablauf); }
   else if (tun === 'b-notiz') { B.notiz = !B.notiz; t.setAttribute('aria-pressed', String(B.notiz)); beamerNotiz(); }
@@ -528,7 +548,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const s = e.target.dataset.schalter;
   if (s === 'fachfilter') { F.fach = !!e.target.value; if (e.target.value) Z.fach = e.target.value; merken(); listeZeichnen(); }
-  if (s === 'fach' || s === 'stufe') { Z[s] = e.target.value; if (s === 'fach') F.fach = !!Z.fach; merken(); weg(false); }
+  if (s === 'fach' || s === 'stufe') { const imBuch = !!e.target.closest('#ansicht'); Z[s] = e.target.value; if (s === 'fach') F.fach = !!Z.fach; merken(); weg(false); if (imBuch) fokusAuf(`[data-schalter="${s}"]`); }
   if (e.target.id === 'b-min') { uhrStop(); B.rest = Number(e.target.value) * 60; uhrZeichnen(); }
 });
 document.addEventListener('input', (e) => {
@@ -536,6 +556,7 @@ document.addEventListener('input', (e) => {
   const pid = e.target.dataset.prompt; Z.felder[aktuell.id] ??= {}; Z.felder[aktuell.id][pid] ??= {}; Z.felder[aktuell.id][pid][f] = e.target.value; merken(); promptNeu(aktuell, pid);
 });
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') mehrZu(true);
   if ($('#beamer').hidden) return;
   if (e.key === ' ' && /^(BUTTON|SELECT|A)$/.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); $('[data-tun="b-weiter"]').click(); }
@@ -546,6 +567,6 @@ document.addEventListener('keydown', (e) => {
 addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.open = true; }));
 function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalterHtml(); }
 
-kopfZeichnen(); weg(); navZeichnen(); zaehlen();
+kopfZeichnen(); weg(); navZeichnen(); zaehlen(); window.KK_DA = true;
 if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} }
 if (!IM_RAHMEN) $$('.nur-echt').forEach((e) => { e.hidden = false; });

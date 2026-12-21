@@ -152,7 +152,7 @@ const seiten = [];
 for (const id of SEITEN) {
   const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
   const md1 = keksLinks(d.md).replace(/\{\{paket:([\w,]+)\}\}/g, (_, ids) => { const l = ids.split(','); for (const x of l) if (!nachId[x]) throw new Error(`Paket verweist auf unbekannten Keks ${x}`); return `<div class="paket" data-ids="${l.join('-')}"></div>`; });
-  seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, d.stichworte || '', md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
+  seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), ...(d.stichworte ? { stich: d.stichworte } : {}), such: klartext([d.titel, d.nutzen, d.stichworte || '', md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
 }
 // Folien für den Beamer auf der Fortbildungsseite
 let ablauf = null;
@@ -167,11 +167,13 @@ const zeichen = svg(RASTER.zeichen).replace('<svg ', '<svg class="px zeichen" ar
 const schriftzug = svg(RASTER.schriftzug).replace('<svg ', '<svg class="px schriftzug" role="img" aria-label="KI &amp; Kekse" ');
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges"><rect width="18" height="18" fill="#27405e"/><g transform="translate(2 2)">${svg(RASTER.zeichen).replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
 
+const pruefsumme = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
 const seite = ({ css, js, datenJson, einzeln }) => `<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>KI &amp; Kekse – das Handbuch</title>
 ${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe.">\n` : ''}<meta name="description" content="${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren und Beispielen nach Fach. Für Lehrer:innen der Sekundarstufe, gratis und ohne Anmeldung. Von Bernhard Gmeiner.">
 <meta property="og:type" content="website">
@@ -179,12 +181,13 @@ ${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuc
 <meta property="og:description" content="${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren. Gratis, ohne Anmeldung.">
 <meta property="og:url" content="${BASIS}">
 <meta property="og:image" content="${BASIS}teilen/start.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KI &amp; Kekse – das Handbuch"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${BASIS}">
 ${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#27405e">
 ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">'}
-${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
+${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">`}
 </head>
 <body>
 <a class="sprung" href="#ansicht">Zum Inhalt</a>
@@ -198,7 +201,7 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
   <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
   <p><a href="https://bernhardgmeiner.com/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://bernhardgmeiner.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></p>
-  <p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>
+  ${einzeln ? '' : '<p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>'}
 </div></footer>
 <p id="meldung" class="nur-vorlesen" role="status" aria-live="polite"></p>
 <nav class="unten-nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start"><b>Kekse</b></a><a href="#s-lesepfade" data-nav="wege"><b>Pakete</b></a><a href="#seiten" data-nav="seiten"><b>Extras</b></a><a href="#dose" data-nav="dose"><b>Gemerkt</b> <i class="zahl-dose"></i></a></nav>
@@ -211,7 +214,8 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
     <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option><option value="20">20 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr">5:00</output></div></div>
 </div>
 <script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>
-${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js"></script>\n` : ''}${einzeln ? `<script>${js}</script>` : '<script src="app.js"></script>'}
+${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js"></script>\n` : ''}${einzeln ? `<script>${js}</script>` : `<script src="app.js?v=${pruefsumme(js)}"></script>`}
+<script>if(!window.KK_DA)document.getElementById('ansicht').innerHTML='<h1>Dein Browser ist zu alt für dieses Handbuch</h1><p>Auf einem neueren Handy oder am Computer öffnet es sich. Schick dir dazu diesen Link: kiundkekse.bernhardgmeiner.com</p>'</script>
 </body>
 </html>
 `;
@@ -239,6 +243,7 @@ if (demoNamen.has('echt-oder-ki') && !existsSync(`${KAL}werkzeuge/echt-oder-ki/b
 if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, `${ZIEL}/zaehler.js`);
 if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, `${ZIEL}/grafiken/dateien`, { recursive: true });
 
+for (const x of [...daten.kekse, ...daten.seiten]) delete x.such;   // die Seite baut den Suchtext selbst
 // Rohtexte (Prompts, Titel, Felder) bekommen dieselben Schalter; die Seite löst sie beim Anzeigen auf
 for (const k of daten.kekse) {
   for (const p of k.prompts || []) { p.vorlage = auto(p.vorlage); for (const f of p.felder) for (const n of ['label', 'leer', 'vorgabe']) if (f[n]) f[n] = auto(f[n]); }
@@ -247,7 +252,7 @@ for (const k of daten.kekse) {
   if (Array.isArray(k.kollegium)) k.kollegium = k.kollegium.map((x) => (typeof x === 'string' ? auto(x) : x));
   for (const b of Object.values(k.beispiele || {})) for (const n of Object.keys(b.felder || {})) b.felder[n] = auto(b.felder[n]);
 }
-writeFileSync(`${ZIEL}/index.html`, seite({ datenJson: JSON.stringify(daten), einzeln: false }));
+writeFileSync(`${ZIEL}/index.html`, seite({ css, js, datenJson: JSON.stringify(daten), einzeln: false }));
 // Jeder Keks hat eine eigene Adresse k/<slug>/ mit eigener Vorschau (Titel, Satz, Bild) und führt dann ins Buch.
 const teilSeite = (titel, text, bild, adresse, hash) => `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -271,19 +276,29 @@ if (existsSync('statisch/pdf')) for (const [d] of PDFS) if (existsSync(`statisch
 if (process.env.GESPERRT === '1') writeFileSync(`${ZIEL}/robots.txt`, 'User-agent: *\nDisallow: /\n');
 
 writeFileSync(`${ZIEL}/manifest.webmanifest`, JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
-const dateien = ['./', 'stil.css', 'app.js', 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
+// Seite für unbekannte Adressen (GitHub Pages liefert 404.html aus)
+writeFileSync(`${ZIEL}/404.html`, `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nicht gefunden – KI &amp; Kekse</title><meta name="robots" content="noindex"></head><body style="margin:0;padding:24px;font:17px/1.5 system-ui,sans-serif;background:#fbf7ef;color:#2a211b"><h1>Diese Seite gibt es nicht</h1><p><a style="color:inherit" href="${BASIS}#alle">Alle Kekse im Handbuch ansehen</a></p></body></html>`);
+const dateien = ['./', `stil.css?v=${pruefsumme(css)}`, `app.js?v=${pruefsumme(js)}`, 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
 const swVersion = createHash('sha1').update(JSON.stringify(daten) + css + js).digest('hex').slice(0, 10);
 writeFileSync(`${ZIEL}/sw.js`, `// Offline-Speicher. Version = Prüfsumme des Inhalts; ein neuer Stand ersetzt den alten.
 const V = 'kk-handbuch-${swVersion}';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(${JSON.stringify(dateien)}.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+// Fertige Dateien (Schrift, Stil und Skript mit Prüfsumme) kommen aus dem Speicher, alles andere zuerst aus dem Netz.
+// Antwortet das Netz drei Sekunden lang nicht, kommt der gespeicherte Stand. Zusätze wie ?fbclid= zählen nicht zur Adresse.
 self.addEventListener('fetch', (e) => {
-  const q = e.request; if (q.method !== 'GET') return;
-  if (new URL(q.url).origin !== location.origin) return;
-  e.respondWith(fetch(q, { cache: 'no-cache' }).then((r) => {
-    if (r.status === 200) { const kopie = r.clone(); e.waitUntil(caches.open(V).then((c) => c.put(q, kopie)).catch(() => {})); }
+  const q = e.request; const u = new URL(q.url);
+  if (q.method !== 'GET' || u.origin !== location.origin || /\\.pdf$|ki-und-kekse-handbuch\\.html$/.test(u.pathname)) return;
+  const fest = /^\\?v=/.test(u.search) || u.pathname.includes('/schrift/'); const name = u.origin + u.pathname + (fest ? u.search : '');
+  const lager = () => caches.match(name).then((r) => { if (r || q.mode !== 'navigate') return r; const t = u.pathname.match(/\\/([ks])\\/([a-z0-9-]+)\\/?$/); return t ? Response.redirect(\`\${self.registration.scope}#\${t[1]}-\${t[2]}\`) : caches.match(self.registration.scope); });
+  const holen = () => fetch(q, { cache: 'no-cache' }).then((r) => {
+    if (r.status === 200 && !/\\/(teilen|k|s)\\//.test(u.pathname)) { const kopie = r.clone(); e.waitUntil(caches.open(V).then((c) => c.put(name, kopie)).catch(() => {})); }
     return r;
-  }).catch(() => caches.match(q, { ignoreSearch: true }).then((r) => r || (q.mode === 'navigate' ? caches.match('./') : Response.error()))));
+  });
+  e.respondWith(fest ? caches.match(name).then((r) => r || holen()) : new Promise((gut) => {
+    const netz = holen(); const uhr = setTimeout(() => lager().then((r) => { if (r) gut(r); }), 3000);
+    netz.then((r) => { clearTimeout(uhr); gut(r); }, () => { clearTimeout(uhr); lager().then((r) => gut(r || Response.error())); });
+  }));
 });
 `);
 
@@ -292,7 +307,7 @@ const b64 = (p) => readFileSync(p).toString('base64');
 const schriftEin = (s, pfad) => s.replace(new RegExp(`url\\("${pfad}figtree\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/figtree.woff2`)}")`).replace(new RegExp(`url\\("${pfad}pixelify\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/pixelify.woff2`)}")`);
 const gemeinsamCss = existsSync(`${KAL}werkzeuge/gemeinsam.css`) ? schriftEin(readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8'), '\\.\\./\\.\\./statisch/schrift/') : '';
 const demoEin = (n, h) => schriftEin(h, '\\.\\./\\.\\./schrift/').replace(/<link rel="stylesheet" href="\.\.\/gemeinsam\.css">/, () => `<style>${gemeinsamCss}</style>`).replace("b.src = 'bilder/bild-' + (i < 9 ? '0' : '') + (i + 1) + '.jpg';", () => `b.src = ${JSON.stringify(Array.from({ length: 12 }, (_, i) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/bild-${String(i + 1).padStart(2, '0')}.jpg`)}`))}[i];`).replace(/bilder\/(bild-\d+\.jpg)/g, (_, b) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/${b}`)}`);
-const datenEinzeln = { ...daten, demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, demoEin(n, h)])) };
+const datenEinzeln = { ...daten, downloads: [], demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, demoEin(n, h)])) };
 writeFileSync(`${ZIEL}/ki-und-kekse-handbuch.html`, seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
 
 console.log(`Gebaut: ${kekse.length} Kekse, davon ${kekse.filter((k) => k.fertig).length} mit Text. Kapitel: ${KAPITEL.map((k) => `${KURZ[k.id]} ${kekse.filter((x) => x.kapitel === k.id).length}`).join(', ')}`);

@@ -1,1 +1,1 @@
-{ "name": "ki-und-kekse-handbuch", "private": true, "type": "module", "scripts": { "bauen": "node build.mjs" }, "dependencies": { "marked": "^18.0.0", "qrcode": "^1.5.4" } }
+{"name":"ki-und-kekse-handbuch","private":true,"type":"module","scripts":{"bauen":"node build.mjs"},"dependencies":{"jsdom":"^31.3.0","marked":"^18.0.0","qrcode":"^1.5.4"}}

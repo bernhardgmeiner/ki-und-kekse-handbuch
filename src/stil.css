@@ -14,7 +14,7 @@
   --pixel:"Pixelify Sans","Figtree",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-padding:124px 0 96px;color-scheme:only light}
 body{overflow-x:clip;margin:0;font-family:"Figtree",system-ui,sans-serif;font-size:17px;line-height:1.58;color:var(--text);background:var(--grund)}
 a{color:var(--text)} a:hover{color:var(--rand)}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -26,7 +26,7 @@ h1,h2,h3{line-height:1.2;margin:0}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nur-druck{display:none}
 svg.px{display:block;flex:none;image-rendering:pixelated}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Gestricktes */
 .pulli{background-color:var(--pulli);background-image:var(--strick);background-size:var(--m) var(--m);color:var(--creme)}
@@ -101,7 +101,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .frage.klein{font-size:17px;margin:20px 0 10px}
 .chip{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--linie);border-radius:0;background:var(--papier);font-size:15px;font-weight:600;white-space:nowrap}
 .chip[aria-pressed="true"]{border-color:var(--text);background:var(--gelb)}
-.fachfilter{padding:0}.fachfilter select{height:36px;padding:0 8px;border:0;background:transparent;font-weight:600}
+.fachfilter{padding:0}.fachfilter select{max-width:11em;height:40px;padding:0 8px;font-size:16px;border:0;background:transparent;font-weight:600}
 .chip.kap{display:inline-flex;align-items:center;gap:6px}
 .chip.kap::before{content:"";width:12px;height:12px;background:var(--guss);border:1px solid rgba(0,0,0,.25)}
 .treffer{margin:10px 0 0;font-size:15px;color:var(--leise)}
@@ -125,7 +125,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .leer{margin:28px 0;padding:20px;background:var(--papier);border:2px dashed var(--linie);text-align:center}
 
 /* Keks-Seite */
-.zurueck{display:inline-block;margin:16px 0 0;font-weight:700}
+.zurueck{display:inline-block;margin:6px 0 0;padding:10px 0 8px;font-weight:700}
 .keks-kopf{margin:14px 0 0;padding:16px;background:var(--guss);background-image:var(--strick);background-size:var(--m) var(--m)}
 .keks-kopf .oben{float:left;margin:2px 12px 0 0;display:flex;align-items:center;gap:10px;font-family:var(--pixel);font-size:15px}
 .keks-kopf .oben .keks{width:36px;height:36px}
@@ -159,6 +159,8 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .prompt input,.prompt textarea{min-height:42px;padding:6px 8px;border:2px solid var(--linie);border-radius:0;background:#fff;width:100%}
 .prompt textarea{min-height:70px;resize:vertical}
 .prompt input:focus,.prompt textarea:focus{border-color:var(--text)}
+/* Unter 16 px zoomt das iPhone beim Antippen in die Seite */
+.prompt input,.prompt textarea,.schalter select,#hinweis textarea{font-size:16px;font-weight:400}.prompt input{min-height:44px}
 .prompt pre{margin:0;padding:12px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:46vh;overflow:auto}
 .prompt pre mark{background:var(--gelb);padding:0 2px}
 .prompt pre .luecke{color:#7a4718;font-weight:700}
@@ -185,7 +187,7 @@ details.hilfe p:last-child{margin:0}
 @media (min-width:720px){.probe{display:grid;grid-template-columns:1fr 1.25fr}.probe .ein{border-bottom:0}.probe .aus:first-child{grid-column:1/-1}.probe .von{grid-column:1/-1;border-left:0;border-top:2px solid var(--linie);padding:6px 14px}}
 .prompt pre .nachfrage{color:var(--leise)}
 #hinweis{position:fixed;left:50%;bottom:20px;z-index:45;width:min(94vw,560px);transform:translateX(-50%);padding:12px 16px;background:var(--text);color:var(--creme);font-size:16px;line-height:1.4}
-#hinweis a{color:var(--gelb);font-weight:700}#hinweis textarea{display:block;width:100%;margin-top:8px;color:var(--text)}
+#hinweis a,#hinweis button{color:var(--gelb);font-weight:700}#hinweis button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline}#hinweis textarea{display:block;width:100%;margin-top:8px;color:var(--text)}
 @media (max-width:720px){#hinweis{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .herkunft{margin:26px 0 0;font-size:14px;color:var(--leise)}.herkunft.geprueft{margin-top:6px}
 
@@ -320,7 +322,8 @@ table.raster td{width:10%;height:34px}
 .mehr-menue{position:absolute;right:0;top:calc(100% + 6px);z-index:15;display:grid;gap:6px;padding:10px;background:var(--papier);border:2px solid var(--text);box-shadow:0 4px 0 var(--text);min-width:220px}
 .mehr-menue[hidden]{display:none}
 .mehr-menue .knopf{box-shadow:none;justify-content:flex-start}
-.sprung-zeile{position:sticky;top:58px;z-index:10;display:flex;gap:6px;margin:14px -14px 0;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--grund);border-bottom:2px solid var(--linie)}
+.kopf-innen{height:64px}.oben-nav a{padding:6px 12px}
+.sprung-zeile{position:sticky;top:64px;z-index:10;display:flex;gap:6px;margin:14px -14px 0;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--grund);border-bottom:2px solid var(--linie)}
 .sprung-zeile::-webkit-scrollbar{display:none}
 .sprung-zeile .chip{min-height:36px;font-size:14px}
 @media (max-width:720px){
@@ -379,4 +382,14 @@ table.leer{width:calc(100% - 2px);padding:0;background:#fff;border:0;text-align:
 
 @media print{main{padding:0!important}}
 [id^="blatt-"]{scroll-margin-top:140px}
-.nr{display:none}@media print{.nr{display:inline}}
+.nr{display:none}@media print{.nr{display:inline}.text h2,.text h3{break-inside:avoid}}
+/* Niedrige Fenster (Zoom ab 200 %, Handy quer): Leisten kleben nicht, sonst bleibt kein Platz zum Lesen */
+@media (max-height:480px){.kopf,.sprung-zeile{position:static}html{scroll-padding-top:12px}}
+dialog:not([open]){display:none}
+/* Solange der Inhalt lädt, steht der Fuß unter dem Bildrand; sonst springt er beim Erscheinen */
+@media screen{main{min-height:calc(100vh - 64px)}}
+.vorlage{overflow-x:auto}
+.text a{overflow-wrap:anywhere}
+/* Rand für Kerbe und Home-Balken; wirkt erst mit viewport-fit=cover */
+.kopf-innen,main,.fuss .innen{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.text h2:focus{outline:none}
