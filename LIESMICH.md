@@ -15,3 +15,7 @@ Die Seite ist noch nicht veröffentlicht.
 - `#buch` zeigt das ganze Buch in einer Ansicht; `node buchpdf.mjs [at|de]` macht daraus das PDF (Server auf Port 8770 in dist/).
 - Zählung: GoatCounter-Code in `ZAEHLER`; gezählt wird pro Ansicht unter `handbuch/…`, nicht in der Vorschau und nicht in der Offline-Datei.
 - `.github/workflows/seite.yml` baut und veröffentlicht über GitHub Pages, bis zum Launch nur von Hand (Actions → Run workflow). Vorher in den Repo-Einstellungen Pages auf „GitHub Actions“ stellen und beim DNS-Anbieter einen CNAME `kiundkekse` → `bernhardgmeiner.github.io` anlegen.
+
+## Weitere Prüfskripte (Stand 21.12.2026)
+
+`pruef/alle.mjs` (alle Kekse in beiden Länderfassungen, Wörter, Links, Konsolenfehler), `pruef/seiten.mjs` (Buchseiten), `pruef/nach.mjs` (Nachtest früher gemeldeter Fehler), `pruef/de.mjs` (Text beider Fassungen nach /tmp). Alle erwarten den Server auf Port 8770 in `dist/`. `pruef/h.py` und `pruef/ctx.py` sind Hilfen zum Suchen und Ersetzen in `inhalt/`. `DESIGN.md` beschreibt Gestaltung und Bedienung.
