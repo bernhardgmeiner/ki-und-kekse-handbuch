@@ -14,7 +14,9 @@ const PAARE = [
 const sauber = (s) => PAARE.reduce((t, [a, b]) => t.split(a).join(b), s);
 
 export function tuerchenLesen(nr, verweis, ersetze = []) {
-  const datei = `./inhalt/tuerchen/${String(nr).padStart(2, '0')}.md`;
+  // Das Buch hat eigene Fassungen der Kalendertexte in inhalt/text/; inhalt/tuerchen/ ist das unveränderte Original.
+  const eigen = `./inhalt/text/${String(nr).padStart(2, '0')}.md`;
+  const datei = existsSync(eigen) ? eigen : `./inhalt/tuerchen/${String(nr).padStart(2, '0')}.md`;
   if (!existsSync(datei)) throw new Error('Türchen fehlt: ' + datei);
   let roh = readFileSync(datei, 'utf8');
   const [, kopfText, ...rest] = roh.split(/^---$/m);
@@ -25,6 +27,7 @@ export function tuerchenLesen(nr, verweis, ersetze = []) {
     if (!text.includes(a) && !imKopf.length) throw new Error(`Türchen ${nr}: Ersetzung nicht gefunden: ${a.slice(0, 50)}`);
     text = text.split(a).join(b); imKopf.forEach((f) => { kopf[f] = kopf[f].split(a).join(b); });
   }
+  if (process.env.TEXT_AUSGEBEN) return { kopf, text };
   // Verschachtelte Klammern bei Verweisen vermeiden: (Keks 23 („Titel“)) wird (Keks 23, „Titel“)
 
   // Verweise auf andere Türchen werden Verweise auf Kekse

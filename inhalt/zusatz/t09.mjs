@@ -1,8 +1,5 @@
 // Zusatz zu „Stresstest für die Hausübung“ (Türchen 9)
 export default {
-  ersetze: [
-    ["Auffällig wäre höchstens, dass der Text für Zwölfjährige zu glatt klingt.", "Von einer selbst geschriebenen wäre sie kaum zu unterscheiden."],
-  ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Übungsaufgaben aus dem Buch löst jede Foto-App samt Rechenweg. Der Stresstest zeigt das in Sekunden. Brauchbare Umbauten: Die Klasse bekommt eine fertige Lösung mit einem Fehler und sucht ihn; oder sie erklärt in der nächsten Stunde eine Aufgabe ohne Unterlagen an der Tafel.` },
     englisch: { md: `**Englisch.** Schreibaufträge für zu Hause besteht die KI auf jedem Niveau. Was sie nicht hat: den Text, den ihr in der Stunde gelesen habt, und den Entwurf, der in der Schule entstanden ist. Erste Fassung im Unterricht, Überarbeitung zu Hause, zwei Sätze dazu, was geändert wurde.` },

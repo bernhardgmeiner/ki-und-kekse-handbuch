@@ -1,10 +1,5 @@
 // Zusatz zu „Quizturnier am Beamer“ (Türchen 21)
 export default {
-  ersetze: [
-    ["3. **Spielen.** Die Paarungen lost das Werkzeug aus. Die übrige Klasse tippt bei jeder Frage mit den eigenen Karten mit.", "3. **Spielen.** Die Paarungen lost das Werkzeug aus. Alle spielen mit: Wer gerade nicht im Duell steht, hebt bei jeder Frage die eigene Karte und führt eine Strichliste über die eigenen Treffer. Beim Auflösen sagst du in einem Satz, warum die beiden anderen Antworten falsch sind; plausible falsche Antworten bleiben sonst hängen."],
-    ["4. **Nach dem Finale** zeigt das Werkzeug die Fragen, bei denen beide Teams falsch lagen. Die besprichst du kurz.", "4. **Nach dem Finale** zeigt das Werkzeug die Fragen, bei denen beide Teams falsch lagen. Die besprichst du kurz. Zum Schluss schreibt jede:r auf einen Zettel: Bei welcher Frage war ich unsicher, und was ist die richtige Antwort?"],
-    ["([Anleitung](https://support.kahoot.com/hc/articles/115002812547))", "([Kahoot-Hilfe, Stand 19.12.2026](https://support.kahoot.com/hc/articles/115002812547))"],
-  ],
   beispiele: {
     mathematik: { md: `**Mathematik.** Kopfrechenfragen mit drei Ergebnissen, von denen zwei typische Fehler sind (Vorzeichen, Kommastelle). Stell die Bedenkzeit auf 20 Sekunden und rechne jede Frage selbst nach; bei 30 Fragen sind ein oder zwei falsche Lösungen normal.` },
     englisch: { md: `**Englisch.** Vokabeln im Satz statt einzeln: „Which word fits?“ mit drei Wörtern, die ähnlich klingen oder aussehen. Gib die Wortliste der Einheit als Unterlage, sonst fragt die KI Wörter ab, die niemand gelernt hat.` },

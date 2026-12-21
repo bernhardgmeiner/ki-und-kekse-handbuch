@@ -1,10 +1,5 @@
 // Zusatz zu „Die KI-Floskel-Liste“ (Türchen 8)
 export default {
-  ersetze: [
-    ["stuften sieben Detektoren im Schnitt 61 Prozent", "stuften die sieben damals getesteten Detektoren im Schnitt 61 Prozent"],
-    ["Laut [Weixin Liang und Kolleg:innen (2023)]", "Laut [Weixin Liang und Kolleg:innen (Vorabdruck, April 2023)]"],
-    ["[Das Wasserzeichen wird uns nicht retten](https://www.derstandard.at/story/3000000335721/das-wasserzeichen-wird-uns-nicht-retten)", "[Das Wasserzeichen wird uns nicht retten, August 2026](https://www.derstandard.at/story/3000000335721/das-wasserzeichen-wird-uns-nicht-retten)"],
-  ],
   beispiele: {
     englisch: { md: `**Englisch.** Für englische Arbeitsblätter und Modelltexte ergänzt du die Regeln um Wörter wie „delve“, „tapestry“, „in today's world“ und um das Muster „It's not just X, it's Y“. Lass Modelltexte außerdem auf das Niveau deiner Klasse prüfen: „Markiere jedes Wort über B1.“` },
     deutsch: { md: `**Deutsch.** Die Lückensuche taugt als Schreibübung: Die Klasse bekommt einen generierten Absatz und die Tabelle mit den drei Spalten leer. Sie füllt sie selbst aus und schreibt zwei Sätze mit Fakten neu, die sie recherchiert oder erfragt hat.` },

@@ -1,11 +1,5 @@
 // Zusatz zu „Reverse Prompting und Prompt-Battle“ (Türchen 23)
 export default {
-  ersetze: [
-    ["4. Die Klasse stimmt mit Klebepunkten auf den aufgehängten Prompt-Zetteln ab; das eigene Team ist ausgenommen.", "4. Zweite Runde: Jedes Team ändert genau eine Angabe im eigenen Prompt und schreibt dazu, was sich dadurch ändern soll. Du gibst die geänderten Prompts noch einmal ein; die Klasse vergleicht Vorhersage und Ergebnis.\n5. Die Klasse stimmt mit Klebepunkten auf den aufgehängten Prompt-Zetteln ab; das eigene Team ist ausgenommen. Die Frage dazu: Welcher Zettel hat am genauesten gesagt, was er wollte? Das schönste Bild zählt nicht."],
-    ["und nach der Abgabe nichts mehr geändert wird.", "und in der zweiten Runde jedes Team nur eine Angabe ändern darf."],
-    ["Nach Variante 1 an der Tafel sammeln, im Battle anwenden:", "Nach Variante 1 sammelt die Klasse an der Tafel, was einen Prompt genau gemacht hat, in ihren Worten. Die Liste hier ist dein Lösungsblatt zum Abgleich; im Battle gilt, was an der Tafel steht:"],
-    ["Ein Raster dafür steht im Anhang meines Handbuchs", "Die vier Schritte und ein Bewertungsraster für Prompt Engineering stehen in meinem Handbuch"],
-  ],
   beispiele: {
     deutsch: { md: `**Deutsch.** Vorlage ist ein kurzer Text statt eines Bildes: eine Durchsage am Bahnhof, ein Klappentext, eine Entschuldigung an die Nachbarin. Die Teams rekonstruieren Textsorte, Adressat:in und Ton. Gewonnen hat der Prompt, dessen Ergebnis sich am Beamer am wenigsten vom Original unterscheidet.` },
     mathematik: { md: `**Mathematik.** Vorlage ist eine Textaufgabe mit Lösung. Die Teams schreiben den Prompt, der genau diese Aufgabe erzeugt: Thema, Zahlenraum, Kontext, ein oder zwei Rechenschritte. Wer „Aufgabe zu Prozent“ schreibt, sieht am Ergebnis, wie viel offen geblieben ist.` },

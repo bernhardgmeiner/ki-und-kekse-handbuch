@@ -1,9 +1,5 @@
 // Zusatz zu „Feedback nach deinen Kriterien“ (Türchen 16)
 export default {
-  ersetze: [
-    [" Warum, steht in Türchen 13: Dort schwankten die Bewertungen zweier Tools, eines davon FelloFish.", ""],
-    ["gratis sind einmalig 100 Feedbacks", "gratis sind 100 Feedbacks zum Anfangen"],
-  ],
   beispiele: {
     englisch: { md: `**Englisch.** Kriterien für einen Blogeintrag, etwa: Der erste Absatz macht neugierig. Jeder Punkt der {{Angabe|Aufgabenstellung}} kommt vor. Der Text spricht die Leser:innen an. Ergänz: „Rückmeldung auf Deutsch, Textstellen auf Englisch zitieren.“` },
     biologie: { md: `**Biologie und andere Naturwissenschaften.** Für ein Versuchsprotokoll: Die Beobachtung ist von der Deutung getrennt. Jede Messung hat eine Einheit. Die Deutung bezieht sich auf die Frage vom Anfang. Die Rückfragen der KI prüfst du fachlich, bevor du den Prompt freigibst.` },

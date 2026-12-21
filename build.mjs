@@ -9,6 +9,7 @@ import { RASTER, svg } from './fremd/pixel.mjs';
 import { tuerchenLesen } from './tuerchen.mjs';
 
 const KAL = './fremd/';
+const ZIEL = process.env.ZIEL || 'dist';                // eigener Zielordner, damit mehrere Bauten nebeneinander laufen
 const KOPF = JSON.parse(readFileSync('./inhalt/tuerchen-kopf.json', 'utf8'));
 const KURZ = { vorbereiten: 'Vorbereiten', differenzieren: 'Differenzieren', aufgaben: 'Aufgaben', klasse: 'Mit der Klasse', rueckmelden: 'Rückmelden', pruefen: 'Prüfen', verstehen: 'KI verstehen', bauen: 'Selbst bauen', anhang: 'Anhang' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -76,7 +77,7 @@ for (const k of roh) {
     k.fertig = true;
     k.brauchstHtml = mdZeile(d.brauchst || t.kopf.brauchst || '');
     if (t.kopf.credit) k.creditHtml = mdZeile(t.kopf.credit);
-    k.prompts = t.prompts.map((p) => ({ ...p, titel: '' }));
+    k.prompts = t.prompts.map((p) => ({ ...p, titel: '', ...(d.promptOptionen?.[p.id] || {}) }));
     if (t.schritte) k.schritte = t.schritte.map((s) => ({ t: s.t, z: s.z, html: mdZeile(s.md) }));
     const text = t.text.replace(/\{\{\s*werkzeug:\s*([a-z0-9-]+)\s*(?:\|\s*([^}]*))?\}\}/g, (_, n, titel) => `@@DEMO:${n}:${(titel || '').trim()}@@`).replace(/\{\{\s*grafik:\s*([a-z0-9-]+)\s*\}\}/g, '@@GRAFIK:$1@@');
     const html = mdT(text);
@@ -113,10 +114,19 @@ for (const k of roh) {
     for (const f of ['klapptNicht', 'weiter', 'bleibt']) if (!d[f]) throw new Error(`Keks ${k.id}: ${f} fehlt`);
     such = such.concat(Object.values(d.beispiele || {}).map((b) => b.md + ' ' + Object.values(b.felder || {}).join(' ')), (d.mehr || []).map((x) => x.t + ' ' + x.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.probier, d.quellen, d.kollegium);
   }
+  // inhalt/extra/<id>.mjs: { danach, probe: { einTitel, ein, ausTitel, aus, von }, passt: [[id, grund], …] }
+  const extraDatei = `./inhalt/extra/${k.id}.mjs`;
+  if (existsSync(extraDatei)) {
+    const x = (await import(extraDatei)).default;
+    if (x.danach) k.danachHtml = mdZeile(x.danach);
+    if (x.probe) k.probe = { einTitel: x.probe.einTitel && auto(x.probe.einTitel), ausTitel: x.probe.ausTitel && auto(x.probe.ausTitel), von: x.probe.von && auto(x.probe.von), einHtml: x.probe.ein ? mdT(x.probe.ein) : '', ausHtml: mdT(x.probe.aus) };
+    if (x.passt) { for (const [id] of x.passt) if (!KEKSE.some((y) => y.id === id)) throw new Error(`Keks ${k.id}: „passt“ verweist auf unbekannten Keks ${id}`); k.passt = x.passt.map(([id, g]) => [id, auto(g)]); }
+    such = such.concat(x.danach, x.probe && [x.probe.ein, x.probe.aus]);
+  }
   if (k.demo) demoNamen.add(k.demo);
   k.fertig = !!k.fertig;
   k.such = klartext(such.flat().filter(Boolean).join(' ')).toLowerCase().replace(/@@[^@]*@@|⟦\w+⟧/g, ' ').replace(/\s+/g, ' ');
-  k.qr = (await QRCode.toString(`${BASIS}#k-${k.slug}`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
+  k.qr = (await QRCode.toString(`${BASIS}k/${k.slug}/`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
   delete k.nutzen;
   kekse.push(k);
 }
@@ -159,21 +169,20 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
 <a class="sprung" href="#ansicht">Zum Inhalt</a>
 <header class="kopf pulli"><div class="kopf-innen">
   <a class="marke" href="#start">${zeichen}<span class="worte">${schriftzug}<span class="unterzeile">DAS HANDBUCH</span></span></a>
-  <nav class="oben-nav nur-breit" aria-label="Hauptnavigation"><a href="#start">Kekse</a><a href="#s-lesepfade">Wege</a><a href="#seiten">Buch</a></nav>
-  <span class="nur-vorlesen">Probiert <b id="zahl-getan"></b></span>
-  <button class="kopf-knopf" data-tun="einstellungen">Fach</button>
-  <a class="kopf-knopf nur-breit" href="#dose">Dose <b id="zahl-dose">0</b></a>
+  <nav class="oben-nav nur-breit" aria-label="Hauptnavigation"><a href="#start" data-nav="start">Kekse</a><a href="#s-lesepfade" data-nav="wege">Pakete</a><a href="#seiten" data-nav="seiten">Extras</a><a href="#dose" data-nav="dose">Gemerkt <i class="zahl-dose"></i></a></nav>
+  <button class="kopf-knopf" data-tun="suchen">Suchen</button>
 </div></header>
 <main id="ansicht" tabindex="-1"><noscript><p>Das Handbuch braucht JavaScript.</p></noscript></main>
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
-  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Fach“ alles löschen.</p>
+  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
   <p><a href="https://bernhardgmeiner.com/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://bernhardgmeiner.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></p>
   <p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>
 </div></footer>
 <p id="meldung" class="nur-vorlesen" role="status" aria-live="polite"></p>
-<nav class="unten-nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start"><b>Kekse</b></a><a href="#s-lesepfade" data-nav="wege"><b>Wege</b></a><a href="#seiten" data-nav="seiten"><b>Buch</b></a><a href="#dose" data-nav="dose"><b>Dose</b> <i id="zahl-dose-unten"></i></a></nav>
-<dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Dein Fach, deine Begriffe</h2><p>Beispiele und Prompts im ganzen Handbuch stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
+<nav class="unten-nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start"><b>Kekse</b></a><a href="#s-lesepfade" data-nav="wege"><b>Pakete</b></a><a href="#seiten" data-nav="seiten"><b>Extras</b></a><a href="#dose" data-nav="dose"><b>Gemerkt</b> <i class="zahl-dose"></i></a></nav>
+<div id="hinweis" role="status" hidden></div>
+<dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Fach und Begriffe</h2><p>Beispiele und Prompts stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
 <div id="beamer" class="pulli" hidden role="dialog" aria-modal="true" aria-label="Beamer-Modus">
   <div class="b-kopf"><span class="titel" id="b-titel"></span><button class="knopf klein" data-tun="b-zu">Schließen</button></div>
   <div class="b-mitte"><div class="b-nr" id="b-nr"></div><h2 id="b-h"></h2><div class="b-text" id="b-text"></div></div>
@@ -186,28 +195,28 @@ ${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler
 </html>
 `;
 
-rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist/schrift', { recursive: true });
-let css = readFileSync('src/stil.css', 'utf8') + '\n@media (max-width:560px){.nur-breit{display:none}}\n';
+rmSync(ZIEL, { recursive: true, force: true });
+mkdirSync(`${ZIEL}/schrift`, { recursive: true });
+let css = readFileSync('src/stil.css', 'utf8') + '\n\n';
 const js = readFileSync('src/app.js', 'utf8');
-writeFileSync('dist/stil.css', css);
-writeFileSync('dist/app.js', js);
-for (const f of ['figtree.woff2', 'pixelify.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt']) copyFileSync(`${KAL}schrift/${f}`, `dist/schrift/${f}`);
-writeFileSync('dist/icon.svg', icon);
+writeFileSync(`${ZIEL}/stil.css`, css);
+writeFileSync(`${ZIEL}/app.js`, js);
+for (const f of ['figtree.woff2', 'pixelify.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt']) copyFileSync(`${KAL}schrift/${f}`, `${ZIEL}/schrift/${f}`);
+writeFileSync(`${ZIEL}/icon.svg`, icon);
 
 // Demo-Werkzeuge aus dem Kalender (ganze Ordner; Schriftpfade anpassen)
 const demos = {};
 for (const name of demoNamen) {
-  cpSync(`${KAL}werkzeuge/${name}`, `dist/werkzeuge/${name}`, { recursive: true });
+  cpSync(`${KAL}werkzeuge/${name}`, `${ZIEL}/werkzeuge/${name}`, { recursive: true });
   const h = readFileSync(`${KAL}werkzeuge/${name}/index.html`, 'utf8').replace(/\.\.\/\.\.\/statisch\/schrift\//g, '../../schrift/').replace(/<link rel="icon"[^>]*>\n?/, '');
-  writeFileSync(`dist/werkzeuge/${name}/index.html`, h);
+  writeFileSync(`${ZIEL}/werkzeuge/${name}/index.html`, h);
   demos[name] = h;
 }
-if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync('dist/werkzeuge/gemeinsam.css', readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/\.\.\/statisch\/schrift\//g, '../schrift/'));
-for (const f of ['icon-192.png', 'icon-512.png']) { if (!existsSync(`statisch/${f}`)) throw new Error('Icon fehlt: ' + f); copyFileSync(`statisch/${f}`, `dist/${f}`); }
+if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync(`${ZIEL}/werkzeuge/gemeinsam.css`, readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/\.\.\/statisch\/schrift\//g, '../schrift/'));
+for (const f of ['icon-192.png', 'icon-512.png']) { if (!existsSync(`statisch/${f}`)) throw new Error('Icon fehlt: ' + f); copyFileSync(`statisch/${f}`, `${ZIEL}/${f}`); }
 if (demoNamen.has('echt-oder-ki') && !existsSync(`${KAL}werkzeuge/echt-oder-ki/bilder/bild-01.jpg`)) throw new Error('Bilder von „Echt oder KI“ fehlen');
-if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, 'dist/zaehler.js');
-if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, 'dist/grafiken/dateien', { recursive: true });
+if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, `${ZIEL}/zaehler.js`);
+if (grafikNoetig) cpSync(`${KAL}grafiken/dateien`, `${ZIEL}/grafiken/dateien`, { recursive: true });
 
 // Rohtexte (Prompts, Titel, Felder) bekommen dieselben Schalter; die Seite löst sie beim Anzeigen auf
 for (const k of daten.kekse) {
@@ -217,11 +226,11 @@ for (const k of daten.kekse) {
   if (Array.isArray(k.kollegium)) k.kollegium = k.kollegium.map((x) => (typeof x === 'string' ? auto(x) : x));
   for (const b of Object.values(k.beispiele || {})) for (const n of Object.keys(b.felder || {})) b.felder[n] = auto(b.felder[n]);
 }
-writeFileSync('dist/index.html', seite({ datenJson: JSON.stringify(daten), einzeln: false }));
-writeFileSync('dist/manifest.webmanifest', JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
+writeFileSync(`${ZIEL}/index.html`, seite({ datenJson: JSON.stringify(daten), einzeln: false }));
+writeFileSync(`${ZIEL}/manifest.webmanifest`, JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
 const dateien = ['./', 'stil.css', 'app.js', 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
 const swVersion = createHash('sha1').update(JSON.stringify(daten) + css + js).digest('hex').slice(0, 10);
-writeFileSync('dist/sw.js', `// Offline-Speicher. Version = Prüfsumme des Inhalts; ein neuer Stand ersetzt den alten.
+writeFileSync(`${ZIEL}/sw.js`, `// Offline-Speicher. Version = Prüfsumme des Inhalts; ein neuer Stand ersetzt den alten.
 const V = 'kk-handbuch-${swVersion}';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(${JSON.stringify(dateien)}.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -241,6 +250,6 @@ const schriftEin = (s, pfad) => s.replace(new RegExp(`url\\("${pfad}figtree\\.wo
 const gemeinsamCss = existsSync(`${KAL}werkzeuge/gemeinsam.css`) ? schriftEin(readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8'), '\\.\\./\\.\\./statisch/schrift/') : '';
 const demoEin = (n, h) => schriftEin(h, '\\.\\./\\.\\./schrift/').replace(/<link rel="stylesheet" href="\.\.\/gemeinsam\.css">/, () => `<style>${gemeinsamCss}</style>`).replace("b.src = 'bilder/bild-' + (i < 9 ? '0' : '') + (i + 1) + '.jpg';", () => `b.src = ${JSON.stringify(Array.from({ length: 12 }, (_, i) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/bild-${String(i + 1).padStart(2, '0')}.jpg`)}`))}[i];`).replace(/bilder\/(bild-\d+\.jpg)/g, (_, b) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/${b}`)}`);
 const datenEinzeln = { ...daten, demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, demoEin(n, h)])) };
-writeFileSync('dist/ki-und-kekse-handbuch.html', seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
+writeFileSync(`${ZIEL}/ki-und-kekse-handbuch.html`, seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
 
 console.log(`Gebaut: ${kekse.length} Kekse, davon ${kekse.filter((k) => k.fertig).length} mit Text. Kapitel: ${KAPITEL.map((k) => `${KURZ[k.id]} ${kekse.filter((x) => x.kapitel === k.id).length}`).join(', ')}`);

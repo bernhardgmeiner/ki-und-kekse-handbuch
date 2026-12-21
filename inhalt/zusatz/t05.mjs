@@ -1,8 +1,5 @@
 // Zusatz zu „Gruppen-Zufall und Timer“ (Türchen 5)
 export default {
-  ersetze: [
-    ["Claude (oder Gemini bzw. ChatGPT mit „Canvas“, dem Bereich, in dem die KI kleine Programme baut und gleich anzeigt)", "Claude (oder Gemini mit „Canvas“, dem Bereich, in dem die KI kleine Programme baut und gleich anzeigt)"],
-  ],
   klapptNicht: [
     { p: 'Neben dem Chat erscheint kein Werkzeug, nur Code.', l: `Schreib: „Zeig mir das als Vorschau.“ In manchen Chatbots musst du die Vorschau erst einschalten (bei Gemini heißt der Bereich Canvas). Geht es gar nicht, kopier den Code in eine Textdatei, speichere sie als werkzeug.html und öffne sie im Browser.` },
     { p: 'Nach einer Änderung geht etwas anderes kaputt.', l: `Eine Änderung pro Runde, und nach jeder Runde alles einmal durchklicken. Ist ein Fehler nach drei Versuchen noch da, beginn einen neuen Chat mit dem Prompt und einer Zeile dazu, was schiefging.` },

@@ -30,7 +30,7 @@ try {
 const LANG = new Set(D.kekse.flatMap((k) => (k.prompts || []).flatMap((p) => p.felder.filter((f) => f.typ === 'lang').map((f) => `${k.id}|${p.id}|${f.k}`))));
 const felderZumSpeichern = () => Object.fromEntries(Object.entries(Z.felder).map(([kid, ps]) => [kid, Object.fromEntries(Object.entries(ps).map(([pid, fs]) => [pid, Object.fromEntries(Object.entries(fs).filter(([f]) => !LANG.has(`${kid}|${pid}|${f}`)))]))]));
 const merken = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ ...Z, felder: felderZumSpeichern() })); } catch {} };
-const F = { q: '', zeit: 0, kapitel: '', ohneKlasse: false, offen: false, unter: false, alle: false, filterAuf: false };
+const F = { q: '', zeit: 0, kapitel: '', ohneKlasse: false, offen: false, unter: false, fach: false };
 
 // ---------- Kleinteile ----------
 const KEKS_RASTER = D.raster.keks12.trim().split('\n');
@@ -55,26 +55,75 @@ const inDose = (id) => Z.dose.includes(id);
 function landAnwenden(w = document) {
   $$('.land-wort', w).forEach((e) => { e.textContent = e.dataset[Z.land]; });
 }
-function kopieren(text, knopf, meldung = 'Kopiert') {
-  const fertig = (ok) => { const alt = knopf.textContent; knopf.textContent = ok ? meldung : 'Bitte von Hand kopieren'; const m = $('#meldung'); if (m) m.textContent = knopf.textContent; setTimeout(() => { knopf.textContent = alt; }, 1800); };
-  const alt = () => { try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); knopf.focus(); fertig(ok); } catch { fertig(false); } };
+let hinweisUhr = 0;
+function hinweis(html) {
+  const h = $('#hinweis'); if (!h) return;
+  h.innerHTML = html; h.hidden = false; clearTimeout(hinweisUhr); hinweisUhr = setTimeout(() => { h.hidden = true; }, 9000);
+}
+function kopieren(text, knopf, danach = 'Kopiert.') {
+  const fertig = (ok) => {
+    if (ok) { const alt = knopf.textContent; knopf.textContent = 'Kopiert ✓'; setTimeout(() => { knopf.textContent = alt; }, 2200); }
+    hinweis(ok ? danach : `Dein Browser lässt das Kopieren nicht zu. Markiere den Text und kopier ihn von Hand:<textarea readonly rows="4">${esc(text)}</textarea>`);
+  };
+  const alt = () => { try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); t.remove(); knopf.focus({ preventScroll: true }); fertig(ok); } catch { fertig(false); } };
   try { navigator.clipboard.writeText(text).then(() => fertig(true), alt); } catch { alt(); }
 }
+function weiterschicken(url, titel, knopf) {
+  if (navigator.share) { navigator.share({ title: titel, url }).catch((e) => { if (e && e.name !== 'AbortError') kopieren(url, knopf, 'Link kopiert.'); }); return; }
+  kopieren(url, knopf, 'Link kopiert.');
+}
+const adresse = (k) => `${D.basis}k/${k.slug}/`;
 
 // ---------- Kopf ----------
 function kopfZeichnen() {
-  $('#zahl-dose').textContent = Z.dose.length;
-  const u = $('#zahl-dose-unten'); if (u) u.textContent = Z.dose.length || '';
-  $('#zahl-getan').textContent = `${Z.getan.length}/${D.kekse.length}`;
+  $$('.zahl-dose').forEach((e) => { e.textContent = Z.dose.length || ''; });
 }
 
 // ---------- Startseite ----------
+// Oben steht, was jemand braucht, in eigenen Worten; der Titel des Kekses steht darunter.
+const BRAUCHE = [
+  ['t03', 'einen Text in drei Schwierigkeitsstufen'],
+  ['t02', 'ein Arbeitsblatt zu einem Video'],
+  ['t09', 'eine Hausübung, die auch mit KI etwas bringt'],
+  ['t13', 'Hilfe beim Korrigieren von Texten'],
+  ['t21', 'ein Quiz zum Wiederholen'],
+  ['n09', 'eine Stunde über KI, ganz ohne Geräte'],
+  ['t01', 'bessere Antworten vom Chatbot'],
+];
+const GRAU = '#e6ddcf';
+const BLATT = '<svg class="px keks" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a211b" d="M2 0h6v1h1v1h1v10H2z"/><path fill="#fffaf2" d="M3 1h4v3h2v7H3z"/><path fill="#a8692f" d="M4 5h4v1H4zM4 7h4v1H4zM4 9h3v1H4z"/></svg>';
+function start() {
+  const n = D.kekse.length;
+  const zeile = (ziel, bild, gross, klein) => `<li><a class="zeile" href="${ziel}">${bild}<span><b>${esc(landText(gross))}</b><small>${klein}</small></span></a></li>`;
+  $('#ansicht').innerHTML = `
+  <section class="auftakt pulli"><div class="auftakt-innen">
+    <h1>${n} kurze Anleitungen für KI im Unterricht</h1>
+    <p class="unter">Mit Prompts zum Kopieren und Beispielen nach Fach. Sie heißen Kekse, weil sie klein sind. Gratis und ohne Anmeldung, von Bernhard Gmeiner, Lehrer in Wien.</p>
+    <div class="buntes">${D.kapitel.slice(0, 8).map((k) => keksSvg(k.guss)).join('')}</div>
+  </div></section>
+  <div class="start-spalten">
+    <section><h2 class="frage">Ich brauche …</h2>
+      <ul class="zeilen rahmen">${BRAUCHE.map(([id, t]) => { const k = KEKS[id]; return k ? zeile('#k-' + k.slug, keksSvg(KAP[k.kapitel].guss, getan(id)), t, `${esc(k.titel)} · ${zeitKurz(k)}`) : ''; }).join('')}
+      ${zeile('#s-fortbildung', BLATT, 'eine fertige Fortbildung fürs Kollegium', 'Ablauf, Folien und Vorlagen · 90 Min.')}</ul>
+      <p class="neben">Noch nie einen Chatbot benutzt? <a href="#s-einstieg">Dann fang hier an.</a></p>
+    </section>
+    <section><h2 class="frage">Alle ${n} nach Thema</h2>
+      <ul class="zeilen themen">${D.kapitel.map((k) => `<li><a href="#thema-${k.id}" style="--guss:${k.guss}"><span>${esc(k.titel)}</span><i>${D.kekse.filter((x) => x.kapitel === k.id).length}</i></a></li>`).join('')}</ul>
+      <p class="leiste"><a class="knopf" href="#alle">Alle durchsuchen</a><button class="knopf" data-tun="zufall">Zufallskeks</button></p>
+      <p class="neben">Du unterrichtest in Deutschland? <button class="textknopf" data-tun="einstellungen">Begriffe umstellen</button></p>
+    </section>
+  </div>`;
+  landAnwenden($('#ansicht'));
+}
+
+// ---------- Alle Kekse: Suche, Filter, Liste ----------
 function passt(k) {
   if (F.kapitel && k.kapitel !== F.kapitel) return false;
   if (F.zeit && k.zeit > F.zeit) return false;
   if (F.ohneKlasse && k.konto === 'klasse') return false;
   if (F.unter && k.stufe === 'ober') return false;
   if (F.offen && getan(k.id)) return false;
+  if (F.fach && Z.fach && !(k.beispiele && k.beispiele[Z.fach])) return false;
   if (F.q) { const w = falten(F.q).split(/\s+/).filter(Boolean); if (!w.every((x) => k.such.includes(x))) return false; }
   return true;
 }
@@ -82,69 +131,65 @@ function karte(k) {
   const kap = KAP[k.kapitel];
   return `<li class="karte" style="--guss:${kap.guss}">
     ${keksSvg(kap.guss, getan(k.id))}
-    <h3><a href="#k-${k.slug}">${esc(k.titel)}</a></h3>
+    <div><h3><a href="#k-${k.slug}">${esc(k.titel)}</a></h3>
     <p class="nutzen">${k.nutzenHtml}</p>
-    <div class="fuss">
-      <span class="zeit">Keks ${k.nr} · ${zeitKurz(k)}</span>
-      ${k.fertig ? '' : '<span class="marke-klein">Text folgt</span>'}
-      <button class="knopf klein" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'In der Dose' : 'In die Dose'}</button>
-    </div></li>`;
+    <p class="zeit">${zeitKurz(k)}${k.stufe === 'ober' ? ' · Oberstufe' : ''}${k.konto === 'niemand' ? ' · ohne Konto' : ''}</p></div>
+    <button class="merken" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}" aria-label="${esc(k.titel)} merken">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button></li>`;
 }
+const filterZahl = () => [F.zeit, F.ohneKlasse, F.unter, F.offen, F.fach && Z.fach].filter(Boolean).length;
 function listeZeichnen() {
   const treffer = D.kekse.filter(passt);
-  const ein = $('#einstieg'); if (ein) ein.hidden = filterAktiv();
-  if (!filterAktiv()) { $('#liste').innerHTML = ''; $('#treffer').textContent = ''; return treffer; }
+  // Bei einer Suche stehen Treffer im Titel vor Treffern irgendwo im Text
+  const w = falten(F.q).split(/\s+/).filter(Boolean);
   let h = '';
-  D.kapitel.forEach((kap) => {
+  if (w.length) {
+    const wert = (k) => (w.every((x) => falten(k.titel).includes(x)) ? 0 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(x)) ? 1 : 2);
+    const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || a[1].nr - b[1].nr).map((x) => x[1]);
+    if (ks.length) h += `<ul class="karten">${ks.map(karte).join('')}</ul>`;
+    const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x)));
+    if (ss.length) h += `<section class="kapitel" style="--guss:${GRAU}"><h2>Außerdem im Handbuch</h2><ul class="karten">${ss.map(seitenKarte).join('')}</ul></section>`;
+  } else D.kapitel.forEach((kap) => {
     const ks = treffer.filter((k) => k.kapitel === kap.id);
-    if (!ks.length) return;
-    h += `<section class="kapitel" style="--guss:${kap.guss}"><h2>${esc(kap.titel)} <small>${ks.length} ${ks.length === 1 ? 'Keks' : 'Kekse'}</small></h2><ul class="karten">${ks.map(karte).join('')}</ul></section>`;
+    if (ks.length) h += `<section class="kapitel" style="--guss:${kap.guss}">${F.kapitel ? '' : `<h2>${esc(kap.titel)}</h2>`}<ul class="karten">${ks.map(karte).join('')}</ul></section>`;
   });
-  if (F.q) { const w = falten(F.q).split(/\s+/).filter(Boolean); const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x))); if (ss.length) h += `<section class="kapitel" style="--guss:#e6ddcf"><h2>Rund ums Buch <small>${ss.length}</small></h2><ul class="karten">${ss.map((s) => `<li class="karte" style="--guss:#e6ddcf">${keksSvg('#e6ddcf')}<h3><a href="#s-${s.id}">${esc(s.titel)}</a></h3><p class="nutzen">${s.nutzenHtml}</p></li>`).join('')}</ul></section>`; }
-  $('#liste').innerHTML = h || '<p class="leer">Kein Keks passt zu dieser Auswahl.</p>';
-  $('#liste').insertAdjacentHTML('afterbegin', '<p class="leiste"><button class="knopf klein" data-tun="filter-reset">← Zur Übersicht</button></p>');
-  $('#treffer').textContent = treffer.length === D.kekse.length ? `${D.kekse.length} Kekse in ${D.kapitel.length - 1} Kapiteln und einem Anhang` : `${treffer.length} von ${D.kekse.length} Keksen`;
+  $('#liste').innerHTML = h || `<p class="leer">Dazu gibt es keinen Keks. <button class="textknopf" data-tun="filter-reset">Suche und Filter löschen</button></p>`;
+  $('#treffer').textContent = w.length || filterZahl() ? `${treffer.length} von ${D.kekse.length} Keksen` : '';
   landAnwenden($('#liste'));
   return treffer;
 }
-const EINSTIEG = ['t01', 't03', 't09', 'n05', 'n09', 't21'];
-const filterAktiv = () => !!(F.q || F.zeit || F.kapitel || F.ohneKlasse || F.unter || F.offen || F.alle);
-function start() {
-  const chips = [
-    ['zeit', 15, 'bis 15 Minuten'], ['zeit', 30, 'bis 30 Minuten'], ['zeit', 60, 'bis eine Stunde'],
-    ['ohneKlasse', true, 'ohne Konto für die Klasse'], ['unter', true, 'auch für die Unterstufe'], ['offen', true, 'noch nicht probiert'],
-  ];
-  $('#ansicht').innerHTML = `
-  <section class="auftakt">
-    <h1>${D.kekse.length} Kekse KI für die Schule</h1>
-    <p class="unter">Gratis und ohne Anmeldung. Such dir aus, was du gerade vorhast.</p>
-  </section>
-  <div class="suche"><label class="nur-vorlesen" for="q">Suche</label><input id="q" type="search" placeholder="Suchen: Korrektur, Quiz, Elternbrief …" value="${esc(F.q)}" autocomplete="off"><button class="knopf" data-tun="filter-auf" aria-expanded="${!!F.filterAuf}" aria-controls="filterfeld">Filter</button></div>
-  <div id="filterfeld" ${F.filterAuf ? '' : 'hidden'}>
-    <div class="filter" role="group" aria-label="Filter">${chips.map(([f, w, t]) => `<button class="chip" data-filter="${f}" data-wert="${w}" aria-pressed="${F[f] === w}">${t}</button>`).join('')}</div>
-    <div class="filter" role="group" aria-label="Kapitel">${D.kapitel.map((k) => `<button class="chip kap" style="--guss:${k.guss}" data-filter="kapitel" data-wert="${k.id}" aria-pressed="${F.kapitel === k.id}">${esc(k.kurz)}</button>`).join('')}</div>
-  </div>
-  <div id="einstieg">
-    <section class="kapitel" style="--guss:var(--gelb)"><h2>Fang hier an <small>sechs Kekse</small></h2><ul class="karten">${EINSTIEG.map((id) => KEKS[id]).filter(Boolean).map(karte).join('')}</ul></section>
-    <section class="kapitel" style="--guss:var(--linie)"><h2>Was hast du vor?</h2>
-      <div class="kacheln">${D.kapitel.map((k) => `<button class="kachel" style="--guss:${k.guss}" data-filter="kapitel" data-wert="${k.id}">${keksSvg(k.guss)}<span><b>${esc(k.titel)}</b><small>${D.kekse.filter((x) => x.kapitel === k.id).length} Kekse</small></span></button>`).join('')}</div>
-      <p class="leiste"><button class="knopf" data-tun="alle">Alle ${D.kekse.length} Kekse</button><button class="knopf" data-tun="zufall">Zufallskeks</button></p>
-    </section>
-    <div class="fortschritt"><div class="balken" role="img" aria-label="Fortschritt"><i style="width:${(Z.getan.length / D.kekse.length) * 100}%"></i></div><span class="zahl">${Z.getan.length} von ${D.kekse.length} probiert</span></div>
-  </div>
+const seitenKarte = (s) => `<li class="karte" style="--guss:${GRAU}">${BLATT}<div><h3><a href="#s-${s.id}">${esc(landText(s.titel))}</a></h3><p class="nutzen">${s.nutzenHtml}</p></div></li>`;
+function alle(kapitel) {
+  F.kapitel = kapitel || '';
+  const kap = KAP[F.kapitel];
+  const chips = [['zeit', 15, 'bis 15 Minuten'], ['zeit', 60, 'bis eine Stunde'], ['ohneKlasse', true, 'ohne Konto für die Klasse'], ['unter', true, 'auch für die Unterstufe'], ...(Z.getan.length ? [['offen', true, 'noch nicht probiert']] : [])];
+  $('#ansicht').innerHTML = `<a class="zurueck" href="#start">← Start</a>
+  <section class="seiten-kopf"><h1>${kap ? esc(kap.titel) : `Alle ${D.kekse.length} Kekse`}</h1></section>
+  <div class="suche"><label class="nur-vorlesen" for="q">Suche</label><input id="q" type="search" placeholder="Quiz, Elternbrief, Chemie …" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></div>
+  <div class="filter" role="group" aria-label="Filter">
+    <label class="chip fachfilter"><span class="nur-vorlesen">Beispiel für mein Fach</span><select data-schalter="fachfilter"><option value="">jedes Fach</option>${D.faecher.map((f) => `<option value="${f.id}" ${F.fach && Z.fach === f.id ? 'selected' : ''}>${esc(f[Z.land] || f.name)}</option>`).join('')}</select></label>
+    ${chips.map(([f, w, t]) => `<button class="chip" data-filter="${f}" data-wert="${w}" aria-pressed="${F[f] === w}">${t}</button>`).join('')}</div>
   <p class="treffer" id="treffer" aria-live="polite"></p>
-  <div id="liste"></div>`;
+  <div id="liste"></div>
+  ${kap ? '<p class="leiste"><a class="knopf" href="#alle">Alle Kekse zeigen</a></p>' : ''}`;
   listeZeichnen();
   $('#q').addEventListener('input', (e) => { F.q = e.target.value; listeZeichnen(); });
 }
-// Seite „Buch“: alles rund um die Kekse an einem Ort
+// Seite „Extras“: alles rund um die Kekse an einem Ort
+const GRUPPEN = [
+  ['Für den Anfang', ['einstieg', 'lesepfade', 'glossar']],
+  ['Fortbildung im Kollegium', ['fortbildung', 'fortbildung-leitung', 'vorlagen']],
+  ['Zum Nachschlagen', ['werkzeuge', 'namen', 'forschung']],
+  ['Über das Buch', ['vorwort', 'haltung']],
+];
 function buchMenue() {
-  const vorn = D.seiten.filter((s) => s.ort === 'vorn'); const hinten = D.seiten.filter((s) => s.ort !== 'vorn');
-  const zeile = (s) => `<li class="karte" style="--guss:#e6ddcf">${keksSvg('#e6ddcf')}<h3><a href="#s-${s.id}">${esc(s.titel)}</a></h3><p class="nutzen">${s.nutzenHtml}</p></li>`;
-  $('#ansicht').innerHTML = `<section class="auftakt"><h1>Rund ums Buch</h1><p class="unter">Einstieg, Haltung, Fortbildung, Werkzeuge und Vorlagen.</p></section>
-  <section class="kapitel" style="--guss:#e6ddcf"><h2>Zum Einstieg</h2><ul class="karten">${vorn.map(zeile).join('')}</ul></section>
-  <section class="kapitel" style="--guss:#e6ddcf"><h2>Zum Nachschlagen</h2><ul class="karten">${hinten.map(zeile).join('')}</ul></section>
-  <section class="kapitel" style="--guss:#e6ddcf"><h2>Einstellungen</h2>${schalterHtml()}${IM_RAHMEN ? '' : '<p class="leiste"><a class="knopf" href="#buch">Ganzes Buch drucken</a></p>'}</section>`;
+  const bekannt = new Set(GRUPPEN.flatMap((g) => g[1]));
+  const rest = D.seiten.filter((s) => !bekannt.has(s.id)).map((s) => s.id);
+  const gruppen = rest.length ? [...GRUPPEN, ['Außerdem', rest]] : GRUPPEN;
+  const lade = (D.downloads || []).map((d) => `<li><a class="zeile" href="${d.datei}" download>${BLATT}<span><b>${esc(d.titel)}</b><small>${esc(d.text)}</small></span></a></li>`).join('');
+  $('#ansicht').innerHTML = `<section class="seiten-kopf"><h1>Extras</h1></section>
+  ${gruppen.map(([t, ids]) => `<section class="kapitel" style="--guss:${GRAU}"><h2>${t}</h2><ul class="karten">${ids.map((id) => SEITE[id]).filter(Boolean).map(seitenKarte).join('')}</ul></section>`).join('')}
+  ${lade && !IM_RAHMEN ? `<section class="kapitel" id="herunterladen" style="--guss:${GRAU}"><h2>Zum Herunterladen</h2><ul class="zeilen rahmen">${lade}</ul></section>` : ''}
+  <section class="kapitel" style="--guss:${GRAU}"><h2>Fach und Begriffe</h2>${schalterHtml()}</section>`;
   landAnwenden($('#ansicht'));
 }
 function schalterHtml() {
@@ -176,6 +221,10 @@ function promptText(k, p, alsHtml) {
     return w ? `<mark>${esc(w)}</mark>` : `<span class="luecke">${esc(leer)}</span>`;
   }).join('');
 }
+// Felder ohne Inhalt: Der Chatbot fragt danach, statt mit Klammern zu raten.
+const offeneFelder = (k, p) => (p.fragt === false ? [] : p.felder.filter((f) => !landText(String(feldWert(k, p, f))).trim()).map((f) => (f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : landText(f.label))));
+const nachfrage = (k, p) => { const o = offeneFelder(k, p); return o.length ? `\n\nNoch offen: ${o.join(', ')}. Frag mich zuerst danach, eine Frage nach der anderen, und fang erst an, wenn du alles hast.` : ''; };
+const promptAnzeige = (k, p) => promptText(k, p, true) + (nachfrage(k, p) ? `<span class="nachfrage">${esc(nachfrage(k, p))}</span>` : '');
 function promptHtml(k, p, vor = '') {
   const felder = p.felder.map((f) => {
     const id = `f-${k.id}-${p.id}-${f.k}`; const w = esc(feldWert(k, p, f));
@@ -186,8 +235,8 @@ function promptHtml(k, p, vor = '') {
   }).join('');
   return `<div class="zusammen">${vor}${p.titel ? `<h3>${esc(p.titel)}</h3>` : ''}<div class="prompt" data-prompt-box="${p.id}">
     ${felder ? `<div class="felder">${felder}</div>` : ''}
-    <pre>${promptText(k, p, true)}</pre>
-    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">Prompt kopieren</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder leeren</button>` : ''}</div>
+    <pre>${promptAnzeige(k, p)}</pre>
+    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">${p.knopf || 'Prompt kopieren'}</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder leeren</button>` : ''}</div>
   </div></div>`;
 }
 let beispielFach = '';
@@ -199,40 +248,50 @@ function beispielHtml(k) {
     <div class="fachwahl" role="group" aria-label="Fach für das Beispiel">${ids.map((id) => `<button class="chip" data-tun="beispiel" data-fach="${id}" aria-pressed="${id === wahl}">${esc(fachName(id))}</button>`).join('')}</div>
     <div id="beispiel">${b.html}${Object.keys(b.felder).length ? `<p class="kein-druck"><button class="knopf klein" data-tun="beispiel-einsetzen" data-fach="${wahl}">Dieses Beispiel in den Prompt einsetzen</button></p>` : ''}</div>`;
 }
+function passtDazu(k) {
+  const i = D.kekse.indexOf(k); const nach = D.kekse[(i + 1) % D.kekse.length];
+  const paare = (k.passt || []).map(([id, grund]) => [KEKS[id], grund]).filter(([x]) => x);
+  if (!paare.length) paare.push([nach, '']);
+  return `<nav class="passt" aria-labelledby="passt-titel"><h2 id="passt-titel">Passt dazu</h2><ul class="zeilen rahmen">${paare.map(([x, g]) => `<li><a class="zeile" href="#k-${x.slug}">${keksSvg(KAP[x.kapitel].guss, getan(x.id))}<span><b>${esc(x.titel)}</b><small>${esc(landText(g || klartextVon(x.nutzenHtml)))}</small></span></a></li>`).join('')}</ul></nav>`;
+}
+const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
 const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen"></iframe>`;
-const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein Werkzeug zum Ausprobieren: ${esc(D.basis)}#k-${esc(k.slug)}</p>`;
+const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein Werkzeug zum Ausprobieren: ${esc(adresse(k).replace(/^https?:\/\//, ''))}</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
+// „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
+const probeHtml = (k) => (!k.probe ? '' : `<section class="probe" aria-label="So sieht das aus">
+    ${k.probe.einHtml ? `<div class="ein"><h2>${esc(landText(k.probe.einTitel || 'Vorher'))}</h2>${k.probe.einHtml}</div>` : ''}
+    <div class="aus"><h2>${esc(landText(k.probe.ausTitel || 'Nachher'))}</h2>${k.probe.ausHtml}</div>
+    ${k.probe.von ? `<p class="von">${esc(landText(k.probe.von))}</p>` : ''}</section>`);
 function keksHtml(k, buch) {
   const kap = KAP[k.kapitel];
-  const i = D.kekse.indexOf(k); const vor = D.kekse[i - 1]; const nach = D.kekse[i + 1];
   const konto = { niemand: 'niemand braucht ein Konto', du: 'nur du brauchst ein Konto', klasse: 'die Klasse arbeitet selbst mit einem Tool, das deine Schule freigegeben hat' }[k.konto];
-  let h = `${buch ? '' : '<a class="zurueck" href="#start">← Alle Kekse</a>'}
+  let h = `${buch ? '' : `<a class="zurueck" href="#thema-${kap.id}">← ${esc(kap.titel)}</a>`}
   <div class="nur-druck druckkopf">${keksSvg(kap.guss)}<span>KI &amp; Kekse – das Handbuch</span><span class="rechts">${esc(kap.titel)} · Keks ${k.nr}</span></div>
   <article id="${buch ? 'b-' + k.slug : 'keks'}" style="--guss:${kap.guss}">
   <header class="keks-kopf">
-    <div class="oben kein-druck">${keksSvg(kap.guss, getan(k.id))}<span>Keks ${k.nr} · ${esc(kap.titel)}</span></div>
+    <div class="oben kein-druck">${keksSvg(kap.guss, getan(k.id))}</div>
     <h1>${esc(k.titel)}</h1><p class="nutzen">${k.nutzenHtml}</p>
   </header>
   <dl class="daten">
+    ${k.danachHtml ? `<dt>Danach hast du</dt><dd>${k.danachHtml}</dd>` : ''}
     <dt>Zeit</dt><dd>${esc(k.zeitText)}</dd>
     ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
     <dt>Für</dt><dd>${k.stufe === 'ober' ? 'Oberstufe' : 'Unter- und Oberstufe'}</dd>
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
-    ${k.ziel ? `<dt>Ziel</dt><dd>${esc(landText(k.ziel))}</dd>` : ''}
   </dl>
-  <span class="stempel">geprüft: ${esc(k.stand)}</span>
   ${buch ? '' : `<div class="aktion">
     ${k.prompts && k.prompts.length ? `<button class="knopf voll haupt" data-tun="prompt-kopieren" data-prompt="${k.prompts[0].id}">Prompt kopieren</button>` : `<button class="knopf voll haupt" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>`}
-    <button class="knopf" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'In der Dose' : 'In die Dose'}</button>
+    <button class="knopf" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button>
     <button class="knopf" data-tun="mehr" aria-expanded="false" aria-controls="mehr-menue">Mehr</button>
     <div id="mehr-menue" class="mehr-menue" hidden>
       ${k.prompts && k.prompts.length ? `<button class="knopf" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>` : ''}
       ${k.schritte ? '<button class="knopf" data-tun="beamer">Beamer-Modus</button>' : ''}
       ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Als A4 drucken</button>'}
-      <button class="knopf" data-tun="link" data-link="${D.basis}#k-${k.slug}">Link kopieren</button>
+      <button class="knopf" data-tun="teilen" data-link="${adresse(k)}" data-titel="${esc(k.titel)}">Weiterschicken</button>
     </div>
   </div><nav class="sprung-zeile" aria-label="Abschnitte" id="sprung-zeile"></nav>`}
-  <div class="text">`;
+  <div class="text">${probeHtml(k)}`;
   if (!k.fertig) {
     h += `<p style="margin-top:24px"><span class="marke-klein">Text folgt</span></p>`;
     if (k.demo) h += demoHtml(k);
@@ -258,13 +317,14 @@ function keksHtml(k, buch) {
     ${k.demo ? demoHtml(k) : ''}`;
   }
   h += `${k.creditHtml ? `<p class="herkunft">${k.creditHtml}</p>` : ''}
-  <div class="nur-druck qr-zeile">${k.qr}<p><strong>${k.prompts && k.prompts.length ? 'Prompt zum Kopieren und Ausfüllen:' : 'Dieser Keks im Web-Buch:'}</strong><br>${esc(D.basis)}#k-${esc(k.slug)}</p></div>
+  <p class="herkunft geprueft">Werkzeuge und Links geprüft: ${esc(k.stand)}</p>
+  <div class="nur-druck qr-zeile">${k.qr}<p><strong>${k.prompts && k.prompts.length ? 'Prompt zum Kopieren und Ausfüllen:' : 'Dieser Keks im Web-Buch:'}</strong><br>${esc(adresse(k).replace(/^https?:\/\//, ''))}</p></div>
   <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · geprüft: ${esc(k.stand)}</p>
   </div></article>
-  ${buch ? '' : `<nav class="blaettern" aria-label="Blättern">${vor ? `<a class="knopf klein" href="#k-${vor.slug}">← Keks ${vor.nr}</a>` : '<span></span>'}${nach ? `<a class="knopf klein" href="#k-${nach.slug}">Keks ${nach.nr} →</a>` : ''}</nav>`}`;
+  ${buch ? '' : passtDazu(k)}`;
   return h;
 }
-const KURZ_H2 = [[/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Prompt'], [/Fach/, 'Dein Fach'], [/nicht klappt/, 'Pannen'], [/weitergehen/, 'Weiter'], [/Was bleibt/, 'Was bleibt'], [/Kollegium/, 'Kollegium'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
+const KURZ_H2 = [[/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Prompt'], [/Fach/, 'Beispiele'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
 function keksSeite(k) {
   $('#ansicht').innerHTML = keksHtml(k, false); landAnwenden($('#ansicht'));
   const z = $('#sprung-zeile'); if (z) z.innerHTML = $$('#ansicht .text h2').map((h, i) => { const m = KURZ_H2.find(([re]) => re.test(h.textContent)); return m ? `<button class="chip" data-tun="sprung" data-ziel="${i}">${m[1]}</button>` : ''; }).join('');
@@ -272,15 +332,13 @@ function keksSeite(k) {
 }
 const SEITE = tabelle((D.seiten || []).map((s) => [s.id, s]));
 function seiteHtml(s, buch) {
-  const i = D.seiten.indexOf(s); const vor = D.seiten[i - 1]; const nach = D.seiten[i + 1];
-  return `${buch ? '' : '<a class="zurueck" href="#start">← Zur Übersicht</a>'}
+  return `${buch ? '' : '<a class="zurueck" href="#seiten">← Extras</a>'}
   <div class="nur-druck druckkopf">${keksSvg('#e6ddcf')}<span>KI &amp; Kekse – das Handbuch</span><span class="rechts">${esc(s.titel)}</span></div>
   <article id="${buch ? 'b-s-' + s.id : 'seite'}" class="seite" style="--guss:#e6ddcf">
   <header class="keks-kopf"><h1>${esc(s.titel)}</h1><p class="nutzen">${s.nutzenHtml}</p></header>
-  ${buch || IM_RAHMEN ? '' : '<div class="leiste"><button class="knopf" data-tun="drucken">Als A4 drucken</button><button class="knopf" data-tun="link" data-link="' + D.basis + '#s-' + s.id + '">Link kopieren</button></div>'}
+  ${buch || IM_RAHMEN ? '' : '<div class="leiste"><button class="knopf" data-tun="drucken">Als A4 drucken</button><button class="knopf" data-tun="teilen" data-link="' + D.basis + '#s-' + s.id + '" data-titel="' + esc(landText(s.titel)) + '">Weiterschicken</button></div>'}
   <div class="text">${s.html}
-  <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · Stand: ${esc(D.stand)}</p></div></article>
-  ${buch ? '' : `<nav class="blaettern" aria-label="Blättern">${vor ? `<a class="knopf klein" href="#s-${vor.id}">← ${esc(vor.kurz)}</a>` : '<span></span>'}${nach ? `<a class="knopf klein" href="#s-${nach.id}">${esc(nach.kurz)} →</a>` : ''}</nav>`}`;
+  <p class="nur-druck druckfuss">KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · Stand: ${esc(D.stand)}</p></div></article>`;
 }
 function buchAnsicht() {
   const vorn = D.seiten.filter((s) => s.ort === 'vorn'); const hinten = D.seiten.filter((s) => s.ort !== 'vorn');
@@ -300,7 +358,7 @@ function buchAnsicht() {
 }
 function promptNeu(k, pid) {
   const p = k.prompts.find((x) => x.id === pid);
-  const box = $(`[data-prompt-box="${pid}"]`); if (box) $('pre', box).innerHTML = promptText(k, p, true);
+  const box = $(`[data-prompt-box="${pid}"]`); if (box) $('pre', box).innerHTML = promptAnzeige(k, p);
 }
 
 // ---------- Keksdose ----------
@@ -308,11 +366,9 @@ function doseSeite(ids) {
   const fremd = ids && ids.join() !== Z.dose.join();
   const liste = (ids || Z.dose).map((id) => KEKS[id]).filter(Boolean);
   const link = `${D.basis}#dose-${liste.map((k) => k.id).join('-')}`;
-  $('#ansicht').innerHTML = `<a class="zurueck" href="#start">← Alle Kekse</a>
-  <div class="dose-kopf"><h1>${fremd ? 'Eine Keksdose für dich' : 'Deine Keksdose'}</h1>
-  <p>${liste.length ? `${liste.length} ${liste.length === 1 ? 'Keks' : 'Kekse'}. Der Link enthält die Auswahl; schick ihn an deine Fachgruppe.` : (ids ? 'Dieser Link enthält keine gültigen Kekse. ' : 'Noch leer. ') + 'Leg auf der Startseite Kekse hinein und gib die Auswahl als Link weiter. <a href="#start">Zur Übersicht</a>'}</p>
-  ${liste.length ? `<div class="linkfeld"><label class="nur-vorlesen" for="dosenlink">Link zur Dose</label><input id="dosenlink" readonly value="${esc(link)}"><button class="knopf" data-tun="link" data-link="${esc(link)}">Link kopieren</button></div>
-  <div class="leiste">${fremd ? `<button class="knopf voll" data-tun="dose-uebernehmen" data-ids="${liste.map((k) => k.id).join('-')}">In meine Dose übernehmen</button>` : '<button class="knopf klein" data-tun="dose-leeren">Dose leeren</button>'}</div>` : ''}</div>
+  $('#ansicht').innerHTML = `<section class="seiten-kopf"><h1>${fremd ? 'Eine Auswahl für dich' : 'Gemerkt'}</h1>
+  <p class="unter">${liste.length ? (fremd ? `${liste.length} ${liste.length === 1 ? 'Keks' : 'Kekse'}, für dich zusammengestellt.` : 'Deine Auswahl bleibt in diesem Browser. Als Link kannst du sie an Kolleg:innen weitergeben.') : (ids ? 'Dieser Link enthält keine gültigen Kekse.' : 'Noch nichts gemerkt. Tippe bei einem Keks auf „Merken“, dann findest du ihn hier wieder. Die ganze Auswahl kannst du als einen Link weitergeben.')}</p></section>
+  ${liste.length ? `<div class="leiste">${fremd ? `<button class="knopf voll" data-tun="dose-uebernehmen" data-ids="${liste.map((k) => k.id).join('-')}">Alle merken</button>` : ''}<button class="knopf${fremd ? '' : ' voll'}" data-tun="teilen" data-link="${esc(link)}" data-titel="Kekse aus dem Handbuch KI &amp; Kekse">Auswahl weiterschicken</button>${fremd ? '' : '<button class="knopf" data-tun="dose-leeren">Leeren</button>'}</div>` : '<p class="leiste"><a class="knopf voll" href="#alle">Kekse ansehen</a></p>'}
   <ul class="karten" style="margin-top:18px">${liste.map(karte).join('')}</ul>`;
   landAnwenden($('#ansicht'));
 }
@@ -350,20 +406,25 @@ function weg(springen = true) {
   const h = location.hash.replace(/^#/, '');
   aktuell = null;
   if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); oben(); document.title = `${k.titel} – KI & Kekse`; return; } }
-  if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? [...new Set(h.slice(5).split('-').filter((id) => KEKS[id]))] : null); oben(); document.title = 'Keksdose – KI & Kekse'; return; }
+  if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? [...new Set(h.slice(5).split('-').filter((id) => KEKS[id]))] : null); oben(); document.title = 'Gemerkt – KI & Kekse'; return; }
   if (h.startsWith('s-') && SEITE[h.slice(2)]) { const s = SEITE[h.slice(2)]; $('#ansicht').innerHTML = seiteHtml(s, false); landAnwenden($('#ansicht')); oben(); document.title = `${s.titel} – KI & Kekse`; return; }
-  if (h === 'seiten') { buchMenue(); oben(); document.title = 'Rund ums Buch – KI & Kekse'; navZeichnen(); return; }
+  if (h === 'alle' || (h.startsWith('thema-') && KAP[h.slice(6)])) { alle(h === 'alle' ? '' : h.slice(6)); oben(); document.title = `${h === 'alle' ? 'Alle Kekse' : KAP[h.slice(6)].titel} – KI & Kekse`; return; }
+  if (h === 'seiten') { buchMenue(); oben(); document.title = 'Extras – KI & Kekse'; return; }
   if (h === 'buch') { buchAnsicht(); oben(); document.title = 'KI & Kekse – das Handbuch'; return; }
-  start(); document.title = 'KI & Kekse – das Handbuch';
+  start(); oben(); document.title = 'KI & Kekse – das Handbuch';
 }
 // Gezählt werden nur bekannte Seiten; alles andere landet unter „sonstige“. Die Suche in der Adresse wird nicht mitgeschickt.
 function zaehlen() { try {
   if (!window.goatcounter || !window.goatcounter.count) return;
   const h = location.hash.replace(/^#/, '') || 'start';
-  const bekannt = /^(start|dose|buch|seiten)$/.test(h) || (h.startsWith('k-') && D.kekse.some((k) => k.slug === h.slice(2))) || (h.startsWith('s-') && SEITE[h.slice(2)]);
+  const bekannt = /^(start|alle|dose|buch|seiten)$/.test(h) || (h.startsWith('thema-') && KAP[h.slice(6)]) || (h.startsWith('k-') && D.kekse.some((k) => k.slug === h.slice(2))) || (h.startsWith('s-') && SEITE[h.slice(2)]);
   window.goatcounter.count({ path: 'handbuch/' + (h.startsWith('dose-') ? 'dose-geteilt' : bekannt ? h : 'sonstige') });
 } catch {} }
-function navZeichnen() { const h = location.hash.replace(/^#/, '') || 'start'; $$('.unten-nav a').forEach((a) => { const z = a.dataset.nav; const an = z === 'start' ? (h === 'start' || h.startsWith('k-')) : z === 'wege' ? h === 's-lesepfade' : z === 'seiten' ? (h === 'seiten' || h === 'buch' || (h.startsWith('s-') && h !== 's-lesepfade')) : h.startsWith('dose'); a.setAttribute('aria-current', an ? 'page' : 'false'); }); }
+function navZeichnen() {
+  const h = location.hash.replace(/^#/, '') || 'start';
+  const ort = h === 's-lesepfade' ? 'wege' : h === 'seiten' || h === 'buch' || h.startsWith('s-') ? 'seiten' : h.startsWith('dose') ? 'dose' : 'start';
+  $$('[data-nav]').forEach((a) => { if (a.dataset.nav === ort) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
 addEventListener('hashchange', () => { weg(); navZeichnen(); zaehlen(); const h = $('#ansicht h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
 
 // ---------- Ereignisse ----------
@@ -374,21 +435,20 @@ document.addEventListener('click', (e) => {
     const f = t.dataset.filter; let w = t.dataset.wert; if (f === 'zeit') w = Number(w); else if (w === 'true') w = true;
     F[f] = F[f] === w ? (f === 'zeit' ? 0 : f === 'kapitel' ? '' : false) : w;
     $$(`[data-filter="${f}"]`).forEach((b) => b.setAttribute('aria-pressed', String(F[f] === (f === 'zeit' ? Number(b.dataset.wert) : b.dataset.wert === 'true' ? true : b.dataset.wert))));
-    listeZeichnen(); if (t.classList.contains('kachel')) window.scrollTo(0, 0); return;
+    listeZeichnen(); return;
   }
   const tun = t.dataset.tun; const k = aktuell;
   if (!k && /^(prompt-|beispiel|beamer)/.test(tun)) return;
-  if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'In der Dose' : 'In die Dose'; if (location.hash === '#dose') doseSeite(null); }
+  if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'Gemerkt' : 'Merken'; if (location.hash === '#dose') doseSeite(null); }
   else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); kopfZeichnen(); keksSeite(KEKS[id]); }
-  else if (tun === 'alle') { F.alle = true; listeZeichnen(); $('#treffer').scrollIntoView(); }
-  else if (tun === 'filter-auf') { F.filterAuf = !F.filterAuf; $('#filterfeld').hidden = !F.filterAuf; t.setAttribute('aria-expanded', String(F.filterAuf)); }
-  else if (tun === 'filter-reset') { Object.assign(F, { q: '', zeit: 0, kapitel: '', ohneKlasse: false, offen: false, unter: false, alle: false }); start(); window.scrollTo(0, 0); }
+  else if (tun === 'filter-reset') { Object.assign(F, { q: '', zeit: 0, ohneKlasse: false, offen: false, unter: false, fach: false }); if (location.hash === '#alle') alle(''); else location.hash = 'alle'; }
+  else if (tun === 'suchen') { const da = () => { const q = $('#q'); if (q) q.focus(); }; if ($('#q')) da(); else { location.hash = 'alle'; setTimeout(da, 60); } }
   else if (tun === 'sprung') { const z = $$('#ansicht .text h2')[Number(t.dataset.ziel)]; if (z) { const y = z.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: y, behavior: 'smooth' }); } }
   else if (tun === 'mehr') { const m = $('#mehr-menue'); m.hidden = !m.hidden; t.setAttribute('aria-expanded', String(!m.hidden)); }
-  else if (tun === 'zufall') { const l = D.kekse.filter(passt).filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse.filter(passt); if (!pool.length) { const m = $('#meldung'); if (m) m.textContent = 'Kein Keks passt zu dieser Auswahl.'; } if (pool.length) location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
-  else if (tun === 'link') kopieren(t.dataset.link, t, 'Link kopiert');
+  else if (tun === 'zufall') { const l = D.kekse.filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse; location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
+  else if (tun === 'teilen') weiterschicken(t.dataset.link, t.dataset.titel, t);
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
-  else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); kopieren(promptText(k, p, false), t, 'Kopiert'); }
+  else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); kopieren(promptText(k, p, false) + nachfrage(k, p), t, p.fragt === false ? 'Kopiert.' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(', '))}${offen.length > 3 ? ' …' : ''}.` : ''} <a href="#s-einstieg">Welcher Chatbot?</a>`); }
   else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); keksSeite(k); }
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); }
   else if (tun === 'beispiel-einsetzen') {
@@ -420,6 +480,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => {
   const s = e.target.dataset.schalter;
+  if (s === 'fachfilter') { F.fach = !!e.target.value; if (e.target.value) Z.fach = e.target.value; merken(); listeZeichnen(); }
   if (s === 'fach' || s === 'stufe') { Z[s] = e.target.value; merken(); weg(false); }
   if (e.target.id === 'b-min') { uhrStop(); B.rest = Number(e.target.value) * 60; uhrZeichnen(); }
 });
