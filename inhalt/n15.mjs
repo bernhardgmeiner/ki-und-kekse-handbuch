@@ -64,12 +64,12 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Schritte
       stufe: 8,
       felder: {
         minuten: '45',
-        stoff: 'lineare Funktionen {{y = k·x + d|y = m·x + b}}; Wertetabelle und Gerade zeichnen; Steigung und y-Achsenabschnitt aus einem Graphen ablesen; Gleichung aus zwei Punkten; prüfen, ob ein Punkt auf der Geraden liegt; zwei Tarife vergleichen',
+        stoff: 'lineare Funktionen {{y = k·x + d|y = m·x + b}}; Wertetabelle und Gerade zeichnen; {{k und d|m und b}} aus einem Graphen ablesen; Gleichung aus zwei Punkten; prüfen, ob ein Punkt auf der Geraden liegt; zwei Tarife vergleichen',
         formen: 'Wertetabelle ergänzen; Gerade zeichnen; Gleichung aufstellen; Textaufgabe mit Antwortsatz; Aussage beurteilen und begründen',
       },
-      md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
+      md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle, 12 € im Monat und 4 € pro Besuch gegen 7 € pro Besuch: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
 
-**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide drei Schritte. Dass eine Gruppe mit einem Minus mehr rechnet, siehst du erst auf deinem eigenen Zettel.`,
+**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam im ersten Anlauf in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide drei Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
     },
     englisch: {
       stufe: 7,

@@ -67,7 +67,7 @@ export const KEKSE = [
   tuer(21, 'bauen', 50),
   neu('n14', 'bauen', 'Eine Simulation mit Schiebereglern', 'Ein Zusammenhang aus deinem Fach wird zum Modell, an dem die Klasse dreht.', 15, '15 Minuten'),
   // Organisieren, Eltern, Kollegium
-  neu('n17', 'anhang', 'Eine heikle Nachricht an Eltern', 'Aus deinen Stichworten wird eine kurze, ruhige Antwort, und du siehst vor dem Absenden, welcher Satz falsch ankommen könnte.', 10, '10 Minuten'),
+  neu('n17', 'anhang', 'Eine heikle Nachricht an Eltern', 'Aus deinen Stichworten wird eine kurze, ruhige Nachricht, und du siehst vor dem Absenden, welcher Satz falsch ankommen könnte.', 10, '10 Minuten'),
   tuer(17, 'anhang', 5),
   tuer(20, 'anhang', 10),
   tuer(6, 'anhang', 5, { konto: 'niemand' }),

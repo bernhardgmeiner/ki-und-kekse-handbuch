@@ -8,7 +8,7 @@ export default {
     { t: 'Die Schlussaufgabe festlegen', md: `„Kennt den Wintertourismus“ kannst du nicht überprüfen. Schreib auf, was jede:r am Ende allein macht, in welcher Zeit und mit welchem Material auf dem Tisch.` },
     { t: 'Aufschreiben, woran es hakt', md: `Meistens weißt du aus früheren Jahren, wo eine Klasse bei diesem Thema hängen bleibt. Ist das Thema neu für dich, schick zuerst den zweiten Prompt ab.` },
     { t: 'Prompt abschicken und einen Ablauf wählen', md: `Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
-    { t: 'Streichen', md: `Zähl in der zweiten Spalte die Verben. Vier Verben sind vier Arbeitsphasen. Behalte die, die der Schlussaufgabe am ähnlichsten ist. Braucht man eine Stunde für die Schlussaufgabe gar nicht, fällt sie ganz weg.` },
+    { t: 'Streichen', md: `Zähl in der zweiten Spalte die Verben. Vier Verben sind vier Arbeitsphasen. Behalte die, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
     { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Im selben Chat: „Arbeite Stunde 1 aus.“ Was in Stunde 3 nötig ist, weißt du erst, wenn du die Antworten auf die Fragen davor gelesen hast.` },
   ],
 
@@ -75,15 +75,13 @@ Schreib (?) dazu, wo du nicht sicher bist, dass die Vorstellung wirklich verbrei
         haengen: 'Sie beschreiben ein Diagramm („die Säulen werden kleiner“) und sagen nicht, was daraus folgt.',
         pflicht: 'Klimawandel im Alpenraum, Arbeitsplätze im Tourismus, Arbeit mit einer Karte',
       },
-      md: `**Wintertourismus in den Alpen, {{7. Schulstufe|7. Klasse}}, 6 Stunden.** Bevor die Tabellen kommen, zerlegt der Chatbot die Schlussaufgabe. Zwei der vier Punkte:
+      md: `**Wintertourismus in den Alpen, {{7. Schulstufe|7. Klasse}}, 6 Stunden.** Zuerst zerlegt der Chatbot die Schlussaufgabe. Zwei von vier Punkten:
 
 > einem Diagramm eine Aussage entnehmen und dazuschreiben, was daraus für den Ort folgt
 >
 > sagen, wer im Ort vom Lift lebt, auch wenn er oder sie nicht dort arbeitet
 
-Fehlt dir hier etwas, ergänz es, bevor du die Abläufe liest.
-
-**Darauf achtest du:** In der Spalte Material steht „[suchen: Tage mit Schneedecke pro Winter, ein Ort um 1.000 Meter, möglichst 30 Jahre]“. Bitte den Chatbot nicht um die Zahlen selbst, er erfindet sie dir. Solche Daten hat der Wetterdienst.`,
+**Darauf achtest du:** Beim Material steht „[suchen: Tage mit Schneedecke pro Winter, ein Ort um 1.000 Meter, möglichst 30 Jahre]“. Lass dir die Zahlen nicht vom Chatbot geben, er erfindet sie leicht. Solche Daten hat der Wetterdienst.`,
     },
     physik: {
       stufe: 8,
@@ -97,7 +95,7 @@ Fehlt dir hier etwas, ergänz es, bevor du die Abläufe liest.
       },
       md: `**Reihen- und Parallelschaltung, {{8. Schulstufe|8. Klasse}}, 5 Stunden.** Am Ende sagt jede:r an zwei Schaltplänen vorher, wo die Lämpchen heller leuchten, begründet es und prüft es am Aufbau.
 
-In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann „mit R = U : I den Widerstand“ berechnen. Gemessen wird weiterhin, die Rechnung ist gestrichen: Für die Vorhersage braucht sie niemand.
+In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann „mit R = U : I den Widerstand“ berechnen. Die Messung bleibt, die Rechnung ist gestrichen. Für die Vorhersage braucht sie niemand.
 
 **Darauf achtest du:** Nimm Lämpchen vom selben Typ und probier sie vorher in Reihe aus. Zwei verschiedene leuchten dort unterschiedlich hell, und die Klasse sieht ihren Irrtum bestätigt.`,
     },
@@ -141,22 +139,22 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
 
 In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“
 
-Übernimm den Plan auch aus einem zweiten Grund nicht, wie er kommt: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten. Die Studie ist ein Vorabdruck, mehr dazu auf der Seite [Forschung](#s-forschung).` },
+Noch etwas spricht dagegen, den Plan fertig zu übernehmen: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten (Vorabdruck, siehe [Forschung](#s-forschung)).` },
   ],
 
   klapptNicht: [
-    { p: 'Im Plan stehen trotzdem Lehrplanstellen, Buchseiten oder Links.', l: `Glaub keiner Angabe, die du nicht selbst aufgeschlagen hast. Schreib: „Streich alle Verweise und setz dafür [suchen].“ Den Lehrplan fügst du selbst ein: Kopier die zwei, drei passenden Sätze ins Feld „Pflichtstoff“.` },
+    { p: 'Im Plan stehen trotzdem Lehrplanstellen, Buchseiten oder Links.', l: `Glaub keiner Angabe, die du nicht selbst aufgeschlagen hast. Schreib: „Streich alle Verweise und setz dafür [suchen].“ Aus dem Lehrplan kopierst du die zwei, drei passenden Sätze selbst ins Feld „Pflichtstoff“.` },
     { p: 'Die zwei Abläufe sind fast gleich.', l: `Lass nur B neu schreiben: „In Stunde 1 von Ablauf B arbeitet jede:r 15 Minuten allein an der Schlussaufgabe. Erklärt wird erst ab Stunde 2.“` },
-    { p: 'In der zweiten Spalte steht „hört zu“ oder „bespricht“.', l: `Frag nach: „Was steht nach dieser Stunde bei jeder und jedem auf dem Blatt?“ Kommt darauf nichts Brauchbares, ersetz die Stunde.` },
+    { p: 'In der zweiten Spalte steht „hört zu“ oder „bespricht“.', l: `Frag nach: „Was steht nach dieser Stunde bei jeder und jedem auf dem Blatt?“ Kommt nichts Brauchbares, ersetz die Stunde.` },
     { p: 'Nach zwei Stunden passt der Plan nicht mehr.', l: `Schreib in denselben Chat, was bei der Frage am Ende herausgekommen ist, ohne Namen: „Etwa die Hälfte hat nur beschrieben.“ Lass dann nur die restlichen Stunden ändern. Die Pufferstunde ist dafür da.` },
   ],
 
   weiter: [
-    { t: 'Die Klasse zerlegt die Schlussaufgabe', md: `Zeig die Schlussaufgabe in der ersten Stunde her. Zu zweit schreiben die Schüler:innen auf, was man dafür können muss und was davon sie schon können. Vergleich die Zettel mit der Liste der KI.` },
+    { t: 'Die Klasse zerlegt die Schlussaufgabe', md: `Zeig die Schlussaufgabe in der ersten Stunde her. Zu zweit schreiben die Schüler:innen auf, was man dafür können muss. Vergleich die Zettel mit der Liste der KI.` },
     { t: 'Eine Stunde auf Vorrat', md: `Bitte im selben Chat um eine Stunde, die auch jemand ohne dein Fach halten kann: Auftrag auf einer halben Seite, alles auf Papier, mit Lösungen. Druck sie aus und leg sie für die nächste {{Supplierung|Vertretung}} bereit.` },
   ],
 
-  bleibt: `Die Schüler:innen wissen ab der ersten Stunde, was sie am Ende allein schaffen sollen, und haben nach jeder Stunde eine Frage dazu selbst beantwortet. Lies diese Antworten nebeneinander. Steht überall derselbe Satz, stammt er von der Tafel. Dann stell die Frage am nächsten Tag noch einmal, mit einem anderen Beispiel.`,
+  bleibt: `Die Schüler:innen wissen ab der ersten Stunde, was sie am Ende allein schaffen sollen, und haben nach jeder Stunde eine Frage dazu selbst beantwortet. Lies diese Antworten nebeneinander. Steht überall derselbe Satz, haben sie ihn vermutlich von der Tafel. Dann stell die Frage in der nächsten Stunde noch einmal, mit einem anderen Beispiel.`,
 
   kollegium: [
     'Können sich zwei Parallelklassen auf dieselbe Schlussaufgabe einigen und verschiedene Wege dorthin gehen?',

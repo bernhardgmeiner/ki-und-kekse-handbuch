@@ -140,7 +140,7 @@ const keksLinks = (s) => s.replace(/\{\{keks:(\w+)\}\}/g, (_, id) => { const z =
 const seiten = [];
 for (const id of SEITEN) {
   const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
-  const md1 = keksLinks(d.md);
+  const md1 = keksLinks(d.md).replace(/\{\{paket:([\w,]+)\}\}/g, (_, ids) => { const l = ids.split(','); for (const x of l) if (!nachId[x]) throw new Error(`Paket verweist auf unbekannten Keks ${x}`); return `<div class="paket" data-ids="${l.join('-')}"></div>`; });
   seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
 }
 // Folien für den Beamer auf der Fortbildungsseite
