@@ -29,9 +29,9 @@ export const KEKSE = [
   tuer(22, 'vorbereiten', 25),
   tuer(7, 'vorbereiten', 5),
   // Differenzieren und Sprachhürden senken
-  tuer(3, 'differenzieren', 10, { fertig: true }),
-  tuer(10, 'differenzieren', 20),
-  neu('n01', 'differenzieren', 'Hilfe dosieren', 'Gestufte Hilfekarten zum Selberwählen und eine Frage, die sich die Klasse stellt, bevor sie die Lösung aufdeckt.', 20, '20 Minuten Vorbereitung', { konto: 'niemand' }),
+  tuer(3, 'differenzieren', 10, { nutzen: 'Dein Sachtext bekommt eine leichtere und eine anspruchsvollere Fassung, dazu vier Fragen für alle. Auf Wunsch mit Wortliste für Deutsch als Zweitsprache.' }),
+  tuer(10, 'differenzieren', 20, { nutzen: 'Ein sperriger Fachbegriff wird zur kurzen Alltagsgeschichte. Die Klasse findet den Begriff darin und sucht, wo der Vergleich hinkt.' }),
+  neu('n01', 'differenzieren', 'Hilfe dosieren', 'Sechs Hilfekarten zu der Stelle, an der die meisten hängen. Die Schüler:innen entscheiden selbst, wie viele sie brauchen.', 20, '20 Minuten Vorbereitung'),
   neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Aus einer Aufgabe entstehen drei Übungsformen für Mathematik und Naturwissenschaften.', 20, '15 bis 25 Minuten'),
   // Aufgaben stellen, die Denken verlangen
   tuer(9, 'aufgaben', 10),
@@ -42,7 +42,7 @@ export const KEKSE = [
   tuer(11, 'klasse', 50),
   tuer(23, 'klasse', 50),
   tuer(18, 'klasse', 15),
-  tuer(14, 'klasse', 20, { konto: 'klasse' }),
+  tuer(14, 'klasse', 25, { konto: 'klasse' }),
   tuer(24, 'klasse', 300, { stufe: 'ober' }),
   // Rückmelden und korrigieren
   tuer(13, 'rueckmelden', 20),
@@ -50,8 +50,8 @@ export const KEKSE = [
   // Prüfen und beurteilen
   neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst zwei Gruppen mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 45, '45 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
-  neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Nach der Hausübung beantworten fünf ausgeloste Schüler:innen drei Fragen ohne KI.', 10, '10 Minuten im Unterricht', { konto: 'niemand' }),
-  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle arbeiten mit demselben Werkzeug; beurteilt wird, was sie aus dem Ergebnis machen.', 50, 'eine Unterrichtsstunde, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),
+  neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
+  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, was sie danach aus dem Ergebnis machen.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),
   // KI verstehen und kritisch prüfen
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
@@ -85,7 +85,7 @@ export const FAECHER = [
 ];
 
 // Buchseiten neben den Keksen, in Buchreihenfolge (Dateien in inhalt/seiten/)
-export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'namen', 'glossar', 'vorlagen'];
+export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'glossar', 'vorlagen'];
 // Lernziel im Kopf, wo der Keks sonst nur eine Tätigkeit beschreibt
 export const ZIELE = {
   t24: 'Die Klasse prüft KI-Ergebnisse an Quellen und begründet eine eigene Position zu einer Streitfrage.',
@@ -100,7 +100,9 @@ export const ZIELE = {
 export const KONTOTEXT = {
   t18: 'nur du brauchst ein Konto; die Klasse nur mit Schulkonto, wenn deine Schule das Notebook freigeschaltet hat',
   t11: 'nur du brauchst ein Konto; soll die Klasse selbst chatten, braucht es ein freigegebenes Tool',
+  t14: 'die Klasse arbeitet in einem freigegebenen Tool; ohne Tool reicht dein Konto am Beamer',
   t15: 'niemand braucht ein Konto; nur der Zusatz-Prompt braucht einen Chatbot',
+  t16: 'die Klasse nur mit freigegebenem Tool der Schule; zu zweit reicht dein Konto',
   t06: 'niemand braucht ein Konto; nur der Selbstcheck am Ende braucht einen Chatbot',
   n13: 'niemand braucht ein Konto; nur der Zusatz am Ende braucht den Schul-Chatbot',
 };

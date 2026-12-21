@@ -6,7 +6,7 @@ export default {
   einstieg: `Die Klasse zählt in drei Sätzen, welches Wort auf welches folgt, und würfelt danach neue. Aus „Wien ist in Österreich“ und „Köln ist in Deutschland“ wird dabei auch „Wien ist in Deutschland“. Der Satz ist fehlerfreies Deutsch, steht nirgends in der Vorlage und stimmt nicht. Auf ähnliche Weise entsteht, was bei Chatbots Halluzination heißt. Die Übung stammt aus dem Projekt LLMs Unplugged von Ben Swift.`,
 
   schritte: [
-    { t: 'Drei Sätze an die Tafel', md: `„berlin ist hauptstadt . wien ist in österreich . köln ist in deutschland .“ Alles klein geschrieben, der Punkt zählt als Wort.` },
+    { t: 'Drei Sätze an die Tafel', md: `„berlin ist hauptstadt . wien ist in österreich . köln ist in deutschland .“ Alles klein geschrieben, der Punkt zählt als Wort.` },
     { t: 'Tabelle anlegen', md: `Jedes verschiedene Wort bekommt eine Zeile und eine Spalte, hier neun mit dem Punkt. Die Zeile ist das Wort, das dasteht. Die Spalte ist das Wort, das darauf folgt.` },
     { t: 'Zählen', md: `Zu zweit den Text durchgehen: Auf „berlin“ folgt „ist“, also ein Strich in Zeile „berlin“, Spalte „ist“. Nach dem letzten Punkt geht es vorne weiter, auf ihn folgt „berlin“. Am Ende stehen 14 Striche da. Das war das Training, das Modell besteht nur aus diesen Strichen.` },
     { t: 'Würfeln', md: `Beginnt in der Zeile des Punkts. Stehen in einer Zeile alle Striche bei einem Wort, nehmt ihr es ohne Wurf. Bei zwei Strichen gilt 1 bis 3 für den ersten und 4 bis 6 für den zweiten, bei dreien hat jeder zwei Zahlen. Schreibt das Wort auf und macht in seiner Zeile weiter, bis ein Punkt kommt. Jedes Paar würfelt vier Sätze.` },
@@ -28,7 +28,7 @@ export default {
 | köln | | 1 | | | | | | | |
 | deutschland | | | | 1 | | | | | |
 
-Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Was hat das Modell in Schritt 5 anders gemacht? Nichts. Über Städte weiß es nichts. Es kennt nur, was wie oft aufeinander folgt.` },
+Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Was hat das Modell in Schritt 5 anders gemacht? Nichts. Über Städte weiß es nichts. Es kennt nur, was wie oft aufeinander folgt.` },
     { t: 'Was ein großes Modell anders macht', md: `Ein großes Modell arbeitet mit Wortteilen und berücksichtigt tausende davon, eure Tabelle nur ein Wort. Es führt auch keine Strichliste: Im Training werden Milliarden Zahlen so lange nachgestellt, bis es in riesigen Textmengen den nächsten Wortteil gut vorhersagt. Gleich bleibt: Es wählt das nächste Stück nach Wahrscheinlichkeit, meist mit etwas Zufall.` },
   ],
 
@@ -36,26 +36,26 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
   beispiele: {
     deutsch: {
       stufe: 7,
-      md: `**Deutsch, {{7. Schulstufe|7. Klasse}}.** Nimm Märchenfiguren: „der wolf will fressen . der könig will schlafen . der frosch will baden .“ Gewürfelt will auch der König baden. Danach die Frage: Warum stört ein erfundener Satz im Märchen niemanden, in einem Referat aber schon?`,
+      md: `**Deutsch, {{7. Schulstufe|7. Klasse}}.** Nimm Märchenfiguren: „der wolf will fressen . der könig will schlafen . der frosch will baden .“ Gewürfelt will auch der König baden. Danach die Frage: Warum stört ein erfundener Satz im Märchen niemanden, in einem Referat aber schon?`,
     },
     englisch: {
       stufe: 8,
-      md: `**Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text dazu: „london is british . paris is in france . oxford is in britain .“ Die Besprechung läuft auf Englisch: „Was this sentence in our text? Is it true? How would the model know?“`,
+      md: `**Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text dazu: „london is british . paris is in france . oxford is in britain .“ Die Besprechung läuft auf Englisch: „Was this sentence in our text? Is it true? How would the model know?“`,
     },
     mathematik: {
       stufe: 9,
-      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Mit welcher Wahrscheinlichkeit folgt auf „ist“ das Wort „in“? (2 von 3.) Wie wahrscheinlich sind „köln ist in deutschland .“ und „köln ist in österreich .“, wenn ihr beim Punkt beginnt? (Beide 1/3 · 2/3 · 1/2 = 1/9.) Und „köln ist hauptstadt .“? (1/3 · 1/3, also auch 1/9.)`,
+      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Mit welcher Wahrscheinlichkeit folgt auf „ist“ das Wort „in“? (2 von 3.) Wie wahrscheinlich sind „köln ist in deutschland .“ und „köln ist in österreich .“, wenn ihr beim Punkt beginnt? (Beide 1/3 · 2/3 · 1/2 = 1/9.) Und „köln ist hauptstadt .“? (1/3 · 1/3, also auch 1/9.)`,
     },
   },
 
   klapptNicht: [
     { p: 'Am Ende sind es nicht 14 Striche.', l: `Schaut zuerst beim letzten Punkt nach, auf ihn folgt wieder „berlin“. Zu jedem der 14 Wörter und Punkte gehört ein Strich.` },
-    { p: 'Mit einem eigenen Text kommen Stummel wie „der hund .“ heraus.', l: `Nimm am Satzende andere Wörter als am Satzanfang. Und bau ein Wort ein, auf das Verschiedenes folgt, sonst entsteht nichts Neues. Hier ist das „ist“. Auf die Druckvorlage passen neun verschiedene Wörter samt Punkt.` },
+    { p: 'Mit einem eigenen Text kommen Stummel wie „der hund .“ heraus.', l: `Nimm am Satzende andere Wörter als am Satzanfang. Und bau ein Wort ein, auf das Verschiedenes folgt, sonst entsteht nichts Neues. Hier ist das „ist“. Auf die Druckvorlage passen neun verschiedene Wörter samt Punkt.` },
     { p: 'Die Klasse sagt: „Das ist ja dumm, ChatGPT ist viel besser.“', l: `Gib ihr recht und lass rechnen: Eine Tabelle für 100.000 Wörter hätte zehn Milliarden Felder, und fast alle blieben leer. Was stattdessen passiert, steht oben unter „Was ein großes Modell anders macht“.` },
   ],
 
   weiter: [
-    { t: 'Einen Satz doppelt schreiben', md: `Schreibt „wien ist in österreich .“ ein zweites Mal dazu und zählt neu. Bei vier Strichen in einer Zeile gelten 5 und 6 nicht. Jetzt entsteht „köln ist in österreich“ doppelt so oft wie „köln ist in deutschland“, weil „österreich“ im Text öfter steht.` },
+    { t: 'Einen Satz doppelt schreiben', md: `Schreibt „wien ist in österreich .“ ein zweites Mal dazu und zählt neu. Bei vier Strichen in einer Zeile gelten 5 und 6 nicht. Jetzt entsteht „köln ist in österreich“ doppelt so oft wie „köln ist in deutschland“, weil „österreich“ im Text öfter steht.` },
     { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“ …). „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
     { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, zur Hauptstunde mit Folien und Druckvorlagen. Die kürzeste dauert 10 bis 30 Minuten (ab {{5. Schulstufe|Klasse 5}}).` },
   ],

@@ -99,8 +99,8 @@ const BRAUCHE = [
   ['t02', 'ein Arbeitsblatt zu einem Video'],
   ['t09', 'eine Hausübung, die auch mit KI etwas bringt'],
   ['t13', 'Hilfe beim Korrigieren von Texten'],
-  ['t21', 'ein Quiz zum Wiederholen'],
-  ['n09', 'eine Stunde über KI, ganz ohne Geräte'],
+  ['n15', 'eine {{Schularbeit|Klassenarbeit}}, die niemand missversteht'],
+  ['n09', 'einen Einstieg ins Thema KI, ganz ohne Geräte'],
   ['t01', 'bessere Antworten vom Chatbot'],
 ];
 const GRAU = '#e6ddcf';
@@ -191,7 +191,7 @@ function alle(kapitel) {
 const GRUPPEN = [
   ['Für den Anfang', ['einstieg', 'glossar']],
   ['Fortbildung im Kollegium', ['fortbildung', 'fortbildung-skript', 'fortbildung-leitung', 'vorlagen']],
-  ['Zum Nachschlagen', ['werkzeuge', 'namen', 'forschung']],
+  ['Zum Nachschlagen', ['werkzeuge', 'forschung']],
   ['Über das Buch', ['vorwort', 'haltung']],
 ];
 function buchMenue() {
@@ -322,7 +322,7 @@ function keksHtml(k, buch) {
       h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel) + demoDruck(k))).join('') + '</div>';
     } else {
       h += `<div style="margin-top:22px">${k.einstiegHtml}</div>
-      <h2>So geht's</h2>${schritteHtml()}
+      <h2>So geht’s</h2>${schritteHtml()}
       ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}
       ${k.hinweisHtml || ''}`;
     }
@@ -330,7 +330,7 @@ function keksHtml(k, buch) {
     ${(k.mehr || []).map((x) => `<h2>${esc(landText(x.t))}</h2>${x.html}`).join('')}
     <h2>Wenn es nicht klappt</h2>${k.klapptNicht.map((x) => `<details class="hilfe"><summary>${esc(landText(x.p))}</summary><div class="innen">${x.html}</div></details>`).join('')}
     <h2>Wenn du weitergehen willst</h2>${k.weiter.map((x) => `<h3>${esc(landText(x.t))}</h3>${x.html}`).join('')}
-    ${k.probierHtml ? `<h2>Probier's aus</h2>${k.probierHtml}` : ''}
+    ${k.probierHtml ? `<h2>Probier’s aus</h2>${k.probierHtml}` : ''}
     <section class="kasten"><h2>Was bleibt bei den Schüler:innen?</h2>${k.bleibtHtml}</section>
     ${k.werkzeugHtml ? `<h2>Fertiges Werkzeug</h2>${k.werkzeugHtml}` : ''}
     ${k.kollegium.length ? `<section class="zusammen"><h2>Fürs Kollegium</h2><ul>${k.kollegium.map((q) => '<li>' + esc(landText(q)) + '</li>').join('')}</ul></section>` : ''}
@@ -435,6 +435,7 @@ function weg(springen = true) {
   aktuell = null;
   if (h.startsWith('k-')) { const k = D.kekse.find((x) => x.slug === h.slice(2)); if (k) { aktuell = k; beispielFach = ''; keksSeite(k); oben(); document.title = `${k.titel} – KI & Kekse`; return; } }
   if (h === 'dose' || h.startsWith('dose-')) { doseSeite(h.length > 5 ? [...new Set(h.slice(5).split('-').filter((id) => KEKS[id]))] : null); oben(); document.title = 'Gemerkt – KI & Kekse'; return; }
+  if (h === 's-namen') { location.replace('#s-glossar'); return; }
   if (h.startsWith('s-') && SEITE[h.slice(2)]) { const s = SEITE[h.slice(2)]; $('#ansicht').innerHTML = seiteHtml(s, false); paketeFuellen($('#ansicht')); landAnwenden($('#ansicht')); oben(); document.title = `${s.titel} – KI & Kekse`; return; }
   if (h === 'alle' || (h.startsWith('thema-') && KAP[h.slice(6)])) { alle(h === 'alle' ? '' : h.slice(6)); oben(); document.title = `${h === 'alle' ? 'Alle Kekse' : KAP[h.slice(6)].titel} – KI & Kekse`; return; }
   if (h === 'seiten') { buchMenue(); oben(); document.title = 'Extras – KI & Kekse'; return; }
@@ -475,6 +476,8 @@ document.addEventListener('click', (e) => {
   else if (tun === 'mehr') { const m = $('#mehr-menue'); m.hidden = !m.hidden; t.setAttribute('aria-expanded', String(!m.hidden)); }
   else if (tun === 'zufall') { const l = D.kekse.filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse; location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
   else if (tun === 'teilen') weiterschicken(t.dataset.link, t.dataset.titel, t);
+  else if (tun === 'blatt') { const v = $('#' + t.dataset.blatt); v.classList.add('gewaehlt'); document.body.classList.add('ein-blatt'); addEventListener('afterprint', () => { v.classList.remove('gewaehlt'); document.body.classList.remove('ein-blatt'); }, { once: true }); try { window.print(); } catch {} }
+  else if (tun === 'block-kopieren') kopieren($('#' + t.dataset.block).innerText.trim(), t);
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
   else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(', '))}${offen.length > 3 ? ' …' : ''}.` : ''} <a href="#s-einstieg">Welcher Chatbot?</a>`); }
   else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); keksSeite(k); }

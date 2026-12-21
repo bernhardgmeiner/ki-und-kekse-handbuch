@@ -35,9 +35,9 @@ Ohne KI, in der Stunde: Diese Aufgabe entsteht in der Schule, mit der Hand, ohne
       titel: 'Die Tabelle am Ende der Arbeit',
       vorlage: `Mein Einsatz von KI bei dieser Arbeit
 
-Werkzeug | Wofür verwendet | Bei welchem Teil der Arbeit | Bemerkung
- | | |
- | | |
+| Werkzeug | Wofür verwendet | Bei welchem Teil der Arbeit | Bemerkung |
+| | | | |
+| | | | |
 
 Oder: Ich habe bei dieser Arbeit keine KI verwendet.`,
       felder: [],

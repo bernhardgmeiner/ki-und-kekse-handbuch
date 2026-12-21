@@ -2,28 +2,39 @@ export default {
   titel: 'Noch nie einen Chatbot benutzt?',
   kurz: 'Erster Start',
   ort: 'vorn',
-  nutzen: 'Welches Werkzeug du nimmst, wie du anfängst und welcher Keks der erste ist.',
-  md: `Jeder Keks setzt voraus, dass du einen Chatbot offen hast. Wenn das für dich neu ist, reicht diese Seite für den Anfang.
+  nutzen: 'Drei Schritte bis zur ersten brauchbaren Antwort, am Handy oder am Computer.',
+  md: `Ein Chatbot ist eine Website oder App. Du schreibst hinein, was du brauchst, und er antwortet in ganzen Sätzen.
 
-## Welchen Chatbot?
+## 1. Einen Chatbot öffnen
 
-Frag zuerst an deiner Schule: Gibt es ein KI-Werkzeug, das für {{Lehrpersonen|Lehrkräfte}} freigegeben ist? Dann nimm das. Es ist für den Dienst gedacht, und du musst kein privates Konto anlegen.
+Frag zuerst an deiner Schule, ob es ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} gibt. Dann nimm das; ein privates Konto brauchst du damit nicht.
 
-Gibt es keines, probierst du privat einen der großen Chatbots aus, zum Beispiel ChatGPT, Claude, Gemini oder Mistral. Für den Einstieg genügt der Gratis-Tarif; was er kostet und kann, steht unter [„Werkzeuge im Überblick“](#s-werkzeuge). Welchen du nimmst, ist für die Kekse fast egal. Die Prompts funktionieren in allen.
+Gibt es keines, nimm privat einen dieser vier. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen. Wenn du schon ein Google-Konto hast, nimm Gemini; dort meldest du dich damit an.
 
-In ein privates Konto gehören keine Namen und keine Arbeiten von Schüler:innen. Für die ersten Versuche brauchst du beides nicht.
+- Gemini: [gemini.google.com](https://gemini.google.com)
+- ChatGPT: [chatgpt.com](https://chatgpt.com)
+- Claude: [claude.ai](https://claude.ai)
+- Mistral Vibe: [chat.mistral.ai](https://chat.mistral.ai)
 
-## Die ersten zehn Minuten
+Der Gratis-Tarif genügt. Bietet dir die Seite ein Abo an, klick das weg.
 
-1. Öffne den Chatbot und such das Eingabefeld. Was du dort hineinschreibst, heißt Prompt.
-2. Schreib einen Auftrag, den du diese Woche ohnehin erledigen musst, so wie du ihn einer neuen Kollegin erklären würdest: Fach, {{Schulstufe|Klasse}}, Thema, was am Ende herauskommen soll.
-3. Lies die Antwort wie den Entwurf einer Praktikantin: brauchbar, aber ungeprüft. Rechne nach, lies gegen, streich, was nicht stimmt.
-4. Schreib im selben Chat, was dir fehlt („kürzer“, „mit einem Beispiel aus dem Alltag“, „die dritte Frage ist zu leicht“). Der Chatbot merkt sich innerhalb eines Chats, was vorher stand.
-5. Beginn für ein neues Thema einen neuen Chat.
+## 2. Den ersten Auftrag abschicken
 
-## Welcher Keks zuerst?
+Der Auftrag an einen Chatbot heißt Prompt. Dieser hier funktioniert ohne Ausfüllen, weil der Chatbot dich fragt:
 
-{{keks:t01}} dauert fünf Minuten und verbessert alles, was danach kommt. Danach passt {{keks:t03}}, wenn du Material brauchst, oder {{keks:t09}}, wenn du wissen willst, was ein Chatbot mit deinen Aufgaben macht.
+<blockquote id="erster-prompt"><p>Hilf mir, meine nächste Unterrichtsstunde vorzubereiten. Frag mich zuerst nach Fach, {{Schulstufe|Klasse}}, Thema und der Zeit, die ich habe. Stell alle Fragen auf einmal und warte auf meine Antworten. Mach mir danach einen Vorschlag für die ersten zehn Minuten.</p></blockquote>
 
-Wörter wie Prompt, Canvas oder Token erklärt das [Glossar](#s-glossar).`,
+<p><button class="knopf voll" data-tun="block-kopieren" data-block="erster-prompt">Prompt kopieren</button></p>
+
+Wechsle zum Chatbot, tipp lang in das Eingabefeld und wähl „Einfügen“ (am Computer Strg + V). Schick den Prompt ab und beantworte die Fragen in Stichworten. Namen von Schüler:innen schreibst du nie dazu.
+
+## 3. Lesen und nachbessern
+
+Lies die Antwort wie einen Entwurf von jemandem, den du nicht kennst: Rechne nach und streich, was nicht stimmt. Chatbots schreiben auch Falsches in überzeugendem Ton.
+
+Was dir fehlt, schreibst du einfach darunter: „kürzer“, „mit einem Beispiel aus dem Alltag“, „die dritte Frage ist zu leicht“. Der Chatbot weiß, was im selben Chat vorher stand. Für ein neues Thema beginnst du einen neuen Chat.
+
+## Welcher Keks danach?
+
+{{keks:t01}} zeigt, wie du das Nachfragen in jeden Auftrag einbaust. Danach passt {{keks:t03}}, wenn du Material brauchst, oder {{keks:t09}}, wenn du wissen willst, was ein Chatbot mit deinen Aufgaben macht. Wörter wie Canvas oder Projekt erklärt das [Glossar](#s-glossar).`,
 };

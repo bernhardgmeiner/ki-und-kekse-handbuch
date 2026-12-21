@@ -332,3 +332,43 @@ table.raster td{width:10%;height:34px}
   .oben-nav{display:none}
 }
 @media print{.aktion,.sprung-zeile,.unten-nav{display:none!important}}
+
+/* Tabellen am Handy: vier und mehr Spalten werden zu Karten */
+.tabelle table.schmal{min-width:0}
+@media screen and (max-width:560px){
+  .tabelle:has(.stapel)::before,.tabelle:has(.schmal)::before{display:none}
+  .stapel,.stapel tbody,.stapel tr,.stapel td{display:block;width:auto}.tabelle .stapel{min-width:0}
+  .stapel thead{display:none}
+  .text .stapel tr{margin:0 0 10px;padding:10px 12px;background:var(--papier);border:2px solid var(--linie)}
+  .text .stapel td{border:0;padding:3px 0}
+  .stapel td:first-child{font-size:17px}
+  .stapel td:not(:first-child)::before{content:attr(data-k) ": ";font-weight:700}
+}
+/* Druckvorlagen: ein Blatt = eine A4-Seite */
+table.leer{width:calc(100% - 2px);padding:0;background:#fff;border:0;text-align:left}
+.text table.leer th{background:#fff}
+.vorlage .tabelle table{min-width:0}
+.vorlage table.raster td{width:9.09%}
+.aushang p{margin:0 0 14px;padding:12px 14px;border:2px solid var(--text);font-size:19px;line-height:1.4}
+.aushang strong{display:block;font-size:1.35em}
+.blatt-leiste{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+@media print{
+  body:not(:has(.buch)) .druckkopf:has(+article #blatt-1),article:has(#blatt-1)>.keks-kopf,article:has(#blatt-1) .druckfuss,article:has(#blatt-1) .text>p:not(.nur-druck){display:none}
+  .vorlage.seite-neu{display:flex;flex-direction:column;min-height:248mm;margin:0;border:0;padding:0;font-size:12pt}
+  article:has(#blatt-1){break-before:auto}#blatt-1{break-before:auto!important}
+  .seite-neu h3{font-size:18pt;margin:0 0 8mm}
+  .seite-neu p{line-height:1.6}
+  .seite-neu .linie{height:11mm}
+  .seite-neu .fuellt{flex:1;display:flex;flex-direction:column}
+  .seite-neu .tabelle{overflow:visible}
+  .seite-neu table.leer th,.seite-neu table.leer td{font-size:11pt}
+  .seite-neu table.leer tr{height:15mm!important}.seite-neu table.leer thead tr{height:auto!important}
+  .seite-neu table.hoch tr{height:26mm!important}
+  .seite-neu table.raster tr,.seite-neu table.raster td{height:16mm!important}
+  .seite-neu .kartenbogen{flex:1;grid-auto-rows:1fr;margin:0 0 8mm}.kartenbogen.sechs{grid-template-columns:1fr 1fr}
+  .seite-neu .kartenbogen>div{padding:6mm}
+  .aushang{justify-content:space-between}.aushang p{margin:0;padding:7mm 9mm;font-size:18pt;line-height:1.35}
+  .aushang strong{font-size:32pt;margin:0 0 3mm}
+  body.ein-blatt .vorlage:not(.gewaehlt),body.ein-blatt .druckkopf,body.ein-blatt .druckfuss{display:none!important}
+  body.ein-blatt .vorlage.gewaehlt{break-before:auto}
+}

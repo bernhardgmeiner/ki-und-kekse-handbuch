@@ -32,18 +32,26 @@ const GESCHUETZT = /(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+
 const auto = (s) => AUTO.reduce((x, [a, b]) => x.split(GESCHUETZT).map((t, i) => (i % 2 ? t : t.replace(a, b))).join(''), String(s));
 const balken = (s) => auto(s).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
 const land = (html) => html.replace(/\{\{([^|¦}]+)[|¦]([^}]+)\}\}/g, (_, at, de) => `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`);
-const md = (s) => land(marked.parse(balken(s.trim())).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
-const mdZeile = (s) => land(marked.parseInline(balken(s.trim())).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+const apo = (s) => s.replace(/(geht|Probier|gibt|wär|hab|klappt)'s\b/g, '$1’s');
+const md = (s) => land(marked.parse(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+const mdZeile = (s) => land(marked.parseInline(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
 const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
 const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const kopf = (nr) => KOPF[nr];
+// Kopfzeilen (Titel, Nutzen, Zeit): zuerst die Fassung des Buchs in inhalt/text/, sonst die aus dem Kalender
+const kopf = (nr) => { const d = `./inhalt/text/${String(nr).padStart(2, '0')}.md`; const e = {}; if (existsSync(d)) for (const z of readFileSync(d, 'utf8').split(/^---$/m)[1].split('\n')) { const m = z.match(/^(titel|nutzen|zeit):\s*(.*)$/); if (m) e[m[1]] = m[2]; } return { ...KOPF[nr], ...e }; };
 
 const SEITENZAHL = existsSync('statisch/pdf/seiten.json') ? JSON.parse(readFileSync('statisch/pdf/seiten.json', 'utf8')) : {};
 const VORSCHAU = process.env.VORSCHAU === '1';       // Vorschau-Bau: nur selbst gelesene Demo-Dateien einbetten
 const DEMO_IN_VORSCHAU = new Set(['gruppen-timer']);
 const KALENDER = 'https://advent.bernhardgmeiner.com/';
-const tabellen = (h) => h.replace(/<th>/g, '<th scope="col">').replace(/<table>/g, '<div class="tabelle" tabindex="0" role="region" aria-label="Tabelle, seitlich verschiebbar"><table>').replace(/<\/table>/g, '</table></div>');
+const spalten = (h) => h.replace(/<table>[\s\S]*?<\/table>/g, (t) => {
+  const k = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => klartext(m[1]).trim()); let i = 0;
+  if (k.length === 2) return t.replace('<table>', '<table class="schmal">');
+  if (k.length < 4 || k.some((x) => !x)) return t;
+  return t.replace('<table>', '<table class="stapel">').replace(/<tr>|<td>/g, (x) => { if (x === '<tr>') { i = 0; return x; } return `<td data-k="${esc(k[i++])}">`; });
+});
+const tabellen = (h) => spalten(h).replace(/<th>/g, '<th scope="col">').replace(/<table([^>]*)>/g, '<div class="tabelle" tabindex="0" role="region" aria-label="Tabelle"><table$1>').replace(/<\/table>/g, '</table></div>');
 const mdT = (s) => tabellen(md(s));
 const feldTausch = (v) => v.replace(/\{(\w+)\}/g, '⟦$1⟧');
 
@@ -78,7 +86,7 @@ for (const k of roh) {
     k.fertig = true;
     k.brauchstHtml = mdZeile(d.brauchst || t.kopf.brauchst || '');
     if (t.kopf.credit) k.creditHtml = mdZeile(t.kopf.credit);
-    k.prompts = t.prompts.map((p) => ({ ...p, titel: '', ...(d.promptOptionen?.[p.id] || {}) }));
+    k.prompts = t.prompts.map((p) => ({ ...p, titel: '', ...(d.promptOptionen?.[p.id] || {}), felder: p.felder.map((f) => ({ ...f, ...(d.promptFelder?.[p.id]?.[f.k] || {}) })) }));
     if (t.schritte) k.schritte = t.schritte.map((s) => ({ t: s.t, z: s.z, html: mdZeile(s.md) }));
     const text = t.text.replace(/\{\{\s*werkzeug:\s*([a-z0-9-]+)\s*(?:\|\s*([^}]*))?\}\}/g, (_, n, titel) => `@@DEMO:${n}:${(titel || '').trim()}@@`).replace(/\{\{\s*grafik:\s*([a-z0-9-]+)\s*\}\}/g, '@@GRAFIK:$1@@');
     const html = mdT(text);
