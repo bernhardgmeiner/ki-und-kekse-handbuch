@@ -2,40 +2,44 @@
 export default {
   id: 'n03',
   brauchst: 'eine Aufgabe, die du schon stellst, und einen Chatbot',
-  einstieg: `Die Zusammenfassung von Kapitel 3, die Erörterung zum Wahlalter, die Auswertung des Versuchs: Ein Chatbot erledigt solche Aufgaben in zwanzig Sekunden. Joscha Falck schlägt dafür keinen neuen Aufgabenkatalog vor. Er baut die vorhandene Aufgabe um, und zwar genau an der Stelle, an der gedacht werden soll. Er nennt das Provokation; fünf Arten davon hat er beschrieben.`,
+  einstieg: `Die Zusammenfassung von Kapitel 3, die Erörterung zum Wahlalter, die Auswertung des Versuchs: Ein Chatbot erledigt solche Aufgaben in zwanzig Sekunden. Der [Stresstest](#k-stresstest-fuer-die-hausuebung) macht dir schnelle Vorschläge für den Umbau. Hier legst du zuerst fest, was die Klasse selbst denken soll, und änderst nur diese Stelle. Joscha Falck nennt das Provokation und hat fünf Arten davon beschrieben.`,
 
   schritte: [
-    { t: 'Stresstest', md: `Gib deine Aufgabe so in einen Chatbot ein, wie die Klasse sie bekommt. Wie gut ist das Ergebnis nach einer Minute? Mehr dazu im [Keks „Stresstest für die Hausübung“](#k-stresstest-fuer-die-hausuebung).` },
-    { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern; „einen Text über die Ursachen schreiben“ ist keiner.` },
-    { t: 'Eine Spielart wählen', md: `Die fünf stehen unten. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen.` },
-    { t: 'Die Aufgabe umschreiben', md: `Meist ändern sich nur ein Satz in der {{Angabe|Aufgabenstellung}} und die Reihenfolge der Arbeit. Der Prompt unten hilft beim Entwurf.` },
+    { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },
+    { t: 'Den Prompt abschicken', md: `Der Chatbot sucht aus den fünf Spielarten zwei aus, die zu deinem Denkkern passen, und schreibt beide Aufgaben samt Material aus.` },
+    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen.` },
   ],
 
   mehr: [
-    { t: 'Die fünf Spielarten', md: `| Spielart | Was sich ändert | Beispiel |
-| --- | --- | --- |
-| Antizipation | Zuerst legt sich jede:r selbst fest, dann kommt der Vergleich mit der KI. | Vor dem Versuch die Vermutung aufschreiben, danach die Erklärung des Chatbots daneben legen: Wo weicht sie ab? |
-| Rollenumkehr | Die Klasse prüft ein fehlerhaftes KI-Produkt und belegt jede Korrektur. | Ein generierter Text zum Thema mit vier Fehlern; jede Korrektur braucht eine Seite im Buch als Beleg. |
-| Unabschließbarkeit | Es gibt keine nachschlagbare Lösung; gefragt ist eine Position. | „Welche der drei Maßnahmen würdest du unserer Gemeinde empfehlen?“ |
-| Entzug | Genau der Schritt mit dem Denkkern passiert ohne Gerät. | Die Gliederung entsteht in der Stunde auf Papier; ausformuliert wird zu Hause, mit oder ohne KI. |
-| Explizitierung | Kriterien und Gründe werden ausgesprochen, am besten mündlich. | Vier Quellen nach Glaubwürdigkeit reihen und die Reihenfolge zwei Minuten lang begründen. |
-
-Falck spielt alle fünf an einer Aufgabe zur Weimarer Republik durch; das lohnt sich zu lesen.` },
+    { t: 'Die fünf Spielarten', md: `| Spielart | So sieht sie aus |
+| --- | --- |
+| Antizipation | Zuerst legt sich jede:r fest, dann kommt die KI dazu. Die Vermutung steht im Heft, bevor der Chatbot den Versuch erklärt. |
+| Rollenumkehr | Die Klasse prüft die KI. Ein generierter Text enthält vier Fehler, jede Korrektur braucht eine Buchseite als Beleg. |
+| Unabschließbarkeit | Niemand kann die Lösung nachschlagen: „Welche der drei Maßnahmen würdest du unserer Gemeinde empfehlen?“ |
+| Entzug | Der Schritt mit dem Denkkern passiert ohne Gerät. Die Gliederung entsteht in der Stunde auf Papier, der Text zu Hause. |
+| Explizitierung | Die Klasse spricht Kriterien und Gründe aus: Zwei Rechenwege stimmen. Welchen zeigst du jemandem, der krank war, und warum? |` },
   ],
 
   prompts: [
     {
       id: 'umbau',
       titel: 'Der Prompt für den Umbau',
-      vorlage: `Ich unterrichte {fach}, {stufe}. Unten steht eine Aufgabe, die ein Chatbot in einer Minute lösen kann, und der Denkkern: das, was die Schüler:innen dabei selbst denken sollen.
+      vorlage: `Ich unterrichte {fach}, {stufe}. Unten steht eine Aufgabe, die ein Chatbot in einer Minute löst, und der Denkkern: das, was die Schüler:innen dabei selbst denken sollen. In der Stunde gibt es {geraete}.
 
-Schlag mir zwei Umbauten vor, einen nach dem Muster „{spielart1}“ und einen nach dem Muster „{spielart2}“. Zu jedem Umbau:
-- die neue {{Angabe|Aufgabenstellung}}, so wie die Klasse sie bekommt,
-- welcher Schritt ohne Gerät passiert,
+Bau die Aufgabe zweimal um. Nimm die zwei Muster, die am besten zum Denkkern passen:
+- Antizipation: sich zuerst schriftlich festlegen, dann mit einer KI-Antwort vergleichen
+- Rollenumkehr: einen fehlerhaften KI-Text prüfen und jede Korrektur belegen
+- Unabschließbarkeit: eine Position beziehen, die niemand nachschlagen kann
+- Entzug: den Schritt mit dem Denkkern in der Stunde ohne Gerät machen
+- Explizitierung: Kriterien und Gründe aussprechen
+
+Zu jedem Umbau:
+- die neue {{Angabe|Aufgabenstellung}}, so wie die Klasse sie bekommt, in höchstens vier Schritten,
+- das Material dazu (Fall, Liste oder fehlerhafter Text), Erfundenes gekennzeichnet,
 - woran ich am Ergebnis sehe, dass jemand selbst gedacht hat,
 - was sich auch an dieser Fassung noch an eine KI abgeben lässt.
 
-Ändere so wenig wie möglich. Frag mich zuerst, ob die Klasse in der Stunde Zugang zu einem Chatbot hat, und warte auf meine Antwort.
+Ändere so wenig wie möglich. Die Aufgabe dauert nicht länger als vorher.
 
 Aufgabe:
 {aufgabe}
@@ -45,8 +49,7 @@ Denkkern:
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
-        { k: 'spielart1', label: 'Erste Spielart', typ: 'kurz', vorgabe: 'Antizipation: erst selbst festlegen, dann mit der KI vergleichen' },
-        { k: 'spielart2', label: 'Zweite Spielart', typ: 'kurz', vorgabe: 'Explizitierung: Kriterien und Gründe aussprechen' },
+        { k: 'geraete', label: 'Geräte in der Stunde', typ: 'kurz', vorgabe: 'nur mein Gerät am Beamer' },
         { k: 'aufgabe', label: 'Deine Aufgabe', typ: 'lang', leer: 'Aufgabe' },
         { k: 'denkkern', label: 'Der Denkkern in einem Satz', typ: 'lang', leer: 'Denkkern' },
       ],
@@ -61,11 +64,9 @@ Denkkern:
         aufgabe: 'Erkläre, warum viele Menschen aus ländlichen Regionen in Städte ziehen.',
         denkkern: 'Push- und Pull-Faktoren unterscheiden und an einem Fall gewichten.',
       },
-      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.**
+      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau mit Antizipation siehst du oben. Ohne Beamer geht es mit Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar reiht sie für Lena und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
 
-Umbau mit Antizipation: Jede:r notiert in drei Minuten die zwei Gründe, die er oder sie für die wichtigsten hält. Dann zeigt der Beamer die Antwort eines Chatbots. Auftrag: „Welcher deiner Gründe fehlt dort? Welcher Grund der KI gilt für unser Fallbeispiel nicht?“
-
-Umbau mit Explizitierung: Sechs Gründe auf Kärtchen, zu zweit nach Gewicht reihen, die Reihenfolge einem anderen Paar begründen.`,
+Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Lena ohne Auto nicht zum Frühdienst kommt.“`,
     },
     deutsch: {
       stufe: 9,
@@ -73,9 +74,15 @@ Umbau mit Explizitierung: Sechs Gründe auf Kärtchen, zu zweit nach Gewicht rei
         aufgabe: 'Verfasse eine Erörterung zum Thema „Soll das Wahlalter auf {{14|16}} gesenkt werden?“',
         denkkern: 'Ein Gegenargument ernst nehmen und entkräften.',
       },
-      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: Die Stoffsammlung und die Entscheidung für eine Position entstehen in der Stunde auf Papier und werden abgegeben. Zu Hause wird ausformuliert. Bewertet wird, ob der Text zur Stoffsammlung passt.
-
-Umbau mit Rollenumkehr: Die Klasse bekommt eine generierte Erörterung und sucht das schwächste Argument. Jede:r schreibt es neu.`,
+      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht. Die andere Person entkräftet es mit der Hand, in fünf Sätzen. Dieser Absatz gehört in die Erörterung, die zu Hause fertig wird.`,
+    },
+    mathematik: {
+      stufe: 8,
+      felder: {
+        aufgabe: 'Tarif A kostet 10 Euro im Monat und 2 Euro pro Gigabyte, Tarif B 20 Euro und 1 Euro pro Gigabyte. Berechne, ab wann Tarif B günstiger ist.',
+        denkkern: 'Erkennen, was der Schnittpunkt für die Entscheidung einer bestimmten Person bedeutet.',
+      },
+      md: `**Zwei Handytarife, {{8. Schulstufe|8. Klasse}}.** Umbau mit Antizipation: Jede:r schätzt den eigenen Verbrauch im Monat und legt sich ohne Rechnung auf einen Tarif fest. Dann rechnen alle (Schnittpunkt bei 10 Gigabyte). Auftrag: „Bleibst du dabei? Für wen passt der andere Tarif?“`,
     },
     biologie: {
       stufe: 8,
@@ -83,28 +90,28 @@ Umbau mit Rollenumkehr: Die Klasse bekommt eine generierte Erörterung und sucht
         aufgabe: 'Werte den Versuch zur Keimung von Kresse aus und erkläre das Ergebnis.',
         denkkern: 'Aus den eigenen Messwerten schließen, welche Bedingung den Unterschied macht.',
       },
-      md: `**Versuchsauswertung, {{8. Schulstufe|8. Klasse}}.** Umbau mit Antizipation: Die Vermutung steht mit Begründung im Heft, bevor der Versuch beginnt. In der Auswertung steht der Satz: „Meine Vermutung war richtig/falsch, weil meine Messwerte …“ Eine KI kennt die Messwerte der Gruppe nicht.`,
+      md: `**Versuchsauswertung, {{8. Schulstufe|8. Klasse}}.** Umbau mit Antizipation: Vor dem Versuch steht die Vermutung mit Begründung im Heft. Nach dem Messen zeigt der Beamer, was ein Chatbot zum Keimen von Kresse schreibt. Auftrag: „Welchen Satz stützen eure Messwerte, welchem widersprechen sie? Was war zwischen euren Schalen noch verschieden, außer der Bedingung, die ihr testen wolltet?“`,
     },
   },
 
   klapptNicht: [
-    { p: 'Der Denkkern lässt sich nicht in einem Satz sagen.', l: `Dann hat die Aufgabe mehrere oder keinen. Frag dich: Was soll man nach dieser Aufgabe können, was vorher nicht ging? Bleibt die Antwort „den Stoff wiedergeben“, ist die Aufgabe eine Übung und braucht keine Provokation.` },
-    { p: 'Die umgebaute Aufgabe dauert doppelt so lang.', l: `Kürz an anderer Stelle: Drei Sätze Begründung ersetzen eine Seite Text. Falck empfiehlt, nur den Denkkern einer Einheit so zu behandeln und nicht jede Übung.` },
-    { p: 'Die Klasse generiert auch die Position.', l: `Unabschließbarkeit allein hält Falck selbst für schwach, weil sich Positionen generieren lassen. Kombinier sie mit Entzug oder Explizitierung: Die Position wird in der Stunde mündlich vertreten.` },
-    { p: 'Zu Hause wird trotzdem alles abgegeben.', l: `Das bleibt möglich; eine provozierende Aufgabe garantiert nichts. Leg den Schritt mit dem Denkkern in die Stunde.` },
+    { p: 'Der Denkkern lässt sich nicht in einem Satz sagen.', l: `Frag dich, was man nach dieser Aufgabe können soll und vorher nicht konnte. Bleibt nur „den Stoff wiedergeben“, lass die Aufgabe als Übung stehen und frag am nächsten Tag ohne KI nach, etwa mit dem [Drei-Fragen-Check](#k-drei-fragen-check-mit-zufallsfuenf).` },
+    { p: 'Die umgebaute Aufgabe dauert doppelt so lang.', l: `Kürz das Schreiben: Drei Sätze Begründung ersetzen eine Seite Text. Eine umgebaute Aufgabe pro Einheit reicht.` },
+    { p: 'Die Klasse generiert auch die Position.', l: `Lass die Position in der Stunde mündlich vertreten. Unabschließbarkeit allein hält auch Falck für schwach, weil sich Positionen generieren lassen.` },
+    { p: 'Zu Hause macht trotzdem die KI alles.', l: `Leg den Schritt mit dem Denkkern in die Stunde. Zu Hause kannst du es nicht verhindern.` },
   ],
 
   weiter: [
-    { t: 'Falcks Dialog verwenden', md: `Falck hat einen [Spielarten-Dialog](https://joschafalck.de/wp-content/uploads/2026/11/Spielarten-Dialog.html) veröffentlicht (eine HTML-Datei, Version 3.0, CC BY-SA 4.0). Du wählst Spielart, Zeitrahmen und Zugang der Klasse; die Seite baut daraus einen Startprompt, mit dem dich ein Chatbot in fünf Stationen durch den Umbau führt. Daten von Schüler:innen gehören nicht hinein.` },
-    { t: 'Eine Aufgabe, fünf Fassungen', md: `In der Fachgruppe: Alle nehmen dieselbe Aufgabe, jede:r baut sie mit einer anderen Spielart um. Nach zwanzig Minuten liegen fünf Fassungen am Tisch, und ihr entscheidet, welche in welcher Klasse läuft.` },
+    { t: 'Falcks Dialog verwenden', md: `Falck hat einen [Spielarten-Dialog](https://joschafalck.de/wp-content/uploads/2026/11/Spielarten-Dialog.html) veröffentlicht (eine HTML-Datei, Version 3.0, CC BY-SA 4.0). Die Seite baut aus deinen Angaben einen Startprompt, mit dem dich ein Chatbot in fünf Stationen durch den Umbau führt.` },
+    { t: 'Eine Aufgabe, fünf Fassungen', md: `In der Fachgruppe: Alle nehmen dieselbe Aufgabe, jede:r baut sie mit einer anderen Spielart um. Nach zwanzig Minuten liegen fünf Fassungen am Tisch, und ihr entscheidet, welche in welcher Klasse drankommt.` },
   ],
 
-  bleibt: `Die KI hilft dir beim Umbau. In der Klasse bleibt der Schritt, auf den es ankommt, bei den Schüler:innen: festlegen, prüfen, begründen. Bei Antizipation und Rollenumkehr sehen sie außerdem, wo die Maschine danebenliegt.`,
+  bleibt: `Im Heft steht eine eigene Entscheidung, die vor der KI-Antwort da war. Die Schüler:innen können begründen, warum sie dabei bleiben oder sie ändern. Sie können sagen, wo der Chatbot danebenliegt.`,
 
   quellen: `Die fünf Spielarten stammen von Joscha Falck: [Spielarten der Provokation](https://joschafalck.de/spielarten-der-provokation/) (17.11.2026). Den Begriff Denkkern übernimmt er von Lucca Spohn, den Stresstest von Hauke Pölert. Die Kurzbeschreibungen der Spielarten folgen seiner Dialog-Datei (CC BY-SA 4.0). Die Beispiele und der Prompt hier sind neu geschrieben.`,
 
   kollegium: [
     'Welche Aufgabe stellen wir jedes Jahr, obwohl sie ein Chatbot in einer Minute löst?',
-    'Was ist ihr Denkkern, und in welcher Stunde passiert er?',
+    'Was ist ihr Denkkern, und in welcher Stunde arbeiten wir daran?',
   ],
 };

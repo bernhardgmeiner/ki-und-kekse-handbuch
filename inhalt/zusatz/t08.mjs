@@ -1,5 +1,6 @@
 // Zusatz zu „Die KI-Floskel-Liste“ (Türchen 8)
 export default {
+  keineFelder: ['Fakt fehlt'],
   promptOptionen: { p0: { fragt: false, knopf: 'Regeln kopieren' } },
   beispiele: {
     englisch: { md: `**Englisch.** Für englische Arbeitsblätter und Modelltexte ergänzt du die Regeln um Wörter wie „delve“, „tapestry“, „in today's world“ und um das Muster „It's not just X, it's Y“. Lass Modelltexte außerdem auf das Niveau deiner Klasse prüfen: „Markiere jedes Wort über B1.“` },

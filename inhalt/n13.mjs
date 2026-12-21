@@ -1,52 +1,62 @@
 // Keks „Nimmt KI jungen Leuten die Jobs?“ (neu)
 export default {
   id: 'n13',
-  brauchst: 'vier Kärtchen pro Zweierteam (Vorlage unten) und 30 bis 50 Minuten; kein Gerät',
-  einstieg: `Im Herbst 2026 erschienen kurz nacheinander zwei Auswertungen deutscher Forschungsinstitute zur selben Frage. Ihre Zahlen klingen auf den ersten Blick widersprüchlich, obwohl sich beide auf Daten der Bundesagentur für Arbeit stützen. Jugendliche kurz vor der Berufswahl betrifft das direkt. Die Klasse bekommt vier Zahlen aus vier Quellen und klärt bei jeder: Wer hat was gezählt, und was beweist die Zahl nicht?`,
+  brauchst: 'die vier Kärtchen von unten, ausgedruckt; kein Gerät',
+  einstieg: `Im Herbst 2026 erschienen zwei Auswertungen deutscher Forschungsinstitute zur selben Frage. Die eine meldet bei jungen Beschäftigten minus 3,8 Prozent, die andere minus 14, und beide stützen sich auf Daten der Bundesagentur für Arbeit. Wie das zusammenpasst, klärt die Klasse mit vier Kärtchen. Sie fragt jedes Mal: Wer hat was gezählt, und was beweist die Zahl nicht?`,
 
   schritte: [
-    { t: 'Kärtchen austeilen', md: `Jedes Zweierteam bekommt die vier Zahlen aus der Tabelle unten, ohne die Spalte „Was die Zahl nicht zeigt“.` },
-    { t: 'Drei Zeilen pro Zahl', md: `Wer hat gezählt, und was genau? Ist das eine Messung oder eine Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen.` },
-    { t: 'Die schwierigste Zahl im Plenum', md: `Meist ist es die erste: 1,2 Prozentpunkte Unterschied, und doch „kein statistisch signifikanter Zusammenhang“. Was heißt das? Und warum sind 14 Prozent weniger Stellen noch kein Beweis, dass KI der Grund ist?` },
-    { t: 'Zwei Schlagzeilen prüfen', md: `Schreib zwei zugespitzte Schlagzeilen an die Tafel, etwa „KI kostet junge Leute die Jobs“ und „KI: Entwarnung für den Berufseinstieg“. Welche Zahl stützt welche? Welche Schlagzeile geht weiter, als die Zahl erlaubt?` },
+    { t: 'Kärtchen austeilen', md: `Sie stehen unten. Kärtchen 1 und 2 bekommen alle, von 3 und 4 jedes Zweierteam eines.` },
+    { t: 'Drei Zeilen pro Zahl', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen).` },
+    { t: 'Zwei Institute nebeneinander', md: `Was wurde auf Kärtchen 1 und 2 anders gezählt, und womit wird verglichen? Was ist im Berufsleben mit 22 anders als mit 28? Danach schreibt jedes Team einen Satz, was es aus beiden Zahlen schließen würde. Erst dann liest du vor, was die Institute schließen.` },
+    { t: 'Zwei Schlagzeilen prüfen', md: `Schreib an die Tafel: „KI kostet junge Leute die Jobs“ und „KI: Entwarnung für den Berufseinstieg“. Welche Zahl stützt welche? Welche Schlagzeile geht weiter, als die Zahl erlaubt?` },
     { t: 'Eine eigene Schlagzeile schreiben', md: `Jede:r schreibt eine Schlagzeile mit höchstens zwölf Wörtern, die stimmt. Die Klasse wählt die genaueste.` },
   ],
 
   prompts: [
     {
       id: 'blatt',
-      titel: 'Arbeitsblatt zum Kopieren',
-      vorlage: `Zahl auf dem Kärtchen: ______________________________
+      titel: 'Die vier Kärtchen',
+      knopf: 'Text kopieren',
+      fragt: false,
+      vorlage: `KÄRTCHEN 1
+Institut für Arbeitsmarkt- und Berufsforschung (IAB), 13.10.2026
+Vollzeitbeschäftigte von 20 bis 29 Jahren in Deutschland, 2022 bis 2025: in stark von KI betroffenen Berufen minus 3,8 Prozent, in weniger betroffenen minus 2,6 Prozent.
 
-1. Wer hat gezählt, und was genau?
-2. Messung (ist passiert) oder Erwartung (könnte passieren)?
-3. Was beweist diese Zahl nicht?
+KÄRTCHEN 2
+ifo Institut, 9.11.2026
+Vollzeitstellen von 20- bis 24-Jährigen in stark betroffenen Berufen in Deutschland, Mitte 2022 bis Anfang 2026: von rund 279.000 auf 239.000, also minus 14 Prozent. Alle Beschäftigten, drittes Quartal 2022 bis erstes Quartal 2026: in diesen Berufen plus 1,8 Prozent, in den am wenigsten betroffenen minus 6,4 Prozent.
 
-Meine Schlagzeile (höchstens 12 Wörter, sie muss stimmen):`,
+KÄRTCHEN 3
+OECD, 7.7. und 15.8.2026
+Junge Hochschulabsolvent:innen tun sich am Arbeitsmarkt schwerer als früher. Der Trend begann vor ChatGPT.
+
+KÄRTCHEN 4
+World Economic Forum, 3.12.2026
+Bis 2032 entstehen weltweit 217 Millionen neue Jobs, 128 Millionen fallen weg.`,
       felder: [],
     },
   ],
 
   mehr: [
-    { t: 'Die vier Zahlen', md: `| Quelle | Die Zahl | Was die Zahl nicht zeigt |
+    { t: 'Für dich: Was die Institute schließen und was die Zahlen nicht zeigen', md: `| Kärtchen | Was daraus geschlossen wird | Was die Zahl nicht zeigt |
 | --- | --- | --- |
-| Institut für Arbeitsmarkt- und Berufsforschung (IAB), 13.10.2026 | Bei den 20- bis 29-Jährigen in Deutschland ging die Vollzeitbeschäftigung in stark von KI betroffenen Berufen um 3,8 Prozent zurück, in weniger betroffenen um 2,6 Prozent. Einen statistisch signifikanten Zusammenhang zwischen KI-Betroffenheit und Beschäftigung findet die Auswertung nicht. | Die Auswertung beschreibt nur; eine Ursache belegt sie nicht. Gemessen wird, wie stark ein Beruf von KI betroffen sein könnte, und nicht, ob dort KI eingesetzt wird. Die schwache Konjunktur wirkt laut den Autor:innen stärker. |
-| ifo Institut, berichtet von ZDFheute am 9.11.2026 | In stark exponierten Berufen sank die Zahl der Vollzeitstellen von 20- bis 24-Jährigen um 14 Prozent (von rund 279.000 auf 239.000). Insgesamt wuchs die Beschäftigung in diesen Berufen um 1,8 Prozent. | Ob KI der Grund ist. Weniger Junge in einem Beruf kann auch heißen: weniger Bewerber:innen, längere Ausbildung, schwache Auftragslage. |
-| OECD, Employment Outlook 2026 (7.7.2026) und OECD-Blog (15.8.2026) | Junge Hochschulabsolvent:innen tun sich am Arbeitsmarkt schwerer als früher. Sprachmodelle erklären das laut OECD bisher kaum; der Trend begann vor ChatGPT. | Wie es weitergeht. Die OECD schreibt selbst, man müsse die Entwicklung beobachten. |
-| World Economic Forum, Future of Jobs Report 2027, 3.12.2026 | Bis 2032 entstehen weltweit 217 Millionen neue Jobs, 128 Millionen fallen weg. | Das sind Erwartungen aus einer Befragung von über 1.500 Unternehmen, keine Messung. Über einen bestimmten Beruf in Österreich oder Deutschland sagt die Zahl nichts. |
+| 1, IAB | „Entwarnung mit Vorbehalt“ (Titel). Einen statistisch signifikanten Zusammenhang zwischen KI-Betroffenheit und Beschäftigung findet die Auswertung nicht. Die schwache Konjunktur wirkt laut den Autor:innen stärker. | Eine Ursache. Gemessen wird, wie stark ein Beruf von KI betroffen sein könnte, und nicht, ob dort KI eingesetzt wird. |
+| 2, ifo | Schlechtere Jobchancen für Berufsanfänger:innen, aber kein breiter Stellenabbau. Das ifo warnt davor, den Rückgang allein der KI zuzuschreiben. | Ob KI der Grund ist. Auch längere Ausbildung oder schwache Auftragslage kommen infrage. Auf dem Kärtchen fehlt, wie es 20- bis 24-Jährigen in anderen Berufen ging. |
+| 3, OECD | Sprachmodelle erklären den Trend bisher kaum, beobachten müsse man ihn trotzdem. | Wie groß der Unterschied ist. |
+| 4, WEF | Es entstehen mehr Jobs, als wegfallen. | Das sind Erwartungen aus einer Befragung von über 1.500 Unternehmen. Über einen bestimmten Beruf in Österreich oder Deutschland sagt die Zahl nichts. |
 
-Der IAB-Beitrag trägt im Titel die Worte „Entwarnung mit Vorbehalt“. Deutlich negativ war die Entwicklung laut IAB im Verarbeitenden Gewerbe und in nichtakademischen Berufen.` },
+Das IAB zählt 20- bis 29-Jährige und vergleicht mit weniger betroffenen Berufen. Das ifo zählt 20- bis 24-Jährige und vergleicht mit allen Beschäftigten.` },
   ],
 
   beispielStandard: 'geographie',
   beispiele: {
     geographie: {
       stufe: 10,
-      md: `**{{Geographie und wirtschaftliche Bildung|Wirtschaft, Politik}}, {{10. Schulstufe|10. Klasse}}.** Häng die Frage an: Was verändert einen Arbeitsmarkt außer Technik? Die Klasse sammelt (Konjunktur, Demografie, Ausbildungsdauer, Energiepreise) und ordnet zu, welche der vier Quellen welchen Faktor nennt.`,
+      md: `**{{Geographie und wirtschaftliche Bildung|Wirtschaft, Politik}}, {{10. Schulstufe|10. Klasse}}.** Häng die Frage an: Was verändert einen Arbeitsmarkt außer Technik? Die Klasse sammelt (Konjunktur, Demografie, Ausbildungsdauer, Energiepreise) und überlegt, welcher Faktor welches Kärtchen miterklären könnte.`,
     },
     mathematik: {
       stufe: 10,
-      md: `**Mathematik, {{10. Schulstufe|10. Klasse}}.** Zwei Begriffe an echten Zahlen: Prozent und Prozentpunkte (3,8 Prozent gegen 2,6 Prozent sind 1,2 Prozentpunkte Unterschied) und, ohne Rechnung, „statistisch signifikant“ am Münzwurf. Dazu: Von 279.000 auf 239.000, wie viel Prozent sind das? (Rund 14.) Und warum sagt die Prozentzahl nichts über die Ursache?`,
+      md: `**Mathematik, {{10. Schulstufe|10. Klasse}}.** Zwei Begriffe an echten Zahlen: Prozent und Prozentpunkte (3,8 Prozent gegen 2,6 Prozent sind 1,2 Prozentpunkte Unterschied) und, ohne Rechnung, „statistisch signifikant“ am Münzwurf. Dazu: Von 279.000 auf 239.000, wie viel Prozent sind das? (Rund 14.)`,
     },
     deutsch: {
       stufe: 10,
@@ -55,20 +65,20 @@ Der IAB-Beitrag trägt im Titel die Worte „Entwarnung mit Vorbehalt“. Deutli
   },
 
   klapptNicht: [
-    { p: '„Nicht signifikant“ versteht niemand.', l: `Ein Bild hilft: Wirf eine Münze zehnmal. Sechsmal Kopf beweist nicht, dass die Münze gezinkt ist; so ein Unterschied entsteht auch durch Zufall. „Nicht signifikant“ heißt: Gemessen an den Schwankungen in den Daten ist der Unterschied so klein, dass Zufall als Erklärung nicht auszuschließen ist. Dass es keinen Unterschied gibt, ist damit nicht bewiesen.` },
-    { p: 'Die Klasse will wissen, was denn nun stimmt.', l: `Die ehrliche Antwort: Für Deutschland zeigen die Daten bisher keinen klaren KI-Effekt bei jungen Beschäftigten, und die Forschenden schauen genau hin. Mit „bisher“ und „für Deutschland“ ist der Satz richtig.` },
-    { p: 'Jemand ist beunruhigt, weil der Wunschberuf „betroffen“ ist.', l: `„Betroffen“ heißt in diesen Studien: KI könnte Teile der Tätigkeit übernehmen. In den stark betroffenen Berufen ist die Beschäftigung insgesamt gestiegen. Für die konkrete Berufswahl ist die Berufsberatung die richtige Stelle ({{AMS|Agentur für Arbeit}}).` },
-    { p: 'Die Zahlen sind beim Lesen schon alt.', l: `Das werden sie sein. Die drei Fragen bleiben. Such für die nächste Klasse zwei neue Schlagzeilen; das Arbeitsblatt funktioniert mit jeder Zahl.` },
+    { p: '„Nicht signifikant“ versteht niemand.', l: `Wirf eine Münze zehnmal. Sechsmal Kopf beweist nicht, dass sie gezinkt ist, so ein Unterschied entsteht auch durch Zufall. „Nicht signifikant“ heißt: Gemessen an den Schwankungen in den Daten ist der Unterschied so klein, dass Zufall als Erklärung nicht auszuschließen ist. Dass es keinen Unterschied gibt, ist damit nicht bewiesen.` },
+    { p: 'Die Klasse will wissen, was denn nun stimmt.', l: `Nenn beide Hälften: Das IAB findet bei den 20- bis 29-Jährigen keinen klaren KI-Effekt, das ifo sieht bei den 20- bis 24-Jährigen einen deutlichen Rückgang in stark betroffenen Berufen. Dass KI der einzige Grund ist, sagt keines der beiden.` },
+    { p: 'Jemand ist beunruhigt, weil der Wunschberuf „betroffen“ ist.', l: `Erklär, was „betroffen“ hier heißt: KI könnte Teile der Tätigkeit übernehmen. In den stark betroffenen Berufen ist die Beschäftigung insgesamt gestiegen. Für die konkrete Berufswahl ist die Berufsberatung die richtige Stelle ({{AMS|Agentur für Arbeit}}).` },
+    { p: 'Die Zahlen sind beim Lesen schon alt.', l: `Such für die nächste Klasse zwei neue Schlagzeilen. Die drei Fragen passen zu jeder Zahl.` },
   ],
 
   weiter: [
-    { t: 'Die Originale lesen', md: `Der Beitrag im IAB-Forum ist auf Deutsch und gut lesbar. Eine Gruppe liest ihn und berichtet: Welche Einschränkungen nennen die Autor:innen selbst? Wer das einmal gemacht hat, liest die nächste Schlagzeile anders.` },
+    { t: 'Die Originale lesen', md: `Der Beitrag im IAB-Forum ist auf Deutsch und gut lesbar. Eine Gruppe liest ihn und berichtet: Welche Einschränkungen nennen die Autor:innen selbst?` },
     { t: 'Wunschberuf im Doppel-Check', md: `Jede:r fragt den Schul-Chatbot, wie KI den eigenen Wunschberuf verändern wird, und vergleicht die Antwort mit dem Eintrag im Berufslexikon ({{berufslexikon.at des AMS|BERUFENET der Bundesagentur für Arbeit}}). Was behauptet der Chatbot, was dort nicht steht? Worauf stützt er sich?` },
   ],
 
-  bleibt: `Die Klasse arbeitet mit Papier und vier Zahlen. Am Ende hat jede:r drei Fragen, die zu jeder Statistik passen, und eine Schlagzeile geschrieben, die nicht mehr behauptet, als die Zahl hergibt.`,
+  bleibt: `Die Klasse kann erklären, warum zwei Institute aus derselben Quelle verschiedene Zahlen melden. Jede:r hat eine Schlagzeile geschrieben, die nicht mehr behauptet, als die Zahl hergibt.`,
 
-  quellen: `Melanie Arntz, Michele Dinelli, Oliver Schlenker: [KI als Jobkiller für Berufseinsteiger? Entwarnung mit Vorbehalt](https://www.iab-forum.de/ki-als-jobkiller-fuer-berufseinsteiger-entwarnung-mit-vorbehalt), IAB-Forum, 13.10.2026. Sven-Hendrik Hahn: [KI und Arbeitsmarkt: Kollege oder Konkurrent für Junge?](https://www.zdfheute.de/wirtschaft/ki-arbeitsmarkt-ifo-analyse-berufseinsteiger-100.html), ZDFheute, 9.11.2026 (zur ifo-Analyse). [OECD Employment Outlook 2026](https://www.oecd.org/en/publications/2026/07/oecd-employment-outlook-2026_a41e8b9f/full-report/component-5.html), Kapitel 1, 7.7.2026, und [OECD-Blog](https://www.oecd.org/en/blogs/2026/08/young-people-labour-markets-and-ai-what-oecd-evidence-shows.html), 15.8.2026. World Economic Forum: [The Future of Jobs Report 2027](https://www.weforum.org/publications/the-future-of-jobs-report-2027/), 3.12.2026.`,
+  quellen: `Melanie Arntz, Michele Dinelli, Oliver Schlenker: [KI als Jobkiller für Berufseinsteiger? Entwarnung mit Vorbehalt](https://www.iab-forum.de/ki-als-jobkiller-fuer-berufseinsteiger-entwarnung-mit-vorbehalt), IAB-Forum, 13.10.2026. Sven-Hendrik Hahn: [KI und Arbeitsmarkt: Kollege oder Konkurrent für Junge?](https://www.zdfheute.de/wirtschaft/ki-arbeitsmarkt-ifo-analyse-berufseinsteiger-100.html), ZDFheute, 9.11.2026 (zur ifo-Analyse, Pressemitteilung des ifo Instituts vom selben Tag). [OECD Employment Outlook 2026](https://www.oecd.org/en/publications/2026/07/oecd-employment-outlook-2026_a41e8b9f/full-report/component-5.html), Kapitel 1, 7.7.2026, und [OECD-Blog](https://www.oecd.org/en/blogs/2026/08/young-people-labour-markets-and-ai-what-oecd-evidence-shows.html), 15.8.2026. World Economic Forum: [The Future of Jobs Report 2027](https://www.weforum.org/publications/the-future-of-jobs-report-2027/), 3.12.2026.`,
 
   kollegium: [
     'Wo kommt das Thema bei uns vor: in der Berufsorientierung, in Wirtschaft, in Mathematik?',

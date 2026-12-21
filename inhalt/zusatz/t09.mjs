@@ -3,7 +3,7 @@ export default {
   beispiele: {
     mathematik: { md: `**Mathematik.** Übungsaufgaben aus dem Buch löst jede Foto-App samt Rechenweg. Der Stresstest zeigt das in Sekunden. Brauchbare Umbauten: Die Klasse bekommt eine fertige Lösung mit einem Fehler und sucht ihn; oder sie erklärt in der nächsten Stunde eine Aufgabe ohne Unterlagen an der Tafel.` },
     englisch: { md: `**Englisch.** Schreibaufträge für zu Hause besteht die KI auf jedem Niveau. Was sie nicht hat: den Text, den ihr in der Stunde gelesen habt, und den Entwurf, der in der Schule entstanden ist. Erste Fassung im Unterricht, Überarbeitung zu Hause, zwei Sätze dazu, was geändert wurde.` },
-    geographie: { md: `**{{Geographie|Erdkunde}}.** Referate zu Ländern und Themen liefert die KI samt Folien. Bind den Auftrag an den eigenen Ort: eine Kartierung im Schulumfeld, ein Interview, eigene Fotos. Das Material lässt sich mit KI ordnen, erheben muss man es selbst.` },
+    geographie: { md: `**{{Geographie|Erdkunde}}.** Referate zu Ländern und Themen liefert die KI samt Folien. Bind den Auftrag an den eigenen Ort: eine Kartierung im Schulumfeld, ein Interview, eigene Fotos. Das Material lässt sich mit KI ordnen. Ein Interview kann sie auch erfinden, verlang deshalb Ort, Uhrzeit und ein eigenes Foto vom Ort.` },
   },
   klapptNicht: [
     { p: 'Die KI schreibt, ihr Ergebnis wäre nur „befriedigend“.', l: `Sie ist bei sich selbst streng und formuliert trotzdem besser als die meisten in der Klasse. Lies das Ergebnis und entscheide selbst, welche Note du geben würdest.` },

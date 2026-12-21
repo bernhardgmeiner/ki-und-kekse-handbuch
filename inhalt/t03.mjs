@@ -9,7 +9,7 @@ export default {
 
   schritte: [
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
-    { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. Bei B1 dürfen Nebensätze vorkommen. Lernt ein Kind erst seit ein paar Monaten Deutsch, trag A1 ein.` },
+    { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. B1 verträgt Nebensätze, und wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
     { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
     { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
@@ -19,7 +19,7 @@ export default {
     {
       id: 'fassungen',
       titel: 'Der Prompt',
-      vorlage: `Unten steht ein Text für {fach}, {stufe}. Er ist Fassung B und bleibt, wie er ist. Schreib dazu zwei Fassungen:
+      vorlage: `Unten steht ein Text für {fach}, {stufe}. Er ist Fassung B und bleibt, wie er ist. Schreib dazu zwei Fassungen in derselben Sprache:
 
 Fassung A, leichter: Sprachniveau {niveau}, höchstens 12 Wörter und ein Gedanke pro Satz, kein Passiv, für dieselbe Sache immer dasselbe Wort. Fachbegriffe bleiben, und ein eigener Satz erklärt sie. Kürz nur, was nicht zu den Kerninhalten gehört.
 Fassung C, anspruchsvoller: Fachsprache, Sätze bis 25 Wörter, am Ende ein Absatz zur Vertiefung. Sein Thema: {aspekt}.
@@ -27,7 +27,7 @@ Fassung C, anspruchsvoller: Fachsprache, Sätze bis 25 Wörter, am Ende ein Absa
 Diese Kerninhalte stehen in jeder Fassung: {kerninhalte}
 Nur der Vertiefungsabsatz darf über den Text hinausgehen.
 
-Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, mit Lösungen. Für Fassung A bekommt jede Frage einen Satzanfang für die Antwort.
+Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, so einfach formuliert wie Fassung A. Gib zu jeder die Lösung und einen Satzanfang für die Antwort an.
 Zeig zum Schluss als Tabelle, wo jeder Kerninhalt in A, B und C steht. Fehlt einer, schreib „fehlt“.
 
 Text:
@@ -44,7 +44,7 @@ Text:
     {
       id: 'wortliste',
       titel: 'Für die Wortliste, im selben Chat',
-      vorlage: `Erstelle zu Fassung A eine Wortliste mit den 10 schwierigsten Wörtern: Wort mit Artikel | kurze Erklärung in einfachen Wörtern | Übersetzung auf {sprache}.`,
+      vorlage: `Erstelle zu Fassung A eine Wortliste mit den 10 schwierigsten Wörtern: Wort mit Artikel | kurze Erklärung in einfachen Wörtern | Übersetzung auf {sprache}. Erklär und übersetz jedes Wort so, wie es im Text gemeint ist. Bist du bei einer Übersetzung unsicher, setz (?) dazu.`,
       felder: [{ k: 'sprache', label: 'Sprache der Übersetzung', typ: 'kurz', leer: 'Sprache' }],
     },
   ],
@@ -126,12 +126,12 @@ Text:
       felder: {
         niveau: 'A1 bis A2',
         aspekt: 'was gegen einen späteren Schulbeginn spricht',
-        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt auf Englisch und im Present simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
+        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt im Present simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
         text: 'Many teenagers have a bad habit: they go to bed far too late, even on school nights. Some of them chat with friends, others cannot fall asleep before midnight because their body clock changes during puberty. The next morning they are tired, and it is harder for them to concentrate in class. For this reason, some schools have decided to start later. Their students can sleep longer instead of arriving half asleep.',
       },
-      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Dass C auf B1 bleiben soll, steht im Beispiel bei den Kerninhalten. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
+      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Fassungen und Fragen bleiben englisch. Zeitform und Niveau von C stehen im Beispiel bei den Kerninhalten. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
 
-**Darauf achtest du:** Beim Vereinfachen verschwinden Vokabeln, die deine Klasse lernen soll. Im Probelauf blieb „habit“, weil es im Prompt stand, und aus „concentrate“ wurde „listen“. Nenn die Zielvokabeln und die Zeitform.`,
+**Darauf achtest du:** Beim Vereinfachen verschwinden Vokabeln, die deine Klasse lernen soll. Im Beispieltext wurde bei Claude aus „concentrate“ das Wort „listen“, während „habit“ blieb, weil es im Prompt stand. Nenn deshalb alle Zielvokabeln.`,
     },
     deutsch: {
       stufe: 7,
@@ -149,18 +149,18 @@ Text:
   },
 
   klapptNicht: [
-    { p: 'In Fassung A fehlt ein Kerninhalt.', l: `Schreib: „Kerninhalt 2 fehlt in Fassung A. Ergänze ihn in höchstens zwei Sätzen und zeig die Tabelle noch einmal.“ Welcher fehlt, steht in der Tabelle am Ende.` },
+    { p: 'In Fassung A fehlt ein Kerninhalt.', l: `Schreib: „Kerninhalt 2 fehlt in Fassung A. Ergänze ihn in höchstens zwei Sätzen und zeig die Tabelle noch einmal.“` },
     { p: 'Die Sätze in Fassung A sind trotzdem zu lang.', l: `Schreib: „Zähl die Wörter jedes Satzes in Fassung A. Teile jeden Satz mit mehr als 12 Wörtern.“ Zähl danach zwei Sätze selbst nach.` },
     { p: 'Eine Erklärung in Fassung A ist fachlich falsch.', l: `Gib sie vor: „Verwende für Plattengrenze genau diese Erklärung: der Rand zwischen zwei Platten.“` },
-    { p: 'Die Kinder erkennen sofort, wer „die leichte“ Fassung hat.', l: `Lass alle selbst wählen und beim Lesen wechseln. Die vier Fragen sind für alle gleich. Verstecken lässt sich der Unterschied ohnehin nicht, auch nicht mit Symbolen statt A, B und C.` },
+    { p: 'Die Kinder erkennen sofort, wer „die leichte“ Fassung hat.', l: `Lass alle selbst wählen und beim Lesen wechseln. Die Fragen sind für alle gleich. Verstecken lässt sich der Unterschied nicht, auch nicht mit Symbolen statt A, B und C.` },
   ],
 
   weiter: [
-    { t: 'Fassung A zuerst anhören', md: `Lass Fassung A von der Vorlesefunktion deines Geräts oder deines Chatbots vorlesen und spiel sie vor dem Lesen einmal ab. Wer langsam liest, kennt den Inhalt dann schon, wenn der Text kommt.` },
+    { t: 'Fassung A zuerst anhören', md: `Spiel Fassung A vor dem Lesen einmal ab, mit der Vorlesefunktion deines Geräts oder Chatbots. Wer langsam liest, kennt den Inhalt dann schon.` },
     { t: 'Die Klasse vereinfacht selbst', md: `Die Gruppe mit Fassung C schreibt für zwei Fachbegriffe eine Erklärung, die ein Kind aus der {{3. Klasse Volksschule|3. Klasse Grundschule}} versteht, ohne KI. Danach legt ihr die Erklärungen neben Fassung A und entscheidet, welche besser ist.` },
   ],
 
-  bleibt: `Nach dem Lesen sitzen je zwei mit verschiedenen Fassungen zusammen und beantworten die vier Fragen, ohne in den Text zu schauen. Dabei hörst du, ob beide denselben Inhalt kennen. Wer mit Fassung A begonnen hat, liest danach einen Absatz aus Fassung B, denn der Inhalt ist jetzt bekannt und neu ist nur die Sprache. Lässt du das weg, lesen dieselben Kinder das ganze Jahr die leichte Fassung.`,
+  bleibt: `Je zwei mit verschiedenen Fassungen beantworten die vier Fragen gemeinsam, ohne in den Text zu schauen. Dabei hörst du, ob beide denselben Inhalt kennen. Wer mit Fassung A begonnen hat, liest danach einen Absatz aus Fassung B. Lässt du das weg, lesen dieselben Kinder das ganze Jahr die leichte.`,
 
   werkzeug: `Wer lieber ein fertiges Werkzeug nimmt: [Diffit](https://web.diffit.me) erstellt aus einem Text oder Thema Lesefassungen auf mehreren Niveaus. Die Oberfläche ist englisch. Der Gratisplan exportiert als PDF, der Export nach Google Docs oder Word kostet.`,
 

@@ -10,7 +10,7 @@ export default {
     { t: 'Tabelle anlegen', md: `Jedes verschiedene Wort bekommt eine Zeile und eine Spalte, hier neun mit dem Punkt. Die Zeile ist das Wort, das dasteht. Die Spalte ist das Wort, das darauf folgt.` },
     { t: 'Zählen', md: `Zu zweit den Text durchgehen: Auf „berlin“ folgt „ist“, also ein Strich in Zeile „berlin“, Spalte „ist“. Nach dem letzten Punkt geht es vorne weiter, auf ihn folgt „berlin“. Am Ende stehen 14 Striche da. Das war das Training, das Modell besteht nur aus diesen Strichen.` },
     { t: 'Würfeln', md: `Beginnt in der Zeile des Punkts. Stehen in einer Zeile alle Striche bei einem Wort, nehmt ihr es ohne Wurf. Bei zwei Strichen gilt 1 bis 3 für den ersten und 4 bis 6 für den zweiten, bei dreien hat jeder zwei Zahlen. Schreibt das Wort auf und macht in seiner Zeile weiter, bis ein Punkt kommt. Jedes Paar würfelt vier Sätze.` },
-    { t: 'Sätze in drei Spalten sortieren', md: `An der Tafel: stand im Text, neu und wahr, neu und falsch. Dann die Frage: Was hat das Modell bei „wien ist in deutschland“ anders gemacht als bei „wien ist in österreich“? Ein Paar zeigt es an der Tabelle. (Nichts. Beide Sätze sind gleich wahrscheinlich.)` },
+    { t: 'Sätze in drei Spalten sortieren', md: `An der Tafel: stand im Text, neu und wahr, neu und falsch. Dann die Frage: Was hat das Modell bei „wien ist in deutschland“ anders gemacht als bei „wien ist in österreich“? Ein Paar zeigt es an der Tabelle.` },
   ],
 
   prompts: [],
@@ -28,7 +28,7 @@ export default {
 | köln | | 1 | | | | | | | |
 | deutschland | | | | 1 | | | | | |
 
-Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Über Städte weiß das Modell nichts. Es kennt nur, was wie oft aufeinander folgt.` },
+Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Was hat das Modell in Schritt 5 anders gemacht? Nichts. Über Städte weiß es nichts. Es kennt nur, was wie oft aufeinander folgt.` },
     { t: 'Was ein großes Modell anders macht', md: `Ein großes Modell arbeitet mit Wortteilen und berücksichtigt tausende davon, eure Tabelle nur ein Wort. Es führt auch keine Strichliste: Im Training werden Milliarden Zahlen so lange nachgestellt, bis es in riesigen Textmengen den nächsten Wortteil gut vorhersagt. Gleich bleibt: Es wählt das nächste Stück nach Wahrscheinlichkeit, meist mit etwas Zufall.` },
   ],
 
@@ -56,7 +56,7 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
 
   weiter: [
     { t: 'Einen Satz doppelt schreiben', md: `Schreibt „wien ist in österreich .“ ein zweites Mal dazu und zählt neu. Bei vier Strichen in einer Zeile gelten 5 und 6 nicht. Jetzt entsteht „köln ist in österreich“ doppelt so oft wie „köln ist in deutschland“, weil „österreich“ im Text öfter steht.` },
-    { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“, „ist in“ …). „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
+    { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“ …). „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
     { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, zur Hauptstunde mit Folien und Druckvorlagen. Die kürzeste dauert 10 bis 30 Minuten (ab {{5. Schulstufe|Klasse 5}}).` },
   ],
 

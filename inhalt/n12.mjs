@@ -1,21 +1,24 @@
 // Keks „Die erste Antwort ist nicht die Antwort“ (neu)
 export default {
   id: 'n12',
-  brauchst: 'vier Bildschirmfotos von Suchergebnissen mit KI-Übersicht (du machst sie vorher) und einen Beamer',
-  einstieg: `Über den Suchergebnissen steht bei Google immer öfter ein fertiger Absatz: die „Übersicht mit KI“, oft KI-Übersicht genannt. Laut JIM-Studie 2026 verlässt sich ein Viertel der Jugendlichen in Deutschland allein auf diesen Absatz; nur etwa ein Fünftel klickt eine der Quellen an. In dieser halben Stunde klickt die Klasse alle an und prüft, ob im Absatz steht, was in den Quellen steht.`,
+  brauchst: 'vier Bildschirmfotos von KI-Übersichten samt Adressen der Quellen (du machst sie vorher), Schulgeräte oder einen Beamer',
+  einstieg: `Über den Suchergebnissen steht bei Google immer öfter ein fertiger Absatz: die „Übersicht mit KI“, oft KI-Übersicht genannt. Laut JIM-Studie 2026 verlässt sich ein Viertel der Jugendlichen in Deutschland allein auf diesen Absatz, nur etwa ein Fünftel klickt eine der Quellen an. In dieser halben Stunde öffnet die Klasse die Quellen und prüft, ob der Absatz sie richtig wiedergibt.`,
 
   schritte: [
-    { t: 'Vier Suchanfragen vorbereiten', md: `Zwei aus deinem Stoff, eine aus dem Alltag der Klasse, eine zu einem Thema, bei dem es verschiedene Meinungen gibt. Mach am Vortag von jeder ein Bildschirmfoto mit der Übersicht und den Quellen-Links daneben. Die Übersicht erscheint nicht bei jeder Anfrage und sieht am nächsten Tag oft anders aus.` },
-    { t: 'Aussagen zerlegen', md: `Die Klasse bekommt eine Übersicht ausgedruckt und unterstreicht jede einzelne Behauptung. Meist sind es vier bis sechs.` },
-    { t: 'Quellen öffnen', md: `Am Beamer oder an Schulgeräten: Welche Seiten sind verlinkt? Wer betreibt sie? Steht die Behauptung dort, steht sie anders dort, oder steht sie gar nicht dort?` },
-    { t: 'Ampel vergeben', md: `Grün: steht so in einer verlinkten Quelle. Gelb: steht ähnlich dort, aber mit Einschränkung. Rot: finden wir in keiner Quelle.` },
+    { t: 'Vier Suchanfragen vorbereiten', md: `Zwei aus deinem Stoff, eine aus dem Alltag der Klasse, eine zu einem Thema, bei dem es verschiedene Meinungen gibt. Mach am Vortag von jeder ein Bildschirmfoto der Übersicht und kopier die Adressen der verlinkten Seiten dazu. Die Übersicht erscheint nicht bei jeder Anfrage und sieht am nächsten Tag oft anders aus.` },
+    { t: 'Aussagen zerlegen', md: `Vier Gruppen, jede bekommt eine Übersicht samt Adressen und [Druckvorlage 5](#s-vorlagen). Sie unterstreicht jede einzelne Behauptung, und jede:r übernimmt eine.` },
+    { t: 'Quellen öffnen', md: `An Schulgeräten, oder alle gemeinsam am Beamer mit einer einzigen Übersicht: Wer betreibt die Seite? Steht die Behauptung dort, steht sie anders dort, oder steht sie gar nicht dort?` },
+    { t: 'Ampel vergeben', md: `Grün: steht so in einer verlinkten Quelle. Gelb: steht ähnlich dort, aber mit Einschränkung. Rot: steht in keiner Quelle, oder die Quelle sagt etwas anderes. Grün heißt nur „steht dort“, ob es stimmt, ist noch offen. Deshalb sucht jede Gruppe zu ihrer wichtigsten grünen Behauptung eine zweite Seite von einem anderen Betreiber.` },
     { t: 'Eine Regel für die eigene Suche', md: `Die Klasse formuliert sie selbst. Brauchbar ist etwa: „Für die Schule zählt eine Aussage erst, wenn ich die Seite gesehen habe, auf der sie steht.“` },
   ],
 
   prompts: [
     {
       id: 'blatt',
-      titel: 'Arbeitsblatt zum Kopieren',
+      titel: 'Arbeitsblatt',
+      knopf: 'Text kopieren',
+      fragt: false,
+      tabelle: true,
       vorlage: `Suchanfrage: ______________________________
 
 Behauptung in der Übersicht | Verlinkte Seite (wer betreibt sie?) | Steht es dort? (ja / ähnlich / nein) | Ampel
@@ -24,7 +27,7 @@ Behauptung in der Übersicht | Verlinkte Seite (wer betreibt sie?) | Steht es do
 3 | | |
 4 | | |
 
-Was fehlt in der Übersicht, das auf den Seiten steht?
+Zweite Seite zur wichtigsten grünen Behauptung:
 Unsere Regel für die nächste Suche:`,
       felder: [],
     },
@@ -42,7 +45,7 @@ Abschalten lässt sich die Übersicht nicht. Der Filter „Web“ unter dem Such
   beispiele: {
     geographie: {
       stufe: 8,
-      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{8. Schulstufe|8. Klasse}}.** Anfragen mit Zahlen eignen sich gut: „Wie viele Menschen leben in Lagos?“ Die Übersicht nennt eine Zahl; die Quellen nennen drei verschiedene, je nachdem, ob die Stadt oder der Ballungsraum gemeint ist. Die Klasse lernt nebenbei, dass eine Zahl ohne Abgrenzung und Jahr wenig wert ist.`,
+      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{8. Schulstufe|8. Klasse}}.** Anfragen mit Zahlen eignen sich gut: „Wie viele Menschen leben in Lagos?“ Die Quellen nennen verschiedene Zahlen, je nachdem, ob die Stadt oder der Ballungsraum gemeint ist. Welche hat die Übersicht genommen, und steht dabei, aus welchem Jahr sie ist?`,
     },
     geschichte: {
       stufe: 8,
@@ -55,18 +58,18 @@ Abschalten lässt sich die Übersicht nicht. Der Filter „Web“ unter dem Such
   },
 
   klapptNicht: [
-    { p: 'Bei meiner Anfrage erscheint keine Übersicht.', l: `Das kommt vor, je nach Thema, Konto und Gerät. Formulier die Anfrage als Frage („Warum …“, „Wie funktioniert …“) und probier es am Vortag aus. Ob die Übersicht an Schulgeräten und für Konten von Jugendlichen erscheint, ist unterschiedlich; deshalb die Bildschirmfotos.` },
-    { p: 'Alles ist grün.', l: `Dann war die Anfrage zu einfach, und auch das ist ein Ergebnis. Nimm eine Anfrage dazu, bei der es auf Abgrenzung, Jahr oder Standpunkt ankommt.` },
-    { p: 'Die Klasse findet die Stelle in der Quelle nicht.', l: `Zeig einmal Strg+F am Beamer. Für viele ist das neu, und es ist die Technik, die sie am häufigsten brauchen werden.` },
-    { p: 'Die Quellen sind Videos.', l: `Das ist laut AlgorithmWatch häufig. Auftrag: „Wer spricht in dem Video, und woher weiß die Person das?“ Ganz anschauen müsst ihr es dafür nicht.` },
+    { p: 'Bei meiner Anfrage erscheint keine Übersicht.', l: `Formulier die Anfrage als Frage („Warum …“, „Wie funktioniert …“) und probier es am Vortag aus. Ob die Übersicht an Schulgeräten und für Konten von Jugendlichen erscheint, ist unterschiedlich. Deshalb die Bildschirmfotos.` },
+    { p: 'Alles ist grün.', l: `Nimm eine Anfrage dazu, bei der es auf Abgrenzung, Jahr oder Standpunkt ankommt.` },
+    { p: 'Die Klasse findet die Stelle in der Quelle nicht.', l: `Zeig einmal Strg+F am Beamer. Am Handy steht die Suche auf der Seite im Menü des Browsers.` },
+    { p: 'Die Quellen sind Videos.', l: `Gib den Auftrag: „Wer spricht in dem Video, und woher weiß die Person das?“ Ganz anschauen müsst ihr es dafür nicht.` },
   ],
 
   weiter: [
-    { t: 'Dasselbe mit einem Chatbot', md: `Stell dieselbe Frage einem Chatbot mit Websuche und lass die Klasse die Ampel noch einmal vergeben. Sind die Quellen andere? Stehen die Behauptungen dort? Die Methode bleibt gleich; sie gilt für jede Antwort, die Quellen nur anhängt.` },
+    { t: 'Dasselbe mit einem Chatbot', md: `Stell dieselbe Frage einem Chatbot mit Websuche und lass die Klasse die Ampel noch einmal vergeben. Sind die Quellen andere? Stehen die Behauptungen dort?` },
     { t: 'Zwei Wochen Suchprotokoll', md: `Freiwillig: Wer mag, notiert zwei Wochen lang bei jeder Suche für die Schule, ob er oder sie eine Quelle geöffnet hat. Ausgewertet wird anonym als Strichliste der Klasse und mit den Zahlen der JIM-Studie verglichen.` },
   ],
 
-  bleibt: `Die Klasse zerlegt die Übersicht und vergleicht sie mit den Quellen; die KI ist hier der Gegenstand der Prüfung. Am Ende steht eine Regel in den Worten der Schüler:innen und die Erfahrung, dass der Absatz oben eine Zusammenfassung von Seiten ist, die man sich ansehen kann.`,
+  bleibt: `Die Klasse hat jede Behauptung einer Übersicht in den Quellen gesucht und daraus eine eigene Regel für die Suche gemacht. Sie kann „steht dort“ von „stimmt“ unterscheiden.`,
 
   quellen: `Clara Helming, Oliver Marsh, Tilman Loos, Pia Grundmann: [Meinungsbildung mit KI: Welche Informationen zeigen Googles KI-Übersichten zu Wahlen?](https://algorithmwatch.org/de/google-ki-ubersichten-meinungsbildung/), AlgorithmWatch, Kurzuntersuchung, September 2026 (Beitrag vom 1.9.2026; Zahlen im [Bericht als PDF](https://algorithmwatch.org/wp-content/uploads/2026/09/260908_AW_2026_Studie-Google-KI-Landtagswahlen_Update.pdf), Fassung vom 8.9.2026), CC BY 4.0. Medienpädagogischer Forschungsverbund Südwest: [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), vorgestellt am 13.11.2026, S. 48. Google-Hilfe zur [Übersicht mit KI](https://support.google.com/websearch/answer/14901683?hl=de) (Hilfeseite ohne Datum, gelesen am 20.12.2026).`,
 

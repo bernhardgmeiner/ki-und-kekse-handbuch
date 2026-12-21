@@ -25,7 +25,7 @@ Anlass ist ein Arbeitspapier aus China: Nachdem Jugendliche begonnen hatten, Cha
 2. eine Frage zum Weg, die auch beantworten kann, wer keinen Fehler gemacht hat,
 3. eine Frage, die eine {{Angabe|Aufgabenstellung}} leicht verändert.
 
-Jede Antwort braucht höchstens zwei Zeilen und keine Unterlagen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne.
+Jede Antwort braucht höchstens zwei Zeilen und keine Unterlagen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
 
 {{Hausübung|Hausaufgabe}}:
 {aufgabe}`,
