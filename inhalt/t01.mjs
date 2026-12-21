@@ -19,7 +19,7 @@ Was ihm fehlt, musst du nicht selbst herausfinden. Bitte ihn am Ende deines Prom
     fragt: false,
     vorlage: `Mein Anliegen: {anliegen}
 
-Bevor du anfängst: Stell mir zuerst die drei bis fünf wichtigsten Fragen, die du brauchst, um das wirklich gut zu machen. Jede fragt nur nach einer Sache. Stell sie alle auf einmal und warte auf meine Antworten. Vergleich deinen Vorschlag am Ende mit meinen Angaben, auch mit Zeit und Material, und bessere aus, was nicht passt.`,
+Bevor du anfängst: Stell mir zuerst die drei bis fünf wichtigsten Fragen, die du brauchst, um das wirklich gut zu machen. Jede fragt nach einer einzigen Sache, die ich noch nicht geschrieben habe. Stell sie alle auf einmal und warte auf meine Antworten. Vergleich deinen Vorschlag am Ende mit meinen Angaben, auch mit Zeit und Material, und bessere aus, was nicht passt.`,
     felder: [{ k: 'anliegen', label: 'Dein Anliegen', typ: 'lang', leer: 'sage ich dir gleich, frag mich zuerst danach' }],
   }],
 

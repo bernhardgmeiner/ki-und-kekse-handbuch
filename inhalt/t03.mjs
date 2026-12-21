@@ -11,7 +11,7 @@ export default {
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
     { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. B1 verträgt Nebensätze, und wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
     { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
-    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“. Lies vor allem die Sätze, die einen Fachbegriff erklären. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
+    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“. Lies vor allem die Sätze, die einen Fachbegriff erklären. Ob ein Kerninhalt vollständig da ist, siehst du an den zitierten Sätzen in der Tabelle. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
   ],
 

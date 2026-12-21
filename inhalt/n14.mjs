@@ -25,7 +25,7 @@ Thema: {thema}
 Formel oder Regel, nach der gerechnet wird: {formel}
 Schieberegler: {regler}
 
-Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle und lässt die Kurve samt ihrem Punkt blass im Diagramm stehen. Alle Kurven haben dieselbe Skala. Sie endet knapp über der höchsten Kurve, die gerade zu sehen ist.
+Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle; zu jeder Zeile bleiben im Diagramm eine blasse Kurve und ein blasser Punkt stehen. Alle Kurven haben dieselbe Skala. Sie endet knapp über der höchsten Kurve, die gerade zu sehen ist.
 
 Darunter ein zugeklappter Kasten „Formel, und was dieses Modell weglässt“: in einem Satz, wonach gerechnet wird, und zwei Punkte, die im Modell fehlen. Verrate außerhalb des Kastens nichts davon.
 Regeln: Am Beamer passen Regler, Zahl und Diagramm zusammen auf einen Bildschirm, am Handy ragt nichts über den Rand. Große Schrift, auch an den Achsen, ruhige Farben, deutsche Beschriftung, Dezimalkomma. Nichts speichern, verschicken oder nachladen.
@@ -92,7 +92,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
   klapptNicht: [
     { p: 'Es erscheint nur Code, keine Simulation.', l: `Schreib: „Zeig das als Vorschau.“ Nicht jeder Chatbot kann das in jedem Tarif. Sonst: „Gib mir das als HTML-Datei zum Herunterladen.“ Ein Doppelklick öffnet sie im Browser.` },
     { p: 'Die Zahlen stimmen nicht mit meiner Rechnung überein.', l: `Nenn dem Chatbot ein konkretes Wertepaar und das richtige Ergebnis: „Bei 50 km/h und 7 m/s² muss der Bremsweg rund 13,8 m sein, du zeigst 179.“ Meist ist es eine Einheit.` },
-    { p: 'Das Diagramm ist am Beamer nicht lesbar.', l: `Schreib: „Schrift im Diagramm mindestens 20 Pixel, Linien 4 Pixel dick, heller Hintergrund.“ Prüf es danach im Klassenraum aus der letzten Reihe.` },
+    { p: 'Das Diagramm ist am Beamer oder am Handy nicht lesbar.', l: `Schreib: „Schrift im Diagramm mindestens 20 Pixel, Linien 4 Pixel dick, heller Hintergrund.“ Prüf es danach im Klassenraum aus der letzten Reihe.` },
     { p: 'Die Klasse will die Regler selbst bewegen.', l: `Lad die Datei herunter. Wie sie auf die Geräte der Klasse kommt, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“.` },
   ],
 

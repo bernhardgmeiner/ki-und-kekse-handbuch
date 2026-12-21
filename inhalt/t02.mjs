@@ -19,7 +19,7 @@ export default {
 
 Erstelle:
 1. Für mich eine Gliederung des Videos in Abschnitte, mit Zeitmarke und je einem Satz zum Inhalt. Schlag dazu zwei Stellen zum Anhalten vor, jeweils kurz bevor das Video etwas auflöst, mit einer Frage, was wohl kommt.
-2. Für die Klasse ein Arbeitsblatt: {fragen} Fragen in der Reihenfolge des Videos, die letzten beiden zum Nachdenken: Ihre Antwort kommt im Video nicht vor. Dazu ein Lückentext mit {luecken} Fachbegriffen. Die Wortliste darunter ist alphabetisch geordnet und enthält zwei Wörter zu viel, die in keine Lücke passen.
+2. Für die Klasse ein Arbeitsblatt: {fragen} Fragen zum Ziel der Stunde, in der Reihenfolge des Videos, die letzten beiden zum Nachdenken: Ihre Antwort kommt im Video nicht vor. Dazu ein Lückentext mit {luecken} Fachbegriffen. Die Wortliste darunter ist alphabetisch geordnet und enthält zwei Wörter zu viel, die in keine Lücke passen.
 3. Auf einer eigenen Seite die Lösungen, jede mit der Zeitmarke der Stelle im Video. Zu den Fragen zum Nachdenken gib mir nur Stichworte für eine gute Antwort.
 
 Verwende nur, was im Transkript vorkommt. Nur die zwei Fragen zum Nachdenken dürfen darüber hinausgehen. Fehlen im Transkript Zeitmarken, erfinde keine. Offensichtliche Wortfehler der automatischen Untertitel korrigierst du und listest sie am Ende auf. Wo du unsicher bist, setz (?).

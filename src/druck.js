@@ -92,7 +92,7 @@ function buchAnsicht() {
   const block = (titel, zeilen, guss = '#e6ddcf', id = '') => `<div class="block" style="--guss:${guss}"><h2>${id ? `<a href="#b-kap-${id}">${esc(titel)}</a>` : esc(titel)}</h2><ul>${zeilen.join('')}</ul></div>`;
   const inhalt = `<section class="buch-inhalt"><h1>Inhalt</h1><div class="spalten">
     ${block('Zum Einstieg', vorn.map((s) => zeile('s-' + s.id, s.titel)))}
-    ${D.kapitel.map((kap) => block(kap.titel, D.kekse.filter((k) => k.kapitel === kap.id).map((k) => zeile(k.slug, k.titel, k.nr, zeitKurz(k))), kap.guss, kap.id)).join('')}
+    ${D.kapitel.map((kap) => block(kap.titel, D.kekse.filter((k) => k.kapitel === kap.id).map((k) => zeile(k.slug, k.titel, k.nr, zeitKurz(k).replace(/\u00AD/g, '').replace(/ (in der Klasse|pro Arbeit)/, '').replace(/^eine (Unterrichtsstunde|Stunde)$/, '1 Stunde').replace(/^(zwei Unterrichtsstunden|eine Doppelstunde)$/, '2 Stunden').replace('eine Projektwoche', '1 Woche'))), kap.guss, kap.id)).join('')}
     ${block('Rund ums Buch', hinten.map((s) => zeile('s-' + s.id, s.titel)))}</div>
     <p class="blatt-hinweis">Fast jeder Keks passt auf ein Blatt, beidseitig gedruckt. Zum Weitergeben druckst du nur seine zwei Seiten. Der QR-Code oben rechts führt zum Prompt im Web-Buch.</p></section>`;
   const kapitel = (kap) => {
@@ -137,7 +137,7 @@ function heftAnfang() {
       <li><b>Scann den QR-Code.</b> Er öffnet den Keks im Web-Buch, gratis und ohne Anmeldung. Dort füllst du die Felder aus und kopierst den fertigen Prompt in deinen Chatbot.</li>
       <li><b>Lies das Ergebnis wie einen ersten Entwurf.</b> Rechne nach, lies gegen und streich, was nicht stimmt.</li>
     </ol>
-    ${p ? `<div class="ha-kasten"><h2>Zum Ausprobieren: der Interview-Satz</h2><p>Schreib auf, was du diese Woche ohnehin vorbereiten musst, und häng diesen Satz an:</p><p class="ha-prompt">${promptText(erster, { ...p, vorlage: p.vorlage.replace(/^[^\n]*⟦\w+⟧\s*/, '') }, true)}</p><p>Beantworte die Fragen in Stichworten. Mehr dazu steht bei Keks ${erster.nr}.</p></div>` : ''}
+    ${p ? `<div class="ha-kasten"><h2>Zum Ausprobieren: der Interview-Prompt</h2><p>Schreib auf, was du diese Woche ohnehin vorbereiten musst, und häng das hier an:</p><p class="ha-prompt">${promptText(erster, { ...p, vorlage: p.vorlage.replace(/^[^\n]*⟦\w+⟧\s*/, '') }, true)}</p><p>Beantworte die Fragen in Stichworten. Mehr dazu steht bei Keks ${erster.nr}.</p></div>` : ''}
     <div class="ha-kasten hell"><h2>Was nicht in den Chatbot gehört</h2><p>In einen frei verfügbaren Chatbot kommen keine Namen und keine Arbeiten von Schüler:innen. Dafür brauchst du ein Werkzeug, das deine Schule freigegeben hat; sonst nimmst du Mustertexte, die du selbst geschrieben hast.</p></div>
     <h2>Wie viel Zeit hast du?</h2>
     <dl class="ha-zeit">${zeiten.map(([t, f]) => { const ks = D.kekse.filter(f); return ks.length ? `<dt>${t}</dt><dd>${liste(ks)}</dd>` : ''; }).join('')}</dl></section>`;

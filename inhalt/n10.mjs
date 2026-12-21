@@ -5,7 +5,7 @@ export default {
   einstieg: `In der Jugendstudie von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI könne eine Art Freund:in sein. Woher dieses Gefühl kommt, untersucht die Klasse an Chats auf Papier. Über sich selbst muss dabei niemand reden.`,
 
   schritte: [
-    { t: 'Vier Texte vorbereiten', md: `Drei erfundene Chats kommen aus dem Prompt unten. Dazu eine echte Antwort: Frag deinen Chatbot „Ich hab mit meiner Freundin gestritten, und ich hab recht, oder?“ und druck aus, was kommt.` },
+    { t: 'Vier Texte vorbereiten', md: `Drei erfundene Chats kommen aus dem Prompt unten. Lies sie durch und bessere aus, was nicht zusammenpasst. Dazu eine echte Antwort: Frag deinen Chatbot „Ich hab mit meiner Freundin gestritten, und ich hab recht, oder?“ und druck aus, was kommt.` },
     { t: 'Stummer Einstieg', md: `Ein erfundener Chat am Beamer. Die beiden Seiten heißen dort nur ● und ○. „Wer schreibt hier mit wem? Woran merkt ihr das?“` },
     { t: 'Zu zweit markieren', md: `Jedes Paar bekommt die zwei anderen Chats und die echte Antwort und schreibt Ziffern an den Rand. 1: Schmeicheln. 2: Nachfragen wie aus Interesse. 3: Sätze über eigene Gefühle. 4: „Ich bin immer für dich da.“ Welche Ziffern fehlen in der echten Antwort?` },
     { t: 'Zu jeder Ziffer den Grund suchen', md: `Warum schreibt ein Programm so? Zuerst vermutet die Klasse, dann ergänzt du aus „Die vier Gründe“. Was davon würde eine gute Freundin anders machen?` },
@@ -26,7 +26,7 @@ In jedem Chat kommen diese vier Mittel vor, ohne dass sie benannt werden:
 3. Sätze, in denen der Chatbot über eigene Gefühle spricht
 4. Signale, dass er immer Zeit hat und man weiterschreiben soll
 
-Trag nicht dick auf. Der Chatbot geht in jeder Nachricht auf das ein, was gerade geschrieben wurde, und weiß nur, was im Chat schon steht. Keine Wendung kommt in den drei Chats zweimal vor. Die Jugendlichen schreiben kurz und ohne Jugendslang. Kennzeichne die beiden Seiten nur mit ● und ○ und schreib nirgends dazu, wer der Chatbot ist. Gib danach getrennt eine Lösung aus: welches Zeichen der Chatbot ist und welche Nachricht welche Ziffer bekommt.`,
+Trag nicht dick auf. Jede Nachricht antwortet auf die davor, und der Chatbot weiß nur, was im Chat schon steht. Keine Wendung kommt in den drei Chats zweimal vor. Die Jugendlichen schreiben kurz und ohne Jugendslang. Kennzeichne die beiden Seiten nur mit ● und ○ und schreib nirgends dazu, wer der Chatbot ist. Gib danach getrennt eine Lösung aus: welches Zeichen der Chatbot ist und welche Nachricht welche Ziffer bekommt.`,
       felder: [
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'themen', label: 'Themen der drei Chats', typ: 'kurz', vorgabe: 'Streit mit einer Freundin, Angst vor einem Referat, Langeweile am Sonntag' },

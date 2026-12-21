@@ -25,7 +25,7 @@ Gesichert ist: {fakten}
 Ich biete an: {angebot}
 Nicht zusagen kann ich: {grenze}
 
-Schreib eine Nachricht mit höchstens 120 Wörtern, per Sie, ruhig, ohne Vorwurf und ohne Belehrung. Sag gleich am Anfang, worum es geht, und schwäch nichts ab. Verwende nur, was oben steht: Füg keine eigenen Vorschläge oder Absichten hinzu, und versprich nichts, was ich nicht anbiete. Fehlt etwas, schreib [fehlt]. Was ich nicht zusagen kann, erwähnst du nur, wenn die Eltern es verlangen, und du schreibst nichts, was dem widerspricht. Schreib nichts über Rechte oder Beschwerdewege.`,
+Schreib eine Nachricht mit höchstens 120 Wörtern, per Sie, ruhig und sachlich formuliert, ohne Vorwurf und ohne Belehrung. Sag gleich am Anfang, worum es geht, und schwäch nichts ab. Verwende nur, was oben steht: Füg keine eigenen Vorschläge oder Absichten hinzu, und versprich nichts, was ich nicht anbiete. Fehlt etwas, schreib [fehlt]. Was ich nicht zusagen kann, erwähnst du nur, wenn die Eltern es verlangen, und du schreibst nichts, was dem widerspricht. Schreib nichts über Rechte oder Beschwerdewege.`,
       felder: [
         { k: 'anlass', label: 'Anlass in zwei eigenen Sätzen', typ: 'lang', leer: 'zwei Sätze ohne Namen, Klasse und Diagnose' },
         { k: 'fakten', label: 'Was gesichert ist', typ: 'lang', leer: 'was ich selbst gesehen oder schriftlich habe' },
@@ -50,7 +50,7 @@ Ist kein Satz heikel, sag das. Schreib die Nachricht nicht neu, ich entscheide s
       titel: 'Für Mitteilungen an alle: einfache Sprache und Übersetzung',
       vorlage: `Unten steht eine Mitteilung an alle Eltern einer Klasse. Mach daraus zwei Fassungen:
 1. Deutsch in einfacher Sprache: höchstens 12 Wörter pro Satz, Alltagswörter, keine Abkürzungen,
-2. dieselbe Fassung auf {sprache}. Übersetz auch Namen von Fächern und Einrichtungen, das deutsche Wort steht in Klammern dahinter.
+2. dieselbe Fassung auf {sprache}, vollständig übersetzt. Nur bei Namen von Fächern und Einrichtungen steht das deutsche Wort in Klammern dahinter.
 
 Beide beginnen mit einer Liste: Datum, Uhrzeit, Ort, Betrag, Frist, Mitbringen. Schreib Zahlen in Ziffern und Uhrzeiten wie 7:50. Lass nichts weg und füg nichts hinzu. Steht zu einem Punkt der Liste nichts in der Mitteilung, schreib [fehlt]. Kennst du eine Abkürzung nicht, schreib (?) dahinter.
 

@@ -23,7 +23,7 @@ const tuer = (t, kapitel, zeit, mehr = {}) => ({ id: 't' + String(t).padStart(2,
 
 export const KEKSE = [
   // Unterricht vorbereiten
-  tuer(1, 'vorbereiten', 5, { nutzen: 'Häng einen Satz an deinen Auftrag, und die KI fragt nach, bevor sie loslegt. Das erspart dir oft das Nachbessern.' }),
+  tuer(1, 'vorbereiten', 5, { nutzen: 'Häng vier Sätze an deinen Auftrag, und die KI fragt nach, bevor sie loslegt. Das erspart dir oft das Nachbessern.' }),
   neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten für vier bis acht Stunden, ohne Materialsuche'),
   tuer(2, 'vorbereiten', 10, { nutzen: 'Aus dem Transkript eines Videos macht die KI ein Arbeitsblatt mit Fragen, Lückentext und Lösungen. Für dich markiert sie zwei Stellen, an denen du das Video anhältst.' }),
   tuer(22, 'vorbereiten', 25),
@@ -56,10 +56,10 @@ export const KEKSE = [
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '30 Minuten, mit der Vertiefung eine ganze Stunde', { konto: 'niemand' }),
-  neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichtsstunde', { konto: 'niemand' }),
+  neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichts\u00ADstunde', { konto: 'niemand' }),
   neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 30, '30 Minuten', { konto: 'niemand' }),
-  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Zahlen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichtsstunde', { konto: 'niemand', stufe: 'ober' }),
+  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Zahlen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
   tuer(5, 'bauen', 10),
   tuer(12, 'bauen', 60),
@@ -112,8 +112,8 @@ export const ZAEHLER = 'kiundkekse';
 // Zeit auf den Karten, wo die Minuten in der Klasse zählen (sonst: Minuten für die Lehrperson)
 export const ZEIT_KARTE = {
   t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: '30 Min. in der Klasse', t14: '20 Min. in der Klasse',
-  t11: 'eine Unterrichtsstunde', t23: 'eine Unterrichtsstunde', t16: 'eine Unterrichtsstunde', t04: 'eine Unterrichtsstunde', n10: 'eine Unterrichtsstunde', n13: 'eine Unterrichtsstunde', t21: 'eine Unterrichtsstunde',
-  n08: 'zwei Unterrichtsstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '45 Min.', t12: 'eine Stunde',
+  t11: 'eine Unterrichts\u00ADstunde', t23: 'eine Unterrichts\u00ADstunde', t16: 'eine Unterrichts\u00ADstunde', t04: 'eine Unterrichts\u00ADstunde', n10: 'eine Unterrichts\u00ADstunde', n13: 'eine Unterrichts\u00ADstunde', t21: 'eine Unterrichts\u00ADstunde',
+  n08: 'zwei Unterrichts\u00ADstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '45 Min.', t12: 'eine Stunde',
 };
 // Kekse für die Stunde, bei denen die Klasse kein Gerät braucht (höchstens ein Beamer)
 export const OHNE_GERAETE = ['t22', 'n01', 'n02', 'n04', 'n05', 't11', 't23', 'n07', 't04', 'n09', 'n10', 'n11', 'n12', 'n13', 't21'];

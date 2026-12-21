@@ -8,9 +8,8 @@ export default {
   klapptNicht: [
     { p: 'Die Tabelle lässt sich nicht einfügen.', l: `Kopier sie aus dem Chat als Tabelle, ohne den Satz davor. Klappt es nicht, bitte die KI: „Gib die Tabelle mit Tabulatoren zwischen den Spalten aus, ohne Rahmen.“` },
     { p: 'Zwei Antworten einer Frage sind richtig.', l: `Das findest du nur, wenn du jede Frage selbst löst. Achte auf Stufen wie „mehr als einen Meter“ und „mehr als drei Meter“: Stimmt das zweite, stimmt auch das erste. Streich die Frage oder ändere eine Antwort; 24 gute Fragen reichen für acht Teams.` },
-    { p: 'Die richtige Antwort ist immer A.', l: `Der Prompt verlangt, die Position zu verteilen. Zähl in der Spalte „richtig“ nach und lass im Zweifel neu mischen.` },
     { p: 'Die Fragen gehen vor dem Finale aus.', l: `Bei zwei Punkten pro Duell brauchst du mehr als doppelt so viele Fragen wie bei einem. Bleib bei einem Punkt oder lass nur vier Teams antreten.` },
-    { p: 'Ein Team scheidet aus und stört.', l: `Wer draußen ist, tippt mit den eigenen Karten mit; führ eine Strichliste für die beste Zuschauer:innen-Reihe. Bei 16 Jugendlichen spielst du lieber zwei kleine Turniere.` },
+    { p: 'Ein Team scheidet aus und stört.', l: `Wer draußen ist, tippt mit den eigenen Karten mit, und du führst eine Strichliste für die beste Reihe.` },
   ],
   weiter: [
     { t: 'Das Quiz direkt aus dem Chat anlegen', md: `Kahoot und Mentimeter lassen sich inzwischen mit Claude verbinden: Du schreibst die Fragen im Chat und lässt das Quiz dort anlegen, ohne Import-Tabelle. Dafür brauchst du ein Konto beim jeweiligen Dienst, und die Gratis-Tarife sind eng (Stand Dezember 2026). Lass über die Verbindung nur anlegen; Ergebnisse der Klasse rufst du im Dienst selbst ab.` },

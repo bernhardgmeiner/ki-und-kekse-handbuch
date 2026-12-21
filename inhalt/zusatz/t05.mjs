@@ -4,6 +4,7 @@ export default {
   klapptNicht: [
     { p: 'Neben dem Chat erscheint kein Werkzeug, nur Code.', l: `Schreib: „Zeig mir das als Vorschau.“ In manchen Chatbots musst du die Vorschau erst einschalten (bei Gemini heißt der Bereich Canvas). Geht es gar nicht, lass dir die HTML-Datei zum Herunterladen geben und öffne sie mit einem Doppelklick.` },
     { p: 'Nach einer Änderung geht etwas anderes kaputt.', l: `Verlang nur eine Änderung pro Runde und klick danach alles einmal durch. Ist ein Fehler nach drei Versuchen noch da, beginn einen neuen Chat mit dem Prompt und einer Zeile dazu, was schiefging.` },
+    { p: 'Die Schrift ist zu klein, oder etwas ist abgeschnitten.', l: `Der Chatbot sieht seine Seite meistens nicht. Schreib ihm, was du am Beamer siehst: „Die Gruppen stehen klein in der oberen Hälfte, darunter ist alles leer.“ Oder: „Die Uhr ist links und rechts abgeschnitten.“` },
     { p: 'Der Gong ist nicht zu hören.', l: `Schreib: „Spiel beim Klick auf Start einen kurzen Probeton.“ Hörst du ihn, kommt später auch der Gong. Bleibt es still, ist der Ton am PC aus oder geht an ein anderes Gerät.` },
     { p: 'Am Schul-PC lässt sich die Datei nicht öffnen.', l: `Nimm das fertige Werkzeug von dieser Seite oder stell deines als Webseite ins Netz. Wie das geht, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“. Manche Schulnetze blockieren heruntergeladene HTML-Dateien.` },
   ],

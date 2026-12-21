@@ -7,7 +7,7 @@ export default {
   schritte: [
     { t: 'Stoff und Aufgabenformen notieren', md: `Was habt ihr geübt, und welche Formen kennt die Klasse? Stichworte reichen, nur beim Wortschatz schreibst du die Wörter dazu. Sonst nimmt die KI welche, die deine Klasse nicht kennt. Texte und Aufgaben aus dem Schulbuch kopierst du nicht hinein.` },
     { t: 'Zuerst nur den Bauplan ansehen', md: `Der erste Prompt liefert eine Tabelle mit Aufgaben, Punkten und Minuten. Hier änderst du am leichtesten: eine Aufgabe streichen, Punkte verschieben, mehr begründen lassen. Dann schreibst du „weiter“.` },
-    { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes. Zähl dabei nach, ob beide Gruppen gleich viele Lücken und Teilaufgaben haben.` },
+    { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes. Zähl dabei nach, ob beide Gruppen gleich viele Lücken und Teilaufgaben haben. Lautet die Lösung einer Zuordnung 1a, 2b, 3c, misch die Reihenfolge.` },
     { t: 'In einem neuen Chat probelösen lassen', md: `Schick dort den zweiten Prompt mit beiden Gruppen ab, ohne Lösungsblatt.` },
     { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach, auch wenn die KI gleich eine Korrektur vorschlägt. Hat sich das Lösungsblatt geirrt, besserst du es aus. Sind beide Antworten vertretbar, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
     { t: 'Selbst durchrechnen, mit der Hand und der Uhr', md: `Das bleibt Pflicht, auch wenn beide Chats dasselbe sagen. Lös beide Gruppen auf Papier und stopp die Zeit. Deine Klasse braucht länger als du; wie viel länger, weißt du von früheren Arbeiten.` },

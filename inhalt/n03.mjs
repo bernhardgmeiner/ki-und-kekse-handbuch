@@ -7,7 +7,7 @@ export default {
   schritte: [
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },
     { t: 'Den Prompt abschicken', md: `Der Chatbot sucht aus den fünf Spielarten zwei aus, die zu deinem Denkkern passen, und schreibt beide Aufgaben samt Material aus.` },
-    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen.` },
+    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen. Textstellen und Seitenzahlen setzt du selbst ein.` },
   ],
 
   mehr: [
@@ -39,7 +39,7 @@ Zu jedem Umbau:
 - woran ich am Ergebnis sehe, dass jemand selbst gedacht hat,
 - was sich auch an dieser Fassung noch an eine KI abgeben lässt.
 
-Ändere nur, was für den Denkkern nötig ist. Der Rest der Aufgabe bleibt stehen, und sie dauert nicht länger als vorher. Musst du dafür etwas streichen, sag mir, was. Kennst du eine Textstelle nicht sicher, schreib [Stelle einsetzen].
+Ändere nur, was für den Denkkern nötig ist, der Rest der Aufgabe bleibt stehen. Damit sie nicht länger dauert als vorher, kürzt du dafür an anderer Stelle und sagst mir, was.
 
 Aufgabe:
 {aufgabe}
