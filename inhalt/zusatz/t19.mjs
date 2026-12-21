@@ -1,5 +1,6 @@
 // Zusatz zu „Prompt-Baukasten für Lernspiele“ (Türchen 19)
 export default {
+  promptOptionen: { p0: { fragt: false } },
   beispiele: {
     mathematik: { md: `**Mathematik.** Spielform „Paare zuordnen“: Term und vereinfachter Term, Bruch und Dezimalzahl. Gib alle Paare selbst vor und schreib dazu: „Kein Paar darf zu einem zweiten passen.“ Sonst gibt es zwei richtige Lösungen, und das Spiel wertet eine davon als falsch.` },
     geschichte: { md: `**Geschichte.** Spielform „Reihenfolge“: acht Ereignisse in die richtige Abfolge bringen. Schreib die Jahreszahlen in die Inhalte, lass sie im Spiel aber erst in der Auflösung anzeigen.` },
@@ -12,7 +13,7 @@ export default {
     { p: 'Nach fünf Runden ist es schlechter als nach zwei.', l: `Zurück zum letzten guten Stand: neuer Chat, Prompt einfügen, dazu die zwei Änderungen, die sich bewährt haben.` },
   ],
   weiter: [
-    { t: 'Die Klasse liefert die Inhalte', md: `Jede Gruppe schreibt acht Paare oder Fragen zum Stoff auf Papier, du prüfst sie und baust daraus das Spiel für die Parallelgruppe. Das Schreiben guter Aufgaben ist die eigentliche Wiederholung.` },
+    { t: 'Die Klasse liefert die Inhalte', md: `Jede Gruppe schreibt acht Paare oder Fragen zum Stoff auf Papier, du prüfst sie und baust daraus das Spiel für die Parallelgruppe. Beim Schreiben der Aufgaben wiederholen die Gruppen den Stoff.` },
     { t: 'Eine Simulation statt eines Spiels', md: `Wo es um Zusammenhänge geht, passt ein Modell mit Schiebereglern besser als ein Quiz. Wie das geht, steht im [Keks „Eine Simulation mit Schiebereglern“](#k-eine-simulation-mit-schiebereglern).` },
   ],
   bleibt: `Gespielt wird zum Üben, mit zwei Versuchen pro Aufgabe und einer Übersicht am Ende, die nur die spielende Person sieht. Die Inhalte kommen von dir oder von der Klasse; die KI baut nur die Form.`,

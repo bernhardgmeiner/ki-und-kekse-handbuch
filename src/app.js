@@ -284,6 +284,7 @@ const probeHtml = (k) => (!k.probe ? '' : `<section class="probe" aria-label="So
     ${k.probe.einHtml ? `<div class="ein"><h2>${esc(landText(k.probe.einTitel || 'Vorher'))}</h2>${k.probe.einHtml}</div>` : ''}
     <div class="aus"><h2>${esc(landText(k.probe.ausTitel || 'Nachher'))}</h2>${k.probe.ausHtml}</div>
     ${k.probe.von ? `<p class="von">${esc(landText(k.probe.von))}</p>` : ''}</section>`);
+const hauptPrompt = (k) => k.prompts.find((p) => p.id === k.haupt) || k.prompts[0];
 function keksHtml(k, buch) {
   const kap = KAP[k.kapitel];
   const konto = { niemand: 'niemand braucht ein Konto', du: 'nur du brauchst ein Konto', klasse: 'die Klasse arbeitet selbst mit einem Tool, das deine Schule freigegeben hat' }[k.konto];
@@ -302,7 +303,7 @@ function keksHtml(k, buch) {
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
   </dl>
   ${buch ? '' : `<div class="aktion">
-    ${k.prompts && k.prompts.length ? `<button class="knopf voll haupt" data-tun="prompt-kopieren" data-prompt="${k.prompts[0].id}">${esc(k.prompts[0].knopf || 'Prompt kopieren')}</button>` : `<button class="knopf voll haupt" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>`}
+    ${k.prompts && k.prompts.length ? `<button class="knopf voll haupt" data-tun="prompt-kopieren" data-prompt="${hauptPrompt(k).id}">${esc(hauptPrompt(k).knopf || 'Prompt kopieren')}</button>` : `<button class="knopf voll haupt" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>`}
     <button class="knopf" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button>
     <button class="knopf" data-tun="mehr" aria-expanded="false" aria-controls="mehr-menue">Mehr</button>
     <div id="mehr-menue" class="mehr-menue" hidden>

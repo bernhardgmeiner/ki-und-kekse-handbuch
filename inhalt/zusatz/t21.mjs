@@ -1,7 +1,7 @@
 // Zusatz zu „Quizturnier am Beamer“ (Türchen 21)
 export default {
   beispiele: {
-    mathematik: { md: `**Mathematik.** Kopfrechenfragen mit drei Ergebnissen, von denen zwei typische Fehler sind (Vorzeichen, Kommastelle). Stell die Bedenkzeit auf 20 Sekunden und rechne jede Frage selbst nach; bei 30 Fragen sind ein oder zwei falsche Lösungen normal.` },
+    mathematik: { md: `**Mathematik.** Kopfrechenfragen mit drei Ergebnissen, von denen zwei typische Fehler sind (Vorzeichen, Kommastelle). Gib pro Frage 20 Sekunden und rechne jede Frage selbst nach; bei 30 Fragen sind ein oder zwei falsche Lösungen normal.` },
     englisch: { md: `**Englisch.** Vokabeln im Satz statt einzeln: „Which word fits?“ mit drei Wörtern, die ähnlich klingen oder aussehen. Gib die Wortliste der Einheit als Unterlage, sonst fragt die KI Wörter ab, die niemand gelernt hat.` },
     geschichte: { md: `**Geschichte.** Fragen nach Ursache und Folge tragen weiter als Jahreszahlen: „Was war eine Folge von …?“ Die falschen Antworten sollten Ereignisse derselben Epoche sein, sonst ist die Lösung zu leicht zu erraten.` },
   },
@@ -13,7 +13,7 @@ export default {
   ],
   weiter: [
     { t: 'Das Quiz direkt aus dem Chat anlegen', md: `Kahoot und Mentimeter lassen sich inzwischen mit Claude verbinden: Du schreibst die Fragen im Chat und lässt das Quiz dort anlegen, ohne Import-Tabelle. Dafür brauchst du ein Konto beim jeweiligen Dienst, und die Gratis-Tarife sind eng (Stand Dezember 2026). Lass über die Verbindung nur anlegen; Ergebnisse der Klasse rufst du im Dienst selbst ab.` },
-    { t: 'Die Klasse schreibt die Fragen', md: `Jede Gruppe liefert fünf Fragen mit drei Antworten auf Papier, du prüfst und tippst sie ein. Fragen der eigenen Gruppe kommen nur in Duellen der anderen vor.` },
+    { t: 'Die Klasse schreibt die Fragen', md: `Jede Gruppe liefert fünf Fragen mit drei Antworten auf Papier, du prüfst und tippst sie ein. Trifft ein Team auf die eigene Frage, bringt „Beide richtig“ die nächste.` },
   ],
   bleibt: `Gespielt wird ohne Geräte der Klasse, mit Karten in der Hand. Wiederholt wird der Stoff aus deinen Unterlagen. Weil alle bei jeder Frage die Karte heben, antwortet jede:r auf jede Frage. Die Liste der Fragen, bei denen beide Teams falsch lagen, stammt nur aus den gespielten Duellen und ist ein Hinweis; verlässlicher sind die Strichlisten und die Zettel am Schluss.`,
   kollegium: [

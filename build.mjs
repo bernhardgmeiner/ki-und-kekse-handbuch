@@ -132,6 +132,7 @@ for (const k of roh) {
     if (x.passt) { for (const [id] of x.passt) if (!KEKSE.some((y) => y.id === id)) throw new Error(`Keks ${k.id}: „passt“ verweist auf unbekannten Keks ${id}`); k.passt = x.passt.map(([id, g]) => [id, auto(g)]); }
     such = such.concat(x.danach, x.probe && [x.probe.ein, x.probe.aus]);
   }
+  if (k.prompts) { const h = k.prompts.find((p) => p.id === d?.hauptPrompt); if (d?.hauptPrompt && !h) throw new Error(`Keks ${k.id}: hauptPrompt ${d.hauptPrompt} gibt es nicht`); if (h) k.haupt = h.id; }
   if (k.demo) demoNamen.add(k.demo);
   k.fertig = !!k.fertig;
   k.such = klartext(such.flat().filter(Boolean).join(' ')).toLowerCase().replace(/@@[^@]*@@|⟦\w+⟧/g, ' ').replace(/\s+/g, ' ');

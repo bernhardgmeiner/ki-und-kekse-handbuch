@@ -28,6 +28,13 @@ export default {
 | „San Junipero“ (Staffel 3, 2016) | Yorkie und Kelly begegnen einander in einer Disco der 80er. Der Ort ist eine virtuelle Nachwelt, in die Menschen ihr Bewusstsein hochladen können. | Den Song „Heaven Is a Place on Earth“ als Spiegel der Handlung lesen, dann ein Essay: „Would you upload yourself?“ | Eine Kopie von dir lebt nach deinem Tod weiter. Bist das noch du? |
 
 Für den Einstieg eignet sich „Nosedive“. „White Christmas“ ist sprachlich und inhaltlich die schwierigste Folge und passt am besten in die {{12. Schulstufe|Abschlussklasse}}. Klär vor „Be Right Back“, ob jemand in der Klasse gerade einen Todesfall erlebt hat. „San Junipero“ ist für mich die beste Folge der Serie.` },
+    { t: 'Was es davon schon gibt', md: `Für den Abgleich mit heute, wenn der Klasse nichts einfällt:
+
+- „Nosedive“: Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Der EU AI Act untersagt bestimmte Formen solcher Bewertung durch KI (Stand Dezember 2026, Einzelheiten im Gesetzestext).
+- „Be Right Back“: KI-Avatare von Verstorbenen kann man heute kaufen.
+- „White Christmas“: Forschende bauen Menschen auf Basis langer Interviews als KI-Agenten nach.
+- „Common People“: Abos mit Werbung und laufend höheren Preisen kennt jede:r vom Streaming.
+- „San Junipero“: Sein Bewusstsein hochladen kann niemand.` },
   ],
 
   beispielStandard: 'englisch',

@@ -37,7 +37,7 @@ textarea{min-height:150px;resize:vertical}
 .eingabe.zu{display:none}
 .karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(240px,17vw)),1fr));gap:14px}
 .karte{min-width:0;background:var(--papier);border:3px solid var(--gruen);padding:12px 16px 16px}
-.karte h2{margin:0 0 6px;font-family:var(--pixel);font-weight:600;font-size:clamp(18px,2vw,26px);color:var(--rot)}
+.karte h2{margin:0 0 6px;font-weight:800;font-size:clamp(18px,2vw,26px);color:var(--rot)}
 .karte ul{margin:0;padding:0;list-style:none;font-size:var(--gs,clamp(20px,2.1vw,40px));font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .leiste{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 /* Timer */
@@ -50,6 +50,10 @@ textarea{min-height:150px;resize:vertical}
 .uhr{font-family:"Figtree",system-ui,sans-serif;font-weight:800;font-size:clamp(84px,min(24vw,36vh),360px);line-height:1;font-variant-numeric:tabular-nums}
 .buehne .leiste{justify-content:center;margin-top:0}
 .buehne .neben{border-color:currentColor;color:inherit}
+.karte ul.zahlen{display:flex;flex-wrap:wrap;gap:0 .7em;font-size:var(--gs,clamp(30px,4.6vw,88px));font-variant-numeric:tabular-nums}
+.nummern{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nummern button{min-width:46px;height:44px;padding:0;border:2px solid var(--gruen);border-radius:0;background:var(--papier);font-weight:700}
+.nummern button[aria-pressed="true"]{opacity:.45;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -61,8 +65,9 @@ textarea{min-height:150px;resize:vertical}
 <main>
 <section id="gruppen" role="tabpanel" aria-labelledby="r-gruppen">
 <div class="eingabe" id="g-eingabe">
-<label for="namen">Namen, einer pro Zeile</label>
+<label for="namen">Anzahl (24 heißt: Nummern 1 bis 24) oder Namen, einer pro Zeile</label>
 <textarea id="namen" spellcheck="false" autocomplete="off"></textarea>
+<div class="nummern" id="nummern" role="group" aria-label="Wer fehlt? Nummer antippen"></div>
 <p class="klein" id="anzahl" aria-live="polite">0 Namen</p>
 <div class="zeile">
 <div><label for="groesse">Gruppengröße</label>
@@ -124,7 +129,18 @@ textarea{min-height:150px;resize:vertical}
   };
 
   // ---------- Gruppen ----------
+  // Nur eine Zahl: Katalognummern 1 bis n, Fehlende werden weggetippt
+  function bisNummer() { var v = $('namen').value.trim(), n = /^\d{1,2}$/.test(v) ? +v : 0; return n >= 2 ? n : 0; }
+  function malNummern() {
+    var box = $('nummern'), n = bisNummer(); box.textContent = '';
+    for (var i = 1; i <= n; i++) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = i; b.setAttribute('aria-pressed', 'false');
+      b.onclick = function () { this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); zaehle(); };
+      box.appendChild(b);
+    }
+  }
   function namen() {
+    if (bisNummer()) return Array.prototype.filter.call($('nummern').children, function (b) { return b.getAttribute('aria-pressed') !== 'true'; }).map(function (b) { return b.textContent; });
     var putz = function (n) { return n.replace(/\s+/g, ' ').trim(); };
     var zeilen = $('namen').value.split(/\r?\n/).filter(function (n) { return n.trim(); });
     // Eine einzige Zeile mit Tabulatoren, Strichpunkten oder Kommas ist eine Liste (etwa eine Excel-Zeile)
@@ -134,8 +150,8 @@ textarea{min-height:150px;resize:vertical}
     }
     return zeilen.map(putz).filter(Boolean);
   }
-  function zaehle() { var n = namen().length, el = $('anzahl'); el.textContent = n + (n === 1 ? ' Name' : ' Namen'); el.className = 'klein'; }
-  $('namen').addEventListener('input', zaehle);
+  function zaehle() { var n = namen().length, el = $('anzahl'); el.textContent = bisNummer() ? n + ' sind da. Tipp an, wer fehlt.' : n + (n === 1 ? ' Name' : ' Namen'); el.className = 'klein'; }
+  $('namen').addEventListener('input', function () { malNummern(); zaehle(); });
 
   // Zufall aus dem Browser (crypto), gleich verteilt
   function zufall(bis) {
@@ -168,7 +184,7 @@ textarea{min-height:150px;resize:vertical}
   function lose() {
     var alle = mische(namen()), g = +$('groesse').value;
     if (alle.length < 2) {
-      var el = $('anzahl'); el.textContent = 'Trag mindestens zwei Namen ein, einen pro Zeile.'; el.className = 'klein fehler';
+      var el = $('anzahl'); el.textContent = 'Trag eine Zahl oder mindestens zwei Namen ein.'; el.className = 'klein fehler';
       $('g-eingabe').classList.remove('zu'); $('ergebnis').hidden = true; $('namen').focus(); return;
     }
     var anzahl = gruppenzahl(alle.length, g), gruppen = [];
@@ -178,7 +194,7 @@ textarea{min-height:150px;resize:vertical}
     gruppen.forEach(function (gr, i) {
       var k = document.createElement('div'); k.className = 'karte';
       var h = document.createElement('h2'); h.textContent = 'Gruppe ' + (i + 1); k.appendChild(h);
-      var ul = document.createElement('ul');
+      var ul = document.createElement('ul'); if (bisNummer()) ul.className = 'zahlen';
       gr.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); });
       k.appendChild(ul); karten.appendChild(k);
     });
@@ -190,7 +206,7 @@ textarea{min-height:150px;resize:vertical}
   $('aendern').onclick = function () { $('g-eingabe').classList.remove('zu'); $('ergebnis').hidden = true; };
   $('beispiel').onclick = function () {
     $('namen').value = ['Amira', 'Ben', 'Clara', 'Deniz', 'Elif', 'Felix', 'Greta', 'Hannah', 'Ivan', 'Jana', 'Karim', 'Lea', 'Milan', 'Nora', 'Oskar', 'Paula', 'Rafael', 'Sofia', 'Tarek', 'Valentina', 'Yusuf', 'Zoe'].join('\n');
-    zaehle();
+    malNummern(); zaehle();
   };
 
   // ---------- Timer ----------

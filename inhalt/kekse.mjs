@@ -85,7 +85,7 @@ export const FAECHER = [
 ];
 
 // Buchseiten neben den Keksen, in Buchreihenfolge (Dateien in inhalt/seiten/)
-export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'glossar', 'vorlagen'];
+export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildung', 'fortbildung-skript', 'fortbildung-leitung', 'werkzeuge', 'forschung', 'glossar', 'vorlagen'];
 // Lernziel im Kopf, wo der Keks sonst nur eine Tätigkeit beschreibt
 export const ZIELE = {
   t24: 'Die Klasse prüft KI-Ergebnisse an Quellen und begründet eine eigene Position zu einer Streitfrage.',

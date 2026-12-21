@@ -22,6 +22,8 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
 .ausgabe h2{color:var(--rot)}
 .ausgabe pre{margin:10px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;line-height:1.55}
 #inhalt{min-height:150px}
+/* Am Handy steht der Knopf immer unten; im Keks liegt der Baukasten in einem Fenster, das viereinhalb Bildschirme lang ist */
+@media (max-width:700px){body{padding-bottom:70px}#kopieren{position:fixed;left:14px;right:14px;bottom:10px;z-index:5}}
 </style>
 </head>
 <body>
@@ -82,7 +84,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
 <section class="ausgabe" aria-live="polite">
 <h2>Dein Prompt</h2>
 <pre id="prompt"></pre>
-<div class="reihe"><button type="button" class="knopf" id="kopieren">Prompt kopieren</button></div>
+<div class="reihe"><button type="button" class="knopf" id="kopieren">Diesen Prompt kopieren</button></div>
 </section>
 <p class="klein">Nichts wird gespeichert oder verschickt. Der Prompt entsteht hier im Browser.</p>
 </main>
@@ -98,7 +100,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     sortieren: { name: 'In Kategorien sortieren', ablauf: 'Oben stehen die Kategorien als große Felder. Darunter erscheint immer ein Begriff; man tippt die Kategorie an, in die er gehört. Bei einem Fehler nennt die Rückmeldung die richtige Kategorie.' },
     reihe: { name: 'In die richtige Reihenfolge bringen', ablauf: 'Die Einträge erscheinen gemischt als Karten untereinander. Mit Pfeilen nach oben und unten bringt man sie in die richtige Reihenfolge. „Prüfen“ markiert richtige Positionen grün und falsche rot.' },
     karten: { name: 'Lernkarten zum Umdrehen', ablauf: 'Jede Karte zeigt vorne die Frage und dreht sich beim Antippen um. Danach wählt man „Gewusst“ oder „Noch einmal“; Karten mit „Noch einmal“ kommen am Ende wieder.' },
-    luecke: { name: 'Lückentext', ablauf: 'Pro Aufgabe ein Satz mit einer Lücke und einem Eingabefeld. Groß- und Kleinschreibung zählt nicht. Die Rückmeldung zeigt die richtige Lösung.' },
+    luecke: { name: 'Lückentext', ablauf: 'Pro Aufgabe ein Satz mit einer Lücke und einem Eingabefeld. Großschreibung, Satzzeichen und die Form des Apostrophs zählen nicht. Fehlt nur ein Akzent oder Umlautzeichen, kommt ein Hinweis statt „falsch“.' },
     memory: { name: 'Memory', ablauf: 'Verdeckte Karten, immer zwei aufdecken. Ein Paar besteht aus Begriff und passendem Gegenstück. Gefundene Paare bleiben offen; das Spiel zählt die Züge.' },
     rechnen: { name: 'Rechentrainer mit Rechenweg', ablauf: 'Pro Aufgabe gibt es ein Eingabefeld und den Knopf „Prüfen“. Bei einem Fehler zeigt der Knopf „Rechenweg“ die Lösung Schritt für Schritt.', erzeugt: true }
   };
@@ -153,7 +155,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     }
     p.push('Regeln: keine Namen abfragen, nichts speichern, verschicken oder nachladen, große Schrift, mit Tastatur und Touch bedienbar.');
     p.push('');
-    p.push($('rueckfragen').checked ? 'Stell mir zuerst bis zu drei Rückfragen, falls etwas unklar ist. Bau dann einen Prototyp.' : 'Bau dann einen Prototyp.');
+    p.push($('rueckfragen').checked ? 'Stell mir zuerst bis zu drei Rückfragen, falls etwas unklar ist, und warte auf meine Antworten. Bau dann einen Prototyp.' : 'Bau dann einen Prototyp.');
     $('prompt').textContent = p.join('\n');
     $('rueck-wahl').disabled = art === 'karten' || art === 'memory';
     var rechnen = !!f.erzeugt;
@@ -193,7 +195,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
   function melde(t) { var m = document.createElement('div'); m.className = 'meldung'; m.setAttribute('role', 'status'); m.textContent = t; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2200); }
   $('kopieren').onclick = function () {
     var text = $('prompt').textContent, knopf = this;
-    function ok() { knopf.textContent = 'Kopiert'; setTimeout(function () { knopf.textContent = 'Prompt kopieren'; }, 2000); }
+    function ok() { knopf.textContent = 'Kopiert'; setTimeout(function () { knopf.textContent = 'Diesen Prompt kopieren'; }, 2000); }
     function alt() {
       var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
       try { document.execCommand('copy') ? ok() : melde('Bitte den Prompt markieren und kopieren.'); } catch (e) { melde('Bitte den Prompt markieren und kopieren.'); }

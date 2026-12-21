@@ -262,7 +262,7 @@ table.raster td{width:10%;height:34px}
   body{background:#fff;font-size:10pt;line-height:1.4}
   .zusammen{break-inside:avoid}
   .text h3{break-after:avoid}
-  .text a[href^="#dose"]::after{content:" (im Web-Buch auf der Seite „Lesepfade“ oder „Fortbildung“)";font-size:8.5pt}
+  .text a[href^="#dose"]::after{content:" (im Web-Buch unter „Pakete“ oder „Fortbildung“)";font-size:8.5pt}
   .tabelle::before,.sprung{display:none!important}
   .buch-inhalt li{break-inside:avoid}.sz{float:right;font-variant-numeric:tabular-nums}
   .text a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt}
@@ -372,3 +372,5 @@ table.leer{width:calc(100% - 2px);padding:0;background:#fff;border:0;text-align:
   body.ein-blatt .vorlage:not(.gewaehlt),body.ein-blatt .druckkopf,body.ein-blatt .druckfuss{display:none!important}
   body.ein-blatt .vorlage.gewaehlt{break-before:auto}
 }
+
+@media print{main{padding:0!important}}
