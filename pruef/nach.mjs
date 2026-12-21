@@ -1,6 +1,6 @@
 import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
-const U = 'http://localhost:8770/';
+const U = `http://localhost:${process.env.PORT || 8770}/`;
 for (const land of ['at','de']) {
   const p = await b.newPage(); const err=[]; p.on('pageerror', e=>err.push(e.message));
   await p.goto(U); await p.evaluate((l)=>localStorage.setItem('kk-handbuch-v1', JSON.stringify({land:l})), land);

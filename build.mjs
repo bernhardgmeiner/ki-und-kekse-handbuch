@@ -39,6 +39,7 @@ const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').re
 
 const kopf = (nr) => KOPF[nr];
 
+const SEITENZAHL = existsSync('statisch/pdf/seiten.json') ? JSON.parse(readFileSync('statisch/pdf/seiten.json', 'utf8')) : {};
 const VORSCHAU = process.env.VORSCHAU === '1';       // Vorschau-Bau: nur selbst gelesene Demo-Dateien einbetten
 const DEMO_IN_VORSCHAU = new Set(['gruppen-timer']);
 const KALENDER = 'https://advent.bernhardgmeiner.com/';
@@ -57,7 +58,7 @@ const roh = KEKSE.map((r, i) => {
 const nachTuer = Object.fromEntries(roh.filter((k) => k.t).map((k) => [k.t, k]));
 const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[${z.nr} „${z.titel}“](#k-${z.slug})`; };
 
-const kekse = []; const demoNamen = new Set(); let grafikNoetig = false;
+const NUTZEN = {}; const kekse = []; const demoNamen = new Set(); let grafikNoetig = false;
 for (const k of roh) {
   k.nutzenHtml = mdZeile(k.nutzen);
   let such = [k.titel, k.nutzen, KAPITEL.find((x) => x.id === k.kapitel).titel, k.zeitText];
@@ -127,7 +128,7 @@ for (const k of roh) {
   k.fertig = !!k.fertig;
   k.such = klartext(such.flat().filter(Boolean).join(' ')).toLowerCase().replace(/@@[^@]*@@|⟦\w+⟧/g, ' ').replace(/\s+/g, ' ');
   k.qr = (await QRCode.toString(`${BASIS}k/${k.slug}/`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
-  delete k.nutzen;
+  NUTZEN[k.id] = k.nutzen; delete k.nutzen;
   kekse.push(k);
 }
 const doppelt = kekse.map((k) => k.slug).filter((s, i, a) => a.indexOf(s) !== i);
@@ -142,7 +143,14 @@ for (const id of SEITEN) {
   const md1 = keksLinks(d.md);
   seiten.push({ id, titel: d.titel, kurz: d.kurz || d.titel, ort: d.ort || 'hinten', nutzenHtml: mdZeile(d.nutzen), html: mdT(md1), such: klartext([d.titel, d.nutzen, md1].join(' ')).toLowerCase().replace(/\s+/g, ' ') });
 }
-const daten = { basis: BASIS, stand: STAND, zaehler: VORSCHAU ? '' : ZAEHLER, seiten, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12 } };
+// Folien für den Beamer auf der Fortbildungsseite
+let ablauf = null;
+if (existsSync('./inhalt/ablauf.mjs')) { const a = (await import('./inhalt/ablauf.mjs')).default; ablauf = { ablauf: true, titel: a.titel, schritte: a.schritte.map((s) => ({ t: auto(s.t), html: md(s.md || ''), min: s.min, notizHtml: s.notiz ? mdZeile(s.notiz) : '' })) }; }
+// Dateien zum Herunterladen (statisch/pdf/, erzeugt mit buchpdf.mjs)
+const PDFS = [['KI-und-Kekse_Das-Handbuch.pdf', 'Das ganze Handbuch als PDF'], ['KI-und-Kekse_Das-Heft.pdf', 'Das Heft: alle Kekse auf wenigen Seiten']];
+const downloads = PDFS.filter(([d]) => existsSync(`statisch/pdf/${d}`)).map(([d, titel]) => ({ datei: `pdf/${d}`, titel, text: `PDF, A4${SEITENZAHL[d] ? `, ${SEITENZAHL[d]} Seiten` : ''}` }));
+downloads.push({ datei: 'ki-und-kekse-handbuch.html', titel: 'Alles als eine Datei, läuft ohne Internet', text: 'HTML, öffnet sich im Browser' });
+const daten = { basis: BASIS, ablauf, downloads, stand: STAND, zaehler: VORSCHAU ? '' : ZAEHLER, seiten, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12 } };
 
 const zeichen = svg(RASTER.zeichen).replace('<svg ', '<svg class="px zeichen" aria-hidden="true" ');
 const schriftzug = svg(RASTER.schriftzug).replace('<svg ', '<svg class="px schriftzug" role="img" aria-label="KI &amp; Kekse" ');
@@ -154,12 +162,14 @@ const seite = ({ css, js, datenJson, einzeln }) => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI &amp; Kekse – das Handbuch</title>
-${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe.">\n` : ''}<meta name="description" content="${kekse.length} Kekse KI für die Schule: Prompts, Abläufe und Druckvorlagen für Lehrer:innen der Sekundarstufe. Gratis, ohne Anmeldung. Von Bernhard Gmeiner.">
+${VORSCHAU ? `<meta name="claude:search" content="KI &amp; Kekse – das Handbuch: ein deutschsprachiges Nachschlagewerk mit ${kekse.length} kurzen KI-Anwendungsfällen für Lehrer:innen der Sekundarstufe.">\n` : ''}<meta name="description" content="${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren und Beispielen nach Fach. Für Lehrer:innen der Sekundarstufe, gratis und ohne Anmeldung. Von Bernhard Gmeiner.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KI &amp; Kekse – das Handbuch">
-<meta property="og:description" content="${kekse.length} Kekse KI für die Schule. Gratis, ohne Anmeldung.">
+<meta property="og:description" content="${kekse.length} kurze Anleitungen für KI im Unterricht, mit Prompts zum Kopieren. Gratis, ohne Anmeldung.">
 <meta property="og:url" content="${BASIS}">
-<meta property="og:image" content="${BASIS}icon-512.png">
+<meta property="og:image" content="${BASIS}teilen/start.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#27405e">
 ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">'}
@@ -185,9 +195,9 @@ ${einzeln ? `<style>${css}</style>` : '<link rel="stylesheet" href="stil.css">'}
 <dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Fach und Begriffe</h2><p>Beispiele und Prompts stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
 <div id="beamer" class="pulli" hidden role="dialog" aria-modal="true" aria-label="Beamer-Modus">
   <div class="b-kopf"><span class="titel" id="b-titel"></span><button class="knopf klein" data-tun="b-zu">Schließen</button></div>
-  <div class="b-mitte"><div class="b-nr" id="b-nr"></div><h2 id="b-h"></h2><div class="b-text" id="b-text"></div></div>
-  <div class="b-fuss"><button class="knopf" data-tun="b-zurueck">← Zurück</button><button class="knopf" data-tun="b-weiter">Weiter →</button>
-    <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr">5:00</output></div></div>
+  <div class="b-mitte"><div class="b-nr" id="b-nr"></div><h2 id="b-h"></h2><div class="b-text" id="b-text"></div><div class="b-notiz" id="b-notiz" hidden></div></div>
+  <div class="b-fuss"><button class="knopf" data-tun="b-zurueck">← Zurück</button><button class="knopf" data-tun="b-weiter">Weiter →</button><button class="knopf" data-tun="b-notiz" aria-pressed="false" hidden>Notiz (N)</button>
+    <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option><option value="20">20 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr">5:00</output></div></div>
 </div>
 <script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>
 ${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js"></script>\n` : ''}${einzeln ? `<script>${js}</script>` : '<script src="app.js"></script>'}
@@ -227,6 +237,23 @@ for (const k of daten.kekse) {
   for (const b of Object.values(k.beispiele || {})) for (const n of Object.keys(b.felder || {})) b.felder[n] = auto(b.felder[n]);
 }
 writeFileSync(`${ZIEL}/index.html`, seite({ datenJson: JSON.stringify(daten), einzeln: false }));
+// Jeder Keks hat eine eigene Adresse k/<slug>/ mit eigener Vorschau (Titel, Satz, Bild) und führt dann ins Buch.
+const teilSeite = (titel, text, bild, adresse, hash) => `<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titel)} – KI &amp; Kekse</title><meta name="description" content="${esc(text)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="KI &amp; Kekse – das Handbuch"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(text)}"><meta property="og:url" content="${adresse}"><meta property="og:image" content="${bild}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow">' : ''}<script>location.replace('../../#${hash}');</script></head>
+<body><h1>${esc(titel)}</h1><p>${esc(text)}</p><p><a href="../../#${hash}">Im Handbuch öffnen</a></p></body></html>`;
+const ohneSchalter = (t) => auto(t).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1');
+if (existsSync('statisch/teilen')) cpSync('statisch/teilen', `${ZIEL}/teilen`, { recursive: true });
+for (const k of kekse) {
+  const bild = existsSync(`statisch/teilen/${k.id}.png`) ? `${BASIS}teilen/${k.id}.png` : `${BASIS}teilen/start.png`;
+  mkdirSync(`${ZIEL}/k/${k.slug}`, { recursive: true });
+  writeFileSync(`${ZIEL}/k/${k.slug}/index.html`, teilSeite(k.titel, ohneSchalter(NUTZEN[k.id]), bild, `${BASIS}k/${k.slug}/`, `k-${k.slug}`));
+}
+if (existsSync('statisch/pdf')) for (const [d] of PDFS) if (existsSync(`statisch/pdf/${d}`)) { mkdirSync(`${ZIEL}/pdf`, { recursive: true }); copyFileSync(`statisch/pdf/${d}`, `${ZIEL}/pdf/${d}`); }
+if (process.env.GESPERRT === '1') writeFileSync(`${ZIEL}/robots.txt`, 'User-agent: *\nDisallow: /\n');
+
 writeFileSync(`${ZIEL}/manifest.webmanifest`, JSON.stringify({ name: 'KI & Kekse – das Handbuch', short_name: 'KI & Kekse', lang: 'de', start_url: './', display: 'standalone', background_color: '#fbf7ef', theme_color: '#27405e', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
 const dateien = ['./', 'stil.css', 'app.js', 'schrift/figtree.woff2', 'schrift/pixelify.woff2', 'icon.svg', ...Object.keys(demos).map((n) => `werkzeuge/${n}/index.html`), ...(demoNamen.size ? ['werkzeuge/gemeinsam.css'] : []), ...(daten.zaehler ? ['zaehler.js'] : [])];
 const swVersion = createHash('sha1').update(JSON.stringify(daten) + css + js).digest('hex').slice(0, 10);

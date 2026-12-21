@@ -4,7 +4,8 @@ import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 const require = createRequire('/opt/npm-tools/node_modules/');
 const { chromium } = require('playwright');
-const U = 'http://localhost:8770/';
+const PORT = process.env.PORT || 8770;
+const U = `http://localhost:${PORT}/`;
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 let ok = 0, nicht = 0; const pruef = (c, t) => { if (c) ok++; else { nicht++; console.log('FEHLER:', t); } };
 mkdirSync('bilder', { recursive: true });
@@ -14,26 +15,32 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceSc
 const p = await ctx.newPage();
 p.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
 p.on('pageerror', (e) => fehler.push(String(e)));
-await p.goto(U); await p.waitForSelector('.kachel');
-pruef(await p.locator('#einstieg .karte').count() === 6, 'Startseite: sechs Einstiegs-Kekse');
-pruef(await p.locator('.kachel').count() === 9, 'Startseite: neun Kacheln');
-await p.click('[data-tun="alle"]'); await p.waitForSelector('#liste .kapitel');
-pruef(await p.locator('#liste .karte').count() === 37, '37 Karten auf der Startseite');
-pruef(await p.locator('#liste .kapitel').count() === 9, 'acht Kapitel und ein Anhang');
+const ZAHL = await (async () => { await p.goto(U); await p.waitForSelector('.zeile'); return p.evaluate(() => D.kekse.length); })();
+pruef((await p.textContent('h1')).startsWith(`${ZAHL} kurze Anleitungen`), 'Startseite sagt, was das ist');
+pruef(await p.locator('.start-spalten section:first-child .zeile').count() === 8, 'Startseite: acht Zeilen „Ich brauche …“');
+pruef(await p.locator('.themen a').count() === 9, 'Startseite: neun Themen');
 pruef((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Startseite ragt am Handy nicht über den Rand');
 await p.screenshot({ path: 'bilder/01-start.png' });
+await p.click('.themen a:nth-child(1)'); await p.waitForSelector('#liste .karte'); pruef(p.url().includes('#thema-'), 'Thema hat eine eigene Adresse');
+await p.goBack(); await p.waitForSelector('.themen'); pruef(true, 'Zurück führt zur Startseite');
 
-// Suche und Filter
-await p.fill('#q', 'plattengrenzen'); pruef(await p.locator('#liste .karte').count() === 1, 'Suche findet den Muster-Keks über ein Wort aus dem Text');
-await p.fill('#q', '');
-await p.click('[data-tun="filter-auf"]'); await p.click('[data-filter="zeit"][data-wert="15"]'); const n15 = await p.locator('#liste .karte').count(); pruef(n15 > 0 && n15 < 37, 'Zeitfilter schränkt ein');
-await p.click('[data-filter="kapitel"][data-wert="bauen"]'); pruef(await p.locator('#liste .kapitel').count() === 1, 'Kapitelfilter');
+// Liste, Suche und Filter
+await p.click('[data-tun="suchen"]'); await p.waitForSelector('#liste .kapitel'); await p.waitForTimeout(120);
+pruef(await p.evaluate(() => document.activeElement?.id === 'q'), '„Suchen“ setzt den Cursor ins Suchfeld');
+pruef(await p.locator('#liste .karte').count() === ZAHL, 'alle Kekse in der Liste');
+pruef(await p.locator('#liste .kapitel').count() === 9, 'neun Kapitel in der Liste');
+await p.fill('#q', 'plattengrenzen'); pruef(await p.locator('#liste .karte').count() >= 1, 'Suche findet einen Keks über ein Wort aus dem Text');
+await p.fill('#q', 'quiz'); pruef((await p.locator('#liste .karte h3').first().textContent()).toLowerCase().includes('quiz'), 'Treffer im Titel stehen vorn');
+await p.fill('#q', 'xyzxyz'); pruef(await p.locator('#liste .leer').count() === 1, 'leere Suche sagt das und bietet einen Ausweg');
+await p.click('[data-tun="filter-reset"]'); await p.waitForSelector('#liste .kapitel');
+await p.click('[data-filter="zeit"][data-wert="15"]'); const n15 = await p.locator('#liste .karte').count(); pruef(n15 > 0 && n15 < ZAHL, 'Zeitfilter schränkt ein');
 await p.screenshot({ path: 'bilder/02-filter.png' });
-await p.click('[data-filter="kapitel"][data-wert="bauen"]'); await p.click('[data-filter="zeit"][data-wert="15"]');
-pruef(await p.locator('#liste .karte').count() === 37, 'Filter lassen sich wieder lösen');
+await p.click('[data-filter="zeit"][data-wert="15"]'); pruef(await p.locator('#liste .karte').count() === ZAHL, 'Filter lassen sich wieder lösen');
+await p.selectOption('[data-schalter="fachfilter"]', 'chemie'); const nCh = await p.locator('#liste .karte').count(); pruef(nCh > 0 && nCh < ZAHL, 'Fachfilter zeigt Kekse mit Chemie-Beispiel (' + nCh + ')');
+await p.selectOption('[data-schalter="fachfilter"]', '');
 
-// Dose
-await p.click('#liste .karte:nth-child(1) [data-tun="dose"]'); pruef(await p.textContent('#zahl-dose') === '1', 'Dose zählt');
+// Merkliste
+await p.click('#liste .karte >> nth=0 >> [data-tun="dose"]'); pruef((await p.locator('.unten-nav .zahl-dose').textContent()) === '1', 'Merkliste zählt');
 
 // Fach- und Länderschalter
 await p.goto(U + '#seiten'); await p.waitForSelector('#ansicht [data-schalter="fach"]');
@@ -51,10 +58,15 @@ await p.click('[data-tun="beispiel-einsetzen"]');
 prompt = await p.locator('[data-prompt-box="fassungen"] pre').textContent();
 pruef(prompt.includes('Antrieb der Platten') && prompt.includes('Island'), 'Beispiel füllt den Prompt');
 await p.fill('#f-t03-fassungen-text', 'Die Erde ist in Schalen aufgebaut.');
+await p.fill('#f-t03-fassungen-text', '');
+pruef((await p.locator('[data-prompt-box="fassungen"] .nachfrage').textContent()).includes('Noch offen'), 'offene Felder: Der Prompt bittet um Nachfragen');
+await p.fill('#f-t03-fassungen-text', 'Die Erde ist in Schalen aufgebaut.');
+pruef(await p.locator('[data-prompt-box="fassungen"] .nachfrage').count() === 0, 'ausgefüllt: keine Nachfrage mehr');
 await p.click('.prompt-box [data-tun="prompt-kopieren"][data-prompt="fassungen"], [data-prompt-box="fassungen"] [data-tun="prompt-kopieren"]');
 const zwischen = await p.evaluate(() => navigator.clipboard.readText());
 pruef(zwischen.includes('Die Erde ist in Schalen aufgebaut.') && !zwischen.includes('<mark>'), 'Kopierknopf legt den ausgefüllten Prompt als reinen Text ab');
 pruef((await p.locator('#beispiel').textContent()).includes('5. Klasse'), 'Beispiel zeigt deutsche Begriffe');
+pruef(await p.locator('#hinweis').isVisible(), 'nach dem Kopieren steht, wie es weitergeht');
 await p.click('[data-tun="beispiel"][data-fach="physik"]'); pruef((await p.locator('#beispiel').textContent()).includes('Stromkreis'), 'Fachvariante Physik');
 await p.screenshot({ path: 'bilder/03-keks-oben.png' });
 await p.locator('[data-prompt-box="fassungen"]').scrollIntoViewIfNeeded(); await p.screenshot({ path: 'bilder/04-keks-prompt.png' });
@@ -80,19 +92,27 @@ await p.screenshot({ path: 'bilder/08-keks-breit.png' });
 
 // Keksdose mit Link
 await p.setViewportSize({ width: 390, height: 844 });
-await p.goto(U + '#dose-t03-n09-t05'); await p.waitForSelector('.dose-kopf');
+await p.goto(U + '#dose-t03-n09-t05'); await p.waitForSelector('[data-tun="dose-uebernehmen"]');
 pruef(await p.locator('.karte').count() === 3, 'Dosen-Link zeigt drei Kekse');
 pruef(await p.locator('[data-tun="dose-uebernehmen"]').count() === 1, 'fremde Dose lässt sich übernehmen');
 await p.screenshot({ path: 'bilder/09-dose.png' });
 await p.click('[data-tun="dose-uebernehmen"]'); await p.waitForTimeout(200);
-pruef(await p.textContent('#zahl-dose') === '4', 'Übernehmen ergänzt die eigene Dose');
+pruef((await p.locator('.unten-nav .zahl-dose').textContent()) === '4', 'Übernehmen ergänzt die eigene Merkliste');
 
 // Zufall, Demo-Werkzeug, Stub
-await p.goto(U + '#start'); await p.waitForSelector('.kachel'); await p.click('[data-tun="zufall"]'); await p.waitForSelector('.keks-kopf');
+await p.goto(U + '#start'); await p.waitForSelector('.themen'); await p.click('[data-tun="zufall"]'); await p.waitForSelector('.keks-kopf');
 pruef(p.url().includes('#k-'), 'Zufallskeks führt zu einem Keks');
 await p.goto(U + '#k-gruppen-zufall-und-timer'); await p.waitForSelector('iframe.demo');
 const rahmen = p.frameLocator('iframe.demo'); pruef((await rahmen.locator('body').textContent()).length > 50, 'Demo-Werkzeug lädt im Rahmen');
 await p.screenshot({ path: 'bilder/10-demo.png', fullPage: false });
+
+// Eigene Adresse pro Keks, Folien der Fortbildung
+await p.goto(U + 'k/ein-text-drei-niveaus/'); await p.waitForSelector('.keks-kopf'); pruef(p.url().endsWith('#k-ein-text-drei-niveaus'), 'k/<slug>/ führt ins Buch');
+if (await p.evaluate(() => !!D.ablauf)) {
+  await p.goto(U + '#s-fortbildung'); await p.waitForSelector('[data-tun="ablauf"]'); await p.click('[data-tun="ablauf"]');
+  pruef((await p.textContent('#b-nr')).startsWith('Folie 1 von'), 'Fortbildung läuft am Beamer');
+  await p.keyboard.press('n'); pruef(await p.locator('[data-tun="b-notiz"]').getAttribute('aria-pressed') === 'true', 'Taste N zeigt die Notiz'); await p.keyboard.press('Escape');
+}
 
 // Eine-Datei-Fassung
 const q = await ctx.newPage(); q.on('pageerror', (e) => fehler.push('offline: ' + e));

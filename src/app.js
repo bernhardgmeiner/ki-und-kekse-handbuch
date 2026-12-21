@@ -255,7 +255,7 @@ function passtDazu(k) {
   return `<nav class="passt" aria-labelledby="passt-titel"><h2 id="passt-titel">Passt dazu</h2><ul class="zeilen rahmen">${paare.map(([x, g]) => `<li><a class="zeile" href="#k-${x.slug}">${keksSvg(KAP[x.kapitel].guss, getan(x.id))}<span><b>${esc(x.titel)}</b><small>${esc(landText(g || klartextVon(x.nutzenHtml)))}</small></span></a></li>`).join('')}</ul></nav>`;
 }
 const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
-const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen"></iframe>`;
+const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein Werkzeug zum Ausprobieren: ${esc(adresse(k).replace(/^https?:\/\//, ''))}</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
@@ -378,17 +378,24 @@ const B = { k: null, i: 0, rest: 0, laeuft: null };
 function beamerZeichnen() {
   const s = B.k.schritte[B.i];
   $('#b-titel').textContent = B.k.titel;
-  $('#b-nr').textContent = `Schritt ${B.i + 1} von ${B.k.schritte.length}`;
+  $('#b-nr').textContent = `${B.k.ablauf ? 'Folie' : 'Schritt'} ${B.i + 1} von ${B.k.schritte.length}`;
   $('#b-h').textContent = (s.t && landText(s.t)) || `Schritt ${B.i + 1}`;
-  $('#b-text').innerHTML = `<p>${s.html.replace(/^\s*[,;:]\s*/, "")}</p>`;
+  $('#b-text').innerHTML = B.k.ablauf ? s.html : `<p>${s.html.replace(/^\s*[,;:]\s*/, "")}</p>`;
+  if (B.k.ablauf) {   // Folien der Fortbildung bringen ihre Zeit und eine Sprechnotiz mit
+    uhrStop(); $('#beamer .uhr').hidden = !s.min;
+    if (s.min) { const w = $('#b-min'); if (![...w.options].some((o) => o.value === String(s.min))) w.add(new Option(`${s.min} Min.`, s.min)); w.value = String(s.min); B.rest = s.min * 60; uhrZeichnen(); }
+    $('#b-notiz').innerHTML = s.notizHtml || ''; $('#b-notiz').hidden = !B.notiz || !s.notizHtml;
+  }
   landAnwenden($('#beamer'));
   $('[data-tun="b-zurueck"]').disabled = B.i === 0;
   $('[data-tun="b-weiter"]').disabled = B.i === B.k.schritte.length - 1;
 }
+const beamerNotiz = () => { const s = B.k.schritte[B.i]; $('#b-notiz').hidden = !B.notiz || !s.notizHtml; };
 const uhrText = () => { const m = Math.floor(B.rest / 60); const s = B.rest % 60; return `${m}:${String(s).padStart(2, '0')}`; };
 function uhrZeichnen() { const o = $('#b-uhr'); o.textContent = uhrText(); o.classList.toggle('aus', B.rest === 0 && B.laeuft === 'ende'); }
 function uhrStop() { if (typeof B.laeuft === 'number') clearInterval(B.laeuft); B.laeuft = null; $('[data-tun="b-uhr"]').textContent = 'Start'; }
 function beamerAuf(k) {
+  $('#beamer .uhr').hidden = false; $('#b-notiz').hidden = true; B.notiz = false; $('[data-tun="b-notiz"]').hidden = !k.ablauf;
   B.vorher = document.activeElement; $$('header.kopf, main, footer.fuss').forEach((e) => { e.inert = true; });
   B.k = k; B.i = 0; B.rest = Number($('#b-min').value) * 60; uhrStop(); uhrZeichnen(); beamerZeichnen();
   $('#beamer').hidden = false; document.body.style.overflow = 'hidden';
@@ -467,6 +474,8 @@ document.addEventListener('click', (e) => {
   else if (tun === 'alles-loeschen') { try { localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
   else if (tun === 'dialog-zu') { $('#einstellungen').close(); $('#einstellungen-innen').innerHTML = ''; }
   else if (tun === 'beamer') beamerAuf(k);
+  else if (tun === 'ablauf') { if (D.ablauf) beamerAuf(D.ablauf); }
+  else if (tun === 'b-notiz') { B.notiz = !B.notiz; t.setAttribute('aria-pressed', String(B.notiz)); beamerNotiz(); }
   else if (tun === 'b-zu') beamerZu();
   else if (tun === 'b-weiter') { if (B.i < B.k.schritte.length - 1) { B.i++; beamerZeichnen(); } }
   else if (tun === 'b-zurueck') { if (B.i > 0) { B.i--; beamerZeichnen(); } }
@@ -493,6 +502,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' && /^(BUTTON|SELECT|A)$/.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); $('[data-tun="b-weiter"]').click(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); $('[data-tun="b-zurueck"]').click(); }
+  else if ((e.key === 'n' || e.key === 'N') && B.k.ablauf) $('[data-tun="b-notiz"]').click();
   else if (e.key === 'Escape') beamerZu();
 });
 addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.open = true; }));

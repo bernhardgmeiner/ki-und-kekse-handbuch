@@ -6,9 +6,9 @@ import { execFileSync } from 'node:child_process';
 const land = process.argv[2] === 'de' ? 'de' : 'at';
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const p = await b.newPage();
-await p.goto('http://localhost:8770/#start');
+await p.goto(`http://localhost:${process.env.PORT || 8770}/#start`);
 await p.evaluate((l) => { const z = JSON.parse(localStorage.getItem('kk-handbuch-v1') || '{}'); z.land = l; z.fach = ''; z.getan = []; z.felder = {}; localStorage.setItem('kk-handbuch-v1', JSON.stringify(z)); }, land);
-await p.goto('http://localhost:8770/#buch'); await p.reload(); await p.waitForSelector('.buch');
+await p.goto(`http://localhost:${process.env.PORT || 8770}/#buch`); await p.reload(); await p.waitForSelector('.buch');
 await p.evaluate(() => document.fonts.ready);
 const datei = `KI-und-Kekse_Das-Handbuch${land === 'de' ? '_DE' : ''}.pdf`;
 const drucken = () => p.pdf({ path: datei, format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>',

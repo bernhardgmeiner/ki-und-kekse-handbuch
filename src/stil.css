@@ -206,6 +206,8 @@ dialog h2{font-size:22px;font-weight:800;margin-bottom:6px}
 #beamer h2{margin:.2em 0 .4em;font-size:clamp(30px,7vmin,84px);font-weight:800}
 #beamer .b-text{font-size:clamp(19px,3.4vmin,40px);line-height:1.4}
 #beamer .b-text p{margin:0 0 .5em}
+#beamer .b-notiz{margin-top:1.2em;padding:12px 16px;border-left:6px solid var(--gelb);background:rgba(0,0,0,.28);font-size:clamp(16px,2.4vmin,26px);line-height:1.4;max-width:46em}
+#beamer .b-text ul,#beamer .b-text ol{margin:0;padding-left:1.2em}
 #beamer .b-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 #beamer .knopf{color:var(--text);background:var(--creme);box-shadow:0 3px 0 rgba(0,0,0,.4);border-color:var(--creme)}
 #beamer .uhr{margin-left:auto;display:flex;align-items:center;gap:8px}

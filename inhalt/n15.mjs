@@ -1,0 +1,139 @@
+// Keks „Schularbeit entwerfen und probelösen“ (neu). Probelauf ungekürzt: arbeit/proben/n15.md
+export default {
+  id: 'n15',
+  brauchst: 'einen Chatbot, den Stoff in Stichworten, Papier und eine Uhr',
+  einstieg: `Eine missverständliche {{Angabe|Aufgabenstellung}} fällt oft erst auf, wenn die Klasse schon schreibt. Du selbst liest darüber hinweg, weil du weißt, was gemeint ist. Deshalb entsteht die {{Schularbeit|Klassenarbeit}} hier in einem Chat und wird in einem zweiten gelöst, der das Lösungsblatt nicht kennt. Gehen die beiden Lösungen auseinander, ist entweder die {{Angabe|Aufgabenstellung}} unklar oder das Lösungsblatt falsch.`,
+
+  schritte: [
+    { t: 'Stoff und Aufgabenformen notieren', md: `Was habt ihr geübt, und welche Formen kennt die Klasse? Stichworte reichen. Texte und Aufgaben aus dem Schulbuch kopierst du nicht hinein.` },
+    { t: 'Zuerst nur den Bauplan ansehen', md: `Der erste Prompt liefert eine Tabelle mit Aufgaben, Punkten und Minuten. Hier änderst du am leichtesten: eine Aufgabe streichen, Punkte verschieben, mehr begründen lassen. Dann schreibst du „weiter“.` },
+    { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes.` },
+    { t: 'In einem neuen Chat probelösen lassen', md: `Schick dort den zweiten Prompt mit beiden Gruppen ab, ohne Lösungsblatt.` },
+    { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach. Hat sich das Lösungsblatt geirrt, besserst du es aus. Sind beide Antworten vertretbar, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
+    { t: 'Selbst durchrechnen, mit der Hand und der Uhr', md: `Das bleibt Pflicht, auch wenn beide Chats dasselbe sagen. Lös beide Gruppen auf Papier und stopp die Zeit. Deine Klasse braucht länger als du; wie viel länger, weißt du von früheren Arbeiten.` },
+  ],
+
+  prompts: [
+    {
+      id: 'entwurf',
+      titel: 'Der Prompt für den Entwurf',
+      vorlage: `Ich erstelle eine schriftliche Prüfung für {fach}, {stufe}. Arbeitszeit: {minuten} Minuten.
+Geübt haben wir: {stoff}
+Diese Aufgabenformen kennt die Klasse: {formen}
+
+Geh in drei Runden vor und warte nach jeder auf meine Antwort.
+
+Runde 1: nur ein Bauplan als Tabelle: Aufgabe | was sie prüft | wiedergeben, anwenden oder begründen | Punkte | Minuten. Mindestens eine Aufgabe verlangt eine Begründung. Lass fünf Minuten zum Durchlesen frei.
+
+Runde 2: Gruppe A und Gruppe B, ohne Lösungen. Beide haben dieselben Formen und gleich viele Schritte, aber andere Zahlen oder Beispiele. Wo eine Gruppe ein Minus, einen Bruch oder eine Ausnahme hat, hat die andere das auch. Verwende nur Stoff aus meiner Liste. Lesetexte schreibst du neu. Wo eine Abbildung nötig ist, beschreib sie in eckigen Klammern.
+
+Runde 3: nur für mich die Lösungen mit allen Schritten, die Punkte pro Teilschritt und weitere Antworten, die auch gelten. Schlag keinen Notenschlüssel vor.`,
+      felder: [
+        { k: 'fach', label: 'Fach', typ: 'fach' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
+        { k: 'minuten', label: 'Arbeitszeit in Minuten', typ: 'kurz', leer: 'Zahl' },
+        { k: 'stoff', label: 'Geübter Stoff', typ: 'lang', leer: 'Stoff in Stichworten' },
+        { k: 'formen', label: 'Aufgabenformen, die die Klasse kennt', typ: 'lang', leer: 'Aufgabenformen' },
+      ],
+    },
+    {
+      id: 'probe',
+      titel: 'Zum Probelösen, in einem neuen Chat',
+      vorlage: `Löse diese Prüfung für {fach}, {stufe}, Aufgabe für Aufgabe und mit allen Schritten. Halte dich genau an den Wortlaut.
+
+Schreib nach jeder Aufgabe:
+1. Kann man die {{Angabe|Aufgabenstellung}} anders verstehen? Welche Antwort käme dann heraus?
+2. Welche anderen Antworten wären auch richtig?
+3. Welche Information fehlt?
+Ist alles klar, schreib nur „eindeutig“. Such keine Einwände, die nichts an der Lösung ändern.
+
+Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Schritte A | Schritte B.
+
+{angabe}`,
+      felder: [
+        { k: 'fach', label: 'Fach', typ: 'fach' },
+        { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
+        { k: 'angabe', label: 'Gruppe A und Gruppe B, ohne Lösungen', typ: 'lang', leer: 'Gruppe A und Gruppe B, ohne Lösungen' },
+      ],
+    },
+  ],
+
+  beispielStandard: 'mathematik',
+  beispiele: {
+    mathematik: {
+      stufe: 8,
+      felder: {
+        minuten: '45',
+        stoff: 'lineare Funktionen {{y = k·x + d|y = m·x + b}}; Wertetabelle und Gerade zeichnen; Steigung und y-Achsenabschnitt aus einem Graphen ablesen; Gleichung aus zwei Punkten; prüfen, ob ein Punkt auf der Geraden liegt; zwei Tarife vergleichen',
+        formen: 'Wertetabelle ergänzen; Gerade zeichnen; Gleichung aufstellen; Textaufgabe mit Antwortsatz; Aussage beurteilen und begründen',
+      },
+      md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
+
+**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide drei Schritte. Dass eine Gruppe mit einem Minus mehr rechnet, siehst du erst auf deinem eigenen Zettel.`,
+    },
+    englisch: {
+      stufe: 7,
+      felder: {
+        minuten: '45',
+        stoff: 'past simple und past progressive mit when und while; Steigerung der Adjektive; Wortschatz Reisen und Missgeschicke',
+        formen: 'Verb in Klammern einsetzen; Adjektiv in der richtigen Form einsetzen; Lesetext mit true/false und Beleg aus dem Text; Fragen in ganzen Sätzen beantworten',
+      },
+      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my mum ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“, dann hat sie eben erst zu kochen begonnen. Neu: „When I ___ (get) home, dinner wasn't ready. My mum ___ still ___ (cook).“
+
+**Darauf achtest du:** Beim Lesetext war die Reihenfolge von true und false in beiden Gruppen gleich. Stell in Gruppe B zwei Sätze um.`,
+    },
+    deutsch: {
+      stufe: 7,
+      felder: {
+        minuten: '20',
+        stoff: 'Präteritum und Perfekt; das und dass',
+        formen: 'Sätze umformen; Wörter einsetzen; eine Entscheidung begründen',
+      },
+      md: `**Zeitformen, {{7. Schulstufe|7. Klasse}}.** „Setz die Sätze in die Vergangenheit“ hat zwei richtige Lösungen: „Lena fand den Schlüssel“ und „Lena hat den Schlüssel gefunden“. Neu: „Setz die Sätze ins Präteritum.“
+
+**Darauf achtest du:** Bei Schreibaufgaben gibt es keine Lösung zum Vergleichen. Lass dort nur prüfen, ob Textsorte, Länge und Adressat:in klar sind.`,
+    },
+    biologie: {
+      stufe: 8,
+      felder: {
+        minuten: '20',
+        stoff: 'Bau des Herzens; Lungenkreislauf und Körperkreislauf; Aufgabe der roten Blutkörperchen',
+        formen: 'Stationen der Reihe nach nennen; einen Zusammenhang in zwei bis drei Sätzen erklären',
+      },
+      md: `**Blutkreislauf, {{8. Schulstufe|8. Klasse}}.** „Beschreib den Weg des Blutes durch das Herz“: Das Lösungsblatt hatte sechs Stationen, die Probelösung acht, weil sie Lungenarterie und Lungenvene mitgezählt hat. Neu: „Nenn der Reihe nach die sechs Stationen zwischen dem rechten Vorhof und der Aorta. Blutgefäße zählen mit.“
+
+**Darauf achtest du:** Steht in der {{Angabe|Aufgabenstellung}}, wie viele Punkte, Gründe oder Stationen du erwartest?`,
+    },
+    geographie: {
+      stufe: 7,
+      felder: {
+        minuten: '20',
+        stoff: 'die Bundesländer mit Hauptstädten, Fläche und Einwohnerzahl; warum Menschen in Städte ziehen',
+        formen: 'kurze Wissensfragen; Zahlen aus einer Tabelle vergleichen; eine Entwicklung in zwei Sätzen begründen',
+      },
+      md: `**Bundesländer, {{7. Schulstufe|7. Klasse}}.** „Welches Bundesland ist das größte?“ Nach der Fläche ist es {{Niederösterreich|Bayern}}, nach der Einwohnerzahl {{Wien|Nordrhein-Westfalen}}. Neu: „Welches Bundesland hat die größte Fläche?“
+
+**Darauf achtest du:** Such in allen Aufgaben nach Wörtern wie „groß“, „wichtig“ oder „reich“ und schreib dazu, wonach gemessen wird.`,
+    },
+  },
+
+  klapptNicht: [
+    { p: 'Gruppe B ist schwerer als Gruppe A.', l: `Vergleich, was in den Rechnungen vorkommt: ein Minus, ein Bruch, eine unregelmäßige Form? Dann schreib: „Gib Aufgabe 3 in Gruppe B neue Zahlen, sodass nur positive ganze Zahlen herauskommen wie in Gruppe A.“` },
+    { p: 'Beim Probelösen hat die KI an jeder Aufgabe etwas auszusetzen.', l: `Behalt nur Einwände, die zu einer zweiten Lösung führen. Frag nach: „Welche andere Antwort wäre dann richtig?“ Kommt nichts Brauchbares, bleibt die {{Angabe|Aufgabenstellung}} stehen.` },
+    { p: 'Beide Lösungen stimmen überein und sind trotzdem falsch.', l: `Rechne jede Aufgabe selbst. Dasselbe Modell macht in zwei Chats leicht denselben Fehler. Stellt deine Schule zwei Chatbots bereit, nimm fürs Probelösen den anderen.` },
+    { p: 'Statt einer Zeichnung kommt nur eine Beschreibung.', l: `Zeichne sie selbst und prüf, ob man die Werte wirklich ablesen kann.` },
+    { p: 'Der Chatbot schlägt trotzdem Noten vor.', l: `Lösch sie. Für Umfang, Dauer und Beurteilung gelten die Vorgaben deiner Schulart, und die kennt ein Chatbot nicht verlässlich.` },
+  ],
+
+  weiter: [
+    { t: 'Die Klasse macht dasselbe', md: `Eine Woche vorher schreibt jedes Paar eine Aufgabe zum Stoff samt Lösung, ohne KI. Das Nachbarpaar löst sie und darf nicht nachfragen. Weichen die Lösungen voneinander ab, klären die vier, ob die Aufgabe unklar oder die Rechnung falsch ist, und schreiben sie neu.` },
+    { t: 'Eine alte Arbeit probelösen', md: `Nimm eine {{Schularbeit|Klassenarbeit}} vom Vorjahr, die du selbst geschrieben hast, und schick sie mit dem zweiten Prompt ab. Du weißt noch, wo damals viele nachgefragt haben. Findet die KI diese Stelle?` },
+  ],
+
+  bleibt: `Die Klasse schreibt ohne KI und weiß bei jeder Aufgabe, was verlangt ist. Mindestens eine Aufgabe will eine Begründung in eigenen Worten. Dort siehst du, wer verstanden hat, warum ein Verfahren funktioniert. Kommt trotzdem eine Rückfrage, notier sie auf deinem Exemplar für das nächste Mal.`,
+
+  kollegium: [
+    'Welche {{Angabe|Aufgabenstellung}} haben bei uns zuletzt viele missverstanden, und wie würden wir sie heute schreiben?',
+    'Tauschen wir die Baupläne aus, damit Parallelklassen ähnlich schwere Arbeiten bekommen?',
+  ],
+};
