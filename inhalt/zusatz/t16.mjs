@@ -20,6 +20,7 @@ export default {
   },
   klapptNicht: [
     { p: 'Die KI schreibt doch Sätze um.', l: `Lass unter der zweiten Fassung auch notieren, welcher Satz von der KI kommt. Viele Chatbots geben nach, wenn man lang genug fragt.` },
+    { p: 'Die KI übersieht die größte Schwäche.', l: `Bau in deinen Probetext absichtlich eine ein, etwa einen Schluss, der der Meinung am Anfang widerspricht. Findet die KI sie nicht, schreib das Kriterium genauer: „Der erste und der letzte Absatz vertreten dieselbe Meinung.“` },
     { p: 'Alle bekommen fast dieselbe Rückmeldung.', l: `Mach die Kriterien genauer. Auf „Guter Aufbau“ antwortet die KI mit Floskeln, auf „Jedes Argument hat ein Beispiel“ mit einer Textstelle.` },
     { p: 'Zu zweit heißt es nur: „Passt eh.“', l: `Lass nur Fragen gelten, vor denen eine Stelle aus dem Text zitiert ist.` },
     { p: 'Die Zeit reicht nicht für die zweite Fassung.', l: `Lass nur einen Absatz überarbeiten, den die Schüler:innen selbst auswählen. Abgegeben werden dann der alte und der neue Absatz.` },

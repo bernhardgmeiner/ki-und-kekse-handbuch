@@ -7,7 +7,7 @@ export default {
   schritte: [
     { t: 'Die Stelle finden, an der es hakt', md: `Lös die Aufgabe selbst und markiere den Schritt, an dem die meisten scheitern. Für diese Stelle schreibst du die Hilfen, nicht für die ganze Aufgabe.` },
     { t: 'Sechs Hilfen entwerfen lassen', md: `Drei Arten, von der schwächsten zur stärksten: eine Denkfrage, ein Hinweis, ein Teilschritt. Jede Karte hat hinten eine kurze Antwort, sonst rufen alle wieder dich.` },
-    { t: 'Kürzen und prüfen', md: `Streich jede Karte, die das Ergebnis verrät, und rechne die Rückseiten nach.` },
+    { t: 'Kürzen und prüfen', md: `Lies zuerst die Rückseiten, dort steht am ehesten zu viel. Streich jede Karte, die das Ergebnis oder den ganzen schwierigen Schritt verrät, und rechne den Rest nach.` },
     { t: 'Drucken, schneiden, falten', md: `Kopier die Tabelle in ein Dokument. Jede Zeile wird ein Streifen, den du in der Mitte faltest. Ein Satz Karten pro Tisch genügt. Digital geht es mit der [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/) von Lucca Spohn (kostenlos, ohne Anmeldung, laut Seite geht kein Text an einen KI-Dienst).` },
     { t: 'Einen Satz vor jeder Karte verlangen', md: `Wer eine Karte nimmt, schreibt vorher auf: „Ich hänge bei …, danach mache ich … selbst.“ Am Ende der Aufgabe steht noch ein Satz: Was hat die Hilfe für mich erledigt?` },
   ],
@@ -19,11 +19,11 @@ export default {
       vorlage: `Unten steht eine Aufgabe für {fach}, {stufe}, und der Schritt, an dem viele scheitern.
 
 Schreib sechs gestufte Hilfen zu diesem Schritt, in Du-Form. Mach daraus eine Tabelle mit zwei Spalten: vorne die Hilfe in höchstens zwei Sätzen, hinten die Antwort darauf zur Selbstkontrolle.
-1 und 2: Denkfragen zu etwas, das in der Aufgabe schon steht.
-3 und 4: Hinweise auf eine Regel, eine Skizze oder ein Zwischenziel.
-5 und 6: je ein Teilschritt. Wäre er schon die Lösung, zeig ihn an einem anderen Beispiel.
+1 und 2: Denkfragen zu etwas, das in der Aufgabe schon steht. Typische Fehler verrätst du nicht.
+3 und 4: Hinweise auf eine Regel, eine Skizze oder ein Zwischenziel. Auch hinten steht hier noch kein Teil der Lösung.
+5 und 6: je ein Teilschritt. Steht damit der schwierige Schritt fertig da, zeig ihn an einem anderen Beispiel.
 
-Das Ergebnis der Aufgabe steht nirgends. Auch nach Karte 6 bleibt vom schwierigen Schritt selbst etwas zu tun. Schreib danach in einer Zeile, was das ist.
+Das Ergebnis der Aufgabe steht nirgends, auch hinten nicht. Nach Karte 6 bleibt vom schwierigen Schritt selbst noch mehr zu tun, als eine Zahl einzusetzen. Schreib danach in einer Zeile, was das ist.
 
 Aufgabe:
 {aufgabe}

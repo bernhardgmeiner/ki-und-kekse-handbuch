@@ -27,7 +27,7 @@ export default {
   },
   klapptNicht: [
     { p: 'Die Falle ist sofort zu erkennen.', l: `Gib der KI einen Satz vor, den du wirklich gelesen hast, und lass die Falle darum bauen. Wählt niemand die Falle, habt ihr nichts zu besprechen.` },
-    { p: 'Eine der „richtigen“ Antworten ist auch falsch.', l: `Prüf alle vier, bevor du sie zeigst, und lass die eine neu schreiben: „Antwort C enthält einen Fehler bei …, schreib sie neu.“` },
+    { p: 'Eine der „richtigen“ Antworten ist auch falsch.', l: `Oft stimmt das Ergebnis, aber die Begründung nicht. Prüf alle vier Satz für Satz, bevor du sie zeigst, und lass die eine neu schreiben: „Antwort C enthält einen Fehler bei …, schreib sie neu.“` },
     { p: 'Alle vier klingen nach derselben Person.', l: `Gib Vorbilder: „A schreibt in kurzen Hauptsätzen, D beginnt mit einem Beispiel.“` },
     { p: 'Die Klasse rät, statt zu begründen.', l: `Frag nach der Stelle: „In welchem Satz steckt der Fehler, und wie müsste er heißen?“ Wer die Karte hebt, muss sein Stichwort aus dem Heft vorlesen können.` },
   ],

@@ -8,7 +8,7 @@ Anlass ist ein Arbeitspapier aus China: Nachdem Jugendliche begonnen hatten, Cha
 
   schritte: [
     { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird, dass langsam kein Makel ist und was du ungefähr erwartest („etwa 25 Minuten“). Die Zeile hilft dir beim Planen: Du siehst, ob die Aufgabe zu lang oder zu kurz war.` },
-    { t: 'Drei Fragen vorbereiten', md: `Eine verlangt den wichtigsten Schritt noch einmal, eine fragt nach dem Weg („Woran merkst du, dass …?“), eine ändert die {{Angabe|Aufgabenstellung}} ein wenig. Der Prompt unten schlägt welche vor.` },
+    { t: 'Drei Fragen vorbereiten', md: `Eine verlangt den wichtigsten Schritt noch einmal, eine fragt nach dem Weg („Woran merkst du, dass …?“), eine ändert die {{Angabe|Aufgabenstellung}} ein wenig. Der Prompt unten schlägt welche vor. Beantworte sie selbst, bevor du sie an die Tafel schreibst, und prüf auch, was der Chatbot als gute Antwort nennt.` },
     { t: 'Alle schreiben', md: `Am nächsten Tag stehen die drei Fragen an der Tafel. Alle antworten auf einem Zettel, fünf Minuten, ohne Unterlagen.` },
     { t: 'Erst danach fünf auslosen', md: `Sichtbar für alle, etwa mit dem [Gruppen-Zufall](#k-gruppen-zufall-und-timer). Diese fünf Zettel sammelst du ein. Wer dran war, kann wieder drankommen.` },
     { t: 'Auflösen', md: `Ihr besprecht die drei Antworten, und alle anderen bessern den eigenen Zettel aus.` },
@@ -22,10 +22,10 @@ Anlass ist ein Arbeitspapier aus China: Nachdem Jugendliche begonnen hatten, Cha
       vorlage: `Unten steht eine {{Hausübung|Hausaufgabe}} für {fach}, {stufe}. Schreib drei kurze Fragen, mit denen ich am nächsten Tag in fünf Minuten sehe, ob jemand das Geübte ohne Hilfe kann:
 
 1. eine Frage, die den wichtigsten Schritt der Aufgabe noch einmal verlangt, mit neuen Zahlen oder an einer neuen Stelle,
-2. eine Frage zum Weg, die auch beantworten kann, wer keinen Fehler gemacht hat,
-3. eine Frage, die eine {{Angabe|Aufgabenstellung}} leicht verändert.
+2. eine Frage zum Weg, etwa „Woran merkst du, dass …?“, die auch beantworten kann, wer keinen Fehler gemacht hat,
+3. eine Frage, die eine {{Angabe|Aufgabenstellung}} leicht verändert und wissen will, was dadurch anders wird.
 
-Jede Antwort braucht höchstens zwei Zeilen und keine Unterlagen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
+Die {{Hausübung|Hausaufgabe}} liegt dabei nicht am Tisch. Alles Nötige steht in der Frage, und keine Frage übernimmt eine Aufgabe unverändert. Jede Antwort braucht höchstens zwei Zeilen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
 
 {{Hausübung|Hausaufgabe}}:
 {aufgabe}`,

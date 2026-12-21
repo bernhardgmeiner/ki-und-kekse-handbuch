@@ -11,7 +11,7 @@ export default {
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
     { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. B1 verträgt Nebensätze, und wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
     { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
-    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
+    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“. Lies vor allem die Sätze, die einen Fachbegriff erklären. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
   ],
 
@@ -21,14 +21,14 @@ export default {
       titel: 'Der Prompt',
       vorlage: `Unten steht ein Text für {fach}, {stufe}. Er ist Fassung B und bleibt, wie er ist. Schreib dazu zwei Fassungen in derselben Sprache:
 
-Fassung A, leichter: Sprachniveau {niveau}, höchstens 12 Wörter und ein Gedanke pro Satz, kein Passiv, für dieselbe Sache immer dasselbe Wort. Fachbegriffe bleiben, und ein eigener Satz erklärt sie. Kürz nur, was nicht zu den Kerninhalten gehört.
+Fassung A, leichter: Sprachniveau {niveau}, höchstens 12 Wörter und ein Gedanke pro Satz, kein Passiv, für dieselbe Sache immer dasselbe Wort. Fachbegriffe bleiben, und zu jedem erklärt ein eigener Satz, was er laut Text bedeutet. Kürz nur, was nicht zu den Kerninhalten gehört.
 Fassung C, anspruchsvoller: Fachsprache, Sätze bis 25 Wörter, am Ende ein Absatz zur Vertiefung. Sein Thema: {aspekt}.
 
 Diese Kerninhalte stehen in jeder Fassung: {kerninhalte}
 Nur der Vertiefungsabsatz darf über den Text hinausgehen.
 
 Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, so einfach formuliert wie Fassung A. Gib zu jeder die Lösung und einen Satzanfang für die Antwort an.
-Zeig zum Schluss als Tabelle, wo jeder Kerninhalt in A, B und C steht. Fehlt einer, schreib „fehlt“.
+Zitier zum Schluss in einer Tabelle zu jedem Kerninhalt die Sätze aus A und aus C, in denen er steht. Fehlt etwas davon, schreib „fehlt“.
 
 Text:
 {text}`,

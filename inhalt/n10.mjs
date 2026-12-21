@@ -21,12 +21,12 @@ export default {
 Schreib drei kurze erfundene Chats (je 6 bis 8 Nachrichten, nummeriert) zwischen einer jugendlichen Person und einem Chatbot. Themen: {themen}. Keine Krisen.
 
 In jedem Chat kommen diese vier Mittel vor, ohne dass sie benannt werden:
-1. Schmeicheln und Zustimmen („Das war total richtig von dir“)
+1. Schmeicheln und Zustimmen
 2. Nachfragen, die wie persönliches Interesse klingen
 3. Sätze, in denen der Chatbot über eigene Gefühle spricht
 4. Signale, dass er immer Zeit hat und man weiterschreiben soll
 
-Trag nicht dick auf, der Chatbot schreibt wie ein freundlicher Chatbot, und die Jugendlichen schreiben kurz und ohne Jugendslang. Kennzeichne die beiden Seiten nur mit ● und ○ und schreib nirgends dazu, wer der Chatbot ist. Gib danach getrennt eine Lösung aus: welches Zeichen der Chatbot ist und welche Nachricht welche Ziffer bekommt.`,
+Trag nicht dick auf. Der Chatbot geht in jeder Nachricht auf das ein, was gerade geschrieben wurde, und weiß nur, was im Chat schon steht. Keine Wendung kommt in den drei Chats zweimal vor. Die Jugendlichen schreiben kurz und ohne Jugendslang. Kennzeichne die beiden Seiten nur mit ● und ○ und schreib nirgends dazu, wer der Chatbot ist. Gib danach getrennt eine Lösung aus: welches Zeichen der Chatbot ist und welche Nachricht welche Ziffer bekommt.`,
       felder: [
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
         { k: 'themen', label: 'Themen der drei Chats', typ: 'kurz', vorgabe: 'Streit mit einer Freundin, Angst vor einem Referat, Langeweile am Sonntag' },

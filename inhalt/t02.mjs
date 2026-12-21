@@ -7,7 +7,7 @@ export default {
   schritte: [
     { t: 'Transkript holen, nicht nur den Link', md: `Am Computer auf YouTube unter dem Video auf „…mehr“ klicken, dann auf „Transkript anzeigen“. Markier es mit der Maus von der ersten bis zur letzten Zeile und kopier es. Die Zeitangaben kommen mit, solange sie eingeblendet sind.` },
     { t: 'Prompt mit Transkript abschicken', md: `Schreib das Ziel der Stunde dazu, sonst fragt das Blatt alles gleich wichtig ab.` },
-    { t: 'Prüfen', md: `Spring im Video zu zwei Stellen und schau, ob die Zeitmarke stimmt. Lies den Lückentext gegen das Video: Automatische Untertitel geben Fachbegriffe oft falsch wieder, aus „Lackmus“ wird dann etwa „Lack muss“.` },
+    { t: 'Prüfen', md: `Spring im Video zu zwei Stellen und schau, ob die Zeitmarke stimmt. Lies den Lückentext gegen das Video: Automatische Untertitel geben Fachbegriffe oft falsch wieder, aus „Lackmus“ wird dann etwa „Lack muss“. Probier auch, ob eines der zwei überzähligen Wörter doch in eine Lücke passt.` },
     { t: 'Im selben Chat nachbessern', md: `Zum Beispiel: „Mach aus den Fragen 1 bis 4 ein Quiz mit je vier Antworten.“ Zum Schluss: „Gib mir Blatt und Lösungen als Word-Datei“ (sonst kopierst du den Text in deine Vorlage).` },
     { t: 'In der Klasse zweimal anhalten', md: `Lest die Fragen vor dem Video. An beiden Stellen schreiben alle auf, was sie erwarten, dann geht es weiter. Den Lückentext füllen sie danach aus dem Gedächtnis aus und kontrollieren ihn beim zweiten Anschauen.` },
   ],
@@ -19,7 +19,7 @@ export default {
 
 Erstelle:
 1. Für mich eine Gliederung des Videos in Abschnitte, mit Zeitmarke und je einem Satz zum Inhalt. Schlag dazu zwei Stellen zum Anhalten vor, jeweils kurz bevor das Video etwas auflöst, mit einer Frage, was wohl kommt.
-2. Für die Klasse ein Arbeitsblatt: {fragen} Fragen in der Reihenfolge des Videos, die letzten beiden zum Nachdenken. Dazu ein Lückentext mit {luecken} Fachbegriffen. Die Wortliste darunter ist alphabetisch geordnet und enthält zwei Wörter zu viel.
+2. Für die Klasse ein Arbeitsblatt: {fragen} Fragen in der Reihenfolge des Videos, die letzten beiden zum Nachdenken: Ihre Antwort kommt im Video nicht vor. Dazu ein Lückentext mit {luecken} Fachbegriffen. Die Wortliste darunter ist alphabetisch geordnet und enthält zwei Wörter zu viel, die in keine Lücke passen.
 3. Auf einer eigenen Seite die Lösungen, jede mit der Zeitmarke der Stelle im Video. Zu den Fragen zum Nachdenken gib mir nur Stichworte für eine gute Antwort.
 
 Verwende nur, was im Transkript vorkommt. Nur die zwei Fragen zum Nachdenken dürfen darüber hinausgehen. Fehlen im Transkript Zeitmarken, erfinde keine. Offensichtliche Wortfehler der automatischen Untertitel korrigierst du und listest sie am Ende auf. Wo du unsicher bist, setz (?).

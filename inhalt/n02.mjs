@@ -8,7 +8,7 @@ export default {
     { t: 'Eine Beispielaufgabe wählen', md: `Nimm eine typische Aufgabe aus dem Buch oder aus deiner letzten {{Schularbeit|Klassenarbeit}} und formulier sie um, wenn sie nicht von dir stammt.` },
     { t: 'Typische Fehler aufschreiben', md: `Zwei oder drei Fehler, die du aus Heften kennst. Ohne diese Angabe erfindet die KI Fehler, die niemand macht.` },
     { t: 'Prompt abschicken', md: `Du bekommst drei Blätter und ein Lösungsblatt.` },
-    { t: 'Alles nachrechnen', md: `Jede Zeile, jede Lücke, jede Lösung. Auf Blatt 2 darf pro Aufgabe nur ein Fehler stecken.` },
+    { t: 'Alles nachrechnen', md: `Jede Zeile, jede Lücke, jede Lösung. Auf Blatt 2 darf pro Aufgabe nur ein Fehler stecken. Sind die neuen Aufgaben leichter als deine, schreib dazu, was vorkommen muss, etwa: „zwei Klammern, vor einer steht ein Minus“.` },
     { t: 'Nach Bedarf austeilen', md: `Lösungsbeispiel gemeinsam lesen, Fehlersuche zu zweit, Lückenaufgaben allein. Wer unsicher ist, bekommt die Fehlerzeile schon markiert und erklärt nur, was daran falsch ist.` },
   ],
 
@@ -16,13 +16,16 @@ export default {
     {
       id: 'paket',
       titel: 'Der Prompt',
-      vorlage: `Erstelle aus der Aufgabe unten drei Übungsblätter für {fach}, {stufe}.
+      vorlage: `Erstelle aus der Aufgabe unten drei Übungsblätter für {fach}, {stufe}. Jede neue Aufgabe ist so gebaut und so schwer wie meine. Jeder Schritt steht in einer eigenen, nummerierten Zeile.
 
-Blatt 1, Lösungsbeispiel: eine Tabelle mit zwei Spalten, jeder Schritt in einer eigenen, nummerierten Zeile. Links steht der Schritt, rechts in einem Satz, warum man ihn macht („Ich prüfe zuerst …“).
-Blatt 2, Fehlersuche: {anzahl} neue Aufgaben derselben Art, vollständig gelöst. In jeder steckt genau ein Fehler, und danach geht es mit dem falschen Wert folgerichtig weiter. Verwende diese typischen Fehler: {fehler}. Auftrag an die Klasse: Finde den Fehler, erkläre ihn in einem Satz, mach ab dort richtig weiter.
-Blatt 3, Lückenaufgaben: neue Aufgaben derselben Art. In der ersten fehlt nur der letzte Schritt, in jeder weiteren einer mehr. Die letzte ist leer.
+Blatt 1, Lösungsbeispiel: eine Tabelle mit zwei Spalten. Links steht der Schritt, rechts in einem Satz, warum man ihn macht („Ich prüfe zuerst …“).
+Blatt 2, Fehlersuche: {anzahl} neue Aufgaben, vollständig gelöst. In jeder steckt genau ein Fehler aus meiner Liste, und danach geht es mit dem falschen Wert folgerichtig weiter. Auftrag an die Klasse: Finde den Fehler, erkläre ihn in einem Satz, mach ab dort richtig weiter.
+Blatt 3, drei Lückenaufgaben: In A fehlt nur der letzte Schritt, in B fehlen die letzten zwei, in C steht nur die {{Angabe|Aufgabenstellung}}.
 
-Danach ein Lösungsblatt für mich. Bei Blatt 2 steht dort, in welcher Zeile der Fehler steckt. Gibt es mehrere richtige Lösungen, nenn alle.
+Danach ein Lösungsblatt für mich, bei Blatt 3 mit jedem fehlenden Schritt. Bei Blatt 2 steht dort, in welcher Zeile der Fehler steckt. Gibt es mehrere richtige Lösungen, nenn alle.
+
+Typische Fehler:
+{fehler}
 
 Aufgabe:
 {aufgabe}`,

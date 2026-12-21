@@ -26,13 +26,13 @@ Das muss vorkommen: {pflicht}
 
 Frag zuerst nach allem, was dir fehlt, höchstens vier Fragen auf einmal, und warte auf meine Antworten.
 
-Schreib dann auf, welche drei bis fünf Dinge jemand können muss, um die Schlussaufgabe allein zu schaffen. Mach daraus zwei Abläufe:
+Schreib dann auf, welche drei bis fünf Dinge jemand können muss, um die Schlussaufgabe allein zu schaffen, auch das Schreiben oder Vortragen, wenn es dazugehört. Mach daraus zwei Abläufe:
 Ablauf A übt diese Dinge der Reihe nach und setzt sie am Ende zusammen.
 In Ablauf B versucht die Klasse schon in Stunde 1 eine kleine Fassung der Schlussaufgabe und übt danach, was gefehlt hat.
 
-Jeder Ablauf ist eine Tabelle: Stunde | was jede:r selbst tut (eine Haupttätigkeit) | Frage am Ende, die alle kurz schriftlich beantworten | Material. Eine Stunde bleibt als Puffer frei. Die letzte gehört der Schlussaufgabe, mit Material, das die Klasse noch nicht kennt. Schreib unter jeden Ablauf, was dabei zu kurz kommt.
+Jeder Ablauf ist eine Tabelle: Stunde | was jede:r selbst tut (eine Tätigkeit, ein Verb) | Frage am Ende, die alle kurz schriftlich beantworten | Material. In beiden Abläufen gehört eine Stunde dem, woran viele hängen bleiben. Was die Klasse schon kann, bekommt keine eigene Stunde. Eine Stunde bleibt als Puffer frei. Die letzte gehört der Schlussaufgabe, mit Material, das die Klasse noch nicht kennt. Schreib unter jeden Ablauf, welcher Teil der Schlussaufgabe oder des Pflichtstoffs dort zu wenig geübt wird.
 
-Erfinde keine Lehrplanstellen, Seitenzahlen, Links oder Messwerte. Schreib stattdessen [suchen] und dazu, was das Material zeigen soll.`,
+Erfinde keine Lehrplanstellen, Seitenzahlen, Links oder Messwerte. Schreib stattdessen [suchen] in die Spalte Material und dazu, was es zeigen soll.`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
@@ -143,6 +143,7 @@ Noch etwas spricht dagegen, den Plan fertig zu übernehmen: An einer türkischen
 
   klapptNicht: [
     { p: 'Im Plan stehen trotzdem Lehrplanstellen, Buchseiten oder Links.', l: `Glaub keiner Angabe, die du nicht selbst aufgeschlagen hast. Schreib: „Streich alle Verweise und setz dafür [suchen].“ Aus dem Lehrplan kopierst du die zwei, drei passenden Sätze selbst ins Feld „Pflichtstoff“.` },
+    { p: 'Im Plan steht etwas fachlich Falsches.', l: `Schlag Zahlen und Vergleiche nach, bevor du sie übernimmst. In einem Probelauf zu Säuren und Basen stand, zwischen pH 3 und pH 5 liege eine Zehnerpotenz. Es sind zwei, also der Faktor 100.` },
     { p: 'Die zwei Abläufe sind fast gleich.', l: `Lass nur B neu schreiben: „In Stunde 1 von Ablauf B arbeitet jede:r 15 Minuten allein an der Schlussaufgabe. Erklärt wird erst ab Stunde 2.“` },
     { p: 'In der zweiten Spalte steht „hört zu“ oder „bespricht“.', l: `Frag nach: „Was steht nach dieser Stunde bei jeder und jedem auf dem Blatt?“ Kommt nichts Brauchbares, ersetz die Stunde.` },
     { p: 'Nach zwei Stunden passt der Plan nicht mehr.', l: `Schreib in denselben Chat, was bei der Frage am Ende herausgekommen ist, ohne Namen: „Etwa die Hälfte hat nur beschrieben.“ Lass dann nur die restlichen Stunden ändern. Die Pufferstunde ist dafür da.` },

@@ -35,11 +35,11 @@ Bau die Aufgabe zweimal um. Nimm die zwei Muster, die am besten zum Denkkern pas
 
 Zu jedem Umbau:
 - die neue {{Angabe|Aufgabenstellung}}, so wie die Klasse sie bekommt, in höchstens vier Schritten,
-- das Material dazu (Fall, Liste oder fehlerhafter Text), Erfundenes gekennzeichnet,
+- das Material dazu, fertig zum Austeilen (Fall, Liste oder ein KI-Text mit mindestens fünf Sätzen), Erfundenes gekennzeichnet,
 - woran ich am Ergebnis sehe, dass jemand selbst gedacht hat,
 - was sich auch an dieser Fassung noch an eine KI abgeben lässt.
 
-Ändere so wenig wie möglich. Die Aufgabe dauert nicht länger als vorher.
+Ändere nur, was für den Denkkern nötig ist. Der Rest der Aufgabe bleibt stehen, und sie dauert nicht länger als vorher. Musst du dafür etwas streichen, sag mir, was. Kennst du eine Textstelle nicht sicher, schreib [Stelle einsetzen].
 
 Aufgabe:
 {aufgabe}

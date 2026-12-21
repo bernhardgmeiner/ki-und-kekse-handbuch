@@ -9,6 +9,7 @@ export default {
   },
   klapptNicht: [
     { p: 'In der Tabelle stehen Fehler, die keine sind.', l: `Schreib in die Projektanweisung: „{{Österreichisches Standarddeutsch ist richtig.|Regionale Standardformen sind richtig.}} Stil ist nur ein Fehler, wenn er zur Textsorte nicht passt.“` },
+    { p: 'Fehler aus dem Text fehlen in der Tabelle.', l: `Schreib: „Geh den Text noch einmal Satz für Satz durch, zuerst nur die {{Beistriche|Kommas}}, dann nur die Wortstellung nach ‚weil‘, dann nur ‚Sie‘ und ‚Ihr‘. Ergänze die Tabelle und zähl den Überblick neu.“ Setz ein, was deine Klasse oft falsch macht.` },
     { p: 'Das Zitat steht so nicht im Text.', l: `Such jedes Zitat, bei dem du stutzt, mit Strg+F im Originaltext. Die Selbstprüfung am Ende des Prompts findet nicht alles.` },
     { p: 'Beim 15. Text wird die Tabelle kürzer.', l: `Mach für jeden Text einen neuen Chat im Projekt auf. Wahrscheinlich sind mehrere im selben gelandet.` },
     { p: 'Das Feedback klingt nach Maschine.', l: `Kopier zwei Rückmeldungen, die du selbst geschrieben hast, als Muster in die Projektanweisung. Lies jede Rückmeldung vor der Rückgabe und ändere mindestens einen Satz.` },

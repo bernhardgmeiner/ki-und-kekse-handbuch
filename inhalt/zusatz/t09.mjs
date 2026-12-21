@@ -6,6 +6,7 @@ export default {
     geographie: { md: `**{{Geographie|Erdkunde}}.** Referate zu Ländern und Themen liefert die KI samt Folien. Bind den Auftrag an den eigenen Ort: eine Kartierung im Schulumfeld, ein Interview, eigene Fotos. Das Material lässt sich mit KI ordnen. Ein Interview kann sie auch erfinden, verlang deshalb Ort, Uhrzeit und ein eigenes Foto vom Ort.` },
   },
   klapptNicht: [
+    { p: 'Die KI beschreibt nur, wie eine Lösung aussähe.', l: `Schreib: „Schreib die Lösung ganz aus, so wie sie jemand abgeben würde.“ Erst am fertigen Text siehst du, wie gut er ist.` },
     { p: 'Die KI schreibt, ihr Ergebnis wäre nur „befriedigend“.', l: `Sie ist bei sich selbst streng und formuliert trotzdem besser als die meisten in der Klasse. Lies das Ergebnis und entscheide selbst, welche Note du geben würdest.` },
     { p: 'Die drei Vorschläge sind zu aufwendig.', l: `Schreib: „Die neue Aufgabe darf höchstens 20 Minuten dauern und braucht nichts außer Heft und Stift.“ Der Prompt verlangt schon ähnlichen Zeitaufwand; mit einer Zahl hält die KI sich eher daran.` },
     { p: 'Der neue Auftrag passt nicht zu meiner Stunde.', l: `Die KI kennt deine Stunde nicht. Beschreib in zwei Sätzen, was ihr gemacht habt, und lass den Vorschlag daran anbinden.` },

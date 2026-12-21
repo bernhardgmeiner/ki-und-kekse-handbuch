@@ -8,7 +8,7 @@ export default {
   },
   klapptNicht: [
     { p: 'Der Chatbot hält sich nach ein paar Antworten nicht mehr an die Regeln.', l: `Beginn für jeden Text einen neuen Chat, denn in langen Chats lassen sie nach. Oder schreib am Ende: „Prüf deinen Text gegen meine Regeln und nenn die Verstöße.“` },
-    { p: 'Die Tabelle markiert Sätze, die in Ordnung sind.', l: `Schau in die dritte Spalte: Fehlt keine Information, bleibt der Satz. Auch eine echte Aufzählung von drei Dingen kann als Dreierreihe markiert sein.` },
+    { p: 'Die Tabelle markiert Sätze, die in Ordnung sind.', l: `Sagt ein Satz etwas Bestimmtes, bleibt er, auch wenn daneben „streichen“ steht. Auch eine echte Aufzählung von drei Dingen kann als Dreierreihe markiert sein.` },
     { p: 'Nach dem Umschreiben klingt der Text hölzern.', l: `Schreib die markierten Sätze selbst neu, mit Datum, Ort und Namen. Die KI kann hier nur Wörter tauschen.` },
     { p: 'Die Regeln stehen in den Einstellungen, wirken aber nicht.', l: `Prüf, ob das Feld gespeichert wurde und ob du im richtigen Konto bist. Die Namen der Felder ändern sich. Such in den Einstellungen nach „Anweisungen“ oder „Personalisierung“ (Stand Dezember 2026).` },
   ],

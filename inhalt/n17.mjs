@@ -25,7 +25,7 @@ Gesichert ist: {fakten}
 Ich biete an: {angebot}
 Nicht zusagen kann ich: {grenze}
 
-Schreib eine Nachricht mit höchstens 120 Wörtern, per Sie, ruhig, ohne Vorwurf und ohne Belehrung. Verwende nur, was oben steht, und versprich nichts, was ich nicht anbiete. Fehlt etwas, schreib [fehlt]. Was ich nicht zusagen kann, erwähnst du nur, wenn die Eltern es verlangen. Schreib nichts über Rechte oder Beschwerdewege.`,
+Schreib eine Nachricht mit höchstens 120 Wörtern, per Sie, ruhig, ohne Vorwurf und ohne Belehrung. Sag gleich am Anfang, worum es geht, und schwäch nichts ab. Verwende nur, was oben steht: Füg keine eigenen Vorschläge oder Absichten hinzu, und versprich nichts, was ich nicht anbiete. Fehlt etwas, schreib [fehlt]. Was ich nicht zusagen kann, erwähnst du nur, wenn die Eltern es verlangen, und du schreibst nichts, was dem widerspricht. Schreib nichts über Rechte oder Beschwerdewege.`,
       felder: [
         { k: 'anlass', label: 'Anlass in zwei eigenen Sätzen', typ: 'lang', leer: 'zwei Sätze ohne Namen, Klasse und Diagnose' },
         { k: 'fakten', label: 'Was gesichert ist', typ: 'lang', leer: 'was ich selbst gesehen oder schriftlich habe' },
@@ -49,10 +49,10 @@ Ist kein Satz heikel, sag das. Schreib die Nachricht nicht neu, ich entscheide s
       id: 'mitteilung',
       titel: 'Für Mitteilungen an alle: einfache Sprache und Übersetzung',
       vorlage: `Unten steht eine Mitteilung an alle Eltern einer Klasse. Mach daraus zwei Fassungen:
-1. Deutsch in einfacher Sprache: kurze Sätze, keine Abkürzungen,
-2. dieselbe Fassung auf {sprache}.
+1. Deutsch in einfacher Sprache: höchstens 12 Wörter pro Satz, Alltagswörter, keine Abkürzungen,
+2. dieselbe Fassung auf {sprache}. Übersetz auch Namen von Fächern und Einrichtungen, das deutsche Wort steht in Klammern dahinter.
 
-Beide beginnen mit einer Liste: Datum, Uhrzeit, Ort, Betrag, Frist, Mitbringen. Schreib Zahlen in Ziffern und Uhrzeiten wie 7:50. Lass nichts weg und füg nichts hinzu. Fehlt eine Angabe, schreib [fehlt].
+Beide beginnen mit einer Liste: Datum, Uhrzeit, Ort, Betrag, Frist, Mitbringen. Schreib Zahlen in Ziffern und Uhrzeiten wie 7:50. Lass nichts weg und füg nichts hinzu. Steht zu einem Punkt der Liste nichts in der Mitteilung, schreib [fehlt]. Kennst du eine Abkürzung nicht, schreib (?) dahinter.
 
 Mitteilung:
 {mitteilung}`,
@@ -77,7 +77,7 @@ Hier schreibst du zuerst. Im Entwurf hieß es: „Ich habe bereits zweimal mit I
 ### Der Vorwurf, ein Kind werde ungerecht behandelt
 
 Der heikelste Satz steht oben im Kasten. Der zweite war: „In derselben Stunde mussten auch zwei andere den Platz wechseln.“ Das klingt nach Rechtfertigung, bevor jemand zugehört hat, und handelt von fremden Kindern. Er fällt weg. Bei so einem Vorwurf schreibst du am besten nur, wann du anrufst.` },
-    { t: 'Eine Mitteilung in zwei Sprachen', md: `Für Ausflug oder Lesevormittag nimmst du den dritten Prompt. Die Übersetzung prüfst du in einem neuen Chat: „Übersetz das wörtlich ins Deutsche, ohne zu glätten.“ Vergleich dann Datum, Uhrzeit, Betrag und Frist mit deinem Original. Schreib Uhrzeiten gleich in Ziffern, denn aus „halb zwei“ wird wörtlich „half two“, und das heißt in Großbritannien halb drei.
+    { t: 'Eine Mitteilung in zwei Sprachen', md: `Für Ausflug oder Lesevormittag nimmst du den dritten Prompt. Die Übersetzung prüfst du in einem neuen Chat: „Übersetz das wörtlich ins Deutsche, ohne zu glätten.“ Vergleich dann Datum, Uhrzeit, Betrag und Frist mit deinem Original. Klingt ein Satz dabei streng oder schief, schreib ihn auf Deutsch kürzer und lass ihn neu übersetzen. Kürzel aus der Schule wie {{NABE|OGS}} schreibst du vorher aus. Schreib Uhrzeiten gleich in Ziffern, denn aus „halb zwei“ wird wörtlich „half two“, und das heißt in Großbritannien halb drei.
 
 Für eine heikle Nachricht reicht diese Kontrolle nicht. Die übersetzt eine Person, die beide Sprachen spricht, und nicht das Kind.` },
   ],

@@ -8,7 +8,7 @@ Was ihm fehlt, musst du nicht selbst herausfinden. Bitte ihn am Ende deines Prom
 
   schritte: [
     { t: 'Prompt kopieren', md: `Er steht gleich hier unten. Trag dein Anliegen ein, so knapp, wie es dir gerade einfällt. Lässt du das Feld leer, fragt dich die KI zuerst danach.` },
-    { t: 'Fragen beantworten', md: `Stichworte genügen. Sag auch, worauf die Stunde hinausläuft, selbst wenn die KI nicht danach fragt.` },
+    { t: 'Fragen beantworten', md: `Stichworte genügen. Sag auch, wie viele Minuten du hast und worauf die Stunde hinausläuft, selbst wenn die KI nicht danach fragt.` },
     { t: 'Im selben Chat nachbessern', md: `Passt etwas noch nicht, schreib, was fehlt. In einem neuen Chat fängst du wieder von vorn an.` },
     { t: 'Zahlen und Namen nachschlagen', md: `Die KI schreibt Falsches genauso überzeugt hin wie Richtiges. Prüf beides, bevor die Klasse es sieht.` },
   ],
@@ -19,7 +19,7 @@ Was ihm fehlt, musst du nicht selbst herausfinden. Bitte ihn am Ende deines Prom
     fragt: false,
     vorlage: `Mein Anliegen: {anliegen}
 
-Bevor du anfängst: Stell mir zuerst die drei bis fünf wichtigsten Fragen, die du brauchst, um das wirklich gut zu machen. Stell sie alle auf einmal und warte auf meine Antworten.`,
+Bevor du anfängst: Stell mir zuerst die drei bis fünf wichtigsten Fragen, die du brauchst, um das wirklich gut zu machen. Jede fragt nur nach einer Sache. Stell sie alle auf einmal und warte auf meine Antworten. Vergleich deinen Vorschlag am Ende mit meinen Angaben, auch mit Zeit und Material, und bessere aus, was nicht passt.`,
     felder: [{ k: 'anliegen', label: 'Dein Anliegen', typ: 'lang', leer: 'sage ich dir gleich, frag mich zuerst danach' }],
   }],
 
@@ -74,6 +74,7 @@ Im Sprachmodus der großen Chatbots redest du mit der KI wie am Telefon. Dort sa
     { p: 'Die KI stellt zehn Fragen statt fünf.', l: `Beantworte, was du weißt, und schreib beim Rest „entscheide selbst“. Beim nächsten Mal hängst du an: „Höchstens fünf Fragen.“` },
     { p: 'Sie fragt nicht nach und legt gleich los.', l: `Stell den Absatz mit den Fragen an den Anfang und ergänze: „Deine erste Antwort besteht nur aus Fragen.“` },
     { p: 'Die Fragen sind so allgemein, dass sie zu jedem Auftrag passen.', l: `Nenn im Anliegen Fach, {{Schulstufe|Klasse}} und was in der Stunde davor passiert ist. Darauf kann die KI gezielt nachfragen.` },
+    { p: 'Der Ablauf passt nicht zu der Zeit, die du hast.', l: `Zähl die Minuten zusammen und schreib, was nicht stimmt: „Meine Doppelstunde hat {{100|90}} Minuten, dein Ablauf endet nach {{50|45}}.“ Ob eine Übung im {{Turnsaal|Sportunterricht}} oder ein Versuch sicher ist, entscheidest du selbst.` },
     { p: 'Nach drei Runden passt das Ergebnis immer noch nicht.', l: `Schreib: „Fass in fünf Sätzen zusammen, was du über meinen Auftrag weißt.“ Bessere die Zusammenfassung aus und beginn damit einen neuen Chat.` },
   ],
 

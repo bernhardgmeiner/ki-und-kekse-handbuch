@@ -1,12 +1,16 @@
+// Uhrzeiten, Folien (inhalt/ablauf.mjs), die Tabelle auf der Seite „Fortbildung“ und die Minuten auf Blatt 9 gehören zusammen: immer gemeinsam ändern.
 export default {
   titel: 'Fortbildung: Skript zum Ablesen',
   kurz: 'Skript zum Ablesen',
-  nutzen: 'Für die Person, die den Nachmittag hält: was du sagst, was du tust und was du weglässt, wenn es spät wird.',
+  stichworte: 'SCHILF SchiLF schulinterne Fortbildung pädagogischer Nachmittag pädagogischer Tag Konferenz Moderation Probelauf Einwände Schulleitung',
+  nutzen: 'Für die zwei Personen, die den Nachmittag halten: was ihr sagt, was ihr tut und was ihr weglasst, wenn es spät wird.',
   md: `Was im Kasten steht, liest du vor. Die Uhrzeiten gelten für einen Beginn um 14 Uhr. In den eckigen Klammern setzt du vorher ein, was für eure Schule gilt.
 
-**Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch die Offline-Datei des Buchs, sie liegt unter „Extras“. Dann laufen die Folien ohne Internet.
+**Eine Woche vorher** probt ihr zu viert an einem Tisch: du, die Person an der Technik und zwei Kolleg:innen, im richtigen Raum und mit den Blättern. Spielt mit der Uhr durch, was zwischen 14:15 und 15:05 passiert, das sind 50 Minuten. Wo ihr länger braucht, änderst du die Zeit im Skript.
 
-**Eine halbe Stunde vorher** stellst du Tische für je vier Personen auf. Auf jeden Tisch kommen ein Tischschild mit dem Namen eures Chatbots, ein Blatt mit vier Karten und Stifte, auf jeden Platz ein Arbeitsblatt.
+**Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch die Offline-Datei des Buchs, sie liegt unter „Extras“. Dann laufen die Folien ohne Internet. Die Taste N blendet die Sprechnotiz ein, und zwar am Beamer, wo alle sie lesen. Mit N verschwindet sie wieder. Einen Ton hat die Uhr nicht, am Ende steht „Zeit ist um“ auf der Folie.
+
+**Eine halbe Stunde vorher** stellt ihr Tische für je vier Personen auf. Auf jeden Tisch kommen ein Tischschild mit dem Namen eures Chatbots, ein Blatt mit vier Karten und Stifte, auf jeden Platz ein Arbeitsblatt.
 
 ## Der Ablauf
 
@@ -14,11 +18,11 @@ export default {
 
 > „Setz dich bitte neben jemanden aus deinem Fach oder einem verwandten. Auf dem Blatt kannst du bei Nummer 1 gleich anfangen.“
 
-Zwei Paare sitzen an einem Tisch. Wer keine Aufgabe mithat, nimmt eine aus dem Kopf.
+Zwei Paare sitzen an einem Tisch. Wer keine Aufgabe mithat, nimmt eine aus dem Kopf. Am besten eignet sich eine für zu Hause, die höchstens 20 Minuten dauert. Von einer Erörterung oder einem Projekt nehmt ihr nur den ersten Arbeitsschritt.
 
 ### 14:00 · Folie 2 · Begrüßung, 5 Minuten
 
-> „Schön, dass ihr da seid. Einen Vortrag gibt es heute nicht. Ihr habt eine Aufgabe mit, die ihr bald stellt. In neunzig Minuten habt ihr eine bessere Fassung davon und wisst, in welcher Stunde ihr sie ausprobiert.
+> „Schön, dass ihr da seid. Einen Vortrag gibt es heute nicht. Ihr habt eine Aufgabe mit, die ihr bald stellt. In neunzig Minuten habt ihr einen Entwurf für eine neue Fassung und wisst, in welcher Stunde ihr ihn ausprobiert. An der Benotung ändert sich heute nichts.
 >
 > Zwei Dinge vorweg: In den Chatbot kommen keine Namen und keine Arbeiten von Schüler:innen. Und wer kein Gerät verwenden will, arbeitet auf Papier. Wie das geht, steht auf dem Blatt.
 >
@@ -36,86 +40,105 @@ Hör dir zwei Antworten an.
 
 > „Sie hat alles übernommen, sogar den persönlichen Satz am Schluss. Was in der Musikstunde zu hören war, weiß sie nicht. Deshalb braucht man für die neue Fassung darunter die Notizen aus der Stunde.“
 
-Bleibt Zeit, mach es am Beamer einmal vor: {{keks:t09}} öffnen, Prompt kopieren, die Beethoven-Aufgabe einsetzen, abschicken.
+### 14:15 · Folie 5 · Start am Gerät, 5 Minuten
 
-### 14:15 · Folien 5 und 6 · Eigene Aufgabe, 25 Minuten
+> „Jetzt seid ihr dran, zu zweit an einem Gerät. Der Code auf dem Tischschild führt zum Prompt. Kopiert ihn und öffnet [Chatbot], aber schickt noch nichts ab. Wer nicht hineinkommt, hebt die Hand, dann kommt [Name]. Wer auf Papier arbeitet, liest inzwischen die vier Umbauten auf der Rückseite.“
 
-> „Jetzt seid ihr dran. Zu zweit an einem Gerät, zuerst die eine Aufgabe, nach zwölf Minuten die andere. Der Code auf dem Tischschild führt zum Prompt. Kopiert ihn in [Chatbot], setzt eure Aufgabe ein und lest, was zurückkommt. Dann wählt ihr einen Umbau und schreibt die neue Aufgabe so auf, dass andere sie lösen können.“
+Die Person an der Technik geht von Hand zu Hand, du gehst zu den Tischen mit Papier. Wer um 14:20 nicht im Chatbot ist, setzt sich zu einem anderen Paar oder arbeitet auf Papier.
 
-Geh zuerst zu denen, die nicht in den Chatbot kommen. Wer nach drei Minuten nicht drin ist, arbeitet auf Papier. An den anderen Tischen fragst du nur: „Was hat die KI übernommen?“
+### 14:20 · Folien 6 und 7 · Eigene Aufgabe, 25 Minuten
 
-14:28, Folie 6: „Wechsel. Jetzt ist die zweite Aufgabe dran.“ 14:39: „Noch eine Minute. Bei Nummer 3 soll etwas stehen, auch wenn es halb fertig ist.“
+> „Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Findet heraus, was die KI davon ganz übernimmt. Mit dem Chatbot setzt ihr die Aufgabe in den Prompt ein und lest, was zurückkommt. Auf Papier geht ihr sie Schritt für Schritt durch: Braucht man dafür etwas, das nur in eurer Stunde vorkam?
+>
+> Dann wählt ihr einen Umbau und schreibt bei Nummer 3 die neue Aufgabe auf, so, dass andere sie lösen können.“
 
-### 14:40 · Folien 7 bis 9 · Klassenprobe, 15 Minuten
+An den Tischen fragst du nur: „Was hat die KI übernommen?“
 
-> „Tauscht eure Blätter mit dem Paar gegenüber. Ihr seid jetzt die Klasse. Nehmt das erste Blatt. Eine Person fotografiert die neue Aufgabe oder tippt sie ab und sucht mit dem Chatbot den bequemsten Weg zu etwas, das man abgeben könnte. Fehlen Notizen aus der Stunde, soll der Chatbot sie erfinden. Die andere löst die Aufgabe wie jemand, der sich im Fach schwertut. Schreibt bei Nummer 4 auf, was euch auffällt.“
+14:33, Folie 7: „Wechsel. Jetzt ist die zweite Aufgabe dran.“ 14:44: „Noch eine Minute. Bei Nummer 3 soll etwas stehen, auch wenn es halb fertig ist.“
 
-14:46, Folie 8: „Nehmt das andere Blatt und tauscht die Rollen.“
+### 14:45 · Folien 8 bis 10 · Klassenprobe, 20 Minuten
 
-14:51, Folie 9:
+> „Tauscht eure Blätter mit dem Paar gegenüber und legt eines davon in die Mitte. Macht aus, wer Person 1 ist und wer Person 2.“
 
-> „Gebt die Blätter zurück und sagt einander zu jeder Aufgabe zwei Sätze: ‚Hier musste ich nicht denken.‘ Und: ‚Hier bin ich hängen geblieben.‘“
+Wart, bis alle getauscht haben.
 
-### 14:55 · Folie 10 · Ändern, 10 Minuten
+> „Person 1 sucht den bequemsten Weg zu etwas, das man abgeben könnte. Mit dem Chatbot: Fotografier die neue Aufgabe oder tipp sie ab, und fehlende Notizen lässt du erfinden. Auf Papier: Schreib auf, was du den Chatbot fragen würdest.“
 
-> „Ändert nur eine Stelle. Dann kreuzt ihr bei Nummer 5 an, was für die Aufgabe gilt: KI verlangt, KI erlaubt, ohne KI oder ohne KI in der Stunde. Diese Zeile kommt auch auf {{die Angabe|das Aufgabenblatt}} für die Klasse.“
+Kurze Pause.
 
-### 15:05 · Folie 11 · Rundgang, 10 Minuten
+> „Person 2 fängt mit der Aufgabe an, ohne KI. Fertig werden musst du nicht. Überleg dabei: Woran bliebe jemand aus deiner Klasse hängen?“
 
-> „Legt euer Blatt offen auf den Tisch, steht auf und lest, was die anderen haben. Macht bei zwei Aufgaben, die ihr selbst stellen würdet, unten einen Strich.“
+14:47: Uhr starten. 14:53: „Noch eine Minute. Schreibt bei Nummer 4 auf, was euch aufgefallen ist.“
+
+14:54, Folie 9: „Jetzt das andere Blatt, mit getauschten Rollen.“ 15:00: „Noch eine Minute für Nummer 4.“
+
+15:01, Folie 10:
+
+> „Gebt die Blätter zurück und sagt einander zu jeder Aufgabe zwei Sätze: ‚Hier muss man nicht denken.‘ Und: ‚Hier bliebe jemand hängen.‘“
+
+### 15:05 · Folie 11 · Ändern, 10 Minuten
+
+> „Ändert nur eine Stelle. Dann kreuzt ihr bei Nummer 5 an, was für die Aufgabe gilt: KI verlangt, KI erlaubt, ohne KI oder ohne KI in der Stunde. ‚KI verlangt‘ geht nur mit einem Werkzeug, das für unsere Schüler:innen freigegeben ist. Bei uns ist das [Name des Werkzeugs / derzeit keines]. Die Zeile kommt auch auf {{die Angabe|das Aufgabenblatt}} für die Klasse.“
 
 ### 15:15 · Folie 12 · Karte, 10 Minuten
 
-> „Setzt euch wieder und teilt das Blatt mit den vier Karten auf. Schaut in euren Stundenplan: In welcher Stunde kommt die neue Aufgabe dran? Tragt sie ein und sagt sie der Person neben euch. Die fragt danach, wie es war.
+> „Teilt das Blatt mit den vier Karten auf. Schaut in euren Stundenplan: In welcher Stunde kommt die neue Aufgabe dran? Tragt sie ein und sagt sie der Person neben euch. Die fragt danach, wie es war.
 >
 > Auf den unteren Teil schreibt ihr ohne Namen, was ihr dafür von der Schule braucht. Offene Fragen gehören auch dorthin. Diesen Teil gebt ihr mir beim Hinausgehen.“
 
 ### 15:25 · Folie 13 · Schluss
 
-> „Eure Zettel gehen morgen an [Name]. Was zurückkommt, schicke ich euch. Am [Datum] reden wir in der Konferenz zehn Minuten darüber, was in den Klassen passiert ist. ‚Hat nicht funktioniert‘ zählt auch. Danke fürs Mitmachen.“
+> „Eure Zettel fasse ich zusammen. Die Zusammenfassung bekommt [Name der Schulleitung], und ihr bekommt sie auch. Am [Datum] reden wir in der Konferenz zehn Minuten darüber, was in den Klassen passiert ist. ‚Hat nicht funktioniert‘ zählt auch. Danke fürs Mitmachen.“
 
 Fünf Minuten Reserve bleiben. Brauchst du sie nicht, gehen alle früher.
 
+## Auf Papier: ohne freigegebenen Chatbot oder ohne Internet
+
+Hat eure Schule noch keinen Chatbot freigegeben, ist Papier der normale Weg. Ablauf, Zeiten, Blätter und Folien bleiben gleich, die Tischschilder brauchst du nicht. In den Kästen lässt du weg, was mit dem Chatbot zu tun hat. Um 14:15 sagst du dann:
+
+> „Lest auf der Rückseite die vier Umbauten. Welchen davon habt ihr schon einmal gemacht? Erzählt es der Person neben euch.“
+
+Kommt um 14:20 die Hälfte nicht in den Chatbot, stellst du für alle auf Papier um. Den Prompt probieren sie später aus, der Link steht in deiner Mail vom nächsten Tag.
+
 ## Wenn du zu spät dran bist
 
-Zuerst verbrauchst du die Reserve. Reicht sie nicht, dauert der Rundgang vier Minuten statt zehn oder fällt aus. An der Klassenprobe und an der Karte sparst du nicht.
+Zuerst verbrauchst du die fünf Minuten Reserve. Reicht das nicht, dauert das Ändern fünf Minuten statt zehn, und den Rest erledigen alle zu Hause. An der Klassenprobe und an der Karte sparst du nicht.
+
+<div style="break-inside:avoid">
 
 ## Wenn etwas schiefgeht
 
 | Was passiert | Was du tust oder sagst |
 | --- | --- |
-| Jemand will kein Gerät. | „Passt. Der Weg auf Papier steht bei Nummer 2.“ Bei der Klassenprobe übernimmt diese Person beide Male die Rolle ohne Chatbot. |
+| Jemand will kein Gerät. | „Passt. Der Weg auf Papier steht bei Nummer 2.“ Bei der Klassenprobe ist das beide Male Person 2. |
 | Der Chatbot meldet ein Limit oder lässt jemanden nicht hinein. | Zu dritt oder zu viert an ein anderes Gerät, sonst auf Papier. |
-| Die Zahl geht nicht auf. | Zu dritt nehmt ihr acht Minuten pro Aufgabe. Sitzen drei Paare an einem Tisch, wandern die Blätter im Kreis. |
-| Eine Person tippt, die andere schaut zu. | „Tippen soll, wer es noch nie gemacht hat.“ |
-| Ein Paar ist nach fünf Minuten fertig. | „Schickt die neue Aufgabe noch einmal durch den Stresstest. Was hält?“ |
+| Die Zahl geht nicht auf. | Zu dritt nehmt ihr acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Sitzen drei Paare an einem Tisch, wandern die Blätter im Kreis. |
+| Eine Person tippt, die andere schaut zu. | „Bei der zweiten Aufgabe tauscht ihr die Plätze.“ |
 | Jemand kennt sich sehr gut aus. | Vor Beginn: „Hilfst du denen, die zum ersten Mal drin sind? Du zeigst, sie tippen.“ |
-| Jemand beginnt eine Grundsatzdebatte. | „Das gehört in die Konferenz, schreib es auf die Karte. Wie ist das bei deiner Aufgabe?“ |
+| Jemand beginnt eine Grundsatzdebatte. | „Das geht alle an, und dafür reicht die Zeit heute nicht. Schreibst du es auf die Karte? Dann kommt es weiter.“ |
 | Niemand antwortet. | Bis zehn zählen. „Redet zuerst eine Minute zu zweit.“ |
 
-## Sechs Einwände
+</div>
+
+## Neun Einwände
 
 Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es auf die Karte.“
 
-**„Das ist das Ende der Bildung.“** „Wenn die Klasse das Denken abgibt, geht etwas verloren, da hast du recht. Deshalb schauen wir nach, welche unserer Aufgaben das betrifft. Bei welcher von deinen macht es dir am meisten Sorgen?“
+**„Ist das jetzt Pflicht?“** „KI verwenden musst du nicht, auch heute geht alles auf Papier. Beschlossen wird heute nichts. Was einmal für alle gelten soll, kommt in die Konferenz.“
 
-**„Darf ich das überhaupt? Und der Datenschutz?“** „Eine verbindliche Auskunft kann ich dir nicht geben. Für heute hat [Name] uns [Chatbot] freigegeben, und es kommen keine Namen und keine Arbeiten von Schüler:innen hinein. Schreib deine Frage auf die Karte, sie geht morgen weiter.“
+**„Zählt das als Fortbildung?“** „Das habe ich vorher gefragt: [Antwort der Schulleitung].“
 
-**„Ich verwende das nicht.“** „Musst du auch nicht. Deine Klasse wird dich trotzdem fragen, ob sie es darf. Die Zeile bei Nummer 5 beantwortet das, und die schreibst du mit dem Stift.“
+**„Wer hat das geschrieben, eine KI?“** „Ein Lehrer gemeinsam mit einer KI. Bernhard Gmeiner aus Wien hat das Handbuch mit Claude recherchiert, entworfen und gebaut. Im Vorwort steht das offen, auch dass er jeden Satz verantwortet. Ob es für unsere Aufgaben taugt, sehen wir heute selbst.“
 
-**„Wann soll ich das auch noch machen?“** „Nimm eine Aufgabe, die du ohnehin stellst. Macht die neue Fassung mehr Arbeit als die alte, streich sie zusammen. Und wenn ihr im Fach Zeit dafür braucht, schreib auf die Karte, wie viel.“
+**„Darf ich das überhaupt? Und der Datenschutz?“** „Verbindlich kann ich dir das nicht sagen. Für heute hat [Name] uns [Chatbot] freigegeben, und es kommen keine Namen und keine Arbeiten von Schüler:innen hinein. Schreib deine Frage auf die Karte, ich gebe sie weiter.“
 
-**„Die schummeln doch alle. Gibt es kein Programm, das KI erkennt?“** „Programme gibt es, einen Beweis liefern sie nicht. Und ein falscher Verdacht trifft jemanden, der selbst geschrieben hat. An der Aufgabe kannst du heute etwas ändern.“
+**„Ich verwende das nicht.“** „Das ist in Ordnung, du kannst heute alles mit dem Stift machen. Die Zeile bei Nummer 5 hilft dir trotzdem, damit deine Klasse weiß, was bei dir gilt.“
 
-**„Auch die neue Aufgabe löst die KI.“** „Das wird oft so sein. Schau, was jemand dafür aus deiner Stunde braucht. Ist es nichts, kommt die Aufgabe in die Stunde, und du kreuzt ‚ohne KI, in der Stunde‘ an.“
+**„Wann soll ich das auch noch machen?“** „Nimm eine Aufgabe, die du ohnehin stellst. Braucht ihr im Fach Zeit dafür, schreib auf die Karte, wie viel. Die Schulleitung bekommt das zusammengefasst.“
 
-## Plan B: ohne Internet oder ohne freigegebenen Chatbot
+**„Das ist das Ende der Bildung.“** „Wenn die Klasse das Denken abgibt, geht etwas verloren, da hast du recht. Bei welcher von deinen Aufgaben macht es dir am meisten Sorgen? Nimm heute die.“
 
-Ablauf, Zeiten und Blätter bleiben gleich. Kommt um 14:20 die Hälfte nicht in den Chatbot, stellst du für alle um. Auf den Folien 5 und 7 steht dann noch der Chatbot, es gilt aber, was du sagst. Statt der Kästen von 14:15 und 14:40 liest du diese vor:
+**„Die schummeln doch alle. Gibt es kein Programm, das KI erkennt?“** „Programme gibt es, einen Beweis liefern sie nicht. An der Aufgabe können wir heute etwas ändern.“
 
-> „Wir machen das auf Papier. Geht eure Aufgabe Schritt für Schritt durch: Braucht man dafür etwas, das nur in eurer Stunde vorkam? Wo die Antwort Nein ist, kann es ein Chatbot. Dann wählt ihr auf der Rückseite einen von vier Umbauten und schreibt die neue Aufgabe auf.“
-
-> „Tauscht eure Blätter mit dem Paar gegenüber. Eine Person schreibt auf, was sie einen Chatbot fragen würde, um möglichst wenig zu tun, und was dann noch fehlt. Die andere löst die Aufgabe wie jemand, der sich im Fach schwertut.“
-
-Den Prompt probieren alle später zu Hause aus. Der Link steht in deiner Mail vom nächsten Tag.`,
+**„Auch die neue Aufgabe löst die KI.“** „Das wird oft so sein. Schau, was jemand dafür aus deiner Stunde braucht. Ist es nichts, kommt die Aufgabe in die Stunde, und du kreuzt ‚ohne KI, in der Stunde‘ an.“`,
 };

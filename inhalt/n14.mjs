@@ -25,10 +25,10 @@ Thema: {thema}
 Formel oder Regel, nach der gerechnet wird: {formel}
 Schieberegler: {regler}
 
-Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle und lässt Kurve und Punkt blass stehen. Alle Kurven im Bild haben dieselbe Skala, sie reicht bis zur höchsten.
+Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle und lässt die Kurve samt ihrem Punkt blass im Diagramm stehen. Alle Kurven haben dieselbe Skala. Sie endet knapp über der höchsten Kurve, die gerade zu sehen ist.
 
 Darunter ein zugeklappter Kasten „Formel, und was dieses Modell weglässt“: in einem Satz, wonach gerechnet wird, und zwei Punkte, die im Modell fehlen. Verrate außerhalb des Kastens nichts davon.
-Regeln: für Beamer und Handy, große Schrift, ruhige Farben, deutsche Beschriftung, Dezimalkomma. Nichts speichern, verschicken oder nachladen.
+Regeln: Am Beamer passen Regler, Zahl und Diagramm zusammen auf einen Bildschirm, am Handy ragt nichts über den Rand. Große Schrift, auch an den Achsen, ruhige Farben, deutsche Beschriftung, Dezimalkomma. Nichts speichern, verschicken oder nachladen.
 Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für einen Teil des Wertebereichs nicht, sag es mir, statt etwas anzunehmen. Rechne mir im Chat zwei Einstellungen Schritt für Schritt vor, damit ich die Simulation damit prüfen kann.`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },

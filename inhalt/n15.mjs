@@ -5,11 +5,11 @@ export default {
   einstieg: `Eine missverständliche {{Angabe|Aufgabenstellung}} fällt oft erst auf, wenn die Klasse schon schreibt. Du selbst liest darüber hinweg, weil du weißt, was gemeint ist. Deshalb entsteht die {{Schularbeit|Klassenarbeit}} hier in einem Chat und wird in einem zweiten gelöst, der das Lösungsblatt nicht kennt. Gehen die beiden Lösungen auseinander, ist entweder die {{Angabe|Aufgabenstellung}} unklar oder das Lösungsblatt falsch.`,
 
   schritte: [
-    { t: 'Stoff und Aufgabenformen notieren', md: `Was habt ihr geübt, und welche Formen kennt die Klasse? Stichworte reichen. Texte und Aufgaben aus dem Schulbuch kopierst du nicht hinein.` },
+    { t: 'Stoff und Aufgabenformen notieren', md: `Was habt ihr geübt, und welche Formen kennt die Klasse? Stichworte reichen, nur beim Wortschatz schreibst du die Wörter dazu. Sonst nimmt die KI welche, die deine Klasse nicht kennt. Texte und Aufgaben aus dem Schulbuch kopierst du nicht hinein.` },
     { t: 'Zuerst nur den Bauplan ansehen', md: `Der erste Prompt liefert eine Tabelle mit Aufgaben, Punkten und Minuten. Hier änderst du am leichtesten: eine Aufgabe streichen, Punkte verschieben, mehr begründen lassen. Dann schreibst du „weiter“.` },
-    { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes.` },
+    { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes. Zähl dabei nach, ob beide Gruppen gleich viele Lücken und Teilaufgaben haben.` },
     { t: 'In einem neuen Chat probelösen lassen', md: `Schick dort den zweiten Prompt mit beiden Gruppen ab, ohne Lösungsblatt.` },
-    { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach. Hat sich das Lösungsblatt geirrt, besserst du es aus. Sind beide Antworten vertretbar, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
+    { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach, auch wenn die KI gleich eine Korrektur vorschlägt. Hat sich das Lösungsblatt geirrt, besserst du es aus. Sind beide Antworten vertretbar, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
     { t: 'Selbst durchrechnen, mit der Hand und der Uhr', md: `Das bleibt Pflicht, auch wenn beide Chats dasselbe sagen. Lös beide Gruppen auf Papier und stopp die Zeit. Deine Klasse braucht länger als du; wie viel länger, weißt du von früheren Arbeiten.` },
   ],
 
@@ -23,9 +23,9 @@ Diese Aufgabenformen kennt die Klasse: {formen}
 
 Geh in drei Runden vor und warte nach jeder auf meine Antwort.
 
-Runde 1: nur ein Bauplan als Tabelle: Aufgabe | was sie prüft | wiedergeben, anwenden oder begründen | Punkte | Minuten. Mindestens eine Aufgabe verlangt eine Begründung. Lass fünf Minuten zum Durchlesen frei.
+Runde 1: nur ein Bauplan als Tabelle: Aufgabe | was sie prüft | wiedergeben, anwenden oder begründen | Punkte | Minuten. Die Punkte schlägst du vor. Alles aus meiner Stoffliste kommt dran, und mindestens eine Aufgabe verlangt eine Begründung. Lass fünf Minuten zum Durchlesen frei.
 
-Runde 2: Gruppe A und Gruppe B, ohne Lösungen. Beide haben dieselben Formen und gleich viele Schritte, aber andere Zahlen oder Beispiele. Wo eine Gruppe ein Minus, einen Bruch oder eine Ausnahme hat, hat die andere das auch. Verwende nur Stoff aus meiner Liste. Lesetexte schreibst du neu. Wo eine Abbildung nötig ist, beschreib sie in eckigen Klammern.
+Runde 2: Gruppe A und Gruppe B, ohne Lösungen, mit Punkten bei jeder Teilaufgabe. Jede Aufgabe verlangt genau das, was sie laut Bauplan prüft. Beide Gruppen haben dieselben Formen und gleich viele Teilaufgaben, Lücken und Schritte, aber andere Zahlen oder Beispiele. Wo eine Gruppe ein Minus, einen Bruch oder eine Ausnahme hat, hat die andere das auch. Verwende nur Stoff aus meiner Liste, auch in den Lesetexten. Die schreibst du neu. Wo eine Abbildung nötig ist, beschreib sie in eckigen Klammern.
 
 Runde 3: nur für mich die Lösungen mit allen Schritten, die Punkte pro Teilschritt und weitere Antworten, die auch gelten. Schlag keinen Notenschlüssel vor.`,
       felder: [
@@ -44,10 +44,10 @@ Runde 3: nur für mich die Lösungen mit allen Schritten, die Punkte pro Teilsch
 Schreib nach jeder Aufgabe:
 1. Kann man die {{Angabe|Aufgabenstellung}} anders verstehen? Welche Antwort käme dann heraus?
 2. Welche anderen Antworten wären auch richtig?
-3. Welche Information fehlt?
+3. Fehlt eine Information, oder gibt es keine sinnvolle Lösung?
 Ist alles klar, schreib nur „eindeutig“. Such keine Einwände, die nichts an der Lösung ändern.
 
-Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Schritte A | Schritte B.
+Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der Schritte A | Zahl der Schritte B.
 
 {angabe}`,
       felder: [

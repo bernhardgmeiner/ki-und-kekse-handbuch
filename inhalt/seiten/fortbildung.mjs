@@ -1,32 +1,58 @@
 // „Als E-Mail öffnen“ füllt Betreff und Text im Mailprogramm vor; verschickt wird dabei nichts.
+// Die Mails gehen als reiner Text hinaus, der Länder-Schalter wirkt dort nicht: keine Wörter verwenden, die in Deutschland anders heißen.
 const BUCH = 'https://kiundkekse.bernhardgmeiner.com/';
 const knopf = (betreff, text) => `<p class="leiste"><a class="knopf klein" href="mailto:?subject=${encodeURIComponent(betreff)}&amp;body=${encodeURIComponent(text)}">Als E-Mail öffnen</a></p>`;
-const brief = (betreff, text) => `> **${betreff}**\n>\n${text.replace('Grüße\n', 'Grüße  \n').split('\n').map((z) => `> ${z}`).join('\n')}\n\n${knopf(betreff, text)}`;
+const brief = (betreff, text) => `<div style="overflow-wrap:anywhere">\n\n> **${betreff}**\n>\n${text.replace('Grüße\n', 'Grüße  \n').replace('https:', 'https\\:').split('\n').map((z) => `> ${z}`).join('\n')}\n\n</div>\n\n${knopf(betreff, text)}`;
 
-const LEITUNG = `Hallo [Name],
+const BITTE = `Hallo [Name],
 
-am [Datum] arbeiten wir von [Uhrzeit] bis [Uhrzeit] an eigenen Aufgaben. Dafür brauche ich bis [Tag] drei Antworten von dir:
+ich möchte mit [20 bis 30 Freiwilligen] einen Nachmittag machen, 90 Minuten: Alle bauen eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss. Passt dir der [Datum] oder der [Datum]?
 
-1. Mit welchem Chatbot dürfen wir dienstlich arbeiten? Gibt es noch keinen, machen wir den Nachmittag auf Papier.
-2. An wen gebe ich Fragen zu Datenschutz und Recht weiter?
-3. Bekommen wir in der Konferenz am [Datum, etwa sechs Wochen danach] zehn Minuten für die Frage, was daraus geworden ist?
+Material und Folien sind fertig und gratis. Gemessen hat die Minuten noch niemand, deshalb proben wir vorher zu viert. [Name] kümmert sich um die Technik.
+
+Wenn du zusagst, brauche ich von dir:
+
+1. einen Chatbot, mit dem wir dienstlich arbeiten dürfen. Ich sage dem Kollegium dann, dass du ihn freigegeben hast. Gibt es keinen, arbeiten wir auf Papier.
+2. einen Namen, an den ich Fragen zu Datenschutz und Recht weitergebe
+3. zwei Antworten fürs Kollegium: Ist das Kommen Pflicht? Zählt der Nachmittag als Fortbildung?
+4. zehn Minuten in einer Konferenz etwa sechs Wochen danach
+5. Termine, an denen die Fächer weiterarbeiten können, und eine Ansprechperson für Streitfälle
+
+Am Ende schreiben alle ohne Namen auf, was sie von der Schule brauchen, etwa Zeit, ein Werkzeug oder eine Auskunft. Du bekommst davon eine Zusammenfassung. Eine Antwort auf jeden Zettel verspreche ich niemandem.
+
+Was der Nachmittag kostet und wen du vorher fragst, steht hier auf einer Seite: ${BUCH}s/fortbildung-leitung/
+
+Danke und liebe Grüße
+[Name]`;
+
+const ERINNERUNG = `Hallo [Name],
+
+am [Datum] um [Uhrzeit] ist unser KI-Nachmittag. Stimmt das alles noch?
+
+- Wir arbeiten mit [Chatbot / Papier].
+- Fragen zu Datenschutz und Recht gehen an [Name].
+- Das Kommen ist [freiwillig / Pflicht], als Fortbildung zählt es [ja / nein].
+- In der Konferenz am [Datum] haben wir zehn Minuten.
+
+Wenn sich etwas geändert hat, schreib mir bitte bis [Tag].
 
 Danke und liebe Grüße
 [Name]`;
 
 const KOLLEGIUM = `Liebe Kolleg:innen,
 
-am [Datum] bauen wir eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Einen Vortrag gibt es nicht, Vorwissen braucht ihr keines.
+am [Datum] bauen wir eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Einen Vortrag gibt es nicht, Vorwissen braucht ihr keines. Das Kommen ist [freiwillig / Pflicht], als Fortbildung zählt es [ja / nein].
 
 Bitte bringt mit:
 
-- eine Aufgabe, die ihr in den nächsten zwei Wochen stellt, selbst formuliert und als Datei, keine Seite aus dem Schulbuch
+- eine Aufgabe für zu Hause, die ihr in den nächsten zwei Wochen stellt, selbst formuliert und in höchstens 20 Minuten zu schaffen. Von einer Erörterung oder einem Projekt nehmt ihr nur den ersten Arbeitsschritt.
+- diese Aufgabe als Datei, dann müsst ihr nichts abtippen
 - ein Gerät, wenn ihr mögt, zu zweit genügt eines
 - euren Stundenplan
 
 Arbeiten von Schüler:innen bleiben zu Hause.
 
-Wir arbeiten mit [Chatbot]. Meldet euch vorher einmal an und schickt irgendeine Frage ab. Klappt das nicht, schreibt mir.
+Wir arbeiten mit [Chatbot]. Meldet euch vorher einmal an und schickt irgendeine Frage ab. Klappt das nicht, hilft euch [Name].
 
 [Name]`;
 
@@ -39,7 +65,7 @@ const PAKETE = [
 ];
 const DANACH = `Liebe Kolleg:innen,
 
-danke fürs Mitmachen. Eure Zettel sind bei [Name], und was zurückkommt, schicke ich euch.
+danke fürs Mitmachen. Das steht auf euren Zetteln: Zeit [Zahl]-mal, ein Werkzeug [Zahl]-mal, eine Auskunft [Zahl]-mal. Am öftesten genannt: [zwei oder drei Punkte]. [Name der Schulleitung] bekommt diese Zusammenfassung auch.
 
 Der Prompt von gestern: ${BUCH}k/stresstest-fuer-die-hausuebung/
 
@@ -54,37 +80,56 @@ Am [Datum] reden wir in der Konferenz zehn Minuten darüber, was in den Klassen 
 export default {
   titel: 'Fortbildung in 90 Minuten',
   kurz: 'Fortbildung',
+  stichworte: 'SCHILF SchiLF schulinterne Fortbildung pädagogischer Nachmittag pädagogischer Tag pädagogische Konferenz Studientag Workshop Kollegium Schulleitung Direktion',
   nutzen: 'Alle bauen eine eigene Aufgabe um. Mails, Druckvorlagen, Folien und ein Skript zum Ablesen sind fertig.',
-  md: `Nach 90 Minuten hat jede Person im Raum eine eigene Aufgabe so umgebaut, dass die Klasse auch mit KI selbst denken muss, und weiß, in welcher Stunde sie drankommt. Du hältst keinen Vortrag und brauchst kein Vorwissen über KI, denn du liest vor, was im Skript steht, und schaust auf die Uhr. Davor verschickst du zwei Mails, druckst vier Vorlagen aus und probierst einmal den Beamer.
+  md: `Für die Entscheidung genügt eine A4-Seite: [Vor der Zusage, für die Schulleitung](#s-fortbildung-leitung).
+
+In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
+
+Einen Vortrag hältst du nicht, was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben. Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
 
 <p class="leiste"><button class="knopf voll" data-tun="ablauf">Am Beamer starten</button><a class="knopf" href="#s-fortbildung-skript">Skript zum Ablesen</a><a class="knopf" href="#s-vorlagen">Druckvorlagen</a></p>
 
-Der Ablauf ist für 12 bis 35 Personen gebaut. Seid ihr mehr, teilt euch auf zwei Räume auf und lasst den zweiten jemanden mit demselben Skript übernehmen.
+## Wie viele ihr seid
+
+| Ihr seid | Räume mit Beamer | Moderation und Technikhilfe | Geräte, eines zu zweit | Kopien von Blatt 9, beidseitig | Kopien von Blatt 7 und Blatt 10 |
+| --- | --- | --- | --- | --- | --- |
+| bis 35 Personen | 1 | je 1 Person | 18 | 37 | je 9 |
+| bis 70 Personen | 2 | je 2 Personen | 36 | 74 | je 18 |
+| bis 105 Personen | 3 | je 3 Personen | 54 | 111 | je 27 |
+
+Gebaut ist der Ablauf für 12 bis 35 Personen pro Raum. Braucht ihr mehrere Räume, teilt nach Fächern auf. Die zusätzlichen Räume übernehmen Leute, die bei den Freiwilligen dabei waren. Fragt vorher nach, ob euer WLAN so viele Geräte auf einmal schafft.
 
 ## Schick das
 
-### Eine Woche vorher an die Schulleitung
+### Sechs bis acht Wochen vorher an die Schulleitung
 
-${brief('KI-Nachmittag am [Datum]: drei Fragen', LEITUNG)}
+${brief('Bitte um einen KI-Nachmittag am [Datum] oder [Datum]', BITTE)}
+
+Seid ihr per Sie, änderst du die Anrede.
+
+### Eine Woche vorher zur Erinnerung
+
+${brief('KI-Nachmittag am [Datum]: Stimmt das noch?', ERINNERUNG)}
 
 ### Vier Tage vorher ans Kollegium
 
 ${brief('KI-Nachmittag am [Datum], [Uhrzeit], [Raum]: Bringt eine Aufgabe mit', KOLLEGIUM)}
 
-Ohne freigegebenen Chatbot streichst du den letzten Absatz. Der Ablauf auf Papier steht im Skript als Plan B.
+Arbeitet ihr auf Papier, streichst du die Datei, das Gerät und den letzten Absatz.
 
 ## Druck das aus
 
-- das [Skript zum Ablesen](#s-fortbildung-skript), einmal für dich
-- [Blatt 9](#s-vorlagen), das Arbeitsblatt, beidseitig, eines pro Person und zwei als Reserve
-- [Blatt 10](#s-vorlagen), das Tischschild, eines pro vier Personen
-- [Blatt 7](#s-vorlagen), die Karten für den Schluss, eines pro vier Personen
+- das [Skript zum Ablesen](#s-fortbildung-skript), für dich und für die Person an der Technik
+- [Blatt 9](#blatt-9), das Arbeitsblatt, beidseitig, eines pro Person und zwei als Reserve
+- [Blatt 7](#blatt-7), die Karten für den Schluss, eines pro Tisch
+- [Blatt 10](#blatt-10), das Tischschild mit dem Code zum Prompt, eines pro Tisch. Auf Papier brauchst du es nicht.
 
-Bei 35 Personen sind das 37 Arbeitsblätter, neun Tischschilder und neun Blätter mit Karten. Sonst brauchst du nur Stifte.
+Dazu kommen Stifte und Tische für je vier Personen.
 
 ## Sag das
 
-Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf sechs Einwände. Lies es davor einmal laut durch. Die Folien am Beamer zeigen allen den Auftrag und die Uhr.
+Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf neun Einwände und ein Vorschlag für den Probelauf zu viert. Die Folien zeigen allen den Auftrag und die Uhr.
 
 <div class="ablauf">
 
@@ -92,32 +137,30 @@ Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf sechs Einw
 | --- | --- |
 | 0 bis 5 | Alle schreiben ihre Aufgabe auf und dazu, was die Schüler:innen dabei selbst denken sollen. |
 | 5 bis 15 | Ein Beispiel für alle: Was macht ein Chatbot aus einer Hausübung über Beethoven? |
-| 15 bis 40 | Eigene Aufgabe. Zu zweit an einem Gerät, zwölf Minuten pro Aufgabe, mit {{keks:t09}}. |
-| 40 bis 55 | Klassenprobe. Zwei Paare tauschen ihre Aufgaben. Eine Person sucht mit KI den bequemsten Weg, die andere löst sie wie jemand, der sich schwertut. |
-| 55 bis 65 | Alle ändern eine Stelle und schreiben dazu, was bei KI gilt, mit den vier Signalen aus {{keks:n05}}. |
-| 65 bis 75 | Rundgang. Wer eine fremde Aufgabe auch stellen würde, macht einen Strich. |
-| 75 bis 85 | Alle suchen im Stundenplan die passende Stunde aus und schreiben auf eine Karte, was sie von der Schule brauchen. |
+| 15 bis 20 | Zu zweit an ein Gerät, Prompt kopieren, Chatbot öffnen. Die zweite Person hilft, wo es hakt. |
+| 20 bis 45 | Eigene Aufgabe, zwölf Minuten für jede, mit {{keks:t09}}. |
+| 45 bis 65 | Klassenprobe. Zwei Paare tauschen ihre Aufgaben, sieben Minuten für jede. Person 1 sucht den bequemsten Weg. Person 2 fängt mit der Aufgabe an und überlegt, woran jemand aus der Klasse hängen bliebe. |
+| 65 bis 75 | Alle ändern eine Stelle und kreuzen an, was bei KI gilt, mit den vier Signalen aus {{keks:n05}}. |
+| 75 bis 85 | Alle suchen im Stundenplan die passende Stunde aus und schreiben ohne Namen auf, was sie von der Schule brauchen. |
 | 85 bis 90 | Reserve |
 
 </div>
 
-Die Minuten sind geplant und noch in keinem Kollegium gemessen. Wird es knapp, kürzt du den Rundgang.
-
 ## Danach
 
-Am nächsten Tag gibst du die Zettel weiter und schickst dem Kollegium eine Mail mit dem Prompt und einem Paket für jede Fachgruppe.
+Am nächsten Tag zählst du die Zettel aus und schickst die Zusammenfassung ans Kollegium und an die Schulleitung. In derselben Mail stehen der Prompt und ein Paket für jede Fachgruppe.
 
 ${knopf('Nach dem KI-Nachmittag', DANACH)}
 
 ${PAKETE.map(([n, ids, zusatz]) => `- ${n}: ${ids.map((i) => `{{keks:${i}}}`).join(', ')}${zusatz} – [Paket öffnen](#dose-${ids.join('-')})`).join('\n')}
 
-Nach sechs Wochen nehmt ihr euch zehn Minuten in der Konferenz, zu dritt, drei Minuten pro Person: Was habe ich erwartet? Was haben die Schüler:innen getan? Was ändere ich? Als zweiter Nachmittag passt die [Fassung für die Schulleitung](#s-fortbildung-leitung).
+Etwa sechs Wochen später nehmt ihr euch zehn Minuten in der Konferenz. Alle setzen sich zu der Person, der sie ihre Stunde gesagt haben, und haben je vier Minuten: Was habe ich erwartet? Was haben die Schüler:innen getan? Was ändere ich? In den letzten zwei Minuten zählt ihr mit Handzeichen, wer die neue Aufgabe behält, wer sie noch ändert und wer zur alten zurückgeht. Dann passt der [zweite Nachmittag](#s-fortbildung-leitung).
 
 ## Wenn du weniger oder mehr Zeit hast
 
-**45 Minuten:** Jedes Paar nimmt nur eine Aufgabe, der Rundgang entfällt. Ankommen 3, Beispiel 7, eigene Aufgabe 15, Klassenprobe 10, ändern 5, Karte 5.
+**45 Minuten:** Jedes Paar nimmt nur eine Aufgabe, die Folien 7 und 9 überspringst du. Ankommen 4, Beispiel 5, Start am Gerät 5, eigene Aufgabe 13, Klassenprobe 10, ändern 4, Karte 4. Reserve bleibt keine. Die Uhr stellst du auf Folie 10 auf 2 Minuten, auf den Folien 11 und 12 auf 3.
 
-**Zwei Stunden:** Beginnt mit {{keks:n09}} (20 Minuten, ohne Gerät). Dabei sieht man, warum ein Chatbot überzeugend klingt und trotzdem Falsches schreibt. Die übrigen zehn Minuten bekommt die eigene Aufgabe.
+**Zwei Stunden:** Beginnt mit {{keks:n09}} (30 Minuten, ohne Gerät). Dabei sieht man, warum ein Chatbot überzeugend klingt und trotzdem Falsches schreibt. Pro Paar kommen [Blatt 4](#blatt-4) und ein Würfel dazu, danach läuft alles wie oben.
 
 *Vormachen, außerhalb der Klasse proben und ein Plan für die Umsetzung gehören zu den Bausteinen, die der Leitfaden [Effective Professional Development](https://warwick.ac.uk/fac/soc/cte/professionaldevelopment/trn/professionaldevelopment/eef-effective-professional-development-guidance-report_1.pdf) der Education Endowment Foundation nennt (Joe Collin, Ellen Smith).*`,
 };
