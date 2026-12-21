@@ -9,7 +9,7 @@ export default {
     { t: 'Aufschreiben, woran es hakt', md: `Meistens weißt du aus früheren Jahren, wo eine Klasse bei diesem Thema hängen bleibt. Ist das Thema neu für dich, schick zuerst den zweiten Prompt ab.` },
     { t: 'Prompt abschicken und einen Ablauf wählen', md: `Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
     { t: 'Streichen', md: `Zähl in der zweiten Spalte die Verben. Vier Verben sind vier Arbeitsphasen. Behalte die, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
-    { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Im selben Chat: „Arbeite Stunde 1 aus.“ Was in Stunde 3 nötig ist, weißt du erst, wenn du die Antworten auf die Fragen davor gelesen hast.` },
+    { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat: „Arbeite Stunde 1 aus.“ In dieser Stunde zeigst du auch die Schlussaufgabe her. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
   ],
 
   prompts: [
@@ -109,7 +109,7 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
         haengen: '„I didn’t went“ und „Did you went?“',
         pflicht: 'regelmäßige und zehn unregelmäßige Verben, Fragen mit did',
       },
-      md: `**Past simple, {{6. Schulstufe|6. Klasse}}, 6 Stunden.** Am Ende erzählt jede:r zwei Minuten lang von einem Wochenende, echt oder erfunden.
+      md: `**Past simple, {{6. Schulstufe|6. Klasse}}, 6 Stunden.** Am Ende erzählt jede:r zwei Minuten lang von einem Wochenende.
 
 **Darauf achtest du:** In Ablauf A wurde in drei von vier Übungsstunden geschrieben. Halt die zweite Spalte neben die Schlussaufgabe. Wird am Ende gesprochen, tauschst du den Lückentext gegen eine Stunde aus Ablauf B: „Erzählt zu fünf Bildern, was Tom am Samstag gemacht hat, zuerst mit der Verbliste, dann ohne.“`,
     },
@@ -130,12 +130,11 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
   },
 
   mehr: [
-    { t: 'Eine Stunde vor und nach dem Streichen', md: `Stunde 3 aus Ablauf B zum Wintertourismus:
+    { t: 'Eine Stunde vor und nach dem Streichen', md: `Stunde 3 aus Ablauf B zum Wintertourismus, zweite Spalte:
 
-| | Was jede:r selbst tut |
-| --- | --- |
-| Vorher | Sammelt in einer von fünf Rollen Argumente aus Gästetabelle und Rollenkarte, hält sie auf einem Plakat fest, trägt sie in einer Dorfversammlung vor und schreibt die besten Argumente der anderen mit |
-| Nachher | Sammelt aus der Gästetabelle und den fünf Rollenkarten Gründe für und gegen den Lift |
+> **Vorher:** Sammelt in einer von fünf Rollen Argumente aus Gästetabelle und Rollenkarte, hält sie auf einem Plakat fest, trägt sie in einer Dorfversammlung vor und schreibt die besten Argumente der anderen mit
+>
+> **Nachher:** Sammelt aus der Gästetabelle und den fünf Rollenkarten Gründe für und gegen den Lift
 
 In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“
 
@@ -150,11 +149,11 @@ Noch etwas spricht dagegen, den Plan fertig zu übernehmen: An einer türkischen
   ],
 
   weiter: [
-    { t: 'Die Klasse zerlegt die Schlussaufgabe', md: `Zeig die Schlussaufgabe in der ersten Stunde her. Zu zweit schreiben die Schüler:innen auf, was man dafür können muss. Vergleich die Zettel mit der Liste der KI.` },
+    { t: 'Die Klasse zerlegt die Schlussaufgabe', md: `Zu zweit schreiben die Schüler:innen auf, was man für die Schlussaufgabe können muss. Vergleich die Zettel mit der Liste der KI.` },
     { t: 'Eine Stunde auf Vorrat', md: `Bitte im selben Chat um eine Stunde, die auch jemand ohne dein Fach halten kann: Auftrag auf einer halben Seite, alles auf Papier, mit Lösungen. Druck sie aus und leg sie für die nächste {{Supplierung|Vertretung}} bereit.` },
   ],
 
-  bleibt: `Die Schüler:innen wissen ab der ersten Stunde, was sie am Ende allein schaffen sollen, und haben nach jeder Stunde eine Frage dazu selbst beantwortet. Lies diese Antworten nebeneinander. Steht überall derselbe Satz, haben sie ihn vermutlich von der Tafel. Dann stell die Frage in der nächsten Stunde noch einmal, mit einem anderen Beispiel.`,
+  bleibt: `Die Schüler:innen kennen die Schlussaufgabe seit der ersten Stunde und haben nach jeder Stunde eine Frage dazu allein beantwortet. Lies diese Antworten nebeneinander. Steht überall derselbe Satz, haben sie ihn vermutlich von der Tafel. Dann stell die Frage in der nächsten Stunde noch einmal, mit einem anderen Beispiel.`,
 
   kollegium: [
     'Können sich zwei Parallelklassen auf dieselbe Schlussaufgabe einigen und verschiedene Wege dorthin gehen?',

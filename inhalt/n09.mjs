@@ -1,66 +1,68 @@
 // Keks „Sprachmodell auf Karopapier“ (neu)
+// Tabelle und Zahlen: nachgerechnet und gewürfelt, siehe arbeit/proben/n09.md. Wer den Mini-Text ändert, muss die Tabelle, die 14 Striche und alle Wahrscheinlichkeiten mitändern.
 export default {
   id: 'n09',
-  brauchst: 'kariertes Papier, Stifte und pro Paar einen Würfel; kein Gerät',
-  einstieg: `Was ein Sprachmodell tut, lässt sich mit einer Strichliste nachbauen. Die Klasse zählt in einem winzigen Text, welches Wort auf welches folgt, und würfelt danach neue Sätze. Nach zwanzig Minuten haben alle erlebt, warum ein Modell flüssig klingt, warum es Dinge sagt, die nirgends standen, und warum es nicht weiß, ob sie stimmen. Die Übung stammt aus dem Projekt LLMs Unplugged von Ben Swift (Australian National University); das hier ist eine deutsche Kurzfassung.`,
+  brauchst: 'kariertes Papier oder [Druckvorlage 4](#s-vorlagen) und pro Paar einen Würfel, kein Gerät',
+  einstieg: `Die Klasse zählt in drei Sätzen, welches Wort auf welches folgt, und würfelt danach neue. Aus „Wien ist in Österreich“ und „Köln ist in Deutschland“ wird dabei auch „Wien ist in Deutschland“. Der Satz ist fehlerfreies Deutsch, steht nirgends in der Vorlage und stimmt nicht. Auf ähnliche Weise entsteht, was bei Chatbots Halluzination heißt. Die Übung stammt aus dem Projekt LLMs Unplugged von Ben Swift.`,
 
   schritte: [
-    { t: 'Einen Mini-Text an die Tafel schreiben', md: `Drei kurze Sätze mit wiederkehrenden Wörtern, alles klein geschrieben, der Punkt zählt als Wort. Zum Beispiel: „der hund sieht die katze . die katze sieht den vogel . der vogel sieht den hund .“` },
-    { t: 'Tabelle anlegen', md: `Jedes verschiedene Wort bekommt eine Zeile und eine Spalte (hier acht: der, hund, sieht, die, katze, den, vogel und der Punkt). Die Zeile ist das Wort, das dasteht; die Spalte ist das Wort, das darauf folgt.` },
-    { t: 'Zählen', md: `Zu zweit den Text Wort für Wort durchgehen: Auf „der“ folgt „hund“, also ein Strich in Zeile „der“, Spalte „hund“. Das ist das Training. Das Modell besteht am Ende nur aus diesen Strichen.` },
-    { t: 'Würfeln', md: `Mit einem Wort beginnen, etwa „der“. Die Striche in dieser Zeile der Reihe nach durchzählen, würfeln, das Wort mit dem getroffenen Strich aufschreiben. Zeigt der Würfel eine Zahl ohne Strich, noch einmal würfeln. Weiter mit dem neuen Wort, bis ein Punkt kommt.` },
-    { t: 'Sätze vorlesen und drei Fragen stellen', md: `Welche Sätze standen so im Text? Welche sind neu und klingen trotzdem richtig? Woher weiß das Modell, ob ein Satz stimmt?` },
+    { t: 'Drei Sätze an die Tafel', md: `„berlin ist hauptstadt . wien ist in österreich . köln ist in deutschland .“ Alles klein geschrieben, der Punkt zählt als Wort.` },
+    { t: 'Tabelle anlegen', md: `Jedes verschiedene Wort bekommt eine Zeile und eine Spalte, hier neun mit dem Punkt. Die Zeile ist das Wort, das dasteht. Die Spalte ist das Wort, das darauf folgt.` },
+    { t: 'Zählen', md: `Zu zweit den Text durchgehen: Auf „berlin“ folgt „ist“, also ein Strich in Zeile „berlin“, Spalte „ist“. Nach dem letzten Punkt geht es vorne weiter, auf ihn folgt „berlin“. Am Ende stehen 14 Striche da. Das war das Training, das Modell besteht nur aus diesen Strichen.` },
+    { t: 'Würfeln', md: `Beginnt in der Zeile des Punkts. Stehen in einer Zeile alle Striche bei einem Wort, nehmt ihr es ohne Wurf. Bei zwei Strichen gilt 1 bis 3 für den ersten und 4 bis 6 für den zweiten, bei dreien hat jeder zwei Zahlen. Schreibt das Wort auf und macht in seiner Zeile weiter, bis ein Punkt kommt. Jedes Paar würfelt vier Sätze.` },
+    { t: 'Sätze in drei Spalten sortieren', md: `An der Tafel: stand im Text, neu und wahr, neu und falsch. Dann die Frage: Was hat das Modell bei „wien ist in deutschland“ anders gemacht als bei „wien ist in österreich“? Ein Paar zeigt es an der Tabelle. (Nichts. Beide Sätze sind gleich wahrscheinlich.)` },
   ],
 
   prompts: [],
 
   mehr: [
-    { t: 'Die fertige Tabelle zum Beispiel', md: `| auf ↓ folgt → | der | hund | sieht | die | katze | den | vogel | . |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| der | | 1 | | | | | 1 | |
-| hund | | | 1 | | | | | 1 |
-| sieht | | | | 1 | | 2 | | |
-| die | | | | | 2 | | | |
-| katze | | | 1 | | | | | 1 |
-| den | | 1 | | | | | 1 | |
-| vogel | | | 1 | | | | | 1 |
-| . | 1 | | | 1 | | | | |
+    { t: 'Die fertige Tabelle zum Beispiel', md: `| auf ↓ folgt → | berlin | ist | hauptstadt | . | wien | in | österreich | köln | deutschland |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| berlin | | 1 | | | | | | | |
+| ist | | | 1 | | | 2 | | | |
+| hauptstadt | | | | 1 | | | | | |
+| . | 1 | | | | 1 | | | 1 | |
+| wien | | 1 | | | | | | | |
+| in | | | | | | | 1 | | 1 |
+| österreich | | | | 1 | | | | | |
+| köln | | 1 | | | | | | | |
+| deutschland | | | | 1 | | | | | |
 
-Gewürfelt entsteht zum Beispiel „der hund sieht den hund .“ Der Satz ist grammatisch in Ordnung und stand nie im Text. Hier liegt der Kern der Stunde: Das Modell hat nichts über Hunde gelernt, es kennt nur, was häufig aufeinander folgt. „sieht den“ kam zweimal vor und „sieht die“ einmal; deshalb entsteht „sieht den“ doppelt so oft.` },
-    { t: 'Was ein großes Modell anders macht', md: `Drei Dinge kannst du danach in zwei Minuten sagen. Ein echtes Modell arbeitet mit Wortteilen statt mit ganzen Wörtern. Es schaut tausende Wortteile zurück, wo eure Tabelle ein einziges Wort kennt. Und es wurde mit einem großen Teil des Internets trainiert statt mit drei Sätzen. Gleich bleibt: Es wählt das nächste Stück nach Wahrscheinlichkeit, mit etwas Zufall.` },
+Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Über Städte weiß das Modell nichts. Es kennt nur, was wie oft aufeinander folgt.` },
+    { t: 'Was ein großes Modell anders macht', md: `Ein großes Modell arbeitet mit Wortteilen und berücksichtigt tausende davon, eure Tabelle nur ein Wort. Es führt auch keine Strichliste: Im Training werden Milliarden Zahlen so lange nachgestellt, bis es in riesigen Textmengen den nächsten Wortteil gut vorhersagt. Gleich bleibt: Es wählt das nächste Stück nach Wahrscheinlichkeit, meist mit etwas Zufall.` },
   ],
 
   beispielStandard: 'deutsch',
   beispiele: {
     deutsch: {
       stufe: 7,
-      md: `**Deutsch, {{7. Schulstufe|7. Klasse}}.** Nimm einen Text mit vielen Wiederholungen: einen Abzählreim, einen Refrain oder einen Zungenbrecher. Drei Sätze aus der Klassenlektüre kürzt du, bis höchstens zehn verschiedene Wörter übrig sind. Danach die Frage: Warum klingen die gewürfelten Sätze ein wenig nach dem Original? So lässt sich später erklären, warum ein Chatbot „im Stil von“ schreiben kann.`,
+      md: `**Deutsch, {{7. Schulstufe|7. Klasse}}.** Nimm Märchenfiguren: „der wolf will fressen . der könig will schlafen . der frosch will baden .“ Gewürfelt will auch der König baden. Danach die Frage: Warum stört ein erfundener Satz im Märchen niemanden, in einem Referat aber schon?`,
     },
     englisch: {
       stufe: 8,
-      md: `**Englisch, {{8. Schulstufe|8. Klasse}}.** Englisch eignet sich gut, weil es weniger Wortformen gibt: „the dog sees the cat . the cat sees the bird . the bird sees the dog .“ Die Tabelle hat dann nur sechs Zeilen. Die Besprechung läuft auf Englisch: „Is this sentence in our text? Is it true?“`,
+      md: `**Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text dazu: „london is british . paris is in france . oxford is in britain .“ Die Besprechung läuft auf Englisch: „Was this sentence in our text? Is it true? How would the model know?“`,
     },
     mathematik: {
       stufe: 9,
-      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Aus den Strichen werden relative Häufigkeiten: Mit welcher Wahrscheinlichkeit folgt auf „sieht“ das Wort „den“? (2 von 3.) Wie wahrscheinlich ist der ganze Satz „der hund sieht den vogel .“, wenn mit „der“ begonnen wird? (1/2 · 1/2 · 2/3 · 1/2 · 1/2 = 1/24.) Das ist eine Pfadregel-Aufgabe mit echtem Anlass.`,
+      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Mit welcher Wahrscheinlichkeit folgt auf „ist“ das Wort „in“? (2 von 3.) Wie wahrscheinlich sind „köln ist in deutschland .“ und „köln ist in österreich .“, wenn ihr beim Punkt beginnt? (Beide 1/3 · 2/3 · 1/2 = 1/9.) Und „köln ist hauptstadt .“? (1/3 · 1/3, also auch 1/9.)`,
     },
   },
 
   klapptNicht: [
-    { p: 'Die Tabelle wird zu groß.', l: `Der Text ist zu lang oder hat zu viele verschiedene Wörter. Zehn verschiedene Wörter sind die Obergrenze für eine Viertelstunde.` },
-    { p: 'Es kommen nur Sätze aus dem Original heraus.', l: `Dann wiederholen sich die Wörter im Text zu wenig. Jedes Wort sollte mindestens zweimal vorkommen, mit verschiedenen Nachfolgern.` },
-    { p: 'Die Sätze hören nicht auf.', l: `Das passiert, wenn der Punkt selten ist. Regel: Nach zwölf Wörtern ist Schluss. Auch das ist echt; Chatbots haben eine Längengrenze.` },
-    { p: 'Die Klasse sagt: „Das ist ja dumm, ChatGPT ist viel besser.“', l: `Richtig, und der Unterschied ist die Größe. Lass schätzen, wie groß die Tabelle für alle deutschen Wörter wäre, und nimm den Absatz „Was ein großes Modell anders macht“ dazu.` },
+    { p: 'Am Ende sind es nicht 14 Striche.', l: `Schaut zuerst beim letzten Punkt nach, auf ihn folgt wieder „berlin“. Zu jedem der 14 Wörter und Punkte gehört ein Strich.` },
+    { p: 'Mit einem eigenen Text kommen Stummel wie „der hund .“ heraus.', l: `Nimm am Satzende andere Wörter als am Satzanfang. Und bau ein Wort ein, auf das Verschiedenes folgt, sonst entsteht nichts Neues. Hier ist das „ist“. Auf die Druckvorlage passen neun verschiedene Wörter samt Punkt.` },
+    { p: 'Die Klasse sagt: „Das ist ja dumm, ChatGPT ist viel besser.“', l: `Gib ihr recht und lass rechnen: Eine Tabelle für 100.000 Wörter hätte zehn Milliarden Felder, und fast alle blieben leer. Was stattdessen passiert, steht oben unter „Was ein großes Modell anders macht“.` },
   ],
 
   weiter: [
-    { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle so, dass jede Zeile aus zwei Wörtern besteht („der hund“, „hund sieht“ …). Die gewürfelten Sätze bleiben näher am Original und sind seltener unsinnig. So wird greifbar, was „mehr Kontext“ bewirkt.` },
-    { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, von einer Kurzübung per Handzeichen (ab {{5. Schulstufe|Klasse 5}}, 10 bis 30 Minuten) bis zu einer vierstündigen Einheit über das Formen eines Modells; zur Hauptstunde gibt es Folien, Sprechnotizen und Druckvorlagen. Das Material steht, sofern dort nicht anders angegeben, unter CC BY-SA 4.0.` },
+    { t: 'Einen Satz doppelt schreiben', md: `Schreibt „wien ist in österreich .“ ein zweites Mal dazu und zählt neu. Bei vier Strichen in einer Zeile gelten 5 und 6 nicht. Jetzt entsteht „köln ist in österreich“ doppelt so oft wie „köln ist in deutschland“, weil „österreich“ im Text öfter steht.` },
+    { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“, „ist in“ …). „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
+    { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, zur Hauptstunde mit Folien und Druckvorlagen. Die kürzeste dauert 10 bis 30 Minuten (ab {{5. Schulstufe|Klasse 5}}).` },
   ],
 
-  bleibt: `Die Schüler:innen haben ein Sprachmodell mit der Hand trainiert und damit Text erzeugt. Sie können danach in eigenen Worten sagen, warum ein Chatbot flüssig formuliert und trotzdem Falsches schreibt. Dafür war kein Bildschirm nötig.`,
+  bleibt: `Die Schüler:innen haben ein Sprachmodell mit der Hand trainiert und können an der Tabelle zeigen, wie ein falscher Satz entsteht. Sie können auch erklären, warum das Modell dabei keinen Fehler gemacht hat.`,
 
-  quellen: `Ben Swift, ANU School of Cybernetics: [LLMs Unplugged](https://www.llmsunplugged.org), Stand Oktober 2026, CC BY-SA 4.0; dazu der Aufsatz „LLMs Unplugged: Teaching Resources for a ChatGPT World“ (Tagungsband der Australasian Computing Education Conference ACE 2026, Februar 2026). Die Kurzfassung hier vereinfacht die Einheit „My First Language Model“ (im Original mit zehnseitigem Würfel, 60 Minuten, ab Year 9) und verwendet ein eigenes Beispiel.`,
+  quellen: `Ben Swift, ANU School of Cybernetics: [LLMs Unplugged](https://www.llmsunplugged.org), Stand Oktober 2026, CC BY-SA 4.0; dazu der Aufsatz „LLMs Unplugged: Teaching Resources for a ChatGPT World“ (Tagungsband der Australasian Computing Education Conference ACE 2026, Februar 2026). Die Kurzfassung hier vereinfacht die Einheit „My First Language Model“ (im Original mit zehnseitigem Würfel, 60 Minuten, ab Year 9), mit eigenem Beispiel.`,
 
   kollegium: [
     'In welchem Fach und welcher Schulstufe machen alle Klassen diese Übung einmal?',

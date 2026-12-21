@@ -1,21 +1,25 @@
 // Zusatz zu „Schreiben mit KI, verteidigen ohne“ (Türchen 15)
 export default {
   beispiele: {
-    mathematik: { md: `**Mathematik.** Nach einer Projektarbeit oder einem Portfolio: „Erklär mir Zeile 3 deiner Rechnung.“ „Was passiert mit dem Ergebnis, wenn sich diese Zahl verdoppelt?“ „Wo hattest du zuerst einen Fehler?“ Fünf Minuten an der Tafel oder am Platz.` },
-    englisch: { md: `**Englisch.** Das Gespräch läuft in der Fremdsprache und kann, wenn du es so ankündigst, als Sprechleistung zählen. Zwei Fragen zum Inhalt des eigenen Textes, eine zu einer Entscheidung: „Why did you start with this example?“ Wer den Text selbst geschrieben hat, findet die Wörter dafür.` },
-    geographie: { md: `**{{Geographie|Erdkunde}}.** Nach jeder Präsentation zwei Fragen: eine zum Fachwissen („Woher stammt diese Zahl, und von wann ist sie?“) und eine zum Arbeitsprozess („Welche Folie hast du gestrichen?“). Die Antworten kommen spontan und sind Teil des Bewertungsrasters.` },
+    mathematik: { md: `**Mathematik.** Nach einer Projektarbeit oder einem Portfolio: „Erklär mir Zeile 3 deiner Rechnung.“ „Was passiert mit dem Ergebnis, wenn sich diese Zahl verdoppelt?“ „Wo hattest du zuerst einen Fehler?“` },
+    englisch: { md: `**Englisch.** Das Gespräch läuft in der Fremdsprache und kann, wenn du es so ankündigst, als Sprechleistung zählen. Zwei Fragen zum Inhalt des eigenen Textes, eine zu einer Entscheidung: „What would be missing if you cut this example?“` },
+    geographie: {
+      stufe: 11,
+      felder: { f2: 'Thema: City-Maut für Wien? Aufbau: Was eine City-Maut ist, Beispiel London, Beispiel Stockholm, Vor- und Nachteile, Fazit.' },
+      md: `**{{Geographie|Erdkunde}}.** Zu einer Arbeit über eine City-Maut für Wien: „Graz fragt dich um Rat. Welcher Teil deiner Arbeit hilft dort weiter, welcher nicht?“ Nach einer Präsentation reichen zwei Fragen, eine zum Fachwissen („Woher stammt diese Zahl, und von wann ist sie?“) und eine zum Arbeitsprozess („Welche Folie hast du gestrichen?“).`,
+    },
   },
   klapptNicht: [
-    { p: 'Jemand kann die eigene Arbeit nicht erklären.', l: `Beurteilt wird, was im Gespräch gezeigt wird; so war es angekündigt. Ein Verdacht muss nicht ausgesprochen werden. Biete eine zweite Chance mit denselben Kriterien an, etwa die schriftliche Kurzverteidigung.` },
-    { p: 'Die Fragen der KI passen auf jede Arbeit.', l: `Dann hatte sie zu wenig Text. Gib Inhaltsverzeichnis und Einleitung mit und streich jede Frage, die sich mit einer Definition beantworten lässt.` },
-    { p: 'Die Klasse ist während der Gespräche unruhig.', l: `Der schriftliche Auftrag für die anderen braucht ein Produkt, das am Ende der Stunde abgegeben wird. Fünf Gespräche pro Stunde sind die Obergrenze.` },
-    { p: 'Sehr stille Schüler:innen verlieren.', l: `Gib die Art der Fragen eine Woche vorher bekannt und biete die schriftliche Form an: zehn Minuten in der Stunde, mit der Hand, zwei Fragen zur eigenen Arbeit.` },
+    { p: 'Jemand kann die eigene Arbeit nicht erklären.', l: `Beurteile, was im Gespräch gezeigt wird, denn so war es angekündigt. Einen Verdacht musst du nicht aussprechen. Biete eine zweite Chance mit denselben Kriterien an, etwa schriftlich.` },
+    { p: 'Die Fragen der KI passen auf jede Arbeit.', l: `Beschreib den Aufbau genauer: welche Beispiele, welche Quellen, welche Reihenfolge. Streich jede Frage, die sich mit einer Definition beantworten lässt.` },
+    { p: 'Die Klasse ist während der Gespräche unruhig.', l: `Gib den anderen einen schriftlichen Auftrag, den sie am Ende der Stunde abgeben.` },
+    { p: 'Bei Frage B steht überall: „Dann wäre es unvollständig.“', l: `Gib den Satzanfang vor: „Ohne diese Stelle weiß man nicht mehr, …“` },
   ],
   weiter: [
-    { t: 'Der Versionsverlauf als Einstieg', md: `Bei Arbeiten, die in Google Docs oder in Word über OneDrive entstehen, zeigt der Versionsverlauf, wie der Text gewachsen ist. Kündige vorher an, dass ihr ihn im Gespräch gemeinsam öffnet, und frag nach einer Stelle, die sich stark verändert hat: „Was war hier der Grund?“ Als Beweis taugt der Verlauf nicht (Google fasst Versionen zusammen, und eingefügter Text sagt nichts über seine Herkunft); als Gesprächsanlass schon.` },
-    { t: 'Stichprobe statt alle', md: `Für kleinere Arbeiten reicht ein kürzeres Format: fünf ausgeloste Schüler:innen beantworten je drei Fragen. Wie das geht, steht im [Keks „Drei-Fragen-Check mit Zufallsfünf“](#k-drei-fragen-check-mit-zufallsfuenf).` },
+    { t: 'Der Versionsverlauf als Einstieg', md: `In Google Docs und in Word über OneDrive siehst du im Versionsverlauf, wie ein Text gewachsen ist. Kündige vorher an, dass ihr ihn im Gespräch gemeinsam öffnet, und frag nach einer Stelle, die sich stark verändert hat: „Was war hier der Grund?“ Als Beweis taugt der Verlauf nicht, denn eingefügter Text sagt nichts über seine Herkunft.` },
+    { t: 'Nach der {{Hausübung|Hausaufgabe}}: ohne Note', md: `Für kleinere Arbeiten gibt es eine Form ohne Note: Alle beantworten drei Fragen, du liest fünf ausgeloste Zettel. Wie das geht, steht im [Keks „Drei-Fragen-Check mit Zufallsfünf“](#k-drei-fragen-check-mit-zufallsfuenf).` },
   ],
-  bleibt: `Das Gespräch führt die Schülerin oder der Schüler allein, ohne Gerät und ohne Unterlagen außer der eigenen Arbeit. Beurteilt wird, was jemand erklären und begründen kann. Wer weiß, dass dieses Gespräch kommt, liest die eigene Arbeit vorher noch einmal anders.`,
+  bleibt: `Alle haben ihre Arbeit einmal ohne Gerät erklärt, im Gespräch oder mit der Hand. Ob jemand versteht, was dort steht, merkst du am eigenen Beispiel: Es passt zur Stelle, oder es wiederholt nur den Text.`,
   kollegium: [
     'Bei welcher Arbeit im Jahr führen wir das Gespräch ein, und wie viel zählt es?',
     'Wer übernimmt die Klasse, während fünf Gespräche laufen?',

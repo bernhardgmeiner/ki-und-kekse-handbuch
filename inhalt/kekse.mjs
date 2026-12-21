@@ -23,9 +23,9 @@ const tuer = (t, kapitel, zeit, mehr = {}) => ({ id: 't' + String(t).padStart(2,
 
 export const KEKSE = [
   // Unterricht vorbereiten
-  tuer(1, 'vorbereiten', 5, { fertig: true }),
-  neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten für vier bis acht Stunden Unterricht'),
-  tuer(2, 'vorbereiten', 10, { fertig: true }),
+  tuer(1, 'vorbereiten', 5, { nutzen: 'Häng einen Satz an deinen Auftrag, und die KI fragt nach, bevor sie loslegt. Das erspart dir oft das Nachbessern.' }),
+  neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten für vier bis acht Stunden, ohne Materialsuche'),
+  tuer(2, 'vorbereiten', 10, { nutzen: 'Aus dem Transkript eines Videos macht die KI ein Arbeitsblatt mit Fragen, Lückentext und Lösungen. Für dich markiert sie zwei Stellen, an denen du das Video anhältst.' }),
   tuer(22, 'vorbereiten', 25),
   tuer(7, 'vorbereiten', 5),
   // Differenzieren und Sprachhürden senken
@@ -48,7 +48,7 @@ export const KEKSE = [
   tuer(13, 'rueckmelden', 20),
   tuer(16, 'rueckmelden', 50, { konto: 'klasse' }),
   // Prüfen und beurteilen
-  neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst zwei gleich schwere Gruppen mit Lösungen und findest unklare Angaben, bevor die Klasse sie findet.', 45, '45 Minuten, das eigene Durchrechnen eingeschlossen'),
+  neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst zwei Gruppen mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 45, '45 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Nach der Hausübung beantworten fünf ausgeloste Schüler:innen drei Fragen ohne KI.', 10, '10 Minuten im Unterricht', { konto: 'niemand' }),
   neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle arbeiten mit demselben Werkzeug; beurteilt wird, was sie aus dem Ergebnis machen.', 50, 'eine Unterrichtsstunde, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),

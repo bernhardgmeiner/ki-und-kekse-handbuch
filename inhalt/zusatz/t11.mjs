@@ -1,21 +1,29 @@
 // Zusatz zu „Interview mit einer Figur“ (Türchen 11)
 export default {
+  promptOptionen: { p1: { felder: [
+    { k: 'f0', label: 'Rolle', typ: 'kurz', vorgabe: 'Verkäuferin auf dem Markt' },
+    { k: 'f1', label: 'Ort', typ: 'kurz', vorgabe: 'Valencia' },
+    { k: 'f2', label: 'Sprache', typ: 'kurz', vorgabe: 'Spanisch' },
+    { k: 'f3', label: 'Niveau', typ: 'kurz', vorgabe: 'A2' },
+    { k: 'f4', label: 'Rolle der Klasse', typ: 'kurz', vorgabe: 'Kund:in und kaufe für ein Picknick ein' },
+  ] } },
   beispiele: {
-    deutsch: { md: `**Deutsch.** Eine Figur aus der Klassenlektüre an einer bestimmten Stelle des Buchs: „Du bist Faber nach der Notlandung in der Wüste und weißt nicht, wie das Buch ausgeht.“ Der Faktencheck läuft am Text: Wo steht das? Was die Figur sagt und was nicht im Buch steht, ist Deutung der KI und Stoff für die Stunde.` },
-    physik: { md: `**Physik.** Marie Curie im Jahr 1911 oder Isaac Newton im Jahr 1687. Die Klasse fragt nach der Entdeckung und danach, was die Figur noch nicht wissen kann. Geprüft wird zweierlei: die Lebensdaten am Schulbuch und die Physik an dem, was ihr gelernt habt.` },
-    geographie: { md: `**{{Geographie|Erdkunde}}.** Statt einer Person ein Ort oder ein Experte, wie der Gletscher-Experte oben. Ein Interview mit „einem Reisbauern in Vietnam“ lässt du weg: Eine erfundene Person steht dann für Millionen echte, und die Klasse kann ihre Antworten an keiner Quelle prüfen.` },
+    geschichte: { stufe: 7, felder: { f0: 'Maria Theresia', f1: '1774', f4: '13' }, md: `**Geschichte.** Maria Theresia im Jahr 1774. Nach ihren sechzehn Kindern und nach der Schulpflicht fragt vermutlich jemand, und die Antworten darauf stimmen meistens. Was sie nicht von selbst erzählt, sucht ihr danach im Schulbuch, etwa die Vertreibung der Prager Jüdinnen und Juden 1744.` },
+    deutsch: { stufe: 11, felder: { f0: 'Walter Faber aus Max Frischs „Homo faber“, kurz nach der Notlandung in der Wüste (wie das Buch ausgeht, weißt du nicht),', f1: '1957', f4: '17' }, md: `**Deutsch.** Eine Figur aus der Klassenlektüre an einer bestimmten Stelle des Buchs, etwa Walter Faber nach der Notlandung in der Wüste. Den Faktencheck macht ihr am Text: Wo steht das? Steht eine Aussage nicht im Buch, ist sie eine Deutung der KI. Ob sie zur Figur passt, besprecht ihr in der Stunde.` },
+    physik: { stufe: 9, felder: { f0: 'Marie Curie', f1: '1911', f4: '15' }, md: `**Physik.** Marie Curie im Jahr 1911. Die Klasse fragt nach der Entdeckung des Radiums und danach, was die Figur noch nicht wissen kann. Die Lebensdaten prüft ihr am Schulbuch, die Physik an dem, was ihr gelernt habt.` },
+    geographie: { stufe: 8, felder: { f0: 'Alexander von Humboldt, kurz nach dem Aufstieg am Chimborazo,', f1: '1802', f4: '14' }, md: `**{{Geographie|Erdkunde}}.** Alexander von Humboldt im Jahr 1802, nach dem Aufstieg am Chimborazo. Höhen und Vegetationsstufen prüft die Klasse am Atlas. Ein Interview mit „einem Reisbauern in Vietnam“ lässt du weg: Eine erfundene Person steht dann für Millionen echte, und die Klasse kann ihre Antworten an keiner Quelle prüfen.` },
   },
   klapptNicht: [
-    { p: 'Die Figur fällt aus der Rolle.', l: `Schreib: „Bleib in der Rolle.“ Passiert es öfter, war das Gespräch zu lang; beginn einen neuen Chat mit demselben Prompt und den restlichen Fragen.` },
-    { p: 'Die Antworten klingen nach heute.', l: `Das ist ein Befund für die Nachbesprechung. Lass die Klasse die Wörter markieren, die es zur Zeit der Figur nicht gab.` },
-    { p: 'Die Figur erfindet ein Zitat.', l: `Der Prompt verbietet es, die KI tut es manchmal trotzdem. Frag im Faktencheck bei jedem Satz in Anführungszeichen: Wo steht das? Findet die Gruppe keine Quelle, gilt es als erfunden.` },
+    { p: 'Alle Antworten stimmen.', l: `Fragt nach dem, was fehlt: Cicero erzählt seine Sicht, und Catilina kommt nicht zu Wort. Seht euch dann die Antwort zum Alltag an. Sie klingt genauso sicher wie die anderen, und im Schulbuch steht nichts davon.` },
+    { p: 'Die Antworten klingen nach heute.', l: `Lass die Klasse die Wörter markieren, die es zur Zeit der Figur nicht gab. Das könnt ihr beim Vergleichen brauchen.` },
+    { p: 'Die Figur erfindet ein Zitat.', l: `Frag bei jedem Satz in Anführungszeichen: Wo steht das? Der Prompt verbietet erfundene Zitate, manchmal kommt trotzdem eines. Findet die Gruppe keine Quelle, ist es „nicht überprüfbar“, und niemand zitiert es weiter.` },
     { p: 'Niemand hat eine Frage.', l: `Gib zwei Satzanfänge vor: „Warum haben Sie …?“ und „Was dachten Sie über …?“ Die Fragen entstehen in der Stunde davor zu zweit.` },
   ],
   weiter: [
-    { t: 'Zwei Figuren, ein Ereignis', md: `Führ dasselbe Interview in zwei Chats mit zwei Gegenspieler:innen, etwa Cicero und Catilina. Die Klasse legt die Antworten nebeneinander und sucht, wo sie einander widersprechen. Danach kommt die Frage, auf welche Quellen sich jede Seite stützen könnte.` },
-    { t: 'Zu Hause in der Fremdsprache sprechen', md: `Der Rollenspiel-Prompt funktioniert auch im Sprachmodus eines Chatbots. Für die Klasse ist das eine freiwillige Übung zu Hause, wenn die Altersgrenze des Anbieters und die Zustimmung der Eltern passen: ChatGPT und Gemini erlauben die Nutzung laut ihren Bedingungen ab 13 oder ab dem Einwilligungsalter des Landes (in Österreich 14, in Deutschland 16), Claude erst ab 18 (Stand Dezember 2026).` },
+    { t: 'Zwei Figuren, ein Ereignis', md: `Führ dasselbe Interview in zwei Chats mit zwei Gegenspieler:innen, etwa Cicero und Catilina. Die Klasse legt die Antworten nebeneinander und sucht, wo sie einander widersprechen. Auf welche Quellen könnte sich jede Seite stützen?` },
+    { t: 'Zu Hause in der Fremdsprache sprechen', md: `Der Rollenspiel-Prompt funktioniert auch im Sprachmodus eines Chatbots. Für die Klasse ist das eine freiwillige Übung, wenn die Altersgrenze des Anbieters und die Zustimmung der Eltern passen. Die Grenzen stehen im Keks [Der sokratische Tutor-Prompt](#k-der-sokratische-tutor-prompt).` },
   ],
-  bleibt: `Die Fragen schreibt die Klasse, und sie prüft jede Antwort an einer Quelle. Das Interview selbst ist der Anlass; gelernt wird beim Einordnen in „stimmt“, „vereinfacht“, „erfunden“ und „nicht überprüfbar“.`,
+  bleibt: `Jede Gruppe hat zwei Antworten in einzelne Behauptungen zerlegt, zu jeder eine Stelle im Schulbuch gesucht und ein Urteil hingeschrieben. Eine Antwort hat sie richtiggestellt. Schau beim Einsammeln auf die Spalte mit den Quellen: Steht dort eine Seitenzahl, hat jemand nachgelesen.`,
   kollegium: [
     'Welche Figuren unseres Fachs eignen sich, und welche schließen wir aus?',
     'Welche Quelle legen wir für den Faktencheck bereit?',

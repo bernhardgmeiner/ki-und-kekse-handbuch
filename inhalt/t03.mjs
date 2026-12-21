@@ -1,4 +1,4 @@
-// Keks „Ein Text, drei Niveaus“ (aus Türchen 3), Muster für die Schablone.
+// Keks „Ein Text, drei Niveaus“ (aus Türchen 3). Probelauf ungekürzt: arbeit/proben/t03.md
 // Markdown in den Textfeldern. {{österreichisch|deutsch}} für den Länder-Schalter.
 // Prompt-Felder in geschweiften Klammern: {fach}, {stufe} füllt der Fach-Schalter.
 
@@ -9,9 +9,9 @@ export default {
 
   schritte: [
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
-    { t: 'Genau sagen, was „einfach“ heißt', md: `„Mach es leichter“ liefert einen beliebig gekürzten Text. „Höchstens 12 Wörter pro Satz, Sprachniveau A2 bis B1, etwa 60 Prozent der Länge“ liefert, was du brauchst. A2 und B1 sind Stufen aus dem Sprachenunterricht.` },
-    { t: 'Prompt mit Text abschicken', md: `Hast du keinen freien Text, lass ihn aus deinen Kerninhalten schreiben und prüf ihn.` },
-    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“. Der Vertiefungsabsatz stammt nicht aus deinem Text; prüf ihn fachlich.` },
+    { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. Bei B1 dürfen Nebensätze vorkommen. Lernt ein Kind erst seit ein paar Monaten Deutsch, trag A1 ein.` },
+    { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
+    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
   ],
 
@@ -19,24 +19,26 @@ export default {
     {
       id: 'fassungen',
       titel: 'Der Prompt',
-      vorlage: `Unten steht ein Text für {fach}, {stufe}. Erstelle drei Fassungen:
+      vorlage: `Unten steht ein Text für {fach}, {stufe}. Er ist Fassung B und bleibt, wie er ist. Schreib dazu zwei Fassungen:
 
-Fassung A (Basis): höchstens 12 Wörter pro Satz, Sprachniveau A2 bis B1, Fachbegriffe bleiben und werden beim ersten Vorkommen in Klammern erklärt, etwa {prozent} Prozent der Länge.
-Fassung B (Standard): Länge wie das Original, sprachlich geglättet.
-Fassung C (Erweiterung): Fachsprache, Sätze bis 25 Wörter, dazu ein Absatz zur Vertiefung von {aspekt}.
+Fassung A, leichter: Sprachniveau {niveau}, höchstens 12 Wörter und ein Gedanke pro Satz, kein Passiv, für dieselbe Sache immer dasselbe Wort. Fachbegriffe bleiben, und ein eigener Satz erklärt sie. Kürz nur, was nicht zu den Kerninhalten gehört.
+Fassung C, anspruchsvoller: Fachsprache, Sätze bis 25 Wörter, am Ende ein Absatz zur Vertiefung. Sein Thema: {aspekt}.
 
-Diese Kerninhalte stehen in allen drei Fassungen: {kerninhalte}
-Nur der Vertiefungsabsatz darf über den Text hinausgehen. Schreib zu jeder Fassung 4 Verständnisfragen zu den Kerninhalten, mit Lösungen. Zeig als Tabelle, wo jeder Kerninhalt in jeder Fassung steht.
+Diese Kerninhalte stehen in jeder Fassung: {kerninhalte}
+Nur der Vertiefungsabsatz darf über den Text hinausgehen.
+
+Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, mit Lösungen. Für Fassung A bekommt jede Frage einen Satzanfang für die Antwort.
+Zeig zum Schluss als Tabelle, wo jeder Kerninhalt in A, B und C steht. Fehlt einer, schreib „fehlt“.
 
 Text:
 {text}`,
       felder: [
+        { k: 'text', label: 'Dein Text', typ: 'lang', leer: 'Text' },
+        { k: 'kerninhalte', label: 'Kerninhalte (3 bis 4 Sätze)', typ: 'lang', leer: '3 bis 4 Sätze' },
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
-        { k: 'prozent', label: 'Länge von Fassung A in Prozent', typ: 'kurz', vorgabe: '60' },
-        { k: 'aspekt', label: 'Vertiefung in Fassung C', typ: 'kurz', leer: 'Aspekt' },
-        { k: 'kerninhalte', label: 'Kerninhalte (3 bis 4 Sätze)', typ: 'lang', leer: '3 bis 4 Sätze' },
-        { k: 'text', label: 'Dein Text', typ: 'lang', leer: 'Text' },
+        { k: 'niveau', label: 'Niveau von Fassung A (A1, A2, B1)', typ: 'kurz', vorgabe: 'A2' },
+        { k: 'aspekt', label: 'Vertiefung in Fassung C', typ: 'kurz', vorgabe: 'die Ursache hinter dem wichtigsten Kerninhalt' },
       ],
     },
     {
@@ -53,30 +55,30 @@ Text:
     geographie: {
       stufe: 5,
       felder: {
-        aspekt: 'dem Antrieb der Platten',
-        kerninhalte: 'Die äußere Schale der Erde besteht aus Platten. Sie bewegen sich wenige Zentimeter pro Jahr. An den Plattengrenzen entstehen Erdbeben und Vulkane, etwa in Island.',
+        aspekt: 'wie man misst, dass sich die Platten bewegen',
+        kerninhalte: 'Die äußere Gesteinshülle der Erde besteht aus Platten. Sie bewegen sich wenige Zentimeter pro Jahr. An den Grenzen der Platten gibt es oft Erdbeben und Vulkane. Island liegt auf so einer Grenze.',
+        text: 'Die äußere Gesteinshülle der Erde besteht aus großen Platten, die sich langsam bewegen. Auf dem zähplastischen Gestein des oberen Erdmantels kommen sie pro Jahr nur wenige Zentimeter voran. An manchen Grenzen werden zwei Platten auseinandergezogen, an anderen stoßen sie zusammen oder gleiten aneinander vorbei. Dabei bauen sich im Gestein Spannungen auf, die sich ruckartig lösen können, und die Erde bebt. Wo Platten auseinanderdriften oder eine unter die andere abtaucht, kann Magma aufsteigen, und es entstehen Vulkane. Island liegt auf der Grenze zwischen der Nordamerikanischen und der Eurasischen Platte. Deshalb werden dort häufig Erdbeben gemessen, und immer wieder brechen Vulkane aus.',
       },
-      md: `**Plattentektonik, {{5. Schulstufe|5. Klasse}}**, mit einem selbst geschriebenen Text.
+      md: `**Plattentektonik, {{5. Schulstufe|5. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 127, denn kurze Sätze brauchen mehr Platz.
 
-Was der Chatbot daraus macht (gekürzt):
-
-> **Fassung A:** Die äußere Schale der Erde ist hart. Sie besteht aus großen Teilen. Diese Teile heißen Platten. Die Platten bewegen sich sehr langsam, nur wenige Zentimeter pro Jahr. An den Plattengrenzen (Rändern der Platten) gibt es oft Erdbeben und Vulkane. Ein Beispiel ist Island.
+> **Letzte Frage für alle:** Warum gibt es in Island viele Erdbeben und Vulkane?
 >
-> **Fassung C:** Die äußere Gesteinshülle der Erde (Lithosphäre) besteht aus einigen großen und vielen kleinen Platten, die sich mit wenigen Zentimetern pro Jahr gegeneinander verschieben. Angetrieben werden sie vor allem von schweren Plattenrändern, die in den Erdmantel abtauchen und den Rest der Platte nachziehen. Dazu kommen Strömungen im Erdmantel, in denen heißes Gestein aufsteigt und abgekühlt wieder absinkt.
+> **Satzanfang für Fassung A:** In Island gibt es viele Erdbeben und Vulkane, weil Island …
 
 | Wort | Erklärung | Türkisch |
 | --- | --- | --- |
-| die Platte | ein großes, hartes Stück der Erdoberfläche | levha |
+| die Platte | ein großes, hartes Stück der Erdschale | levha |
 | das Erdbeben | der Boden wackelt stark | deprem |
 | der Vulkan | ein Berg, aus dem heißes Gestein kommt | yanardağ |
 
-**Darauf achtest du:** Der Erdmantel ist fest und verformt sich nur sehr langsam. Steht in Fassung A „flüssig“, bessere es aus.`,
+**Darauf achtest du:** Magma ist flüssig, der Erdmantel nicht. Er ist fest und verformt sich nur sehr langsam. Steht in einer Fassung „flüssiger Erdmantel“, bessere es aus.`,
     },
     biologie: {
       stufe: 6,
       felder: {
-        aspekt: 'der Aufgabe des Blattgrüns (Chlorophyll)',
+        aspekt: 'die Aufgabe des Blattgrüns (Chlorophyll)',
         kerninhalte: 'Pflanzen stellen Traubenzucker selbst her. Dafür brauchen sie Licht, Wasser und Kohlenstoffdioxid. Dabei entsteht auch Sauerstoff. Die Fotosynthese läuft in den grünen Teilen der Pflanze ab.',
+        text: 'Pflanzen stellen Traubenzucker selbst her. Dieser Vorgang wird Fotosynthese genannt und läuft in den grünen Teilen der Pflanze ab, vor allem in den Blättern. Benötigt werden dafür Wasser aus dem Boden und Kohlenstoffdioxid aus der Luft, die Energie liefert das Sonnenlicht. Dabei entsteht auch Sauerstoff, der durch winzige Spaltöffnungen an die Luft abgegeben wird. Ein Teil des Traubenzuckers wird in Stärke umgewandelt und gespeichert, bei der Kartoffel zum Beispiel in den Knollen.',
       },
       md: `**Fotosynthese, {{6. Schulstufe|6. Klasse}}.**
 
@@ -85,72 +87,84 @@ Was der Chatbot daraus macht (gekürzt):
     physik: {
       stufe: 7,
       felder: {
-        aspekt: 'der Umwandlung elektrischer Energie in der Lampe',
+        aspekt: 'die Umwandlung elektrischer Energie in der Lampe',
         kerninhalte: 'Strom fließt nur in einem geschlossenen Stromkreis. Ein Stromkreis braucht eine Spannungsquelle, Leitungen und ein Gerät wie eine Lampe. Ein Schalter öffnet und schließt den Stromkreis. Metalle leiten den Strom, Kunststoff leitet ihn nicht.',
+        text: 'Damit eine Lampe leuchtet, muss der Stromkreis geschlossen sein. Er besteht aus einer Spannungsquelle, etwa einer Batterie, aus Leitungen und aus einem Gerät wie der Lampe. Wird der Schalter geöffnet, ist der Stromkreis unterbrochen, und nirgends im Kreis fließt mehr Strom. Für die Leitungen werden Metalle verwendet, weil sie den Strom gut leiten. Zum Schutz sind sie mit Kunststoff ummantelt, der ihn nicht leitet. In der Lampe wird elektrische Energie in Licht und Wärme umgewandelt.',
       },
       md: `**Der einfache Stromkreis, {{7. Schulstufe|7. Klasse}}.**
 
-**Darauf achtest du:** „Die Lampe verbraucht den Strom“ klingt einfach und ist falsch. Der Strom fließt weiter; die Lampe wandelt elektrische Energie in Licht und Wärme um. Gib den Satz vor: „Die Lampe wandelt Energie um.“`,
+**Darauf achtest du:** „Die Lampe verbraucht den Strom“ klingt einfach und ist falsch. Der Strom fließt weiter, die Lampe wandelt elektrische Energie in Licht und Wärme um. Gib den Satz vor: „Die Lampe wandelt Energie um.“`,
     },
     geschichte: {
       stufe: 7,
       felder: {
-        aspekt: 'den Arbeitsbedingungen in den ersten Fabriken',
+        aspekt: 'die Arbeitsbedingungen in den ersten Fabriken',
         kerninhalte: 'Die Industrielle Revolution begann in der zweiten Hälfte des 18. Jahrhunderts in Großbritannien. Dampfmaschine und mechanischer Webstuhl veränderten die Arbeit. Viele Menschen zogen vom Land in die Städte und arbeiteten in Fabriken.',
+        text: 'Die Industrielle Revolution begann in der zweiten Hälfte des 18. Jahrhunderts in Großbritannien. Bis dahin waren Stoffe vor allem zu Hause am Handwebstuhl hergestellt worden. Nun übernahmen Spinnmaschinen und später mechanische Webstühle diese Arbeit. Angetrieben wurden sie zuerst mit Wasserkraft und dann immer öfter mit der Dampfmaschine, die James Watt entscheidend verbessert hatte. Weil in den neuen Fabriken Arbeitskräfte gebraucht wurden, zogen viele Menschen vom Land in die Städte. Dort arbeiteten sie oft zwölf Stunden und länger am Tag, auch Kinder.',
       },
       md: `**Industrielle Revolution, {{7. Schulstufe|8. Klasse}}.**
 
-**Darauf achtest du:** Aus „James Watt verbesserte die Dampfmaschine entscheidend“ wird beim Vereinfachen schnell „James Watt erfand die Dampfmaschine“. Dampfmaschinen gab es schon Jahrzehnte vor ihm, etwa die von Thomas Newcomen. Jahreszahlen und Namen prüfst du in Fassung A einzeln.`,
+**Darauf achtest du:** Aus „die Dampfmaschine, die James Watt entscheidend verbessert hatte“ wird beim Vereinfachen schnell „James Watt erfand die Dampfmaschine“. Dampfmaschinen gab es schon Jahrzehnte vor ihm, etwa die von Thomas Newcomen. Prüf Jahreszahlen und Namen in Fassung A einzeln.`,
     },
     mathematik: {
       stufe: 6,
       felder: {
-        aspekt: 'einer zweiten Frage, die einen Rechenschritt mehr verlangt',
-        kerninhalte: 'Alle Zahlen und Einheiten der Aufgabe. Die gesuchte Größe. Kein Hinweis auf die Rechenart.',
+        aspekt: 'eine zweite Frage, für die man weiterrechnen muss',
+        kerninhalte: 'Zahlen, Einheiten und gesuchte Größe bleiben gleich. Nichts wird gerundet. Kein Hinweis auf die Rechenart.',
+        text: 'Für den Ausflug der {{2B|6b}} verrechnet ein Busunternehmen Fahrtkosten in der Höhe von 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?',
       },
-      md: `**Textaufgaben, {{6. Schulstufe|6. Klasse}}.** Hier differenzierst du die Sprache und lässt die Rechnung gleich: dieselben Zahlen, dieselbe Frage, drei Fassungen des Textes.
+      md: `**Textaufgabe, {{6. Schulstufe|6. Klasse}}.** Die Rechnung bleibt gleich, nur die Sprache ändert sich.
 
-**Darauf achtest du:** Die einfache Fassung verrät oft den Rechenweg („Rechne 3 mal 4,50“) oder rundet Zahlen. Schreib in die Kerninhalte: „Zahlen und gesuchte Größe bleiben gleich, kein Hinweis auf die Rechenart.“ Die Zeile mit den Prozent der Länge lässt du weg; eine Textaufgabe wird durch Kürzen nicht leichter.`,
+> **Original:** Für den Ausflug der {{2B|6b}} verrechnet ein Busunternehmen Fahrtkosten in der Höhe von 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?
+>
+> **Fassung A:** Die {{2B|6b}} macht einen Ausflug mit dem Bus. Der Bus kostet 312 Euro. 24 Kinder fahren mit. Alle Kinder zahlen gleich viel. Wie viel Euro zahlt ein Kind?
+
+**Darauf achtest du:** Fassung A darf den Rechenweg nicht verraten („Teile 312 durch 24“). Rechne beide nach, es müssen 13 Euro herauskommen.`,
     },
     englisch: {
       stufe: 8,
       felder: {
-        aspekt: 'einem Absatz mit einer Gegenposition',
-        kerninhalte: 'Drei bis vier Sätze auf Englisch. Dazu die Zielvokabeln der Einheit: „Diese Wörter bleiben in allen drei Fassungen.“',
+        niveau: 'A1 bis A2',
+        aspekt: 'was gegen einen späteren Schulbeginn spricht',
+        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt auf Englisch und im Present simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
+        text: 'Many teenagers have a bad habit: they go to bed far too late, even on school nights. Some of them chat with friends, others cannot fall asleep before midnight because their body clock changes during puberty. The next morning they are tired, and it is harder for them to concentrate in class. For this reason, some schools have decided to start later. Their students can sleep longer instead of arriving half asleep.',
       },
-      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Statt der Satzlängen gibst du Niveaus vor: Fassung A zwischen A1 und A2, B auf A2, C auf B1. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
+      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Der Text bleibt englisch. Dass C auf B1 bleiben soll, steht im Beispiel bei den Kerninhalten. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
 
-**Darauf achtest du:** Beim Vereinfachen ersetzt der Chatbot gerade die Vokabeln, die deine Klasse lernen soll, und wechselt gern die Zeitform. Nenn die Zielvokabeln im Prompt und schreib dazu, in welcher Zeit der Text steht.`,
+**Darauf achtest du:** Beim Vereinfachen verschwinden Vokabeln, die deine Klasse lernen soll. Im Probelauf blieb „habit“, weil es im Prompt stand, und aus „concentrate“ wurde „listen“. Nenn die Zielvokabeln und die Zeitform.`,
     },
     deutsch: {
       stufe: 7,
       felder: {
-        aspekt: 'der Frage, welche Meinung im Text steckt und woran man sie erkennt',
-        kerninhalte: 'Worum es geht. Was laut Text passiert ist. Welche Position der Text vertritt.',
+        aspekt: 'die Frage, welche Meinung im Text steckt und woran man sie erkennt',
+        kerninhalte: 'Eine Schule verbietet Handys auch in den Pausen. Der Kommentar hält das für falsch. Sein Grund: Wer das Weglegen nie übt, lernt es nicht. Der Ton ist spöttisch.',
+        text: 'Unsere Schule hat ein neues Wundermittel gefunden: das Handyverbot in den Pausen. Seit Montag wandern alle Geräte um acht Uhr in eine Kiste, und bis eins ist die Welt wieder in Ordnung. Dann bekommen nämlich alle ihr Handy zurück. Mag sein, dass am Gang jetzt mehr geredet wird. Aber wer das Handy nie selbst weglegen muss, lernt es auch nicht, und die Kiste kann niemand mit nach Hause nehmen. Üben ließe sich das in jeder Pause.',
       },
-      md: `**Zeitungsbericht oder Kommentar, {{7. Schulstufe|7. Klasse}}.**
+      md: `**Kommentar zum Handyverbot, {{7. Schulstufe|7. Klasse}}.**
 
-**Darauf achtest du:** In Fassung A verschwinden Ironie und Wertung als Erstes; aus einem Kommentar wird ein Bericht. Nimm die Position des Textes in die Kerninhalte auf. Für Gedichte und Erzählungen taugt das Verfahren nicht: Dort ist die Sprache der Inhalt.`,
+> **Fassung A, Schluss:** Der Text nennt die Regel ein „Wundermittel“. Das ist Spott. Spott heißt: Man meint es nicht ernst.
+
+**Darauf achtest du:** Ironie und Wertung gehen beim Vereinfachen als Erstes verloren. Hier blieb der Spott, weil er bei den Kerninhalten steht. Für Gedichte und Erzählungen taugt das Verfahren nicht, denn dort geht es um die Sprache selbst.`,
     },
   },
 
   klapptNicht: [
-    { p: 'In Fassung A fehlt ein Kerninhalt.', l: `Die Tabelle am Ende zeigt es. Schreib: „Kerninhalt 2 fehlt in Fassung A. Ergänze ihn in höchstens zwei Sätzen und zeig die Tabelle noch einmal.“` },
+    { p: 'In Fassung A fehlt ein Kerninhalt.', l: `Schreib: „Kerninhalt 2 fehlt in Fassung A. Ergänze ihn in höchstens zwei Sätzen und zeig die Tabelle noch einmal.“ Welcher fehlt, steht in der Tabelle am Ende.` },
     { p: 'Die Sätze in Fassung A sind trotzdem zu lang.', l: `Schreib: „Zähl die Wörter jedes Satzes in Fassung A. Teile jeden Satz mit mehr als 12 Wörtern.“ Zähl danach zwei Sätze selbst nach.` },
-    { p: 'Eine Erklärung in Fassung A ist fachlich falsch.', l: `Gib sie vor: „Verwende für Plattengrenze genau diese Erklärung: Rand einer Platte.“ Eine eigene Erklärung von dir schlägt jedes Nachbessern.` },
-    { p: 'Die Kinder erkennen sofort, wer „die leichte“ Fassung hat.', l: `Gib allen drei Blättern dieselbe Überschrift und dasselbe Bild, und kennzeichne sie mit Symbolen statt mit A, B, C. Die Verständnisfragen kommen auf ein eigenes Blatt.` },
+    { p: 'Eine Erklärung in Fassung A ist fachlich falsch.', l: `Gib sie vor: „Verwende für Plattengrenze genau diese Erklärung: der Rand zwischen zwei Platten.“` },
+    { p: 'Die Kinder erkennen sofort, wer „die leichte“ Fassung hat.', l: `Lass alle selbst wählen und beim Lesen wechseln. Die vier Fragen sind für alle gleich. Verstecken lässt sich der Unterschied ohnehin nicht, auch nicht mit Symbolen statt A, B und C.` },
   ],
 
   weiter: [
-    { t: 'Dieselben Niveaus fürs Ohr', md: `Lass Fassung A von der Vorlesefunktion deines Geräts oder deines Chatbots vorlesen und spiel sie vor dem Lesen einmal ab. Wer langsam liest, kennt den Inhalt dann schon, wenn der Text kommt.` },
-    { t: 'Die Klasse vereinfacht selbst', md: `Die Gruppe mit Fassung C schreibt für zwei Fachbegriffe eine Erklärung, die ein Kind aus der {{3. Klasse Volksschule|3. Klasse Grundschule}} versteht, ohne KI. Danach legt ihr die Erklärungen neben Fassung A und entscheidet, welche besser ist. Wer einen Begriff einfach erklären kann, hat ihn verstanden.` },
+    { t: 'Fassung A zuerst anhören', md: `Lass Fassung A von der Vorlesefunktion deines Geräts oder deines Chatbots vorlesen und spiel sie vor dem Lesen einmal ab. Wer langsam liest, kennt den Inhalt dann schon, wenn der Text kommt.` },
+    { t: 'Die Klasse vereinfacht selbst', md: `Die Gruppe mit Fassung C schreibt für zwei Fachbegriffe eine Erklärung, die ein Kind aus der {{3. Klasse Volksschule|3. Klasse Grundschule}} versteht, ohne KI. Danach legt ihr die Erklärungen neben Fassung A und entscheidet, welche besser ist.` },
   ],
 
-  bleibt: `Die KI arbeitet hier nur für dich. Lesen, Fragen beantworten und das Gespräch am Ende machen die Schüler:innen ohne sie. Gib allen drei Gruppen dieselbe Abschlussfrage, etwa „Warum gibt es in Island so viele Vulkane?“; dann zeigt sich, ob die Kerninhalte überall angekommen sind. Du kannst die Schüler:innen ihre Fassung auch selbst wählen lassen.`,
+  bleibt: `Nach dem Lesen sitzen je zwei mit verschiedenen Fassungen zusammen und beantworten die vier Fragen, ohne in den Text zu schauen. Dabei hörst du, ob beide denselben Inhalt kennen. Wer mit Fassung A begonnen hat, liest danach einen Absatz aus Fassung B, denn der Inhalt ist jetzt bekannt und neu ist nur die Sprache. Lässt du das weg, lesen dieselben Kinder das ganze Jahr die leichte Fassung.`,
 
-  werkzeug: `Wer lieber ein fertiges Werkzeug nimmt: [Diffit](https://web.diffit.me) erstellt aus einem Text oder Thema Lesefassungen auf mehreren Niveaus. Der Gratisplan exportiert als PDF; die Oberfläche ist englisch, der Export nach Google Docs oder Word kostet.`,
+  werkzeug: `Wer lieber ein fertiges Werkzeug nimmt: [Diffit](https://web.diffit.me) erstellt aus einem Text oder Thema Lesefassungen auf mehreren Niveaus. Die Oberfläche ist englisch. Der Gratisplan exportiert als PDF, der Export nach Google Docs oder Word kostet.`,
 
-  hinweis: `Übersetzungen in der Wortliste zeigst du vor dem Kopieren jemandem, der die Sprache spricht; das kann auch ein Kind aus der Klasse sein.`,
+  hinweis: `Zeig die Übersetzungen in der Wortliste vor dem Kopieren jemandem, der die Sprache spricht. Das kann auch ein Kind aus der Klasse sein.`,
 
   kollegium: [
     'Bei welchem Text in unserem Fach scheitern die meisten schon am Lesen, bevor es um den Inhalt geht?',

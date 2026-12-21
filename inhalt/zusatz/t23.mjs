@@ -1,21 +1,30 @@
 // Zusatz zu „Reverse Prompting und Prompt-Battle“ (Türchen 23)
 export default {
+  // Die Vorlage ist schon ausgefüllt, damit sie mit einem Klick brauchbar ist
+  promptOptionen: { p0: { felder: [
+    { k: 'f0', label: 'Motiv', typ: 'kurz', vorgabe: 'ein Leuchtturm bei Sturm' },
+    { k: 'f1', label: 'Technik', typ: 'kurz', vorgabe: 'Linolschnitt' },
+    { k: 'f2', label: 'Zahl der Farben', typ: 'kurz', vorgabe: 'zwei' },
+    { k: 'f3', label: 'Farben', typ: 'kurz', vorgabe: 'Dunkelblau und Ocker' },
+    { k: 'f4', label: 'Blickwinkel', typ: 'kurz', vorgabe: 'von unten gesehen' },
+  ] } },
   beispiele: {
     deutsch: { md: `**Deutsch.** Vorlage ist ein kurzer Text statt eines Bildes: eine Durchsage am Bahnhof, ein Klappentext, eine Entschuldigung an die Nachbarin. Die Teams rekonstruieren Textsorte, Adressat:in und Ton. Gewonnen hat der Prompt, dessen Ergebnis sich am Beamer am wenigsten vom Original unterscheidet.` },
     mathematik: { md: `**Mathematik.** Vorlage ist eine Textaufgabe mit Lösung. Die Teams schreiben den Prompt, der genau diese Aufgabe erzeugt: Thema, Zahlenraum, Kontext, ein oder zwei Rechenschritte. Wer „Aufgabe zu Prozent“ schreibt, sieht am Ergebnis, wie viel offen geblieben ist.` },
-    englisch: { md: `**Englisch.** Das Battle läuft auf Englisch: Die Teams schreiben den Prompt in der Fremdsprache. Wer das Wort für „Linolschnitt“ nicht kennt, muss umschreiben, und genau das ist die Sprachübung.` },
+    englisch: { md: `**Englisch.** Die Teams schreiben den Prompt fürs Battle auf Englisch. Wer das Wort für „Linolschnitt“ nicht kennt, muss umschreiben und übt damit genau das, was man im Gespräch ständig braucht.` },
+    geographie: { felder: { f0: 'ein Flussdelta, das sich ins Meer verzweigt,', f1: 'Holzschnitt', f2: 'drei', f3: 'Grün, Ocker und Blau', f4: 'senkrecht von oben gesehen' }, md: `**{{Geographie|Erdkunde}}.** Vorlage ist ein Flussdelta von oben, als Holzschnitt in drei Farben. Wer „Delta“ und „Mündungsarm“ kennt, braucht weniger Wörter. Die anderen beschreiben, was sie sehen.` },
   },
   klapptNicht: [
-    { p: 'Zwei Teams haben fast denselben Prompt.', l: `Zeig beide Ergebnisse trotzdem. Sie unterscheiden sich, und die Klasse sieht, dass derselbe Auftrag nie zweimal dasselbe liefert.` },
-    { p: 'Das Bild-Tool verweigert einen Prompt.', l: `Das passiert bei Namen lebender Personen, Marken oder Gewalt. Das Team bekommt zwei Minuten zum Umformulieren; warum das Tool ablehnt, ist ein eigenes Gesprächsthema.` },
-    { p: 'Die Runde dauert zu lang.', l: `Sechs Teams sind die Obergrenze, bei jedem Prompt zwei Durchläufe. Hast du nur 25 Minuten, lass drei Teams antreten und die anderen als Jury die Vorhersagen aufschreiben.` },
-    { p: 'Ein Team schreibt den längsten Prompt und gewinnt trotzdem nicht.', l: `Gut so. Sammelt an der Tafel, welche Angaben etwas verändert haben und welche nicht. Länge allein steht dann nicht mehr auf der Liste.` },
+    { p: 'Zwei Teams haben fast denselben Prompt.', l: `Zeig beide Ergebnisse trotzdem. Die Klasse sucht heraus, welcher Unterschied vom Zettel kommt und welcher Zufall ist.` },
+    { p: 'Das Bild-Tool verweigert einen Prompt.', l: `Gib dem Team zwei Minuten zum Umformulieren. Meist liegt es an Namen lebender Personen, an Marken oder an Gewalt. Warum das Tool ablehnt, könnt ihr danach besprechen.` },
+    { p: 'Die Runde dauert zu lang.', l: `Lass die zweite Runde weg, dann reichen 25 Minuten: Prompt, Skizzen, Vergleich mit dem Bild. Mehr als sechs Teams gehen sich auch in einer ganzen Stunde nicht aus.` },
+    { p: 'Ein Team schreibt den längsten Prompt und gewinnt trotzdem nicht.', l: `Sammelt an der Tafel, welche Angaben etwas verändert haben und welche nicht. Länge allein steht dann nicht auf der Liste.` },
   ],
   weiter: [
     { t: 'Vom Spiel zur Leistung', md: `Jede Person dokumentiert einen eigenen Weg in vier Zeilen: erster Prompt, Ergebnis, geänderter Prompt, Begründung für die Änderung. Bewertet wird die Begründung. Die vier Schritte und ein Bewertungsraster für Prompt Engineering stehen im Handbuch [Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf).` },
     { t: 'Battle gegen das Schulbuch', md: `Aufgabe für alle Teams: ein Schaubild oder ein Merktext zum aktuellen Stoff. Am Ende liegt das Ergebnis der KI neben der Seite im Schulbuch. Was erklärt besser, und was ist im generierten Bild fachlich falsch?` },
   ],
-  bleibt: `Die Teams schreiben mit der Hand, sagen Ergebnisse voraus und begründen, warum ein Auftrag besser war. Das Tool bedienst du. Bei der Klasse bleibt eine Liste mit Merkmalen eines genauen Auftrags, in ihren eigenen Worten. Den Kreislauf aus Auftrag, Ergebnis und Änderung erleben die Teams in der zweiten Runde; selbst am Gerät arbeiten sie erst mit einem freigegebenen Tool.`,
+  bleibt: `An der Tafel steht eine Liste, was einen Auftrag genau macht, in den Worten der Klasse. Jedes Team hat an den Skizzen der anderen gesehen, welche Angabe auf seinem Zettel gefehlt hat. In der zweiten Runde hat es genau eine geändert und vorher aufgeschrieben, was sie bewirken soll. Steht dort nur „das Bild wird besser“, frag nach, was genau.`,
   kollegium: [
     'Welches Tool zum Erzeugen von Bildern darf am Beamer laufen?',
     'In welchem Fach führen wir das Battle ein, damit es die anderen nur noch anwenden?',

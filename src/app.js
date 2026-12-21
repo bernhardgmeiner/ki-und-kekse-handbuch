@@ -68,6 +68,19 @@ function kopieren(text, knopf, danach = 'Kopiert.') {
   const alt = () => { try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); t.remove(); knopf.focus({ preventScroll: true }); fertig(ok); } catch { fertig(false); } };
   try { navigator.clipboard.writeText(text).then(() => fertig(true), alt); } catch { alt(); }
 }
+// Vorlagen mit Tabelle (tabelle: true): Neben dem Text landet HTML in der Zwischenablage, damit Word und Docs eine echte Tabelle einfügen.
+function alsHtml(text) {
+  let h = ''; let t = [];
+  const zu = () => { if (t.length) { h += `<table border="1" cellpadding="6" style="border-collapse:collapse">${t.map((z, i) => `<tr>${z.map((c) => `<${i ? 'td' : 'th'}>${esc(c) || '&nbsp;'}</${i ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table>`; t = []; } };
+  for (const z of text.split('\n')) { if (z.includes('|')) { const c = z.replace(/^\s*\||\|\s*$/g, '').split('|').map((x) => x.trim()); if (!c.every((x) => /^:?-{2,}:?$/.test(x))) t.push(c); } else { zu(); if (z.trim()) h += `<p>${esc(z)}</p>`; } }
+  zu(); return h;
+}
+function kopierenTabelle(text, knopf, danach) {
+  try {
+    const teil = new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([alsHtml(text)], { type: 'text/html' }) });
+    navigator.clipboard.write([teil]).then(() => { const alt = knopf.textContent; knopf.textContent = 'Kopiert ✓'; setTimeout(() => { knopf.textContent = alt; }, 2200); hinweis(danach); }, () => kopieren(text, knopf, danach));
+  } catch { kopieren(text, knopf, danach); }
+}
 function weiterschicken(url, titel, knopf) {
   if (navigator.share) { navigator.share({ title: titel, url }).catch((e) => { if (e && e.name !== 'AbortError') kopieren(url, knopf, 'Link kopiert.'); }); return; }
   kopieren(url, knopf, 'Link kopiert.');
@@ -223,11 +236,11 @@ function promptText(k, p, alsHtml) {
 }
 // Felder ohne Inhalt: Der Chatbot fragt danach, statt mit Klammern zu raten.
 const offeneFelder = (k, p) => (p.fragt === false ? [] : p.felder.filter((f) => !landText(String(feldWert(k, p, f))).trim()).map((f) => (f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : landText(f.label))));
-const nachfrage = (k, p) => { const o = offeneFelder(k, p); return o.length ? `\n\nNoch offen: ${o.join(', ')}. Frag mich zuerst danach, eine Frage nach der anderen, und fang erst an, wenn du alles hast.` : ''; };
+const nachfrage = (k, p) => { const o = offeneFelder(k, p); return o.length ? `\n\nNoch offen: ${o.join(', ')}. Frag mich zuerst danach, alles in einer Nachricht, und fang erst an, wenn du die Antworten hast.` : ''; };
 const promptAnzeige = (k, p) => promptText(k, p, true) + (nachfrage(k, p) ? `<span class="nachfrage">${esc(nachfrage(k, p))}</span>` : '');
 function promptHtml(k, p, vor = '') {
   const felder = p.felder.map((f) => {
-    const id = `f-${k.id}-${p.id}-${f.k}`; const w = esc(feldWert(k, p, f));
+    const id = `f-${k.id}-${p.id}-${f.k}`; const w = esc(landText(String(feldWert(k, p, f))));
     const label = f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : landText(f.label);
     return f.typ === 'lang'
       ? `<label class="lang" for="${id}">${esc(label)}<textarea id="${id}" data-feld="${f.k}" data-prompt="${p.id}" rows="3">${w}</textarea></label>`
@@ -289,7 +302,7 @@ function keksHtml(k, buch) {
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
   </dl>
   ${buch ? '' : `<div class="aktion">
-    ${k.prompts && k.prompts.length ? `<button class="knopf voll haupt" data-tun="prompt-kopieren" data-prompt="${k.prompts[0].id}">Prompt kopieren</button>` : `<button class="knopf voll haupt" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>`}
+    ${k.prompts && k.prompts.length ? `<button class="knopf voll haupt" data-tun="prompt-kopieren" data-prompt="${k.prompts[0].id}">${esc(k.prompts[0].knopf || 'Prompt kopieren')}</button>` : `<button class="knopf voll haupt" data-tun="getan" data-id="${k.id}" aria-pressed="${getan(k.id)}">${getan(k.id) ? 'Probiert ✓' : 'Als probiert abhaken'}</button>`}
     <button class="knopf" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button>
     <button class="knopf" data-tun="mehr" aria-expanded="false" aria-controls="mehr-menue">Mehr</button>
     <div id="mehr-menue" class="mehr-menue" hidden>
@@ -463,7 +476,7 @@ document.addEventListener('click', (e) => {
   else if (tun === 'zufall') { const l = D.kekse.filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse; location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
   else if (tun === 'teilen') weiterschicken(t.dataset.link, t.dataset.titel, t);
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
-  else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); kopieren(promptText(k, p, false) + nachfrage(k, p), t, p.fragt === false ? 'Kopiert.' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(', '))}${offen.length > 3 ? ' …' : ''}.` : ''} <a href="#s-einstieg">Welcher Chatbot?</a>`); }
+  else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(', '))}${offen.length > 3 ? ' …' : ''}.` : ''} <a href="#s-einstieg">Welcher Chatbot?</a>`); }
   else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); keksSeite(k); }
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); }
   else if (tun === 'beispiel-einsetzen') {

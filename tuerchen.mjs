@@ -13,7 +13,8 @@ const PAARE = [
 ];
 const sauber = (s) => PAARE.reduce((t, [a, b]) => t.split(a).join(b), s);
 
-export function tuerchenLesen(nr, verweis, ersetze = []) {
+// keineFelder: Klammern im Prompt, die der Chatbot so lesen soll und die kein Eingabefeld werden
+export function tuerchenLesen(nr, verweis, ersetze = [], keineFelder = []) {
   // Das Buch hat eigene Fassungen der Kalendertexte in inhalt/text/; inhalt/tuerchen/ ist das unveränderte Original.
   const eigen = `./inhalt/text/${String(nr).padStart(2, '0')}.md`;
   const datei = existsSync(eigen) ? eigen : `./inhalt/tuerchen/${String(nr).padStart(2, '0')}.md`;
@@ -38,6 +39,7 @@ export function tuerchenLesen(nr, verweis, ersetze = []) {
   text = text.replace(/```[a-z]*\n([\s\S]*?)```/g, (_, code) => {
     const felder = []; const schluessel = new Map();
     const vorlage = code.replace(/\s+$/, '').replace(/\[([^\]\n]{1,80})\]/g, (ganz, name, pos, alles) => {
+      if (keineFelder.includes(name)) return ganz;
       if (!schluessel.has(name)) {
         const k = 'f' + schluessel.size; schluessel.set(name, k);
         const zeileAllein = new RegExp(`^\\s*\\[${name.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')}\\]\\s*$`, 'm').test(code);

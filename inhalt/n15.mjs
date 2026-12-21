@@ -69,7 +69,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Schritte
       },
       md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle, 12 € im Monat und 4 € pro Besuch gegen 7 € pro Besuch: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
 
-**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam im ersten Anlauf in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide drei Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
+**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam im ersten Anlauf in Gruppe A die Gleichung y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide drei Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
     },
     englisch: {
       stufe: 7,

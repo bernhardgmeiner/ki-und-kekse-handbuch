@@ -74,7 +74,7 @@ for (const k of roh) {
     such = such.concat(d.brauchst, d.einstieg, d.schritte.map((s) => s.t + ' ' + s.md), d.prompts.map((p) => p.vorlage), d.hinweis);
   } else if (k.t && existsSync(zusatzDatei)) {
     d = (await import(zusatzDatei)).default;
-    const t = tuerchenLesen(k.t, verweis, d.ersetze || []);
+    const t = tuerchenLesen(k.t, verweis, d.ersetze || [], d.keineFelder || []);
     k.fertig = true;
     k.brauchstHtml = mdZeile(d.brauchst || t.kopf.brauchst || '');
     if (t.kopf.credit) k.creditHtml = mdZeile(t.kopf.credit);
