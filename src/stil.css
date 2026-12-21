@@ -379,3 +379,4 @@ table.leer{width:calc(100% - 2px);padding:0;background:#fff;border:0;text-align:
 
 @media print{main{padding:0!important}}
 [id^="blatt-"]{scroll-margin-top:140px}
+.nr{display:none}@media print{.nr{display:inline}}

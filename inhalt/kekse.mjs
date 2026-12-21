@@ -108,3 +108,26 @@ export const KONTOTEXT = {
 };
 // GoatCounter-Code (derselbe wie beim Kalender); leer lassen schaltet die Zählung ab
 export const ZAEHLER = 'kiundkekse';
+
+// Zeit auf den Karten, wo die Minuten in der Klasse zählen (sonst: Minuten für die Lehrperson)
+export const ZEIT_KARTE = {
+  t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: '30 Min. in der Klasse', t14: '20 Min. in der Klasse',
+  t11: 'eine Unterrichtsstunde', t23: 'eine Unterrichtsstunde', t16: 'eine Unterrichtsstunde', t04: 'eine Unterrichtsstunde', n10: 'eine Unterrichtsstunde', n13: 'eine Unterrichtsstunde', t21: 'eine Unterrichtsstunde',
+  n08: 'zwei Unterrichtsstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '45 Min.', t12: 'eine Stunde',
+};
+// Kekse für die Stunde, bei denen die Klasse kein Gerät braucht (höchstens ein Beamer)
+export const OHNE_GERAETE = ['t22', 'n01', 'n02', 'n04', 'n05', 't11', 't23', 'n07', 't04', 'n09', 'n10', 'n11', 'n12', 'n13', 't21'];
+// Kekse, die ohne eigenes Beispiel in jedem Fach gehen
+export const JEDES_FACH = ['t01', 'n16', 't02', 't22', 't07', 't03', 'n01', 't09', 'n03', 'n04', 'n05', 't16', 'n15', 't15', 'n07', 't18', 't19', 't21'];
+// Beamer-Modus nur, wo die Schritte Arbeitsaufträge für die Klasse sind
+export const AM_BEAMER = ['n09', 'n13'];
+// Wörter, mit denen Lehrer:innen suchen und die im Text nicht vorkommen
+export const STICHWORTE = {
+  t01: 'bessere Prompts Einstieg Anfang', n16: 'Jahresplanung Stundenplanung Unterrichtsplanung Sequenz Stundenentwurf', t02: 'YouTube Lernvideo Film', t22: 'Quiz Abstimmung Kahoot ohne Handy',
+  t07: 'Foto Heft Mitschrift abwesend krank', t03: 'Differenzierung differenzieren leichte Sprache Inklusion DaZ', t10: 'Bilderbuch erklären', n01: 'Differenzierung differenzieren Hilfekarten Inklusion Förderung', n02: 'Differenzierung Übungsblatt Fehler finden Arbeitsblatt',
+  t09: 'Hausaufgabe ChatGPT schummeln Plagiat klingt nach KI', n03: 'schummeln Plagiat ChatGPT-sicher', n04: 'Textverständnis Zusammenfassung lesen', n05: 'Regeln erlaubt verboten ChatGPT Schulordnung KI-Regeln schummeln',
+  t14: 'Nachhilfe Lernhilfe abfragen', t13: 'Korrektur korrigieren Aufsatz Schularbeiten Klassenarbeiten', t16: 'Rückmeldung Aufsatz', n15: 'Test Prüfung Klausur Aufgaben erstellen Schularbeit Klassenarbeit', t15: 'schummeln Plagiat ChatGPT klingt nach KI Detektor Referat Facharbeit VWA ABA abschließende Arbeit',
+  n07: 'schummeln Hausaufgabe Hausübung kontrollieren ohne Geräte Supplierstunde Vertretungsstunde', n08: 'Projektarbeit schummeln', t04: 'Bilder Fake Fotos Medienkompetenz Supplierstunde Vertretungsstunde', t08: 'klingt nach KI eigene Texte Stil', n09: 'offline ohne Geräte Supplierstunde Vertretungsstunde Wahrscheinlichkeit',
+  n10: 'KI-Freund Beziehung Snapchat Character.AI Gefühle Einsamkeit', n11: 'Film Serie Ethik Philosophie Religion', n12: 'Google Recherche Quellen prüfen AI Overview Internet', n13: 'Berufsorientierung Arbeitsmarkt Zukunft', t05: 'Gruppen einteilen Zufallsgenerator auslosen Uhr Stoppuhr',
+  t12: 'Lernapp Übungen HTML', t19: 'Spiel programmieren HTML Canva', t21: 'Kahoot Wettbewerb Spiel letzte Stunde', n14: 'PhET GeoGebra Experiment programmieren', n17: 'Elternbrief Elternmail Mail E-Mail Beschwerde Mutter Vater Übersetzung', t17: 'Konferenz Mitschrift Besprechung', t20: 'Sitzordnung Plätze', t06: 'Kollegium Haltung Konferenz SCHILF Fortbildung',
+};

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSyn
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
-import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER, ZIELE, KONTOTEXT } from './inhalt/kekse.mjs';
+import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER, ZIELE, KONTOTEXT, ZEIT_KARTE, OHNE_GERAETE, JEDES_FACH, AM_BEAMER, STICHWORTE } from './inhalt/kekse.mjs';
 import { RASTER, svg } from './fremd/pixel.mjs';
 import { tuerchenLesen } from './tuerchen.mjs';
 
@@ -62,15 +62,16 @@ const roh = KEKSE.map((r, i) => {
   if (ZIELE[k.id]) k.ziel = ZIELE[k.id]; if (KONTOTEXT[k.id]) k.kontoText = KONTOTEXT[k.id];
   if (k.t) { const f = kopf(k.t); k.titel ??= f.titel; k.nutzen ??= f.nutzen; k.zeitText ??= f.zeit; }
   k.slug = slug(k.titel);
+  if (ZEIT_KARTE[k.id]) k.karte = ZEIT_KARTE[k.id]; if (OHNE_GERAETE.includes(k.id)) k.ohneGeraete = true; if (JEDES_FACH.includes(k.id)) k.jedesFach = true; if (AM_BEAMER.includes(k.id)) k.amBeamer = true; if (STICHWORTE[k.id]) k.stich = STICHWORTE[k.id];
   return k;
 });
 const nachTuer = Object.fromEntries(roh.filter((k) => k.t).map((k) => [k.t, k]));
-const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[${z.nr} „${z.titel}“](#k-${z.slug})`; };
+const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[<span class="nr">${z.nr} </span>„${z.titel}“](#k-${z.slug})`; };
 
 const NUTZEN = {}; const kekse = []; const demoNamen = new Set(); let grafikNoetig = false;
 for (const k of roh) {
   k.nutzenHtml = mdZeile(k.nutzen);
-  let such = [k.titel, k.nutzen, KAPITEL.find((x) => x.id === k.kapitel).titel, k.zeitText];
+  let such = [k.titel, k.nutzen, KAPITEL.find((x) => x.id === k.kapitel).titel, k.zeitText, STICHWORTE[k.id] || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : ''];
   const datei = `./inhalt/${k.id}.mjs`; const zusatzDatei = `./inhalt/zusatz/${k.id}.mjs`;
   let d = null;
   if (existsSync(datei)) {
@@ -146,7 +147,7 @@ if (doppelt.length) throw new Error('Doppelte Adressen: ' + doppelt);
 
 // Buchseiten neben den Keksen (Vorwort, Haltung, Fortbildung, Werkzeuge …)
 const nachId = Object.fromEntries(kekse.map((k) => [k.id, k]));
-const keksLinks = (s) => s.replace(/\{\{keks:(\w+)\}\}/g, (_, id) => { const z = nachId[id]; if (!z) throw new Error('Seite verweist auf unbekannten Keks ' + id); return `[${z.nr} „${z.titel}“](#k-${z.slug})`; });
+const keksLinks = (s) => s.replace(/\{\{keks:(\w+)\}\}/g, (_, id) => { const z = nachId[id]; if (!z) throw new Error('Seite verweist auf unbekannten Keks ' + id); return `[<span class="nr">${z.nr} </span>„${z.titel}“](#k-${z.slug})`; });
 const seiten = [];
 for (const id of SEITEN) {
   const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
