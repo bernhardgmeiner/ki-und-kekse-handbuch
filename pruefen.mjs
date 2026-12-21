@@ -29,7 +29,7 @@ await p.click('[data-tun="suchen"]'); await p.waitForSelector('#liste .kapitel')
 pruef(await p.evaluate(() => document.activeElement?.id === 'q'), '„Suchen“ setzt den Cursor ins Suchfeld');
 pruef(await p.locator('#liste .karte').count() === ZAHL, 'alle Kekse in der Liste');
 pruef(await p.locator('#liste .kapitel').count() === 9, 'neun Kapitel in der Liste');
-await p.fill('#q', 'plattengrenzen'); pruef(await p.locator('#liste .karte').count() >= 1, 'Suche findet einen Keks über ein Wort aus dem Text');
+await p.fill('#q', 'lithosphäre'); pruef(await p.locator('#liste .karte').count() >= 1, 'Suche findet einen Keks über ein Wort aus dem Text');
 await p.fill('#q', 'quiz'); pruef((await p.locator('#liste .karte h3').first().textContent()).toLowerCase().includes('quiz'), 'Treffer im Titel stehen vorn');
 await p.fill('#q', 'xyzxyz'); pruef(await p.locator('#liste .leer').count() === 1, 'leere Suche sagt das und bietet einen Ausweg');
 await p.click('[data-tun="filter-reset"]'); await p.waitForSelector('#liste .kapitel');
@@ -56,7 +56,7 @@ pruef(prompt.includes('Text für Erdkunde, 5. Klasse'), 'Prompt übernimmt Fach 
 pruef(prompt.includes('[3 bis 4 Sätze]'), 'leere Felder stehen als Lücke im Prompt');
 await p.click('[data-tun="beispiel-einsetzen"]');
 prompt = await p.locator('[data-prompt-box="fassungen"] pre').textContent();
-pruef(prompt.includes('Antrieb der Platten') && prompt.includes('Island'), 'Beispiel füllt den Prompt');
+pruef(prompt.includes('Plattengrenz') || prompt.includes('Eurasischen Platte'), 'Beispiel füllt den Prompt');
 await p.fill('#f-t03-fassungen-text', 'Die Erde ist in Schalen aufgebaut.');
 await p.fill('#f-t03-fassungen-text', '');
 pruef((await p.locator('[data-prompt-box="fassungen"] .nachfrage').textContent()).includes('Noch offen'), 'offene Felder: Der Prompt bittet um Nachfragen');
@@ -79,8 +79,9 @@ await p.reload(); await p.waitForSelector('.keks-kopf');
 pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Häkchen übersteht das Neuladen');
 pruef((await p.locator('#f-t03-fassungen-text').inputValue()) === '', 'Lange Felder (eingefügte Texte) werden nicht gespeichert');
 
-// Beamer
-await p.setViewportSize({ width: 1280, height: 720 });
+// Beamer (nur bei Keksen, deren Schritte an die Klasse gehen)
+pruef(await p.locator('[data-tun="beamer"]').count() === 0, 'kein Beamer-Modus bei reiner Vorbereitung');
+await p.goto(U + '#k-sprachmodell-auf-karopapier'); await p.waitForSelector('.keks-kopf'); await p.setViewportSize({ width: 1280, height: 720 });
 if (!(await p.locator('[data-tun="beamer"]').isVisible())) await p.click('[data-tun="mehr"]');
 await p.click('[data-tun="beamer"]'); pruef(await p.locator('#beamer').isVisible(), 'Beamer-Modus öffnet');
 await p.keyboard.press('ArrowRight'); pruef((await p.textContent('#b-nr')) === 'Schritt 2 von 5', 'Pfeiltaste blättert');
@@ -113,6 +114,13 @@ if (await p.evaluate(() => !!D.ablauf)) {
   pruef((await p.textContent('#b-nr')).startsWith('Folie 1 von'), 'Fortbildung läuft am Beamer');
   await p.keyboard.press('n'); pruef(await p.locator('[data-tun="b-notiz"]').getAttribute('aria-pressed') === 'true', 'Taste N zeigt die Notiz'); await p.keyboard.press('Escape');
 }
+
+// Fertiges HTML, Fach-Ansicht, Sprung zu einer Druckvorlage
+const ohneJs = await b.newContext({ javaScriptEnabled: false }); const oj = await ohneJs.newPage();
+await oj.goto(U + 'k/ein-text-drei-niveaus/'); pruef((await oj.locator('#ansicht').innerText()).length > 3000, 'Keks ist ohne JavaScript lesbar');
+await oj.goto(U); pruef(await oj.locator('.themen li').count() === 9, 'Startseite ist ohne JavaScript lesbar'); await ohneJs.close();
+await p.goto(U + '#fach-chemie'); await p.waitForSelector('#liste .karte'); pruef((await p.locator('#liste h2').allTextContents()).includes('Geht in jedem Fach'), 'Fach-Ansicht zeigt auch fachunabhängige Kekse');
+await p.goto(U + '#blatt-9'); await p.waitForTimeout(150); pruef(await p.evaluate(() => { const y = document.getElementById('blatt-9').getBoundingClientRect().top; return y > 0 && y < 420; }), 'Link auf eine Druckvorlage springt hin');
 
 // Eine-Datei-Fassung
 const q = await ctx.newPage(); q.on('pageerror', (e) => fehler.push('offline: ' + e));
