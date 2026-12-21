@@ -173,9 +173,13 @@ function listeZeichnen() {
     const fach = D.faecher.find((f) => w.some((x) => x.length > 3 && [f.name, f.at, f.de].some((n) => n && falten(n).startsWith(x))));
     const wert = (k) => (w.every((x) => falten(k.titel).includes(x)) ? 0 : (fach && k.beispiele?.[fach.id]) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + x)) ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(x)) ? 2 : 3);
     const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || a[1].nr - b[1].nr).map((x) => x[1]);
-    if (ks.length) h += `<ul class="karten">${ks.map(karte).join('')}</ul>`;
     const ss = (D.seiten || []).filter((s) => w.every((x) => s.such.includes(x)));
-    if (ss.length) h += `<section class="kapitel" style="--guss:${GRAU}"><h2>Außerdem im Handbuch</h2><ul class="karten">${ss.map(seitenKarte).join('')}</ul></section>`;
+    const vorn = ss.filter((s) => w.every((x) => falten(`${s.titel} ${s.stich || ''}`).includes(x)));
+    const seitenBlock = (l, t) => (l.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>${t}</h2><ul class="karten">${l.map(seitenKarte).join('')}</ul></section>` : '');
+    const zuerst = vorn.length && !ks.some((k) => wert(k) < 2);
+    if (zuerst) h += seitenBlock(vorn, 'Im Handbuch');
+    if (ks.length) h += `${zuerst ? `<h2 class="frage">Kekse, in denen das vorkommt</h2>` : ''}<ul class="karten">${ks.map(karte).join('')}</ul>`;
+    h += seitenBlock(zuerst ? ss.filter((s) => !vorn.includes(s)) : ss, 'Außerdem im Handbuch');
   } else D.kapitel.forEach((kap) => {
     const ks = treffer.filter((k) => k.kapitel === kap.id);
     if (ks.length) h += `<section class="kapitel" style="--guss:${kap.guss}"><h2${F.kapitel ? ' class="nur-vorlesen"' : ''}>${esc(kap.titel)}</h2><ul class="karten">${ks.map(karte).join('')}</ul></section>`;

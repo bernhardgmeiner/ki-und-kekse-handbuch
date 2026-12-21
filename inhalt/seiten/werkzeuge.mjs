@@ -4,7 +4,7 @@ export default {
   nutzen: 'Acht Antworten für den Alltag, danach 44 Werkzeuge mit Kosten, Mindestalter und der Frage, ob die Klasse ein Konto braucht.',
   md: `| Du willst … | Dafür passt |
 | --- | --- |
-| deinen Unterricht vorbereiten | Den Chatbot, den deine Schule freigegeben hat. Gibt es keinen, privat ChatGPT, Gemini, Claude oder Mistral Vibe; alle vier haben einen Gratis-Tarif. Wie du anfängst, steht unter [„Noch nie einen Chatbot benutzt?“](#s-einstieg) |
+| deinen Unterricht vorbereiten | Den Chatbot, den deine Schule freigegeben hat. Gibt es noch keinen, kannst du ChatGPT, Gemini, Claude oder Mistral Vibe privat kennenlernen; alle vier haben einen Gratis-Tarif. Daten aus der Schule haben dort nichts verloren. Wie du anfängst, steht unter [„Noch nie einen Chatbot benutzt?“](#s-einstieg) |
 | dass die Klasse selbst mit einem Chatbot schreibt | {{fobizz oder schulKI|AIS.chat, fobizz oder schulKI}}. Die Schüler:innen kommen per Link oder Code hinein und brauchen kein Konto. |
 | Rückmeldungen auf Texte der Klasse | FelloFish: Abgabe per Link und unter Pseudonym, 100 Rückmeldungen gratis. Mit dem Schul-Chatbot geht {{keks:t16}}. |
 | Antworten nur aus deinen eigenen Unterlagen | Gemini Notebook, siehe {{keks:t18}}. Die Klasse kann nur mit Schulkonten von Google hinein, sonst bleibt es am Beamer. |

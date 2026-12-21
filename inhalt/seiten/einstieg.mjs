@@ -7,7 +7,7 @@ export default {
 
 ## 1. Einen Chatbot öffnen
 
-Hat deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}}, nimm das. Weißt du es nicht, frag bei Gelegenheit nach und probier es inzwischen privat mit einem dieser vier. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen.
+Hat deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}}, nimm das. Weißt du es nicht, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier kennen, ohne Daten aus der Schule. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen.
 
 Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Bei den anderen legst du beim ersten Mal ein Konto an. Dafür brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
 

@@ -69,6 +69,20 @@ Gezählt ist richtig, nur ist das Wasserstoffperoxid und kein Wasser.
 
 **Darauf achtest du:** Prüf, ob die Stoffe wirklich so reagieren. Claude nahm für eine Lücke Natrium, das an der Luft aber vor allem zu Peroxid verbrennt. Beim Kopieren gehen tiefgestellte Zahlen leicht verloren.`,
     },
+    physik: {
+      stufe: 8,
+      felder: {
+        fehler: 'Minuten als Kommazahl gelesen (30 min = 0,3 h); Watt nicht in Kilowatt umgerechnet',
+        aufgabe: 'Eine Kochplatte mit 1500 W läuft 20 Minuten. Wie viel elektrische Energie in kWh braucht sie?',
+      },
+      md: `**Elektrische Energie, {{8. Schulstufe|9. Klasse}}.** Aus der Fehlersuche:
+
+> Fernseher, 100 W, 30 Minuten. 1. 100 W = 0,1 kW. 2. 30 min = 0,3 h. 3. 0,1 kW · 0,3 h = 0,03 kWh.
+
+Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Für die Kochplatte kommen 0,5 kWh heraus.
+
+**Darauf achtest du:** Die Einheit gehört in jede Zeile, auch in die Lücken. Lass die Klasse zum Schluss schätzen, ob das Ergebnis zum Gerät passt.`,
+    },
     englisch: {
       stufe: 7,
       felder: {

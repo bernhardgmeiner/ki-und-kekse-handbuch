@@ -10,7 +10,7 @@ export default {
 **B, Karten:** Man sagt die Dezimalzahl laut und deckt dann auf. […]
 
 Zwei Einträge haben dieselbe Lösung: 1/2 und 3/6 ergeben beide 0,5. In dieser Richtung stört das nicht. Umgekehrt, von der Dezimalzahl zum Bruch, wären bei 0,5 zwei Antworten richtig.`,
-    von: 'Antwort von Claude auf den Prompt weiter unten, Dezember 2026, gekürzt',
+    von: 'Antwort von Claude, Dezember 2026, gekürzt',
   },
   passt: [['t12', 'das Spiel zur Klasse bringen'], ['n14', 'Zusammenhänge zeigen statt abfragen']],
 };

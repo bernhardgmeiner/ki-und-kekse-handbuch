@@ -11,7 +11,7 @@ export default {
 | 100 km/h | 27,8 m | 55,1 m | 82,9 m |
 
 Reaktionszeit 1 s, Bremsverzögerung 7 m/s²`,
-    von: 'Gebaut von Claude mit dem Prompt unten, Dezember 2026, von Hand nachgerechnet',
+    von: 'Aus der Simulation auf dieser Seite, gebaut von Claude, Dezember 2026, von Hand nachgerechnet',
   },
   passt: [['t22', 'die Vorhersage mit Karten abstimmen'], ['t12', 'die Datei zur Klasse bringen']],
 };
