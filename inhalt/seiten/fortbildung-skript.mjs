@@ -96,7 +96,7 @@ Fünf Minuten Reserve bleiben. Brauchst du sie nicht, gehen alle früher.
 
 ## Auf Papier: ohne freigegebenen Chatbot oder ohne Internet
 
-Hat eure Schule noch keinen Chatbot freigegeben, ist Papier der normale Weg. Ablauf, Zeiten, Blätter und Folien bleiben gleich, die Tischschilder brauchst du nicht. Um 14:00 lässt du den Absatz „Zwei Dinge vorweg“ weg. Diese drei Kästen ersetzen die im Ablauf:
+Hat eure Schule noch keinen Chatbot freigegeben, ist Papier der normale Weg. Ablauf, Zeiten, Blätter und Folien bleiben gleich, die Tischschilder brauchst du nicht. Um 13:50 hörst du nach „gleich anfangen“ auf, um 14:33 nach „die zweite Aufgabe dran“. Um 14:00 lässt du den Absatz „Zwei Dinge vorweg“ weg. Fragt jemand nach dem Datenschutz oder nach dem eigenen ChatGPT, sagst du: „Bei uns ist noch kein Chatbot freigegeben, deshalb arbeiten wir heute auf Papier.“ Diese drei Kästen ersetzen die im Ablauf:
 
 > 14:15: „Lest auf der Rückseite die vier Umbauten. Welchen davon habt ihr schon einmal gemacht? Erzählt es der Person neben euch.“
 

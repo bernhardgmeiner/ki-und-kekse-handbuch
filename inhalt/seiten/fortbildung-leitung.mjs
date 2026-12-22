@@ -21,7 +21,7 @@ Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fangt deshalb mi
 ### Was du zusagst
 
 1. Einen Chatbot, mit dem das Kollegium dienstlich arbeiten darf, oder einen Nachmittag auf Papier.
-2. Deinen Namen. Im Skript steht: „Für heute hat [Name] uns [Chatbot] freigegeben.“
+2. Deinen Namen. Im Skript steht: „Für heute hat [Name der Schulleitung] uns [Chatbot] freigegeben.“
 3. Eine Person, an die Fragen zu Datenschutz und Recht gehen.
 4. Dass du die Wünsche liest. Alle schreiben ohne Namen auf, was sie von der Schule brauchen, und du bekommst eine Zusammenfassung. Antworten auf jeden Zettel verspricht das Skript nicht.
 5. Zehn Minuten in einer Konferenz, etwa sechs Wochen danach.

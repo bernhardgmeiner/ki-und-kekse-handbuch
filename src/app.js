@@ -109,6 +109,7 @@ function kopfZeichnen() {
 const BRAUCHE = [
   ['t03', 'einen Text in drei Schwierigkeitsstufen'],
   ['t02', 'ein Arbeitsblatt zu einem Video'],
+  ['n02', 'Übungsaufgaben mit eingebautem Fehler'],
   ['t09', 'eine {{Hausübung|Hausaufgabe}}, die auch mit KI etwas bringt'],
   ['t13', 'Hilfe beim Korrigieren von Texten'],
   ['n15', 'eine {{Schularbeit|Klassenarbeit}}, die niemand missversteht'],
@@ -301,7 +302,7 @@ function paketeFuellen(w) {
   });
 }
 const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
-const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>`;
+const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf

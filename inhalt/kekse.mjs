@@ -48,7 +48,7 @@ export const KEKSE = [
   tuer(13, 'rueckmelden', 20),
   tuer(16, 'rueckmelden', 50, { konto: 'klasse' }),
   // Prüfen und beurteilen
-  neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 45, '45 Minuten, das eigene Durchrechnen eingeschlossen'),
+  neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 75, '60 bis 90 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
   neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, was sie danach aus dem Ergebnis machen.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),
@@ -115,7 +115,7 @@ export const ZAEHLER = 'kiundkekse';
 export const ZEIT_KARTE = {
   t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: '30 Min. in der Klasse', t14: '20 Min. in der Klasse',
   t11: 'eine Unterrichts\u00ADstunde', t23: 'eine Unterrichts\u00ADstunde', t16: 'eine Unterrichts\u00ADstunde', t04: 'eine Unterrichts\u00ADstunde', n10: 'eine Unterrichts\u00ADstunde', n13: 'eine Unterrichts\u00ADstunde', t21: 'eine Unterrichts\u00ADstunde',
-  n08: 'zwei Unterrichts\u00ADstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '45 Min.', t12: 'eine Stunde',
+  n08: 'zwei Unterrichts\u00ADstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '60 bis 90 Min.', t12: 'eine Stunde',
 };
 // Kekse für die Stunde, bei denen die Klasse kein Gerät braucht (höchstens ein Beamer)
 export const OHNE_GERAETE = ['t22', 'n01', 'n02', 'n04', 'n05', 't11', 't23', 'n07', 't04', 'n09', 'n10', 'n11', 'n12', 'n13', 't21'];

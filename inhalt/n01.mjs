@@ -53,7 +53,7 @@ Der schwierige Schritt:
 >
 > **6, vorne:** Mach dasselbe bei Firma B. Was gilt für die beiden Terme, wenn beide Firmen gleich viel verlangen? **Hinten:** 60 + 5x. Dann sind beide Terme gleich groß.
 
-**Darauf achtest du:** Steht die Gleichung schon auf Karte 6, streich sie dort. Bei genau 10 T-Shirts verlangen beide Firmen 110 Euro, günstiger ist B erst ab dem elften.`,
+**Darauf achtest du:** Karte 6 verrät zu viel, hinten stehen der zweite Term und die Gleichheit. Streich „60 + 5x“ und schreib stattdessen: „Setz zur Probe x = 3 ein, es müssen 75 Euro herauskommen.“ Bei genau 10 T-Shirts verlangen beide Firmen 110 Euro, günstiger ist B erst ab dem elften.`,
     },
     englisch: {
       stufe: 6,

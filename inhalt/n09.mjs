@@ -44,7 +44,7 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
     },
     mathematik: {
       stufe: 9,
-      md: `**Mathematik, {{9. Schulstufe|9. Klasse}}.** Mit welcher Wahrscheinlichkeit folgt auf „ist“ das Wort „in“? (2 von 3.) Wie wahrscheinlich sind „köln ist in deutschland .“ und „köln ist in österreich .“, wenn ihr beim Punkt beginnt? (Beide 1/3 · 2/3 · 1/2 = 1/9.) Und „köln ist hauptstadt .“? (1/3 · 1/3, also auch 1/9.)`,
+      md: `**Mathematik, {{10. Schulstufe|9. Klasse}}.** Mit welcher Wahrscheinlichkeit folgt auf „ist“ das Wort „in“? (2 von 3.) Wie wahrscheinlich sind „köln ist in deutschland .“ und „köln ist in österreich .“, wenn ihr beim Punkt beginnt? (Beide 1/3 · 2/3 · 1/2 = 1/9.) Und „köln ist hauptstadt .“? (1/3 · 1/3, also auch 1/9.)`,
     },
   },
 

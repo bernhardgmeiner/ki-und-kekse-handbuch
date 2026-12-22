@@ -56,14 +56,14 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
 **Darauf achtest du:** Die Umrechnung von km/h in m/s ist die häufigste Fehlerquelle im Code. Zum Prüfen: 50 km/h, 1 s Reaktionszeit und 7 m/s² ergeben rund 13,9 m Reaktionsweg und 13,8 m Bremsweg.`,
     },
     mathematik: {
-      stufe: 9, stufeDe: 10,
+      stufe: 10,
       felder: {
         thema: 'Sparen mit Zinseszins',
         formel: 'Endkapital = Startkapital mal (1 + Zinssatz/100) hoch Jahre',
         regler: 'Startkapital 100 bis 10.000 Euro; Zinssatz 0 bis 8 % pro Jahr; Laufzeit 1 bis 40 Jahre',
         achse: 'die Jahre',
       },
-      md: `**Exponentielles Wachstum, {{9. Schulstufe|10. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und leiten daraus eine Faustregel ab (etwa 70 geteilt durch den Zinssatz).
+      md: `**Exponentielles Wachstum, {{10. Schulstufe|10. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und leiten daraus eine Faustregel ab (etwa 70 geteilt durch den Zinssatz).
 
 **Darauf achtest du:** Inflation und Steuern fehlen im Modell. Beides gehört in den Kasten unter dem Diagramm.`,
     },
@@ -85,7 +85,9 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
         regler: 'Startzahl Hasen 0 bis 200; Startzahl Füchse 0 bis 50; Fangrate 0 bis 0,06',
         achse: 'die Zeit in Jahren, je eine Linie für Hasen und Füchse',
       },
-      md: `**Ökologie, {{9. Schulstufe|9. Klasse}}.** Mit dem Taschenrechner kommst du hier nicht weit, also prüf das Verhalten: Ohne Füchse müssen die Hasen ungebremst wachsen, ohne Hasen müssen die Füchse aussterben. Mit beiden müssen die Kurven gleichmäßig schwingen, die Füchse leicht versetzt nach den Hasen. Werden die Ausschläge von Runde zu Runde größer oder rutscht eine Kurve unter null, rechnet der Code zu grob. Schreib dann: „Rechne mit kleineren Zeitschritten.“`,
+      md: `**Ökologie, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Die Füchse jagen doppelt so erfolgreich. Gibt es dann auf Dauer mehr Füchse?“ Naheliegend ist ja. Im Modell sind es im Schnitt etwa halb so viele, weil auch die Hasen weniger werden.
+
+**Darauf achtest du:** Stell 100 Hasen, 30 Füchse und Fangrate 0,02 ein. Beide Kurven müssen waagrecht bleiben: Pro Jahr kommen 0,6 · 100 = 60 Hasen dazu, und 0,02 · 100 · 30 = 60 werden gefangen. Daraus werden 15 junge Füchse, und 0,5 · 30 = 15 sterben. Mit anderen Startzahlen müssen die Kurven gleichmäßig schwingen, die Füchse leicht versetzt nach den Hasen. Werden die Ausschläge von Runde zu Runde größer oder rutscht eine Kurve unter null, rechnet der Code zu grob. Schreib dann: „Rechne mit kleineren Zeitschritten.“`,
     },
   },
 

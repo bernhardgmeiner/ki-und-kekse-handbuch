@@ -23,7 +23,7 @@ Diese Aufgabenformen kennt die Klasse: {formen}
 
 Geh in drei Runden vor und warte nach jeder auf meine Antwort.
 
-Runde 1: nur ein Bauplan als Tabelle: Aufgabe | was sie prüft | wiedergeben, anwenden oder begründen | Punkte | Minuten. Die Punkte schlägst du vor. Alles aus meiner Stoffliste kommt dran, und mindestens eine Aufgabe verlangt eine Begründung. Lass fünf Minuten zum Durchlesen frei.
+Runde 1: nur ein Bauplan als Tabelle: Aufgabe | was sie prüft | wiedergeben, anwenden oder begründen | Punkte | Minuten. Die Punkte schlägst du vor. Alles aus meiner Stoffliste kommt dran, und mindestens eine Aufgabe verlangt eine Begründung. Lass etwa ein Zehntel der Arbeitszeit zum Durchlesen frei.
 
 Runde 2: Gruppe A und Gruppe B, ohne Lösungen, mit Punkten bei jeder Teilaufgabe. Jede Aufgabe verlangt genau das, was sie laut Bauplan prüft. Beide Gruppen haben dieselben Formen und gleich viele Teilaufgaben, Lücken und Schritte, aber andere Zahlen oder Beispiele. Wo eine Gruppe ein Minus, einen Bruch oder eine Ausnahme hat, hat die andere das auch. Verwende nur Stoff aus meiner Liste, auch in den Lesetexten. Die schreibst du neu. Wo eine Abbildung nötig ist, beschreib sie in eckigen Klammern.
 

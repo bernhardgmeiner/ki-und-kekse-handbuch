@@ -55,7 +55,7 @@ function zeichne() {
   $('es').textContent = `${z(e.s)} m`; $('er').textContent = `${z(e.r)} m`; $('eb').textContent = `${z(e.b)} m`;
   const c = $('c'), g = c.getContext('2d'), breit = c.parentElement.clientWidth, hoch = Math.max(300, Math.min(innerHeight * .62, breit * .72)), d = devicePixelRatio || 1;
   c.width = breit * d; c.height = hoch * d; c.style.height = hoch + 'px'; g.scale(d, d);
-  const px = Math.max(15, Math.min(24, breit / 34)), L = px * 3.6, U = px * 3.4, R = 14, O = 16;
+  const px = Math.max(15, Math.min(24, breit / 34)), L = px * 3.6, U = px * 3.4, R = px * 1.4, O = 16;
   // Dieselbe Skala für alle Kurven im Bild, bis zur höchsten
   const hoechste = Math.max(rechne(130, w.t, w.a).s, ...gemerkt.map((m) => rechne(130, m.t, m.a).s));
   const schritt = [10, 20, 25, 50, 100].find((s) => hoechste / s <= 6) || 100, max = Math.ceil(hoechste / schritt) * schritt;

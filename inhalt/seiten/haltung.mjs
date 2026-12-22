@@ -15,7 +15,7 @@ Meine Aufgabe ist es nicht, aus Schüler:innen professionelle Konsument:innen vo
 
 ## 3. Lernen braucht Widerstand
 
-Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer schreiben kann, hat schlechte Texte verfasst und selbst überarbeitet. Wer den Widerstand auslagert, lagert das Lernen mit aus. Das ist meine Überzeugung. Die Forschung dazu ist jung, einen ersten Hinweis gibt der Keks {{keks:n07}}. Für die Kekse heißt das: Die KI darf dir Arbeit abnehmen. Den Schüler:innen nimmt sie nur ab, was nicht das Lernziel ist.
+Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer schreiben kann, hat schlechte Texte verfasst und selbst überarbeitet. Wer den Widerstand auslagert, lagert das Lernen mit aus. Das ist meine Überzeugung. Dass eigenes Üben und Abrufen das Behalten stärkt, ist lange untersucht (etwa von Henry Roediger und Jeffrey Karpicke, 2006). Was geschieht, wenn eine KI diesen Teil übernimmt, weiß man erst in Ansätzen; den Stand findest du unter [„Forschung“](#s-forschung). Für die Kekse heißt das: Die KI darf dir Arbeit abnehmen. Den Schüler:innen nimmt sie nur ab, was nicht das Lernziel ist.
 
 ## 4. Wissen zuerst
 

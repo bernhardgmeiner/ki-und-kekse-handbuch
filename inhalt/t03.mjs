@@ -128,7 +128,7 @@ Text:
       stufe: 6,
       felder: {
         aspekt: 'eine zweite Frage, für die man weiterrechnen muss',
-        kerninhalte: 'Zahlen, Einheiten und gesuchte Größe bleiben gleich. Nichts wird gerundet. Kein Hinweis auf die Rechenart.',
+        kerninhalte: 'Der Bus für den Ausflug der {{2B|6b}} kostet 312 Euro. 24 Schüler:innen fahren mit. Alle zahlen gleich viel. Gesucht ist der Betrag pro Person.',
         text: 'Für den Ausflug der {{2B|6b}} {{verrechnet|berechnet}} ein Busunternehmen Fahrtkosten {{in der Höhe von|in Höhe von}} 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?',
       },
       md: `**Textaufgabe, {{6. Schulstufe|6. Klasse}}.** Die Rechnung bleibt gleich, nur die Sprache ändert sich.
