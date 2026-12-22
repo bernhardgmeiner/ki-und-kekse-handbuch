@@ -1,10 +1,16 @@
 name: Handbuch bauen und veröffentlichen
-# Läuft bis zum Launch nur von Hand (Actions → Run workflow).
-# Für die automatische Veröffentlichung bei jedem Push die drei Zeilen unten einkommentieren.
+# Läuft nur von Hand: Actions → „Handbuch bauen und veröffentlichen“ → Run workflow.
+# „probe“: unter https://bernhardgmeiner.github.io/ki-und-kekse-handbuch/, für Suchmaschinen gesperrt, ohne eigene Domain.
+# „start“: unter https://kiundkekse.bernhardgmeiner.com (vorher beim DNS-Anbieter CNAME kiundkekse → bernhardgmeiner.github.io).
+# Einmalig davor: Settings → Pages → Source „GitHub Actions“.
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
+    inputs:
+      fassung:
+        description: Probe unter der GitHub-Adresse oder Start unter der eigenen Domain
+        type: choice
+        options: [probe, start]
+        default: probe
 permissions:
   contents: read
   pages: write
@@ -22,8 +28,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node build.mjs
-      - run: cp CNAME dist/CNAME
+      - name: Probe bauen
+        if: inputs.fassung != 'start'
+        run: node build.mjs
+        env:
+          GESPERRT: '1'
+          BASIS: https://bernhardgmeiner.github.io/ki-und-kekse-handbuch/
+      - name: Start bauen
+        if: inputs.fassung == 'start'
+        run: node build.mjs && cp CNAME dist/CNAME
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -249,7 +249,7 @@ for (const name of demoNamen) {
   writeFileSync(`${ZIEL}/werkzeuge/${name}/index.html`, h);
   demos[name] = h;
 }
-if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync(`${ZIEL}/werkzeuge/gemeinsam.css`, readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/\.\.\/statisch\/schrift\//g, '../schrift/'));
+if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync(`${ZIEL}/werkzeuge/gemeinsam.css`, readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/(?:\.\.\/)+statisch\/schrift\//g, '../schrift/'));
 for (const f of ['icon-192.png', 'icon-512.png']) { if (!existsSync(`statisch/${f}`)) throw new Error('Icon fehlt: ' + f); copyFileSync(`statisch/${f}`, `${ZIEL}/${f}`); }
 if (demoNamen.has('echt-oder-ki') && !existsSync(`${KAL}werkzeuge/echt-oder-ki/bilder/bild-01.jpg`)) throw new Error('Bilder von „Echt oder KI“ fehlen');
 if (daten.zaehler) copyFileSync(`${KAL}zaehler.js`, `${ZIEL}/zaehler.js`);

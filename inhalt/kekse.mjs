@@ -3,7 +3,7 @@
 // konto: wer ein KI-Konto braucht (niemand | du | klasse). stufe: alle | ober.
 // Schreibweisen für den Länder-Schalter: {{österreichisch|deutsch}}.
 
-export const BASIS = 'https://kiundkekse.bernhardgmeiner.com/';
+export const BASIS = process.env.BASIS || 'https://kiundkekse.bernhardgmeiner.com/';
 export const STAND = 'Dezember 2026';
 
 export const KAPITEL = [
