@@ -17,7 +17,7 @@ p.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
 p.on('pageerror', (e) => fehler.push(String(e)));
 const ZAHL = await (async () => { await p.goto(U); await p.waitForSelector('.zeile'); return p.evaluate(() => D.kekse.length); })();
 pruef((await p.textContent('h1')).startsWith(`${ZAHL} kurze Anleitungen`), 'Startseite sagt, was das ist');
-pruef(await p.locator('.start-spalten section:first-child .zeile').count() === 8, 'Startseite: acht Zeilen „Ich brauche …“');
+pruef(await p.locator('.start-spalten section:first-child .zeile').count() === 9, 'Startseite: neun Zeilen „Ich brauche …“');
 pruef(await p.locator('.themen a').count() === 9, 'Startseite: neun Themen');
 pruef((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Startseite ragt am Handy nicht über den Rand');
 await p.screenshot({ path: 'bilder/01-start.png' });

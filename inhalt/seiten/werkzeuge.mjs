@@ -1,6 +1,7 @@
 export default {
   titel: 'Welches Werkzeug nehme ich?',
   kurz: 'Werkzeuge',
+  stichworte: 'DSGVO Datenschutz Altersgrenze Mindestalter Kosten gratis Konto',
   nutzen: 'Acht Antworten für den Alltag, danach 44 Werkzeuge mit Kosten, Mindestalter und der Frage, ob die Klasse ein Konto braucht.',
   md: `| Du willst … | Dafür passt |
 | --- | --- |

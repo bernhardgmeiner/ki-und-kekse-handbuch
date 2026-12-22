@@ -81,7 +81,7 @@ export const FAECHER = [
   { id: 'physik', name: 'Physik' },
   { id: 'chemie', name: 'Chemie' },
   { id: 'geschichte', name: 'Geschichte' },
-  { id: 'geographie', name: 'Geographie', at: 'Geographie und wirtschaftliche Bildung', de: 'Erdkunde' },
+  { id: 'geographie', name: 'Geographie', at: 'Geographie und wirtschaftliche Bildung', de: 'Erdkunde', such: 'GWB GW' },
 ];
 
 // Buchseiten neben den Keksen, in Buchreihenfolge (Dateien in inhalt/seiten/)

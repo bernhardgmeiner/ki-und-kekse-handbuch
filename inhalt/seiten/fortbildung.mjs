@@ -2,7 +2,7 @@
 // Die Mails gehen als reiner Text hinaus, der Länder-Schalter wirkt dort nicht: keine Wörter verwenden, die in Deutschland anders heißen.
 const BUCH = 'https://kiundkekse.bernhardgmeiner.com/';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/\n/g, '&#10;');
-const knopf = (betreff, text) => `<p class="leiste"><a class="knopf klein" href="mailto:?subject=${encodeURIComponent(betreff)}&amp;body=${encodeURIComponent(text)}">Als E-Mail öffnen</a><button class="knopf klein" data-tun="mail-kopieren" data-mail="${esc(text)}">Text kopieren</button></p>`;
+const knopf = (betreff, text) => `<p class="leiste"><a class="knopf klein" href="mailto:?subject=${encodeURIComponent(betreff)}&amp;body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}">Als E-Mail öffnen</a><button class="knopf klein" data-tun="mail-kopieren" data-mail="${esc(text)}">Text kopieren</button></p>`;
 const brief = (betreff, text) => `<div style="overflow-wrap:anywhere">\n\n> **${betreff}**\n>\n${text.replace('Grüße\n', 'Grüße  \n').replace('https:', 'https\\:').split('\n').map((z) => `> ${z}`).join('\n')}\n\n</div>\n\n${knopf(betreff, text)}`;
 
 const BITTE = `Hallo [Name],

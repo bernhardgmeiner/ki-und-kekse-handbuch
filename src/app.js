@@ -14,7 +14,7 @@ const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { re
 // Der Suchtext entsteht erst bei der ersten Suche aus den Daten; so bleibt die Seite beim Laden klein.
 const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard']);
 const texte = (x) => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(texte).join(' ') : x && typeof x === 'object' ? Object.entries(x).map(([s, w]) => (NICHT_SUCHEN.has(s) ? '' : texte(w))).join(' ') : '');
-[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...Object.keys(k.beispiele || {}).map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
+[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...Object.keys(k.beispiele || {}).map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de, f.such].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
 
 // ---------- Zustand ----------
 const SCHLUESSEL = 'kk-handbuch-v1';
@@ -36,6 +36,15 @@ const LANG = new Set(D.kekse.flatMap((k) => (k.prompts || []).flatMap((p) => p.f
 const felderZumSpeichern = () => Object.fromEntries(Object.entries(Z.felder).map(([kid, ps]) => [kid, Object.fromEntries(Object.entries(ps).map(([pid, fs]) => [pid, Object.fromEntries(Object.entries(fs).filter(([f]) => !LANG.has(`${kid}|${pid}|${f}`)))]))]));
 const merken = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ ...Z, felder: felderZumSpeichern() })); } catch {} };
 const F = { q: '', zeit: 0, kapitel: '', ohneGeraete: false, offen: false, fach: false };
+// Das Buch ist in mehreren Tabs offen: Was dort gemerkt oder eingestellt wird, gilt auch hier
+addEventListener('storage', (e) => {
+  if (e.key !== SCHLUESSEL) return; let r; try { r = JSON.parse(e.newValue || '{}'); } catch { return; }
+  for (const n of ['getan', 'dose']) Z[n] = Array.isArray(r[n]) ? r[n].filter((x) => KEKS[x]) : [];
+  if (r.land === 'at' || r.land === 'de') Z.land = r.land;
+  Z.fach = typeof r.fach === 'string' ? r.fach : ''; Z.stufe = typeof r.stufe === 'string' ? r.stufe : '';
+  for (const [kid, ps] of Object.entries(r.felder || {})) if (KEKS[kid] && kid !== aktuell?.id) for (const [pid, fs] of Object.entries(ps)) Object.assign((Z.felder[kid] ??= {})[pid] ??= {}, fs);
+  kopfZeichnen(); if (location.hash === '#dose') doseSeite(null);
+});
 
 // ---------- Kleinteile ----------
 const KEKS_RASTER = D.raster.keks12.trim().split('\n');
@@ -146,7 +155,14 @@ function start() {
 
 // ---------- Alle Kekse: Suche, Filter, Liste ----------
 // Kurze Wörter zählen nur als ganzes Wort, sonst findet „DaZ“ jedes „dazu“
-const wortDrin = (text, x) => (x.length > 3 ? text.includes(x) : new RegExp(`(^|[^a-zäöüß0-9])${x.replace(/[^a-zäöüß0-9]/g, '\\$&')}($|[^a-zäöüß0-9])`).test(text));
+// (kommt es nirgends als ganzes Wort vor, zählt der Wortanfang: „Bio“, „Geo“)
+const kurzMuster = (x, ganz) => new RegExp(`(^|[^a-z0-9])${x.replace(/[^a-z0-9]/g, '\\$&')}${ganz ? '($|[^a-z0-9])' : ''}`);
+const MUSTER = new Map();
+function wortDrin(text, x) {
+  if (x.length > 3) return text.includes(x);
+  if (!MUSTER.has(x)) { const g = kurzMuster(x, true); MUSTER.set(x, [...D.kekse, ...(D.seiten || [])].some((k) => g.test(k.such)) ? g : kurzMuster(x, false)); }
+  return MUSTER.get(x).test(text);
+}
 function passt(k) {
   if (F.kapitel && k.kapitel !== F.kapitel) return false;
   if (F.zeit && k.zeit > F.zeit) return false;
@@ -302,7 +318,7 @@ function paketeFuellen(w) {
   });
 }
 const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
-const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
+const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}-fenster">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
@@ -426,15 +442,18 @@ function beamerZeichnen() {
 const beamerNotiz = () => { const s = B.k.schritte[B.i]; $('#b-notiz').hidden = !B.notiz || !s.notizHtml; };
 const uhrStand = () => { const m = Number($('#b-min').value); return (B.z[B.k.ablauf ? B.i : 'alle'] ??= { min: m, rest: m * 60, ende: 0, aus: false }); };
 function uhrZeichnen() {
-  if (B.k.ablauf && !B.k.schritte[B.i].min) { $('#beamer').classList.remove('zeit-um'); return; }
+  // Läuft die Zeit einer anderen Folie ab, steht das auch hier
+  const fremd = B.k.ablauf ? Object.entries(B.z).find(([i, x]) => Number(i) !== B.i && (x.gemeldet || (x.ende && x.ende <= Date.now()))) : null;
+  if (fremd) { Object.assign(fremd[1], { rest: 0, ende: 0, aus: true, gemeldet: true }); $('#b-nr').textContent = `Folie ${B.i + 1} von ${B.k.schritte.length} · Zeit ist um (Folie ${Number(fremd[0]) + 1})`; $('#beamer').classList.add('zeit-um'); if (!B.k.schritte[B.i].min) return; }
+  else if (B.k.ablauf && !B.k.schritte[B.i].min) { $('#beamer').classList.remove('zeit-um'); return; }
   const z = uhrStand(); const o = $('#b-uhr');
   if (z.ende) { z.rest = Math.max(0, Math.round((z.ende - Date.now()) / 1000)); if (!z.rest) { z.ende = 0; z.aus = true; } }
   o.textContent = z.aus ? 'Zeit ist um' : `${Math.floor(z.rest / 60)}:${String(z.rest % 60).padStart(2, '0')}`;
-  o.classList.toggle('aus', z.aus); $('#beamer').classList.toggle('zeit-um', z.aus);
+  z.gemeldet = false; o.classList.toggle('aus', z.aus); $('#beamer').classList.toggle('zeit-um', z.aus || !!fremd);
   $('[data-tun="b-uhr"]').textContent = z.ende ? 'Pause' : 'Start';
 }
 function beamerAuf(k) {
-  $('#beamer .uhr').hidden = false; $('#b-notiz').hidden = true; B.notiz = false; $('[data-tun="b-notiz"]').hidden = !k.ablauf;
+  $('#beamer .uhr').hidden = false; $('#b-notiz').hidden = true; B.notiz = false; $('[data-tun="b-notiz"]').setAttribute('aria-pressed', 'false'); $('[data-tun="b-notiz"]').hidden = !k.ablauf;
   B.vorher = document.activeElement; $$('header.kopf, main, footer.fuss').forEach((e) => { e.inert = true; });
   if (B.k !== k) { B.k = k; B.i = 0; B.z = {}; }   // nach einem versehentlichen Esc geht es bei derselben Folie weiter
   beamerZeichnen(); uhrZeichnen(); clearInterval(B.takt); B.takt = setInterval(uhrZeichnen, 1000);
@@ -442,7 +461,7 @@ function beamerAuf(k) {
   try { $('#beamer').requestFullscreen?.().catch(() => {}); } catch {}
   $('[data-tun="b-weiter"]').focus();
 }
-function beamerZu() { $$('header.kopf, main, footer.fuss').forEach((e) => { e.inert = false; }); try { B.vorher?.focus?.(); } catch {} clearInterval(B.takt); $('#beamer').hidden = true; document.body.style.overflow = ''; try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} }
+function beamerZu() { $$('header.kopf, main, footer.fuss').forEach((e) => { e.inert = false; }); clearInterval(B.takt); $('#beamer').hidden = true; document.body.style.overflow = ''; const hin = () => (B.vorher?.offsetParent ? B.vorher : $('[data-tun="mehr"]'))?.focus({ preventScroll: true }); try { if (document.fullscreenElement) document.exitFullscreen().then(hin, hin); else hin(); } catch { hin(); } }
 
 // ---------- Wege ----------
 let aktuell = null; let merkHinweis = false;
@@ -493,6 +512,8 @@ addEventListener('hashchange', () => { if (location.hash.startsWith('#b-') && $(
 // ---------- Ereignisse ----------
 document.addEventListener('click', (e) => {
   if (e.target.closest('.sprung')) { e.preventDefault(); $('#ansicht').focus(); $('#ansicht').scrollIntoView(); return; }
+  // Wer ein Thema oder „Alle“ antippt, sieht alles; nur die Zurück-Taste behält Suche und Filter
+  if (e.target.closest('a[href="#alle"],a[href^="#thema-"]')) Object.assign(F, { q: '', zeit: 0, ohneGeraete: false, offen: false, fach: false });
   const t = e.target.closest('[data-tun],[data-filter],[data-land]'); if (!e.target.closest('#mehr-menue,[data-tun="mehr"]')) mehrZu(); if (!t) return;
   if (t.dataset.land) { Z.land = t.dataset.land; merken(); weg(false); if ($('#einstellungen').open) einstellungenFuellen(); fokusAuf(`[data-land="${Z.land}"]`); return; }
   if (t.dataset.filter) {
@@ -503,7 +524,7 @@ document.addEventListener('click', (e) => {
   }
   const tun = t.dataset.tun; const k = aktuell;
   if (!k && /^(prompt-|beispiel|beamer)/.test(tun)) return;
-  if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'Gemerkt' : 'Merken'; if (location.hash === '#dose') doseSeite(null); else if (inDose(id) && !merkHinweis) { merkHinweis = true; hinweis(`<b>Gemerkt</b>, aber nur in diesem Browser. ${IN_APP ? 'Du bist gerade in einer App: Öffne die Seite über das Menü (⋯) im Browser.' : 'Für ein anderes Gerät:'} <a href="#dose">Auswahl weiterschicken</a>`); } }
+  if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'Gemerkt' : 'Merken'; if (location.hash === '#dose') doseSeite(null); else if (!inDose(id)) $('#hinweis').hidden = true; else if (!merkHinweis) { merkHinweis = true; hinweis(`<b>Gemerkt</b>, aber nur in diesem Browser. ${IN_APP ? 'Du bist gerade in einer App: Öffne die Seite über das Menü (⋯) im Browser.' : 'Für ein anderes Gerät:'} <a href="#dose">Auswahl weiterschicken</a>`); } }
   else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); $$(`[data-tun="getan"][data-id="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', getan(id)); b.textContent = getan(id) ? 'Probiert ✓' : 'Als probiert abhaken'; }); const bild = $('.keks-kopf .keks'); if (bild) bild.outerHTML = keksSvg(KAP[KEKS[id].kapitel].guss, getan(id)); }
   else if (tun === 'filter-reset') { Object.assign(F, { q: '', zeit: 0, ohneGeraete: false, offen: false, fach: false }); if (location.hash === '#alle') alle(''); else location.hash = 'alle'; }
   else if (tun === 'suchen') { const da = () => { const q = $('#q'); if (q) q.focus(); }; if ($('#q')) da(); else { location.hash = 'alle'; setTimeout(da, 60); } }
@@ -545,7 +566,7 @@ document.addEventListener('click', (e) => {
   else if (tun === 'b-uhr') {
     const z = uhrStand();
     if (z.ende) { uhrZeichnen(); z.ende = 0; }
-    else { Object.values(B.z).forEach((x) => { x.ende = 0; }); if (!z.rest) z.rest = z.min * 60; z.aus = false; z.ende = Date.now() + z.rest * 1000; }
+    else { Object.values(B.z).forEach((x) => { if (x.ende) { x.rest = Math.max(0, Math.round((x.ende - Date.now()) / 1000)); x.aus = !x.rest; x.ende = 0; } }); if (!z.rest) z.rest = z.min * 60; z.aus = false; z.ende = Date.now() + z.rest * 1000; }
     uhrZeichnen();
   }
 });

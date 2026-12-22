@@ -80,7 +80,7 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   // In der deutschen Fassung des Handbuchs (Name des Rahmens) heißen Schulstufe und Schularbeit anders
-  var DE = window.name === 'kk-de';
+  var DE = /^kk-de/.test(window.name);
   if (DE) {
     document.querySelector('p.demo').textContent = 'Demo mit erfundenen Aufgaben: Englisch, 8. Klasse';
     document.querySelector('#s-start h2').textContent = 'Deine Punkte bei der Klassenarbeit';

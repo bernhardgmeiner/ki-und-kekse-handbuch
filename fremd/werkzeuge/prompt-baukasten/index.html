@@ -116,7 +116,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     { n: 'Biologie', fach: 'Biologie', stufe: 'Unterstufe', thema: 'Organe und ihre Aufgaben', form: 'zuordnen' }
   ];
   // In der deutschen Fassung des Handbuchs (Name des Rahmens) heißen Schulstufe und Fach anders
-  var DE = window.name === 'kk-de';
+  var DE = /^kk-de/.test(window.name);
   if (DE) {
     BEISPIELE.forEach(function (b) { b.stufe = b.stufe.replace(/^(\d+)\. Schulstufe$/, '$1. Klasse').replace('Unterstufe', '7. Klasse'); b.fach = b.fach.replace('Geographie und wirtschaftliche Bildung', 'Erdkunde'); });
     document.querySelector('label[for="stufe"]').textContent = 'Klasse oder Lernjahr';
