@@ -2,7 +2,7 @@
 export default {
   id: 'n08',
   brauchst: 'einen Chatbot, den alle in der Klasse gleich nutzen können, und einen Drucker',
-  einstieg: `Wenn KI bei einer Arbeit erlaubt ist, stellt sich die Frage, was dann noch beurteilt wird. In Bayern können berufliche Schulen seit August 2026 in einem Schulversuch eine Antwort erproben: Alle arbeiten mit demselben Werkzeug, und beurteilt wird, wie die Schüler:innen damit umgehen und was sie aus dem Ergebnis machen. Das Muster lässt sich im Kleinen ausprobieren, als Übung und ohne Note, bevor du es in eine Leistungsfeststellung nimmst.`,
+  einstieg: `Wenn KI bei einer Arbeit erlaubt ist, stellt sich die Frage, was dann noch beurteilt wird. In Bayern können berufliche Schulen seit August 2026 in einem Schulversuch eine Antwort erproben: Alle arbeiten mit demselben Werkzeug, und beurteilt wird, wie die Schüler:innen damit umgehen und was sie aus dem Ergebnis machen. Das Muster lässt sich im Kleinen ausprobieren, als Übung und ohne Note, bevor du es in {{eine Leistungsfeststellung|einen Leistungsnachweis}} nimmst.`,
 
   schritte: [
     { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Ein Sachtext, ein Konzept oder ein Plan mit Bezug auf die Klasse, den Ort oder eigene Daten.` },
@@ -69,7 +69,7 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
     { p: 'Die Notizen kommen auch von der KI.', l: `Frag am Tisch nach: „Woher weißt du, dass das falsch ist?“ Als Antwort zählt eine Quelle außerhalb des Chats, etwa das Buch oder die eigene Messung.` },
     { p: 'Der Schul-Chatbot ist schwächer als das, was manche zu Hause haben.', l: `Bleib trotzdem dabei. An einem mittelmäßigen Entwurf gibt es mehr zu prüfen.` },
     { p: 'Die Fassungen gleichen sich.', l: `Nimm eine Aufgabe, bei der jede:r etwas Eigenes ergänzen muss: eine Beobachtung, eine Messung, den eigenen Wohnort.` },
-    { p: 'Ich weiß nicht, ob ich das benoten darf.', l: `Probier das Muster als Übung aus. Was als Leistungsfeststellung zählt, regeln deine Schulart und dein Land. Für eine Note klärst du die Form vorher mit der Schulleitung.` },
+    { p: 'Ich weiß nicht, ob ich das benoten darf.', l: `Probier das Muster als Übung aus. Was als {{Leistungsfeststellung|Leistungsnachweis}} zählt, regeln deine Schulart und dein Land. Für eine Note klärst du die Form vorher mit der Schulleitung.` },
   ],
 
   weiter: [

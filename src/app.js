@@ -299,7 +299,7 @@ function paketeFuellen(w) {
   });
 }
 const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
-const demoRahmen = (name, titel) => `<iframe class="demo" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>`;
+const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
@@ -511,7 +511,7 @@ document.addEventListener('click', (e) => {
     // Fach und Stufe wandern in die Einstellungen (und folgen damit dem Länder-Schalter), der Rest in die Felder
     const alt = { ...(Z.felder[k.id][p.id] || {}) }; p.felder.forEach((f) => { if (f.typ === 'fach' || f.typ === 'stufe') delete alt[f.k]; });
     if (p.felder.some((f) => f.typ === 'fach')) Z.fach = t.dataset.fach;
-    if (p.felder.some((f) => f.typ === 'stufe') && b.stufe) Z.stufe = String(b.stufe);
+    if (p.felder.some((f) => f.typ === 'stufe') && b.stufe) Z.stufe = String((Z.land === 'de' && b.stufeDe) || b.stufe);
     Z.felder[k.id][p.id] = { ...alt, ...b.felder };
     merken(); keksSeite(k); $(`[data-prompt-box="${p.id}"]`).scrollIntoView({ block: 'center' });
   }

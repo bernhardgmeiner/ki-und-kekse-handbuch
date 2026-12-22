@@ -104,7 +104,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     memory: { name: 'Memory', ablauf: 'Verdeckte Karten, immer zwei aufdecken. Ein Paar besteht aus Begriff und passendem Gegenstück. Gefundene Paare bleiben offen; das Spiel zählt die Züge. Passt ein Eintrag zu zwei Gegenstücken, sag es mir, bevor du baust.' },
     rechnen: { name: 'Rechentrainer mit Rechenweg', ablauf: 'Pro Aufgabe gibt es ein Eingabefeld und den Knopf „Prüfen“. 0,5 und 0.50 gelten gleich; bei Brüchen zählt die verlangte Form. Bei einem Fehler zeigt der Knopf „Rechenweg“ die Lösung Schritt für Schritt.', erzeugt: true }
   };
-  // Beispiele nach der GRG-23-Seite; Französisch wie im Türchen
+  // Beispiele
   var BEISPIELE = [
     { n: 'Französisch', fach: 'Französisch', stufe: '1. Lernjahr', thema: 'En ville', form: 'zuordnen', ort: 'am Handy', minuten: 2, anzahl: 8, rueck: 'sofort nach jeder Aufgabe', sprache: 'Deutsch',
       inhalt: 'la gare – der Bahnhof\nla poste – die Post\nle marché – der Markt\nla pharmacie – die Apotheke\nle musée – das Museum\nla mairie – das Rathaus\nl\'école (f.) – die Schule\nle pont – die Brücke' },
@@ -115,6 +115,13 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     { n: 'Geschichte', fach: 'Geschichte', stufe: 'Unterstufe', thema: 'Französische Revolution: Ereignisse 1789 bis 1799', form: 'reihe' },
     { n: 'Biologie', fach: 'Biologie', stufe: 'Unterstufe', thema: 'Organe und ihre Aufgaben', form: 'zuordnen' }
   ];
+  // In der deutschen Fassung des Handbuchs (Name des Rahmens) heißen Schulstufe und Fach anders
+  var DE = window.name === 'kk-de';
+  if (DE) {
+    BEISPIELE.forEach(function (b) { b.stufe = b.stufe.replace(/^(\d+)\. Schulstufe$/, '$1. Klasse').replace('Unterstufe', '7. Klasse'); b.fach = b.fach.replace('Geographie und wirtschaftliche Bildung', 'Erdkunde'); });
+    document.querySelector('label[for="stufe"]').textContent = 'Klasse oder Lernjahr';
+  }
+  var STUFENWORT = DE ? 'Klassenstufe' : 'Schulstufe';
   function wert(id, ersatz) { var v = $(id).value.trim(); return v || ersatz; }
   function radio(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
   // Zahl aus einem Feld, auf den erlaubten Bereich begrenzt
@@ -151,7 +158,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     } else if (inhalt) {
       p.push('Inhalte: Verwende ausschließlich diese Inhalte und erfinde keine dazu:\n' + inhalt);
     } else {
-      p.push('Inhalte: Schlag mir ' + (anzahl === 1 ? 'eine Aufgabe vor, die zu Schulstufe und Thema passt, und zeig sie mir' : anzahl + ' Aufgaben vor, die zu Schulstufe und Thema passen, und zeig sie mir als Liste') + ', bevor du baust. Ich prüfe sie zuerst.');
+      p.push('Inhalte: Schlag mir ' + (anzahl === 1 ? 'eine Aufgabe vor, die zu ' + STUFENWORT + ' und Thema passt, und zeig sie mir' : anzahl + ' Aufgaben vor, die zu ' + STUFENWORT + ' und Thema passen, und zeig sie mir als Liste') + ', bevor du baust. Ich prüfe sie zuerst.');
     }
     p.push('Regeln: keine Namen abfragen, nichts speichern, verschicken oder nachladen, große Schrift, mit Tastatur und Touch bedienbar.');
     p.push('');

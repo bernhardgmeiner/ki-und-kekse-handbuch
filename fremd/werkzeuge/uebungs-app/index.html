@@ -79,6 +79,12 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  // In der deutschen Fassung des Handbuchs (Name des Rahmens) heißen Schulstufe und Schularbeit anders
+  var DE = window.name === 'kk-de';
+  if (DE) {
+    document.querySelector('p.demo').textContent = 'Demo mit erfundenen Aufgaben: Englisch, 8. Klasse';
+    document.querySelector('#s-start h2').textContent = 'Deine Punkte bei der Klassenarbeit';
+  }
   var LESETEXT = [
     'The Repair Café',
     'On the first Saturday of every month, the community centre in our town turns into a Repair Café. People bring broken things like toasters, bikes, jeans or old radios, and volunteers help them fix them for free. The idea started in Amsterdam in 2009 and has spread to many countries.',
@@ -86,7 +92,7 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
     'Not everything can be saved. Tom says that about one in three things can’t be repaired, often because spare parts are missing. Visitors pay nothing, but many leave a small donation for tools and coffee.'
   ];
   // Bereiche der erfundenen Schularbeit; ueben = false lässt sich in der Datei nicht prüfen.
-  // „Weiterlernen“: thema ergibt „Erklär mir <thema> in drei Sätzen …“ (Passiv wortgleich mit Türchen 12), auftrag ersetzt den ganzen Auftrag
+  // „Weiterlernen“: thema ergibt „Erklär mir <thema> in drei Sätzen …“, auftrag ersetzt den ganzen Auftrag
   var BEREICHE = [
     { id: 'listening', name: 'Listening', max: 10, ueben: false, im: 'beim Hörverstehen', thema: 'wie ich mich auf Hörtexte vorbereite' },
     { id: 'reading', name: 'Reading', max: 10, ueben: true, im: 'beim Leseverstehen', auftrag: 'Erklär mir in drei Sätzen, wie ich bei einem Lesetext mit Fragen vorgehe. Gib mir dann einen kurzen Text mit acht Fragen, eine nach der anderen, und verrate die Lösung erst, wenn ich es versucht habe.', text: true },
@@ -307,7 +313,7 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
     var b = schwaechster(true) || U.b, p = daten.punkte[b.id];
     var punkte = p === '' || p === undefined ? '' : ' ' + komma(p) + ' von ' + b.max + ' Punkten erreicht';
     var auftrag = b.auftrag || 'Erklär mir ' + b.thema + ' in drei Sätzen. Stell mir dann acht Übungssätze, einen nach dem anderen, und verrate die Lösung erst, wenn ich es versucht habe.';
-    $('e-text').textContent = 'Ich bin in der 8. Schulstufe und habe bei der Englisch-Schularbeit ' + b.im + (punkte || ' am wenigsten Punkte erreicht') + '. ' + auftrag;
+    $('e-text').textContent = 'Ich bin in der ' + (DE ? '8. Klasse' : '8. Schulstufe') + ' und habe bei der Englisch-' + (DE ? 'Klassenarbeit' : 'Schularbeit') + ' ' + b.im + (punkte || ' am wenigsten Punkte erreicht') + '. ' + auftrag;
     $('e-prompt').hidden = false;
   };
   $('e-kopieren').onclick = function () {

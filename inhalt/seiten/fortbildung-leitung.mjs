@@ -30,11 +30,11 @@ Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fangt deshalb mi
 
 ### Wen du vorher fragst
 
-Wollt ihr mit einem Chatbot arbeiten, sprich mit Schulerhalter und Schulaufsicht und plan dafür mehr als eine Woche ein. Ist der Nachmittag für alle gedacht, red vorher mit der Personalvertretung. Das Kollegium wird fragen, ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Gib der Moderation beide Antworten mit.
+Wollt ihr mit einem Chatbot arbeiten, sprich mit Schulerhalter und Schulaufsicht und plan dafür mehr als eine Woche ein. Ist der Nachmittag für alle gedacht, red vorher mit {{der Personalvertretung|dem Personalrat}}. Das Kollegium wird fragen, ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Gib der Moderation beide Antworten mit.
 
 ### Wenn noch kein Chatbot freigegeben ist
 
-Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. In Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen: Die Pilotphase läuft im Sommersemester 2027, Bestellung und Testphase vom 22. Februar bis 23. März 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag auf einen Termin danach.
+Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In|An deutschen Schulen gibt es AIS.chat, in 13 Bundesländern und für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Frag beim Schulträger, ob eure Schule einen Zugang hat. In}} Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen: Die Pilotphase läuft im Sommersemester 2027, Bestellung und Testphase vom 22. Februar bis 23. März 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag auf einen Termin danach.
 
 *Das Handbuch ist von Bernhard Gmeiner, Lehrer in Wien, erarbeitet mit Claude von Anthropic ([Vorwort](#s-vorwort)).*
 
@@ -52,7 +52,7 @@ Er passt etwa sechs Wochen nach dem ersten, wenn alle ihre umgebaute Aufgabe in 
 | 15 bis 25 | Eine Aufgabe aus der eigenen Schule, alt und neu nebeneinander. Dazu eine Frage: Was sagt eine gelungene Arbeit von zu Hause bei uns noch darüber aus, was jemand kann? | Beamer |
 | 25 bis 50 | Fachgruppen. Jede Gruppe ordnet drei ihrer Aufgaben den vier Signalen zu: KI verlangt, erlaubt, ohne KI, ohne KI in der Stunde. | {{keks:n05}}, [Blatt 1](#blatt-1) |
 | 50 bis 70 | Plenum. Besprochen werden nur Aufgaben, bei denen sich eine Gruppe nicht einig war. Die Leitung schreibt mit, was für alle gelten soll und was den Fächern überlassen bleibt. | Flipchart |
-| 70 bis 90 | Drei Vorschläge an die Konferenz, zu jedem ein Name und ein Datum, dazu der Termin für die Nachschau. | Protokoll |
+| 70 bis 90 | Drei Vorschläge an die Konferenz, zu jedem ein Name und ein Datum, dazu der Termin für die {{Nachschau|Auswertung}}. | Protokoll |
 
 </div>
 
@@ -76,7 +76,7 @@ Eine Arbeit wirkt generiert, Eltern beschweren sich, zwei Kolleg:innen handhaben
 
 ### Wer muss zustimmen oder informiert werden?
 
-Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, die Personalvertretung und die Vertretungen der Eltern und der Schüler:innen. Frag früh nach, wer bei euch wann dran ist. Bis dahin bleibt alles, was am Nachmittag entsteht, ein Entwurf.
+Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, {{die Personalvertretung|der Personalrat}} und die Vertretungen der Eltern und der Schüler:innen. Frag früh nach, wer bei euch wann dran ist. Bis dahin bleibt alles, was am Nachmittag entsteht, ein Entwurf.
 
 ## Der Arbeitsauftrag für die Fachgruppen
 
@@ -103,5 +103,5 @@ Nach weiteren sechs Wochen reichen zwanzig Minuten in einer Konferenz. Die Fachg
 
 Rechne mit Fragen nach der Gerechtigkeit: Wird mein Kind benachteiligt, wenn es keine KI verwendet? Oder wenn die anderen eine verwenden? Die vier Signale sagen, was bei welcher Aufgabe gilt. Klärt vor dem Elternabend auch, was ihr zur Note sagen könnt. Eine Elterninformation zum Anpassen ist [Blatt 8](#blatt-8) der Druckvorlagen.
 
-Diese Seite gibt keine Rechtsauskunft. Was als Leistungsfeststellung zählt und welche Daten wohin dürfen, regeln dein Land und die Schulaufsicht.`,
+Diese Seite gibt keine Rechtsauskunft. Was als {{Leistungsfeststellung|Leistungsnachweis}} zählt und welche Daten wohin dürfen, regeln dein Land und die Schulaufsicht.`,
 };

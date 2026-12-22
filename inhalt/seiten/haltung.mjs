@@ -2,7 +2,7 @@ export default {
   titel: 'Acht Sätze zur Haltung',
   kurz: 'Haltung',
   ort: 'vorn',
-  nutzen: 'Wofür dieses Buch steht, bevor es um Prompts geht. Aus meinen Kolumnen im STANDARD.',
+  nutzen: 'Wofür dieses Buch steht, bevor es um Prompts geht. Aus meinen Kolumnen {{im STANDARD|in der österreichischen Tageszeitung DER STANDARD}}.',
   md: `Seit 2024 schreibe ich im STANDARD über KI in der Schule. Acht Überzeugungen kommen in den Kolumnen immer wieder vor, und nach ihnen sind auch die Kekse gebaut.
 
 ## 1. Mehr KI und weniger KI, beides mit Vollgas
@@ -25,7 +25,7 @@ Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer 
 
 Es kann nicht der Kern unserer Arbeit sein, Schüler:innen den unerlaubten Einsatz von KI nachzuweisen. KI-Detektoren liefern keinen Beweis, und ein falscher Verdacht richtet Schaden an. Wir prüfen, was jemand verstanden hat, und nicht, woher ein Text kommt. So sind auch die Nachfragen in den Keksen gemeint.
 
-Bleibt die Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort ist die Aufgabenstellung: mehr mündliche und spontane Leistungen verlangen, neben dem Ergebnis auch den Weg beurteilen und Aufträge stellen, deren Kontext keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
+Bleibt die {{Leistungsbeurteilung|Leistungsbewertung}}: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort ist die Aufgabenstellung: mehr mündliche und spontane Leistungen verlangen, neben dem Ergebnis auch den Weg beurteilen und Aufträge stellen, deren Kontext keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
 
 ## 6. Transparenz gilt für alle
 

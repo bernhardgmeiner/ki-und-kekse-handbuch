@@ -28,7 +28,7 @@ Vollzeitstellen von 20- bis 24-Jährigen in stark betroffenen Berufen in Deutsch
 
 KÄRTCHEN 3
 OECD, 7.7. und 15.8.2026
-Junge Hochschulabsolvent:innen tun sich am Arbeitsmarkt schwerer als früher. Der Trend begann vor ChatGPT.
+Junge Hochschulabsolvent:innen tun sich {{am|auf dem}} Arbeitsmarkt schwerer als früher. Der Trend begann vor ChatGPT.
 
 KÄRTCHEN 4
 World Economic Forum, 3.12.2026

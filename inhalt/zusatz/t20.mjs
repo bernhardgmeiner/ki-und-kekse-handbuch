@@ -8,7 +8,7 @@ export default {
   ],
   weiter: [
     { t: 'Die Klasse nennt Wünsche', md: `Jede:r schreibt auf einen Zettel zwei Personen, neben denen er oder sie gut arbeiten kann. Du überträgst die Wünsche in Kürzel und gibst sie als weiche Bedingungen mit: „Erfüll möglichst viele; sag mir, welche nicht gehen.“ Was unbedingt gelten muss, bestimmst weiterhin du.` },
-    { t: 'Dasselbe für die Prüfungsaufsicht', md: `Mit demselben Muster verteilst du Aufsichten oder Sprechtag-Termine: Liste der Personen als Kürzel, Liste der Zeitfenster, Bedingungen als einzelne Sätze, Prüfliste am Ende.` },
+    { t: 'Dasselbe für die Prüfungsaufsicht', md: `Mit demselben Muster verteilst du Aufsichten oder {{Sprechtag-Termine|Termine für den Elternsprechtag}}: Liste der Personen als Kürzel, Liste der Zeitfenster, Bedingungen als einzelne Sätze, Prüfliste am Ende.` },
   ],
   bleibt: `Die Klasse bekommt einen Sitzplan, sonst nichts. In den Chat kommen nur Kürzel; welches Kind gemeint ist, steht nur auf deinem Zettel. Der Plan ist ein Vorschlag, den du in der ersten Woche beobachtest und änderst.`,
   kollegium: [

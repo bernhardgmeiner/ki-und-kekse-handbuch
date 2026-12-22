@@ -9,7 +9,7 @@ export default {
     { t: 'Aufschreiben, woran es hakt', md: `Meistens weißt du aus früheren Jahren, wo eine Klasse bei diesem Thema hängen bleibt. Ist das Thema neu für dich, schick zuerst den zweiten Prompt ab.` },
     { t: 'Prompt abschicken und einen Ablauf wählen', md: `Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
     { t: 'Streichen', md: `In der zweiten Spalte soll pro Stunde ein einziges Verb stehen. Stehen trotzdem vier dort, sind das vier Arbeitsphasen, zu viele für eine Stunde. Behalte die Tätigkeit, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
-    { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat: „Arbeite Stunde 1 aus.“ In dieser Stunde zeigst du auch die Schlussaufgabe her. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
+    { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat: „Arbeite Stunde 1 aus.“ In dieser Stunde {{zeigst du auch die Schlussaufgabe her|zeigst du der Klasse auch die Schlussaufgabe}}. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
   ],
 
   prompts: [
@@ -114,7 +114,7 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
 **Darauf achtest du:** In Ablauf A wurde in drei von vier Übungsstunden geschrieben. Halt die zweite Spalte neben die Schlussaufgabe. Wird am Ende gesprochen, tauschst du den Lückentext gegen eine Stunde aus Ablauf B: „Erzählt zu fünf Bildern, was Tom am Samstag gemacht hat, zuerst mit der Verbliste, dann ohne.“`,
     },
     mathematik: {
-      stufe: 8,
+      stufe: 8, stufeDe: 9,
       felder: {
         stunden: '6 Stunden zu {{50|45}} Minuten',
         thema: 'Satz des Pythagoras',
@@ -123,7 +123,7 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
         haengen: 'Sie setzen in a² + b² = c² ein, ohne nach dem rechten Winkel zu schauen.',
         pflicht: 'Hypotenuse und Kathete berechnen',
       },
-      md: `**Satz des Pythagoras, {{8. Schulstufe|8. Klasse}}, 6 Stunden.** Am Ende entscheidet jede:r bei vier Skizzen, ob man mit dem Satz rechnen darf.
+      md: `**Satz des Pythagoras, {{8. Schulstufe|9. Klasse}}, 6 Stunden.** Am Ende entscheidet jede:r bei vier Skizzen, ob man mit dem Satz rechnen darf.
 
 **Darauf achtest du:** Nach sechs Aufgaben zur Hypotenuse fragte der Plan: „Die Katheten sind 6 cm und 8 cm lang. Wie lang ist die Hypotenuse?“ Das schafft auch, wer nur nachmacht. Besser ist: „Drei Dreiecke haben die Seiten 6, 8, 10; 6, 8, 11; 5, 12, 13. Welches hat keinen rechten Winkel?“ (Das zweite.)`,
     },

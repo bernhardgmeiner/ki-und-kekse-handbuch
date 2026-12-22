@@ -64,7 +64,7 @@ Denkkern:
         aufgabe: 'Erkläre, warum viele Menschen aus ländlichen Regionen in Städte ziehen.',
         denkkern: 'Push- und Pull-Faktoren unterscheiden und an einem Fall gewichten.',
       },
-      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau mit Antizipation siehst du oben. Ohne Beamer geht es mit Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar reiht sie für Lena und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
+      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau mit Antizipation siehst du oben. Ohne Beamer geht es mit Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar {{reiht sie für Lena|ordnet sie für Lena nach Wichtigkeit}} und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
 
 Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Lena ohne Auto nicht zum Frühdienst kommt.“`,
     },
@@ -103,7 +103,7 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
 
   weiter: [
     { t: 'Falcks Dialog verwenden', md: `Falck hat einen [Spielarten-Dialog](https://joschafalck.de/wp-content/uploads/2026/11/Spielarten-Dialog.html) veröffentlicht (eine HTML-Datei, Version 3.0, CC BY-SA 4.0). Die Seite baut aus deinen Angaben einen Startprompt, mit dem dich ein Chatbot in fünf Stationen durch den Umbau führt.` },
-    { t: 'Eine Aufgabe, fünf Fassungen', md: `In der Fachgruppe: Alle nehmen dieselbe Aufgabe, jede:r baut sie mit einer anderen Spielart um. Nach zwanzig Minuten liegen fünf Fassungen am Tisch, und ihr entscheidet, welche in welcher Klasse drankommt.` },
+    { t: 'Eine Aufgabe, fünf Fassungen', md: `In der Fachgruppe: Alle nehmen dieselbe Aufgabe, jede:r baut sie mit einer anderen Spielart um. Nach zwanzig Minuten liegen fünf Fassungen {{am|auf dem}} Tisch, und ihr entscheidet, welche in welcher Klasse drankommt.` },
   ],
 
   bleibt: `Im Heft steht eine eigene Entscheidung, die vor der KI-Antwort da war. Die Schüler:innen können begründen, warum sie dabei bleiben oder sie ändern. Sie können sagen, wo der Chatbot danebenliegt.`,

@@ -18,11 +18,11 @@ export default {
 
 > „Setz dich bitte neben jemanden aus deinem Fach oder einem verwandten. Auf dem Blatt kannst du bei Nummer 1 gleich anfangen.“
 
-Zwei Paare sitzen an einem Tisch. Wer keine Aufgabe mithat, nimmt eine aus dem Kopf. Am besten eignet sich eine für zu Hause, die höchstens 20 Minuten dauert. Von einer Erörterung oder einem Projekt nehmt ihr nur den ersten Arbeitsschritt.
+Zwei Paare sitzen an einem Tisch. Wer keine Aufgabe {{mithat|dabeihat}}, nimmt eine aus dem Kopf. Am besten eignet sich eine für zu Hause, die höchstens 20 Minuten dauert. Von einer Erörterung oder einem Projekt nehmt ihr nur den ersten Arbeitsschritt.
 
 ### 14:00 · Folie 2 · Begrüßung, 5 Minuten
 
-> „Schön, dass ihr da seid. Einen Vortrag gibt es heute nicht. Ihr habt eine Aufgabe mit, die ihr bald stellt. In neunzig Minuten habt ihr einen Entwurf für eine neue Fassung und wisst, in welcher Stunde ihr ihn ausprobiert. An der Benotung ändert sich heute nichts.
+> „Schön, dass ihr da seid. Einen Vortrag gibt es heute nicht. Ihr habt eine Aufgabe {{mit|dabei}}, die ihr bald stellt. In neunzig Minuten habt ihr einen Entwurf für eine neue Fassung und wisst, in welcher Stunde ihr ihn ausprobiert. An der Benotung ändert sich heute nichts.
 >
 > Zwei Dinge vorweg: In den Chatbot kommen keine Namen und keine Arbeiten von Schüler:innen. Und wer kein Gerät verwenden will, arbeitet auf Papier. Wie das geht, steht auf dem Blatt.
 >

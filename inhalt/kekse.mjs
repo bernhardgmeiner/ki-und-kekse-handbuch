@@ -37,7 +37,7 @@ export const KEKSE = [
   tuer(9, 'aufgaben', 10),
   neu('n03', 'aufgaben', 'Fünf Spielarten der Provokation', 'Aus einer Aufgabe, die ein Chatbot sofort löst, wird eine, bei der die Klasse selbst abwägen muss.', 20, '20 Minuten pro Aufgabe'),
   neu('n04', 'aufgaben', 'Drei schiefe Zusammenfassungen', 'Drei kurze KI-Zusammenfassungen, jede führt anders in die Irre. Die Klasse sucht im Original den Beweis.', 35, '10 Minuten Vorbereitung, 25 im Unterricht'),
-  neu('n05', 'aufgaben', 'Eine Zeile auf jeder Angabe', 'Auf jedem Arbeitsauftrag steht, ob KI erlaubt ist, wofür und warum.', 10, '10 Minuten für drei Aufgaben, 10 mit der Klasse', { konto: 'niemand' }),
+  neu('n05', 'aufgaben', 'Eine Zeile auf jeder Angabe', 'Auf {{jedem Arbeitsauftrag|jedem Aufgabenblatt (in Österreich: Angabe)}} steht, ob KI erlaubt ist, wofür und warum.', 10, '10 Minuten für drei Aufgaben, 10 mit der Klasse', { konto: 'niemand' }),
   // Mit der Klasse mit KI arbeiten
   tuer(11, 'klasse', 50),
   tuer(23, 'klasse', 50),
@@ -48,7 +48,7 @@ export const KEKSE = [
   tuer(13, 'rueckmelden', 20),
   tuer(16, 'rueckmelden', 50, { konto: 'klasse' }),
   // Prüfen und beurteilen
-  neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst zwei Gruppen mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 45, '45 Minuten, das eigene Durchrechnen eingeschlossen'),
+  neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 45, '45 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
   neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, was sie danach aus dem Ergebnis machen.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),

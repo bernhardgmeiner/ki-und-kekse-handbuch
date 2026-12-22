@@ -53,13 +53,13 @@ Text:
   beispielStandard: 'geographie',
   beispiele: {
     geographie: {
-      stufe: 5,
+      stufe: 5, stufeDe: 7,
       felder: {
         aspekt: 'wie man misst, dass sich die Platten bewegen',
         kerninhalte: 'Die äußere Gesteinshülle der Erde besteht aus Platten. Sie bewegen sich wenige Zentimeter pro Jahr. An den Grenzen der Platten gibt es oft Erdbeben und Vulkane. Island liegt auf so einer Grenze.',
         text: 'Die äußere Gesteinshülle der Erde besteht aus großen Platten, die sich langsam bewegen. Auf dem zähplastischen Gestein des oberen Erdmantels kommen sie pro Jahr nur wenige Zentimeter voran. An manchen Grenzen werden zwei Platten auseinandergezogen, an anderen stoßen sie zusammen oder gleiten aneinander vorbei. Dabei bauen sich im Gestein Spannungen auf, die sich ruckartig lösen können, und die Erde bebt. Wo Platten auseinanderdriften oder eine unter die andere abtaucht, kann Magma aufsteigen, und es entstehen Vulkane. Island liegt auf der Grenze zwischen der Nordamerikanischen und der Eurasischen Platte. Deshalb werden dort häufig Erdbeben gemessen, und immer wieder brechen Vulkane aus.',
       },
-      md: `**Plattentektonik, {{5. Schulstufe|5. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 127, denn kurze Sätze brauchen mehr Platz.
+      md: `**Plattentektonik, {{5. Schulstufe|7. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 127, denn kurze Sätze brauchen mehr Platz.
 
 > **Letzte Frage für alle:** Warum gibt es in Island viele Erdbeben und Vulkane?
 >
@@ -96,7 +96,7 @@ Text:
 **Darauf achtest du:** „Die Lampe verbraucht den Strom“ klingt einfach und ist falsch. Der Strom fließt weiter, die Lampe wandelt elektrische Energie in Licht und Wärme um. Gib den Satz vor: „Die Lampe wandelt Energie um.“`,
     },
     geschichte: {
-      stufe: 7,
+      stufe: 7, stufeDe: 8,
       felder: {
         aspekt: 'die Arbeitsbedingungen in den ersten Fabriken',
         kerninhalte: 'Die Industrielle Revolution begann in der zweiten Hälfte des 18. Jahrhunderts in Großbritannien. Dampfmaschine und mechanischer Webstuhl veränderten die Arbeit. Viele Menschen zogen vom Land in die Städte und arbeiteten in Fabriken.',
@@ -111,11 +111,11 @@ Text:
       felder: {
         aspekt: 'eine zweite Frage, für die man weiterrechnen muss',
         kerninhalte: 'Zahlen, Einheiten und gesuchte Größe bleiben gleich. Nichts wird gerundet. Kein Hinweis auf die Rechenart.',
-        text: 'Für den Ausflug der {{2B|6b}} verrechnet ein Busunternehmen Fahrtkosten in der Höhe von 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?',
+        text: 'Für den Ausflug der {{2B|6b}} {{verrechnet|berechnet}} ein Busunternehmen Fahrtkosten {{in der Höhe von|in Höhe von}} 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?',
       },
       md: `**Textaufgabe, {{6. Schulstufe|6. Klasse}}.** Die Rechnung bleibt gleich, nur die Sprache ändert sich.
 
-> **Original:** Für den Ausflug der {{2B|6b}} verrechnet ein Busunternehmen Fahrtkosten in der Höhe von 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?
+> **Original:** Für den Ausflug der {{2B|6b}} {{verrechnet|berechnet}} ein Busunternehmen Fahrtkosten {{in der Höhe von|in Höhe von}} 312 Euro, die gleichmäßig auf die 24 teilnehmenden Schüler:innen aufgeteilt werden. Wie hoch ist der Betrag pro Person?
 >
 > **Fassung A:** Die {{2B|6b}} macht einen Ausflug mit dem Bus. Der Bus kostet 312 Euro. 24 Kinder fahren mit. Alle Kinder zahlen gleich viel. Wie viel Euro zahlt ein Kind?
 
@@ -138,7 +138,7 @@ Text:
       felder: {
         aspekt: 'die Frage, welche Meinung im Text steckt und woran man sie erkennt',
         kerninhalte: 'Eine Schule verbietet Handys auch in den Pausen. Der Kommentar hält das für falsch. Sein Grund: Wer das Weglegen nie übt, lernt es nicht. Der Ton ist spöttisch.',
-        text: 'Unsere Schule hat ein neues Wundermittel gefunden: das Handyverbot in den Pausen. Seit Montag wandern alle Geräte um acht Uhr in eine Kiste, und bis eins ist die Welt wieder in Ordnung. Dann bekommen nämlich alle ihr Handy zurück. Mag sein, dass am Gang jetzt mehr geredet wird. Aber wer das Handy nie selbst weglegen muss, lernt es auch nicht, und die Kiste kann niemand mit nach Hause nehmen. Üben ließe sich das in jeder Pause.',
+        text: 'Unsere Schule hat ein neues Wundermittel gefunden: das Handyverbot in den Pausen. Seit Montag wandern alle Geräte um acht Uhr in eine Kiste, und bis eins ist die Welt wieder in Ordnung. Dann bekommen nämlich alle ihr Handy zurück. Mag sein, dass {{am Gang|auf dem Flur}} jetzt mehr geredet wird. Aber wer das Handy nie selbst weglegen muss, lernt es auch nicht, und die Kiste kann niemand mit nach Hause nehmen. Üben ließe sich das in jeder Pause.',
       },
       md: `**Kommentar zum Handyverbot, {{7. Schulstufe|7. Klasse}}.**
 

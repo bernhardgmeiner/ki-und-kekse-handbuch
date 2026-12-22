@@ -5,7 +5,7 @@ export default {
     einTitel: 'Julikrise 1914, das steht im Text',
     ein: `Anfang Juli sagt Berlin Unterstützung zu. Am 23. Juli stellt Wien Serbien ein Ultimatum. Serbien nimmt die meisten Forderungen an, eine nicht. Am 28. Juli erklärt Wien den Krieg.`,
     ausTitel: 'Drei schiefe Fassungen',
-    aus: `**A** „Am 23. Juli stellte Wien Serbien ein Ultimatum mit zehn Forderungen. Fünf Tage später erklärte Österreich-Ungarn den Krieg.“<br>*Verschweigt, dass Serbien großteils nachgab.*
+    aus: `**A** „Am 23. Juli stellte Wien Serbien ein Ultimatum mit zehn Forderungen. Fünf Tage später erklärte Österreich-Ungarn den Krieg.“<br>*Verschweigt, dass Serbien {{großteils|größtenteils}} nachgab.*
 
 **B** „Serbien lehnte die Forderungen ab.“<br>*Abgelehnt hat es nur eine.*
 

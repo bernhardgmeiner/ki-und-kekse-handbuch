@@ -15,7 +15,7 @@ export default {
     physik: {
       stufe: 8,
       felder: { f0: 'elektrische Spannung', f3: 'eine Wasserrutsche im Freibad', f4: '„Spannung ist dasselbe wie Strom“' },
-      md: `**Physik.** Begriff: elektrische Spannung, Missverständnis: „Spannung ist dasselbe wie Strom.“ Als Welt eignet sich die Wasserrutsche im Freibad: Die Höhe des Turms ist die Spannung, die Kinder pro Minute sind die Stromstärke. Lass die Klasse suchen, wo das Bild hinkt. Kinder können oben warten oder heimgehen, Ladung kann das nicht. Und die Rutsche hat ein Ende, der Stromkreis nicht: Die Batterie wäre die {{Stiege|Treppe}} zurück auf den Turm.`,
+      md: `**Physik.** Begriff: elektrische Spannung, Missverständnis: „Spannung ist dasselbe wie Strom.“ Als Welt eignet sich die Wasserrutsche im Freibad: Die Höhe des Turms ist die Spannung, die Kinder pro Minute sind die Stromstärke. Lass die Klasse suchen, wo das Bild hinkt. Kinder können oben warten oder {{heimgehen|nach Hause gehen}}, Ladung kann das nicht. Und die Rutsche hat ein Ende, der Stromkreis nicht: Die Batterie wäre die {{Stiege|Treppe}} zurück auf den Turm.`,
     },
     biologie: {
       stufe: 8,

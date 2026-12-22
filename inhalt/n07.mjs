@@ -25,7 +25,7 @@ Anlass ist ein Arbeitspapier über Schulen in China: Nachdem Jugendliche begonne
 2. eine Frage zum Weg, etwa „Woran merkst du, dass …?“, die auch beantworten kann, wer keinen Fehler gemacht hat,
 3. eine Frage, die eine {{Angabe|Aufgabenstellung}} leicht verändert und wissen will, was dadurch anders wird.
 
-Die {{Hausübung|Hausaufgabe}} liegt dabei nicht am Tisch. Alles Nötige steht in der Frage, und keine Frage übernimmt eine Aufgabe unverändert. Jede Antwort braucht höchstens zwei Zeilen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
+Die {{Hausübung|Hausaufgabe}} liegt dabei nicht {{am|auf dem}} Tisch. Alles Nötige steht in der Frage, und keine Frage übernimmt eine Aufgabe unverändert. Jede Antwort braucht höchstens zwei Zeilen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
 
 {{Hausübung|Hausaufgabe}}:
 {aufgabe}`,
@@ -62,7 +62,7 @@ Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer 
       md: `**E-Mail, {{8. Schulstufe|8. Klasse}}.** „Describe your first lesson today in one sentence.“ „You want to know when your partner’s school starts. Write the question and underline the word that makes it a question.“ „How would you start the email if you wrote to a teacher?“`,
     },
     geschichte: {
-      stufe: 7,
+      stufe: 7, stufeDe: 8,
       felder: { aufgabe: 'Lies den Text über das Jahr 1789 (Generalstände, Nationalversammlung, Sturm auf die Bastille) und erkläre schriftlich, warum sich der dritte Stand zur Nationalversammlung erklärte.' },
       md: `**Textarbeit, {{7. Schulstufe|8. Klasse}}.** Hier bringt die dritte Frage am meisten: „Angenommen, bei den Generalständen hätte jede Person eine Stimme gehabt und nicht jeder Stand: Wem hätte das genützt, und warum?“ Eine gute Antwort passt in einen Satz.`,
     },

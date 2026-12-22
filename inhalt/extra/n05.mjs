@@ -9,7 +9,7 @@ Protokoll zum Dichte-Versuch<br>**KI erlaubt für: Rechtschreibung.** Messwerte,
 
 Vokabeln wiederholen<br>**KI verlangt.** Lass dich vom Schul-Chatbot abfragen und notier fünf Wörter, die noch fehlen.
 
-Erörterung, die für die Note zählt<br>**Ohne KI, in der Stunde.** Deine Stoffsammlung darf am Tisch liegen.`,
+Erörterung, die für die Note zählt<br>**Ohne KI, in der Stunde.** Deine Stoffsammlung darf {{am|auf dem}} Tisch liegen.`,
   },
   passt: [['n07', 'am nächsten Tag ohne KI nachfragen'], ['t15', 'Arbeiten mit KI im Gespräch prüfen']],
 };

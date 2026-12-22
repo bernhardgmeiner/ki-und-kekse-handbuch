@@ -5,7 +5,7 @@ export default {
   einstieg: `Über „Chancen und Risiken von KI“ zu diskutieren ist zäh, solange niemand ein Bild im Kopf hat. Die Serie Black Mirror liefert solche Bilder: Jede Folge erzählt eine abgeschlossene Geschichte über eine Technik, die es fast schon gibt, und über Menschen, die mit ihr leben müssen. Damit hat die Klasse einen gemeinsamen Fall, über den sie streiten kann. Die Auswahl unten folgt meiner Kolumne [Black Mirror im Klassenzimmer](https://www.derstandard.at/story/3000000267408/black-mirror-im-klassenzimmer) vom April 2025, ergänzt um eine sechste Folge aus Staffel 7.`,
 
   schritte: [
-    { t: 'Eine Folge wählen und ganz ansehen', md: `Sechs Vorschläge stehen unten. Schau die Folge vorher zur Gänze, in fast jeder sind Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix und unterscheidet sich je nach Land. Sag der Klasse vorher, worum es geht: „Be Right Back“ und „Common People“ handeln von Tod und schwerer Krankheit, „Common People“ und „Metalhead“ enden mit angedeutetem Suizid, in „San Junipero“ kommt Sterbehilfe vor, in „White Christmas“ vergiftet eine Frau einen Mann und sich selbst. Wer nicht mitschauen will, bekommt ohne Nachfrage eine andere Aufgabe.` },
+    { t: 'Eine Folge wählen und ganz ansehen', md: `Sechs Vorschläge stehen unten. Schau die Folge vorher {{zur Gänze|ganz an}}, in fast jeder sind Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix und unterscheidet sich je nach Land. Sag der Klasse vorher, worum es geht: „Be Right Back“ und „Common People“ handeln von Tod und schwerer Krankheit, „Common People“ und „Metalhead“ enden mit angedeutetem Suizid, in „San Junipero“ kommt Sterbehilfe vor, in „White Christmas“ vergiftet eine Frau einen Mann und sich selbst. Wer nicht mitschauen will, bekommt ohne Nachfrage eine andere Aufgabe.` },
     { t: 'Vor dem Schauen: eine Schätzfrage', md: `Zum Beispiel: „Würdet ihr eine App nutzen, mit der man jede Begegnung mit Sternen bewertet?“ Handzeichen, Zahl an die Tafel, kein Gespräch.` },
     { t: 'Beim Schauen: ein Beobachtungsauftrag', md: `Teil die Klasse in drei Gruppen, jede achtet auf etwas anderes: Was kann die Technik? Wer verdient daran? An welcher Stelle hätte die Hauptfigur aussteigen können?` },
     { t: 'Nach dem Schauen: erst schreiben, dann reden', md: `Fünf Minuten still: „Der Moment, an dem es kippt, ist für mich …“ Danach Austausch in den Beobachtungsgruppen, dann im Plenum.` },
@@ -41,7 +41,7 @@ Für den Einstieg eignet sich „Nosedive“. „White Christmas“ ist sprachli
   beispiele: {
     englisch: {
       stufe: 11,
-      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch, als Schreibauftrag die Textsorten aus der Tabelle: Blogpost zu „Nosedive“, Essay zu „San Junipero“. Beide sind Textsorten der {{Matura|Abschlussprüfung}}. Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
+      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch, als Schreibauftrag die Textsorten aus der Tabelle: Blogpost zu „Nosedive“, Essay zu „San Junipero“. {{Beide sind Textsorten der Matura.|In Österreich sind beide Textsorten der Matura, des Gegenstücks zum Abitur.}} Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
     },
     deutsch: {
       stufe: 10,

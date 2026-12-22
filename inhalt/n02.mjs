@@ -42,12 +42,12 @@ Aufgabe:
   beispielStandard: 'mathematik',
   beispiele: {
     mathematik: {
-      stufe: 6,
+      stufe: 6, stufeDe: 7,
       felder: {
         fehler: 'den Rabatt als neuen Preis angegeben; 5 % als 0,5 gerechnet',
         aufgabe: 'Eine Jacke kostet 80 Euro. Im {{Abverkauf|Schlussverkauf}} wird sie um 15 % billiger. Wie viel kostet sie jetzt?',
       },
-      md: `**Prozentrechnung, {{6. Schulstufe|6. Klasse}}.** Aus den Blättern 1 und 3:
+      md: `**Prozentrechnung, {{6. Schulstufe|7. Klasse}}.** Aus den Blättern 1 und 3:
 
 > **Blatt 1, Zeile 3.** Links: 0,15 · 80 € = 12 €. Rechts: So viel wird die Jacke billiger. Das ist noch nicht der neue Preis.
 >
@@ -70,7 +70,7 @@ Gezählt ist richtig, nur ist das Wasserstoffperoxid und kein Wasser.
 **Darauf achtest du:** Prüf, ob die Stoffe wirklich so reagieren. Claude nahm für eine Lücke Natrium, das an der Luft aber vor allem zu Peroxid verbrennt. Beim Kopieren gehen tiefgestellte Zahlen leicht verloren.`,
     },
     physik: {
-      stufe: 8,
+      stufe: 8, stufeDe: 9,
       felder: {
         fehler: 'Minuten als Kommazahl gelesen (30 min = 0,3 h); Watt nicht in Kilowatt umgerechnet',
         aufgabe: 'Eine Kochplatte mit 1500 W läuft 20 Minuten. Wie viel elektrische Energie in kWh braucht sie?',

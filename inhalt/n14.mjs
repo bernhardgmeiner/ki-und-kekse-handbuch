@@ -56,14 +56,14 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
 **Darauf achtest du:** Die Umrechnung von km/h in m/s ist die häufigste Fehlerquelle im Code. Zum Prüfen: 50 km/h, 1 s Reaktionszeit und 7 m/s² ergeben rund 13,9 m Reaktionsweg und 13,8 m Bremsweg.`,
     },
     mathematik: {
-      stufe: 9,
+      stufe: 9, stufeDe: 10,
       felder: {
         thema: 'Sparen mit Zinseszins',
         formel: 'Endkapital = Startkapital mal (1 + Zinssatz/100) hoch Jahre',
         regler: 'Startkapital 100 bis 10.000 Euro; Zinssatz 0 bis 8 % pro Jahr; Laufzeit 1 bis 40 Jahre',
         achse: 'die Jahre',
       },
-      md: `**Exponentielles Wachstum, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und leiten daraus eine Faustregel ab (etwa 70 geteilt durch den Zinssatz).
+      md: `**Exponentielles Wachstum, {{9. Schulstufe|10. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und leiten daraus eine Faustregel ab (etwa 70 geteilt durch den Zinssatz).
 
 **Darauf achtest du:** Inflation und Steuern fehlen im Modell. Beides gehört in den Kasten unter dem Diagramm.`,
     },
@@ -93,7 +93,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
     { p: 'Es erscheint nur Code, keine Simulation.', l: `Schreib: „Zeig das als Vorschau.“ Nicht jeder Chatbot kann das in jedem Tarif. Sonst: „Gib mir das als HTML-Datei zum Herunterladen.“ Ein Doppelklick öffnet sie im Browser.` },
     { p: 'Die Zahlen stimmen nicht mit meiner Rechnung überein.', l: `Nenn dem Chatbot ein konkretes Wertepaar und das richtige Ergebnis: „Bei 50 km/h und 7 m/s² muss der Bremsweg rund 13,8 m sein, du zeigst 179.“ Meist ist es eine Einheit.` },
     { p: 'Das Diagramm ist am Beamer oder am Handy nicht lesbar.', l: `Schreib: „Schrift im Diagramm mindestens 20 Pixel, Linien 4 Pixel dick, heller Hintergrund.“ Prüf es danach im Klassenraum aus der letzten Reihe.` },
-    { p: 'Die Klasse will die Regler selbst bewegen.', l: `Lad die Datei herunter. Wie sie auf die Geräte der Klasse kommt, steht im [Keks „Übungs-App nach der {{Schularbeit|Klassenarbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“.` },
+    { p: 'Die Klasse will die Regler selbst bewegen.', l: `Lad die Datei herunter. Wie sie auf die Geräte der Klasse kommt, steht im [Keks „Übungs-App nach der {{Schularbeit|Schularbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“.` },
   ],
 
   weiter: [

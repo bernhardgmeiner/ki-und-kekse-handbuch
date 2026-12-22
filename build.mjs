@@ -28,6 +28,8 @@ const AUTO = [
   [/(?<![A-Za-zÄÖÜäöüß])eingelangt(?![a-zäöü])/g, '{{eingelangt|eingegangen}}'], [/(?<![A-Za-zÄÖÜäöüß])Konferenzzimmer(?![a-zäöü])/g, '{{Konferenzzimmer|Lehrerzimmer}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Fachgruppensitzung(?![a-zäöü])/g, '{{Fachgruppensitzung|Fachkonferenz}}'], [/(?<![A-Za-zÄÖÜäöüß])Fachgruppen(?![a-zäöü])/g, '{{Fachgruppen|Fachschaften}}'], [/(?<![A-Za-zÄÖÜäöüß])Fachgruppe(?![a-zäöü])/g, '{{Fachgruppe|Fachschaft}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Lehrpersonen(?![a-zäöü])/g, '{{Lehrpersonen|Lehrkräfte}}'], [/(?<![A-Za-zÄÖÜäöüß])Lehrperson(?![a-zäöü])/g, '{{Lehrperson|Lehrkraft}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])Semester(?![a-zäöü])/g, '{{Semester|Halbjahr}}'],
+  [/(?<![A-Za-zÄÖÜäöüß])((?:den|von|mit|bei|unter|zwischen|aus) )Lehrpersonen(?![a-zäöü])/g, '$1{{Lehrpersonen|Lehrkräften}}'],
   [/(?<![A-Za-zÄÖÜäöüß])Beurteilungsraster(?![a-zäöü])/g, '{{Beurteilungsraster|Bewertungsraster}}'],
 ];
 const GESCHUETZT = /(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+⟧|\{\w+\})/;
@@ -66,8 +68,10 @@ const roh = KEKSE.map((r, i) => {
   if (ZEIT_KARTE[k.id]) k.karte = ZEIT_KARTE[k.id]; if (OHNE_GERAETE.includes(k.id)) k.ohneGeraete = true; if (JEDES_FACH.includes(k.id)) k.jedesFach = true; if (AM_BEAMER.includes(k.id)) k.amBeamer = true; if (STICHWORTE[k.id]) k.stich = STICHWORTE[k.id];
   return k;
 });
+// Titel bleiben auch in der deutschen Fassung österreichisch, daher in Verweisen vor der Wortliste geschützt
+const titelFest = (t) => t.replace(/Hausübung|Schularbeit/g, '{{$&|$&}}');
 const nachTuer = Object.fromEntries(roh.filter((k) => k.t).map((k) => [k.t, k]));
-const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[<span class="nr">${z.nr} </span>„${z.titel}“](#k-${z.slug})`; };
+const verweis = (n, kurz) => { const z = nachTuer[n]; if (!z) throw new Error('Verweis auf unbekanntes Türchen ' + n); return kurz ? `[${z.nr}](#k-${z.slug})` : `[<span class="nr">${z.nr} </span>„${titelFest(z.titel)}“](#k-${z.slug})`; };
 
 const NUTZEN = {}; const kekse = []; const demoNamen = new Set(); let grafikNoetig = false;
 for (const k of roh) {
@@ -113,7 +117,7 @@ for (const k of roh) {
     if (d.beispiele) {
       k.beispielStandard = d.beispielStandard || Object.keys(d.beispiele)[0];
       k.beispielTitel = k.teile ? 'In anderen Fächern' : 'So sieht das in deinem Fach aus';
-      k.beispiele = Object.fromEntries(Object.entries(d.beispiele).map(([id, b]) => [id, { stufe: b.stufe, felder: b.felder || {}, html: mdT(b.md) }]));
+      k.beispiele = Object.fromEntries(Object.entries(d.beispiele).map(([id, b]) => [id, { stufe: b.stufe, stufeDe: b.stufeDe, felder: b.felder || {}, html: mdT(b.md) }]));
     }
     if (d.mehr) k.mehr = d.mehr.map((x) => ({ t: x.t, html: mdT(x.md) }));
     if (d.klapptNicht) k.klapptNicht = d.klapptNicht.map((x) => ({ p: x.p, html: mdT(x.l) }));
@@ -154,7 +158,7 @@ if (doppelt.length) throw new Error('Doppelte Adressen: ' + doppelt);
 
 // Buchseiten neben den Keksen (Vorwort, Haltung, Fortbildung, Werkzeuge …)
 const nachId = Object.fromEntries(kekse.map((k) => [k.id, k]));
-const keksLinks = (s) => s.replace(/\{\{keks:(\w+)\}\}/g, (_, id) => { const z = nachId[id]; if (!z) throw new Error('Seite verweist auf unbekannten Keks ' + id); return `[<span class="nr">${z.nr} </span>„${z.titel}“](#k-${z.slug})`; });
+const keksLinks = (s) => s.replace(/\{\{keks:(\w+)\}\}/g, (_, id) => { const z = nachId[id]; if (!z) throw new Error('Seite verweist auf unbekannten Keks ' + id); return `[<span class="nr">${z.nr} </span>„${titelFest(z.titel)}“](#k-${z.slug})`; });
 const seiten = [];
 for (const id of SEITEN) {
   const d = (await import(`./inhalt/seiten/${id}.mjs`)).default;
