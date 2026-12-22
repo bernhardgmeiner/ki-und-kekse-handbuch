@@ -33,7 +33,7 @@ Zitier zum Schluss in einer Tabelle zu jedem Kerninhalt die Sätze aus A und aus
 Text:
 {text}`,
       felder: [
-        { k: 'text', label: 'Dein Text', typ: 'lang', leer: 'Text' },
+        { k: 'text', label: 'Dein Text', typ: 'lang', leer: 'Text', hilfe: 'Kein Text zur Hand? Trag hier ein: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“' },
         { k: 'kerninhalte', label: 'Kerninhalte (3 bis 4 Sätze)', typ: 'lang', leer: '3 bis 4 Sätze' },
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
@@ -82,6 +82,12 @@ Text:
       },
       md: `**Fotosynthese, {{6. Schulstufe|6. Klasse}}.**
 
+<div class="kein-druck">
+
+> **Fassung A von Claude (gekürzt):** Die Pflanze braucht dafür Wasser, Licht und Kohlenstoffdioxid. Kohlenstoffdioxid ist ein Gas in der Luft. […] Bei der Fotosynthese entsteht auch Sauerstoff. Der Sauerstoff geht aus dem Blatt in die Luft.
+
+</div>
+
 **Darauf achtest du:** In der einfachen Fassung steht gern „Pflanzen atmen Kohlenstoffdioxid ein und Sauerstoff aus“. Das vermischt Fotosynthese und Atmung, denn Pflanzen atmen auch und verbrauchen dabei Sauerstoff. Schreib in die Kerninhalte, dass die Pflanze Kohlenstoffdioxid „aufnimmt“, und streich das Wort „atmen“ aus Fassung A.`,
     },
     physik: {
@@ -93,6 +99,12 @@ Text:
       },
       md: `**Der einfache Stromkreis, {{7. Schulstufe|7. Klasse}}.**
 
+<div class="kein-druck">
+
+> **Fassung A von Claude (gekürzt):** Eine Lampe leuchtet nur in einem geschlossenen Stromkreis. Geschlossen heißt: Der Weg für den Strom hat keine Lücke. […] Bei offenem Schalter fließt nirgends Strom.
+
+</div>
+
 **Darauf achtest du:** „Die Lampe verbraucht den Strom“ klingt einfach und ist falsch. Der Strom fließt weiter, die Lampe wandelt elektrische Energie in Licht und Wärme um. Gib den Satz vor: „Die Lampe wandelt Energie um.“`,
     },
     geschichte: {
@@ -103,6 +115,12 @@ Text:
         text: 'Die Industrielle Revolution begann in der zweiten Hälfte des 18. Jahrhunderts in Großbritannien. Bis dahin waren Stoffe vor allem zu Hause am Handwebstuhl hergestellt worden. Nun übernahmen Spinnmaschinen und später mechanische Webstühle diese Arbeit. Angetrieben wurden sie zuerst mit Wasserkraft und dann immer öfter mit der Dampfmaschine, die James Watt entscheidend verbessert hatte. Weil in den neuen Fabriken Arbeitskräfte gebraucht wurden, zogen viele Menschen vom Land in die Städte. Dort arbeiteten sie oft zwölf Stunden und länger am Tag, auch Kinder.',
       },
       md: `**Industrielle Revolution, {{7. Schulstufe|8. Klasse}}.**
+
+<div class="kein-druck">
+
+> **Fassung A von Claude (gekürzt):** Vorher machten viele Menschen zu Hause Stoffe. Sie arbeiteten mit der Hand am Webstuhl. […] Zuerst trieb Wasser die Maschinen an. Später trieb oft eine Dampfmaschine sie an. James Watt machte die Dampfmaschine viel besser.
+
+</div>
 
 **Darauf achtest du:** Aus „die Dampfmaschine, die James Watt entscheidend verbessert hatte“ wird beim Vereinfachen schnell „James Watt erfand die Dampfmaschine“. Dampfmaschinen gab es schon Jahrzehnte vor ihm, etwa die von Thomas Newcomen. Prüf Jahreszahlen und Namen in Fassung A einzeln.`,
     },

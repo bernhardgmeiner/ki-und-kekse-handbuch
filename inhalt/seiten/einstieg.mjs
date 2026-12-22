@@ -7,16 +7,16 @@ export default {
 
 ## 1. Einen Chatbot öffnen
 
-Hat deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}}, nimm das. Weißt du es nicht, frag bei Gelegenheit nach und lern inzwischen privat einen der vier Chatbots unten kennen, ohne Daten aus der Schule. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen.
-
-Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Bei den anderen legst du beim ersten Mal ein Konto an. Dafür brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
-
-Bist du über Instagram hierhergekommen, öffne diese Seite zuerst im Browser deines Handys (über das Menü mit den drei Punkten). Innerhalb von Instagram kann die Anmeldung beim Chatbot scheitern.
-
 - Gemini: [gemini.google.com](https://gemini.google.com)
 - ChatGPT: [chatgpt.com](https://chatgpt.com)
 - Claude: [claude.ai](https://claude.ai)
 - Mistral Vibe: [chat.mistral.ai](https://chat.mistral.ai)
+
+Hat deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}}, nimm das. Weißt du es nicht, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Daten aus der Schule. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen.
+
+Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Bei den anderen legst du beim ersten Mal ein Konto an. Dafür brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
+
+Bist du über Instagram hierhergekommen, öffne diese Seite zuerst im Browser deines Handys (über das Menü mit den drei Punkten). Innerhalb von Instagram kann die Anmeldung beim Chatbot scheitern.
 
 Der Chatbot öffnet sich in einem neuen Tab, das Buch bleibt daneben offen. Am Handy wechselst du mit dem Quadrat-Symbol des Browsers zwischen den beiden.
 

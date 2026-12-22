@@ -1,7 +1,8 @@
 // „Als E-Mail öffnen“ füllt Betreff und Text im Mailprogramm vor; verschickt wird dabei nichts.
 // Die Mails gehen als reiner Text hinaus, der Länder-Schalter wirkt dort nicht: keine Wörter verwenden, die in Deutschland anders heißen.
 const BUCH = 'https://kiundkekse.bernhardgmeiner.com/';
-const knopf = (betreff, text) => `<p class="leiste"><a class="knopf klein" href="mailto:?subject=${encodeURIComponent(betreff)}&amp;body=${encodeURIComponent(text)}">Als E-Mail öffnen</a></p>`;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/\n/g, '&#10;');
+const knopf = (betreff, text) => `<p class="leiste"><a class="knopf klein" href="mailto:?subject=${encodeURIComponent(betreff)}&amp;body=${encodeURIComponent(text)}">Als E-Mail öffnen</a><button class="knopf klein" data-tun="mail-kopieren" data-mail="${esc(text)}">Text kopieren</button></p>`;
 const brief = (betreff, text) => `<div style="overflow-wrap:anywhere">\n\n> **${betreff}**\n>\n${text.replace('Grüße\n', 'Grüße  \n').replace('https:', 'https\\:').split('\n').map((z) => `> ${z}`).join('\n')}\n\n</div>\n\n${knopf(betreff, text)}`;
 
 const BITTE = `Hallo [Name],
@@ -52,7 +53,7 @@ Bitte bringt mit:
 
 Arbeiten von Schüler:innen bleiben zu Hause.
 
-Wir arbeiten mit [Chatbot]. Meldet euch vorher einmal an und schickt irgendeine Frage ab. Klappt das nicht, hilft euch [Name].
+Wir arbeiten mit [Chatbot, Adresse]. Meldet euch vorher einmal an und schickt irgendeine Frage ab. Klappt die Anmeldung nicht, hilft euch [Name].
 
 [Name]`;
 
@@ -86,7 +87,7 @@ export default {
 
 In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
 
-Einen Vortrag hältst du nicht. Was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben. Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
+Einen Vortrag hältst du nicht. Was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben ([Anleitung für den Anfang](#s-einstieg)). Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
 
 <p class="leiste"><button class="knopf voll" data-tun="ablauf">Am Beamer starten</button><a class="knopf" href="#s-fortbildung-skript">Skript zum Ablesen</a><a class="knopf" href="#s-vorlagen">Druckvorlagen</a></p>
 
@@ -94,13 +95,15 @@ Einen Vortrag hältst du nicht. Was du sagst, steht im Skript. Du brauchst eine 
 
 | Ihr seid | Räume mit Beamer | Moderation und Technikhilfe | Geräte, eines zu zweit | Kopien von Blatt 9, beidseitig | Kopien von Blatt 7 und Blatt 10 |
 | --- | --- | --- | --- | --- | --- |
-| bis 35 | 1 | je 1 Person | 18 | 37 | je 9 |
-| bis 70 | 2 | je 2 Personen | 36 | 74 | je 18 |
-| bis 105 | 3 | je 3 Personen | 54 | 111 | je 27 |
+| bis&nbsp;35 | 1 | je 1 Person | 18 | 37 | je 9 |
+| bis&nbsp;70 | 2 | je 2 Personen | 36 | 74 | je 18 |
+| bis&nbsp;105 | 3 | je 3 Personen | 54 | 111 | je 27 |
 
 Gebaut ist der Ablauf für 12 bis 35 Personen pro Raum. Braucht ihr mehrere Räume, teilt nach Fächern auf. Die zusätzlichen Räume übernehmen Leute, die bei den Freiwilligen dabei waren. Fragt vorher nach, ob euer WLAN so viele Geräte auf einmal schafft.
 
 ## Schick das
+
+**Wenn es schon nächste Woche ist:** Arbeitet auf Papier, außer deine Schule hat schon einen Chatbot freigegeben. Schick der Schulleitung heute die erste Mail, die Erinnerung lässt du weg. Bevor du das Kollegium einlädst, brauchst du zwei Antworten: ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Findest du für den Probelauf keine vier Leute, spiel mit der Person an der Technik wenigstens 14:20 bis 14:33 und 14:45 bis 14:54 durch. Den Satz mit dem Probelauf in der Mail änderst du dann.
 
 ### Sechs bis acht Wochen vorher an die Schulleitung
 
@@ -125,11 +128,11 @@ Arbeitet ihr auf Papier, streichst du die Datei, das Gerät und den letzten Absa
 - [Blatt 7](#blatt-7), die Karten für den Schluss, eines pro Tisch
 - [Blatt 10](#blatt-10), das Tischschild mit dem Code zum Prompt, eines pro Tisch. Auf Papier brauchst du es nicht.
 
-Dazu kommen Stifte und Tische für je vier Personen.
+Dazu kommen Stifte, eine Schere pro Tisch und Tische für je vier Personen.
 
 ## Sag das
 
-Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf neun Einwände und ein Vorschlag für den Probelauf zu viert. Die Folien zeigen allen den Auftrag und die Uhr.
+Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf zwölf Einwände und ein Vorschlag für den Probelauf zu viert. Die Folien zeigen allen den Auftrag und die Uhr.
 
 <div class="ablauf">
 

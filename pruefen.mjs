@@ -65,7 +65,7 @@ pruef(await p.locator('[data-prompt-box="fassungen"] .nachfrage').count() === 0,
 await p.click('.prompt-box [data-tun="prompt-kopieren"][data-prompt="fassungen"], [data-prompt-box="fassungen"] [data-tun="prompt-kopieren"]');
 const zwischen = await p.evaluate(() => navigator.clipboard.readText());
 pruef(zwischen.includes('Die Erde ist in Schalen aufgebaut.') && !zwischen.includes('<mark>'), 'Kopierknopf legt den ausgefüllten Prompt als reinen Text ab');
-pruef((await p.locator('#beispiel').textContent()).includes('5. Klasse'), 'Beispiel zeigt deutsche Begriffe');
+pruef((await p.locator('#beispiel').textContent()).includes('7. Klasse'), 'Beispiel zeigt deutsche Begriffe');
 pruef(await p.locator('#hinweis').isVisible(), 'nach dem Kopieren steht, wie es weitergeht');
 await p.click('[data-tun="beispiel"][data-fach="physik"]'); pruef((await p.locator('#beispiel').textContent()).includes('Stromkreis'), 'Fachvariante Physik');
 await p.screenshot({ path: 'bilder/03-keks-oben.png' });
