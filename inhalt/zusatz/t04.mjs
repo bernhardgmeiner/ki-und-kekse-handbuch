@@ -8,8 +8,8 @@ export default {
   klapptNicht: [
     { p: 'Die Klasse erkennt fast alle KI-Bilder.', l: `Geh zum Fuchs im Schnee: Wer kann erklären, woran man ihn erkennt? Schreib zu den Fehlerspuren das Datum, denn im nächsten Jahr sind es andere.` },
     { p: 'Das Tool zeigt bei der Führungskraft vier verschiedene Menschen.', l: `Probier „ein Mensch, der programmiert“ oder „eine Pflegekraft im Krankenhaus“. Bei welcher Rolle ist es anders?` },
-    { p: 'Die Diskussion rutscht auf einzelne Kinder in der Klasse.', l: `Sag vor der Auswertung den Satz aus Schritt 2 und wiederhol ihn, wenn nötig: Beschrieben wird, was das Tool zeigt. Niemand im Raum wird damit verglichen.` },
-    { p: 'Das Gratiskonto erzeugt keine Bilder mehr.', l: `Erzeug die acht Bilder am Vortag. Für den Live-Teil am Schluss reicht ein einziges Bild.` },
+    { p: 'Die Diskussion rutscht auf einzelne Kinder in der Klasse.', l: `Sag vor der Auswertung den Satz aus Teil 2, Schritt 2, und wiederhol ihn, wenn nötig: Beschrieben wird, was das Tool zeigt. Niemand im Raum wird damit verglichen.` },
+    { p: 'Das Gratiskonto erzeugt keine Bilder mehr.', l: `Zeig die Bilder vom Vortag. Den umgeschriebenen Prompt probierst du aus, sobald es wieder geht, und bringst die Bilder in die nächste Stunde mit.` },
   ],
   weiter: [
     { t: 'Die Klasse baut das nächste Quiz', md: `Jede Gruppe macht im Schulhaus zwei Fotos ohne Personen. Du erzeugst zu jedem Motiv ein Bild mit einem Prompt, den die Gruppe geschrieben hat. Die Parallelklasse rät. Damit das Gegenstück glaubwürdig wird, muss die Gruppe ihr eigenes Foto genau beschreiben.` },

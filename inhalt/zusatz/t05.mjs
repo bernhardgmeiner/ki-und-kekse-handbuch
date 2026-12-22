@@ -10,7 +10,7 @@ export default {
   ],
   weiter: [
     { t: 'Regeln für die Gruppen', md: `Ergänz im Prompt: „Ich kann Paare angeben, die nicht in dieselbe Gruppe kommen.“ Trag dort Kürzel ein, keine Namen. Für einen ganzen Sitzplan mit Bedingungen gibt es einen eigenen [Keks](#k-sitzplan-mit-bedingungen).` },
-    { t: 'Erst den Weg zur Klasse testen, dann bauen', md: `Soll die Klasse später etwas selbst öffnen, probier zuerst mit dieser kleinen Datei aus, ob sie an einem Gerät der Klasse aufgeht. Klappt das nicht, brauchst du einen Link, und den richtest du besser vor dem Bauen ein.` },
+    { t: 'Erst den Weg zur Klasse testen, dann bauen', md: `Soll die Klasse später etwas selbst öffnen, lass dir zuerst eine HTML-Datei mit einem einzigen Knopf geben, der beim Antippen „Hallo“ zeigt. Probier sie an einem Gerät der Klasse aus. Klappt das nicht, brauchst du einen Link, und den richtest du besser vor dem Bauen ein.` },
   ],
   bleibt: `Wer mit wem arbeitet, was zu tun ist und wie lange noch, steht für alle sichtbar vorn. Mehr als ein praktisches Werkzeug ist das für die Klasse nicht. Du selbst übst beim Bauen, genau zu beschreiben, zu testen und immer nur eine Sache zu ändern.`,
   kollegium: [

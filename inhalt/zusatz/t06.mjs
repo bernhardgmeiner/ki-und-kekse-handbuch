@@ -7,7 +7,7 @@ export default {
     { p: 'Niemand will Karten schreiben.', l: `Gib drei Überschriften vor: Zeit, Wissen, Regeln. Jedes Paar schreibt eine Karte zu einer davon.` },
   ],
   weiter: [
-    { t: 'Nach einem halben Jahr noch einmal', md: `Zähl die Punkte pro Rolle und schreib die Zahlen auf. Im {{Sommersemester|zweiten Halbjahr}} klebt das Kollegium noch einmal, und ihr legt beide Ergebnisse nebeneinander. Hol auch die Karte vom ersten Mal hervor: Ist das erledigt?` },
+    { t: 'Nach einem halben Jahr noch einmal', md: `Zähl die Punkte pro Rolle und schreib die Zahlen auf. Beim zweiten Mal legt ihr beide Ergebnisse nebeneinander. Hol auch die Karte vom ersten Mal hervor: Ist das erledigt?` },
     { t: 'Pro Klasse entscheiden', md: `Mach den Check einmal für jede deiner Klassen. Du kannst in einer 5. {{Schulstufe|Klasse}} Schiedsrichter:in sein und in der Oberstufe Coach. Schreib es auf, dann siehst du, ob du das so willst.` },
   ],
   bleibt: `Vorerst nichts, der Check ist für dich und fürs Kollegium. Fragst du mit dem Tipp oben auch die Klasse, liegen ihre Zettel neben deiner eigenen Einschätzung. Stehen dort andere Zahlen als bei dir, ist das ein Anlass, mit ihr über eure Regeln für KI zu reden.`,

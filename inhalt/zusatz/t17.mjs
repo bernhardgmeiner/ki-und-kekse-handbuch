@@ -5,13 +5,13 @@ export default {
     { p: 'Es gibt keine Fragezeichen, obwohl vieles unklar war.', l: `Dann hat die KI geraten. Schick die Stichworte in einem neuen Chat noch einmal und stell den Satz „Wo etwas unklar ist, setz (?)“ an den Anfang.` },
     { p: 'Die Kürzel wurden aufgelöst, und zwar falsch.', l: `Der Prompt sagt, sie sollen stehen bleiben. Hilft das nicht, gib eine Liste mit: {{„EV = Elternverein, KV = Klassenvorstand.“|„EB = Elternbeirat, KL = Klassenleitung.“}}` },
     { p: 'Ein Satz sagt etwas anderes als deine Notiz.', l: `Umgangssprache versteht die KI manchmal falsch und setzt dann kein (?). Aus „Beamer wieder hin“ kann „Der Beamer ist wieder im Raum“ werden. Schreib beim Abtippen „kaputt“ und vergleich jeden Punkt mit deinem Zettel.` },
-    { p: 'Das Protokoll ist dreimal so lang wie die Sitzung.', l: `Schreib eine Obergrenze dazu: „Höchstens eine halbe Seite.“ Die Tabelle am Ende bleibt; sie ist der Teil, den alle lesen.` },
+    { p: 'Das Protokoll ist viel zu lang.', l: `Schreib eine Obergrenze dazu: „Höchstens eine halbe Seite.“ Die Tabelle am Ende bleibt.` },
   ],
   weiter: [
-    { t: 'Die Tabelle als Tagesordnung', md: `Zu Beginn der nächsten Sitzung liegt die Tabelle „Was, wer, bis wann“ am Beamer. Offene Zeilen sind die ersten Punkte. So wird aus dem Protokoll die Vorbereitung für das nächste Treffen.` },
-    { t: 'Fristen gleich in der Sitzung', md: `Die Fragezeichen in der Spalte „Bis wann“ zeigen, was gefehlt hat. Lies am Ende jeder Sitzung die Aufgaben laut vor und frag bei jeder nach Person und Datum; dann hat das Protokoll keine Lücken mehr.` },
+    { t: 'Die Tabelle als Tagesordnung', md: `Zu Beginn der nächsten Sitzung liegt die Tabelle „Was, wer, bis wann“ am Beamer. Offene Zeilen sind die ersten Punkte.` },
+    { t: 'Fristen gleich in der Sitzung', md: `Lies am Ende jeder Sitzung die Aufgaben laut vor und frag bei jeder nach Person und Datum. Dann bleibt in der Tabelle kaum ein Fragezeichen übrig.` },
   ],
-  bleibt: `Dieser Keks betrifft die Arbeit im Kollegium. Für die Klasse ändert sich nichts, außer dass du am Abend eine halbe Stunde früher fertig bist.`,
+  bleibt: `Dieser Keks betrifft die Arbeit im Kollegium. Für die Klasse ändert sich nichts.`,
   kollegium: [
     'Wer schreibt bei uns Protokoll, und nach welchem Muster?',
     'Welche Kürzel verwenden wir statt Namen?',

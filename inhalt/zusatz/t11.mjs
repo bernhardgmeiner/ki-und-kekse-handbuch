@@ -15,9 +15,9 @@ export default {
   },
   klapptNicht: [
     { p: 'Alle Antworten stimmen.', l: `Fragt nach dem, was fehlt: Cicero erzählt seine Sicht, und Catilina kommt nicht zu Wort. Seht euch dann die Antwort zum Alltag an. Sie klingt genauso sicher wie die anderen, und im Schulbuch steht nichts davon.` },
-    { p: 'Die Antworten klingen nach heute.', l: `Lass die Klasse die Wörter markieren, die es zur Zeit der Figur nicht gab. Das könnt ihr beim Vergleichen brauchen.` },
+    { p: 'Die Antworten klingen nach heute.', l: `Lass die Klasse die Wörter markieren, die es zur Zeit der Figur nicht gab, und besprecht sie beim Vergleichen.` },
     { p: 'Die Figur erfindet ein Zitat.', l: `Frag bei jedem Satz in Anführungszeichen: Wo steht das? Der Prompt verbietet erfundene Zitate, manchmal kommt trotzdem eines. Findet die Gruppe keine Quelle, ist es „nicht überprüfbar“, und niemand zitiert es weiter.` },
-    { p: 'Niemand hat eine Frage.', l: `Gib zwei Satzanfänge vor: „Warum haben Sie …?“ und „Was dachten Sie über …?“ Die Fragen entstehen in der Stunde davor zu zweit.` },
+    { p: 'Niemand hat eine Frage.', l: `Gib zwei Satzanfänge vor: „Warum haben Sie …?“ und „Was dachten Sie über …?“` },
   ],
   weiter: [
     { t: 'Zwei Figuren, ein Ereignis', md: `Führ dasselbe Interview in zwei Chats mit zwei Gegenspieler:innen, etwa Cicero und Catilina. Die Klasse legt die Antworten nebeneinander und sucht, wo sie einander widersprechen. Auf welche Quellen könnte sich jede Seite stützen?` },

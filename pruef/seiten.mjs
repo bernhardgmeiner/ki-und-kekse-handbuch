@@ -2,8 +2,8 @@ import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }); const p = await b.newPage(); const fehler = [];
 p.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); }); p.on('pageerror', (e) => fehler.push(String(e)));
 p.on('response', (r) => { if (r.status() >= 400) fehler.push(r.status() + ' ' + r.url()); });
-await p.goto(`http://localhost:${process.env.PORT || 8770}/#seiten`); await p.waitForSelector('#ansicht .kapitel');
-const D = await p.evaluate(() => { const d = JSON.parse(document.getElementById('daten').textContent); return { s: d.seiten.map((x) => x.id), k: d.kekse.map((x) => x.slug), ids: d.kekse.map((x) => x.id) }; });
+await p.goto(`http://localhost:${process.env.PORT || 8770}/#seiten`); await p.waitForSelector('#ansicht h1');
+const D = await p.evaluate(() => { const d = window.KK_DATEN; return { s: d.seiten.map((x) => x.id), k: d.kekse.map((x) => x.slug), ids: d.kekse.map((x) => x.id) }; });
 let w = 0;
 for (const id of D.s) for (const land of ['at', 'de']) {
   await p.evaluate((l) => { const z = JSON.parse(localStorage.getItem('kk-handbuch-v1') || '{}'); z.land = l; localStorage.setItem('kk-handbuch-v1', JSON.stringify(z)); }, land);

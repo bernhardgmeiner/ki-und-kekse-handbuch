@@ -1,5 +1,5 @@
 export default {
-  danach: 'eine Nachricht mit höchstens 120 Wörtern, in der die zwei heikelsten Sätze entschärft sind',
+  danach: 'eine Nachricht mit höchstens 120 Wörtern, in der die heikelsten Sätze entschärft sind',
   probe: {
     einTitel: 'Ein Satz im Entwurf',
     ein: `„Dass sich Ihr Kind ungerecht behandelt fühlt, nehme ich ernst.“`,

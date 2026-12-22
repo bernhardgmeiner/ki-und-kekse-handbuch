@@ -1,16 +1,16 @@
 // Keks „Drei-Fragen-Check mit Zufallsfünf“ (neu)
 export default {
   id: 'n07',
-  brauchst: 'Papier, einen Würfel oder Zufallsgenerator und die {{Hausübung|Hausaufgabe}} von gestern',
+  brauchst: 'Papier, Lose oder einen Zufallsgenerator und die {{Hausübung|Hausaufgabe}} von gestern',
   einstieg: `Einer fehlerfreien {{Hausübung|Hausaufgabe}} siehst du nicht an, ob jemand den Stoff am nächsten Tag noch ohne Hilfe kann. Drei Fragen zeigen es dir, und die ganze Klasse wiederholt dabei, was sie geübt hat.
 
-Anlass ist ein Arbeitspapier aus China: Nachdem Jugendliche begonnen hatten, Chatbots zu verwenden, wurden ihre {{Hausübungen|Hausaufgaben}} besser benotet und ihre Prüfungen ohne Hilfsmittel schlechter. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
+Anlass ist ein Arbeitspapier über Schulen in China: Nachdem Jugendliche begonnen hatten, Chatbots zu verwenden, wurden ihre {{Hausübungen|Hausaufgaben}} besser benotet und ihre Prüfungen ohne Hilfsmittel schlechter. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
 
   schritte: [
     { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird, dass langsam kein Makel ist und was du ungefähr erwartest („etwa 25 Minuten“). Die Zeile hilft dir beim Planen: Du siehst, ob die Aufgabe zu lang oder zu kurz war.` },
     { t: 'Drei Fragen vorbereiten', md: `Eine verlangt den wichtigsten Schritt noch einmal, eine fragt nach dem Weg („Woran merkst du, dass …?“), eine ändert die {{Angabe|Aufgabenstellung}} ein wenig. Der Prompt unten schlägt welche vor. Beantworte sie selbst, bevor du sie an die Tafel schreibst, und prüf auch, was der Chatbot als gute Antwort nennt.` },
     { t: 'Alle schreiben', md: `Am nächsten Tag stehen die drei Fragen an der Tafel. Alle antworten auf einem Zettel, fünf Minuten, ohne Unterlagen.` },
-    { t: 'Erst danach fünf auslosen', md: `Sichtbar für alle, etwa mit dem [Gruppen-Zufall](#k-gruppen-zufall-und-timer). Diese fünf Zettel sammelst du ein. Wer dran war, kann wieder drankommen.` },
+    { t: 'Erst danach fünf auslosen', md: `Sichtbar für alle, etwa mit dem [Gruppen-Zufall](#k-gruppen-zufall-und-timer): Stell Fünfergruppen ein und nimm eine davon. Diese fünf Zettel sammelst du ein. Wer dran war, kann wieder drankommen.` },
     { t: 'Auflösen', md: `Ihr besprecht die drei Antworten, und alle anderen bessern den eigenen Zettel aus.` },
     { t: 'Fünf Zettel lesen', md: `Sie sagen dir, womit die nächste Stunde beginnt. Eine Note gibt es darauf nicht: Bei einer Ziehung pro Woche sind nach vier Wochen im Schnitt elf von 26 noch nie drangekommen.` },
   ],
@@ -80,12 +80,12 @@ Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer 
     { t: 'Die {{Hausübung|Hausaufgabe}} umbauen', md: `Zeigt der Check über Wochen, dass die Klasse eine bestimmte Art von Aufgabe fast immer der KI überlässt, ändere die Aufgabe. Wie das geht, steht im [Keks „Fünf Spielarten der Provokation“](#k-fuenf-spielarten-der-provokation).` },
   ],
 
-  bleibt: `Alle haben den wichtigsten Schritt der {{Hausübung|Hausaufgabe}} am nächsten Tag noch einmal ohne Gerät gemacht und auf dem eigenen Zettel ausgebessert, was nicht gestimmt hat. Stell zwei Wochen später eine der drei Fragen noch einmal, dann siehst du, was geblieben ist.`,
+  bleibt: `Alle haben den wichtigsten Schritt der {{Hausübung|Hausaufgabe}} am nächsten Tag noch einmal ohne Gerät gemacht. Bis auf die fünf Ausgelosten haben sie den eigenen Zettel gleich ausgebessert. Stell zwei Wochen später eine der drei Fragen noch einmal, dann siehst du, was geblieben ist.`,
 
   quellen: `David Strömberg, Victor Lei, Yanhui Wu: „The Generative AI Learning Penalty: Evidence from Chinese Secondary Education“, [CEPR Discussion Paper 21577](https://cepr.org/publications/dp21577), Juni 2026. Zusammenfassung der Autor:innen auf [VoxEU](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school). Die Form mit drei Fragen und fünf ausgelosten Zetteln ist hier ergänzt.`,
 
   kollegium: [
-    'Wofür geben wir {{Hausübungen|Hausaufgaben}}, und zählt die Note darauf noch, was sie zählen soll?',
+    'Wofür geben wir {{Hausübungen|Hausaufgaben}}, und was sagt die Note darauf noch aus?',
     'Probieren zwei von uns den Check vier Wochen lang aus und berichten?',
   ],
 };

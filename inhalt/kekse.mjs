@@ -24,7 +24,7 @@ const tuer = (t, kapitel, zeit, mehr = {}) => ({ id: 't' + String(t).padStart(2,
 export const KEKSE = [
   // Unterricht vorbereiten
   tuer(1, 'vorbereiten', 5, { nutzen: 'Häng vier Sätze an deinen Auftrag, und die KI fragt nach, bevor sie loslegt. Das erspart dir oft das Nachbessern.' }),
-  neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten für vier bis acht Stunden, ohne Materialsuche'),
+  neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten, die Suche nach Material kommt dazu'),
   tuer(2, 'vorbereiten', 10, { nutzen: 'Aus dem Transkript eines Videos macht die KI ein Arbeitsblatt mit Fragen, Lückentext und Lösungen. Für dich markiert sie zwei Stellen, an denen du das Video anhältst.' }),
   tuer(22, 'vorbereiten', 25),
   tuer(7, 'vorbereiten', 5),
@@ -32,7 +32,7 @@ export const KEKSE = [
   tuer(3, 'differenzieren', 10, { nutzen: 'Dein Sachtext bekommt eine leichtere und eine anspruchsvollere Fassung, dazu vier Fragen für alle. Auf Wunsch mit Wortliste für Deutsch als Zweitsprache.' }),
   tuer(10, 'differenzieren', 20, { nutzen: 'Ein sperriger Fachbegriff wird zur kurzen Alltagsgeschichte. Die Klasse findet den Begriff darin und sucht, wo der Vergleich hinkt.' }),
   neu('n01', 'differenzieren', 'Hilfe dosieren', 'Sechs Hilfekarten zu der Stelle, an der die meisten hängen. Die Schüler:innen entscheiden selbst, wie viele sie brauchen.', 20, '20 Minuten Vorbereitung'),
-  neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Aus einer Aufgabe entstehen drei Übungsformen für Mathematik und Naturwissenschaften.', 20, '15 bis 25 Minuten'),
+  neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Aus einer Aufgabe entstehen drei Übungsformen, vor allem für Mathematik und Naturwissenschaften.', 20, '15 bis 25 Minuten'),
   // Aufgaben stellen, die Denken verlangen
   tuer(9, 'aufgaben', 10),
   neu('n03', 'aufgaben', 'Fünf Spielarten der Provokation', 'Aus einer Aufgabe, die ein Chatbot sofort löst, wird eine, bei der die Klasse selbst abwägen muss.', 20, '20 Minuten pro Aufgabe'),
@@ -56,12 +56,12 @@ export const KEKSE = [
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '30 Minuten, mit der Vertiefung eine ganze Stunde', { konto: 'niemand' }),
-  neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichts\u00ADstunde', { konto: 'niemand' }),
+  neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichts\u00ADstunde', { konto: 'du' }),
   neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 30, '30 Minuten', { konto: 'niemand' }),
-  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Zahlen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
+  neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Meldungen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
-  tuer(5, 'bauen', 10),
+  tuer(5, 'bauen', 10, { konto: 'niemand' }),
   tuer(12, 'bauen', 60),
   tuer(19, 'bauen', 15),
   tuer(21, 'bauen', 50),
@@ -99,12 +99,14 @@ export const ZIELE = {
 // Konto-Zeile, wo die drei Standardfälle zu grob sind
 export const KONTOTEXT = {
   t18: 'nur du brauchst ein Konto; die Klasse nur mit Schulkonto, wenn deine Schule das Notebook freigeschaltet hat',
-  t11: 'nur du brauchst ein Konto; soll die Klasse selbst chatten, braucht es ein freigegebenes Tool',
+  t11: 'nur du brauchst ein Konto; soll die Klasse selbst chatten, brauchst du ein freigegebenes Tool',
   t14: 'die Klasse arbeitet in einem freigegebenen Tool; ohne Tool reicht dein Konto am Beamer',
   t15: 'niemand braucht ein Konto; nur der Zusatz-Prompt braucht einen Chatbot',
   t16: 'die Klasse nur mit freigegebenem Tool der Schule; zu zweit reicht dein Konto',
   t06: 'niemand braucht ein Konto; nur der Selbstcheck am Ende braucht einen Chatbot',
   n13: 'niemand braucht ein Konto; nur der Zusatz am Ende braucht den Schul-Chatbot',
+  t05: 'niemand braucht ein Konto; nur zum Selberbauen brauchst du eines',
+  t21: 'für das Rhetorik Rumble niemand; für Fragen zu deinem Fach nur du',
 };
 // GoatCounter-Code (derselbe wie beim Kalender); leer lassen schaltet die Zählung ab
 export const ZAEHLER = 'kiundkekse';

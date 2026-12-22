@@ -1,13 +1,13 @@
 // Keks „Nimmt KI jungen Leuten die Jobs?“ (neu)
 export default {
   id: 'n13',
-  brauchst: 'die vier Kärtchen von unten, ausgedruckt; kein Gerät',
+  brauchst: 'die vier Kärtchen unten, ausgedruckt; kein Gerät',
   einstieg: `Im Herbst 2026 erschienen zwei Auswertungen deutscher Forschungsinstitute zur selben Frage. Die eine meldet bei jungen Beschäftigten minus 3,8 Prozent, die andere minus 14, und beide stützen sich auf Daten der Bundesagentur für Arbeit. Wie das zusammenpasst, klärt die Klasse mit vier Kärtchen. Sie fragt jedes Mal: Wer hat was gezählt, und was beweist die Zahl nicht?`,
 
   schritte: [
     { t: 'Kärtchen austeilen', md: `Sie stehen unten. Kärtchen 1 und 2 bekommen alle, von 3 und 4 jedes Zweierteam eines.` },
-    { t: 'Drei Zeilen pro Zahl', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen).` },
-    { t: 'Zwei Institute nebeneinander', md: `Was wurde auf Kärtchen 1 und 2 anders gezählt, und womit wird verglichen? Was ist im Berufsleben mit 22 anders als mit 28? Danach schreibt jedes Team einen Satz, was es aus beiden Zahlen schließen würde. Erst dann liest du vor, was die Institute schließen.` },
+    { t: 'Drei Zeilen pro Kärtchen', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen).` },
+    { t: 'Zwei Institute nebeneinander', md: `Was wurde auf Kärtchen 1 und 2 anders gezählt, und womit wird verglichen? Was ist im Berufsleben mit 22 anders als mit 28? Danach schreibt jedes Team einen Satz, was es aus beiden Zahlen schließen würde. Erst dann liest du aus der Tabelle „Für dich“ vor, was die Institute schließen.` },
     { t: 'Zwei Schlagzeilen prüfen', md: `Schreib an die Tafel: „KI kostet junge Leute die Jobs“ und „KI: Entwarnung für den Berufseinstieg“. Welche Zahl stützt welche? Welche Schlagzeile geht weiter, als die Zahl erlaubt?` },
     { t: 'Eine eigene Schlagzeile schreiben', md: `Jede:r schreibt eine Schlagzeile mit höchstens zwölf Wörtern, die stimmt. Die Klasse wählt die genaueste.` },
   ],
@@ -38,7 +38,7 @@ Bis 2032 entstehen weltweit 217 Millionen neue Jobs, 128 Millionen fallen weg.`,
   ],
 
   mehr: [
-    { t: 'Für dich: Was die Institute schließen und was die Zahlen nicht zeigen', md: `| Kärtchen | Was daraus geschlossen wird | Was die Zahl nicht zeigt |
+    { t: 'Für dich: Was die Institute schließen und was offen bleibt', md: `| Kärtchen | Was daraus geschlossen wird | Was das Kärtchen nicht zeigt |
 | --- | --- | --- |
 | 1, IAB | „Entwarnung mit Vorbehalt“ (Titel). Einen statistisch signifikanten Zusammenhang zwischen KI-Betroffenheit und Beschäftigung findet die Auswertung nicht. Die schwache Konjunktur wirkt laut den Autor:innen stärker. | Eine Ursache. Gemessen wird, wie stark ein Beruf von KI betroffen sein könnte, und nicht, ob dort KI eingesetzt wird. |
 | 2, ifo | Schlechtere Jobchancen für Berufsanfänger:innen, aber kein breiter Stellenabbau. Das ifo warnt davor, den Rückgang allein der KI zuzuschreiben. | Ob KI der Grund ist. Auch längere Ausbildung oder schwache Auftragslage kommen infrage. Auf dem Kärtchen fehlt, wie es 20- bis 24-Jährigen in anderen Berufen ging. |
@@ -73,7 +73,7 @@ Das IAB zählt 20- bis 29-Jährige und vergleicht mit weniger betroffenen Berufe
 
   weiter: [
     { t: 'Die Originale lesen', md: `Der Beitrag im IAB-Forum ist auf Deutsch und gut lesbar. Eine Gruppe liest ihn und berichtet: Welche Einschränkungen nennen die Autor:innen selbst?` },
-    { t: 'Wunschberuf im Doppel-Check', md: `Jede:r fragt den Schul-Chatbot, wie KI den eigenen Wunschberuf verändern wird, und vergleicht die Antwort mit dem Eintrag im Berufslexikon ({{berufslexikon.at des AMS|BERUFENET der Bundesagentur für Arbeit}}). Was behauptet der Chatbot, was dort nicht steht? Worauf stützt er sich?` },
+    { t: 'Den Wunschberuf nachschlagen', md: `Jede:r fragt den Schul-Chatbot, wie KI den eigenen Wunschberuf verändern wird, und vergleicht die Antwort mit dem Eintrag im Berufslexikon ({{berufslexikon.at des AMS|BERUFENET der Bundesagentur für Arbeit}}). Was behauptet der Chatbot, was dort nicht steht? Worauf stützt er sich?` },
   ],
 
   bleibt: `Die Klasse kann erklären, warum zwei Institute aus derselben Quelle verschiedene Zahlen melden. Jede:r hat eine Schlagzeile geschrieben, die nicht mehr behauptet, als die Zahl hergibt.`,

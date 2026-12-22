@@ -90,7 +90,7 @@ Für eine heikle Nachricht reicht diese Kontrolle nicht. Die übersetzt eine Per
   ],
 
   weiter: [
-    { t: 'Das Telefonat proben', md: `Im Sprachmodus spielt die KI den Elternteil, wieder nur mit deiner Beschreibung: „Spiel einen verärgerten Elternteil am Telefon. Beruhig dich erst, wenn ich nachfrage. Sag mir nach fünf Minuten, welcher Satz von mir dich geärgert hat.“` },
+    { t: 'Das Telefonat proben', md: `Im Sprachmodus spielt die KI den Elternteil, wieder nur mit deiner Beschreibung: „Spiel einen verärgerten Elternteil am Telefon. Beruhig dich erst, wenn ich nachfrage. Sag ich ‚Stopp‘, nenn mir den Satz, der dich am meisten geärgert hat.“` },
     { t: 'Selbst schreiben, nur gegenlesen lassen', md: `Der zweite Prompt geht auch mit deinem eigenen Text. Nimm vorher alles heraus, woran man das Kind erkennt, und schreib „die Nachricht unten“ statt „deine Nachricht“.` },
   ],
 

@@ -24,7 +24,7 @@ export default {
     { t: 'Vom Spiel zur Leistung', md: `Jede Person dokumentiert einen eigenen Weg in vier Zeilen: erster Prompt, Ergebnis, geänderter Prompt, Begründung für die Änderung. Bewertet wird die Begründung. Die vier Schritte und ein Bewertungsraster für Prompt Engineering stehen im Handbuch [Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf).` },
     { t: 'Battle gegen das Schulbuch', md: `Aufgabe für alle Teams: ein Schaubild oder ein Merktext zum aktuellen Stoff. Am Ende liegt das Ergebnis der KI neben der Seite im Schulbuch. Was erklärt besser, und was ist im generierten Bild fachlich falsch?` },
   ],
-  bleibt: `An der Tafel steht eine Liste, was einen Auftrag genau macht, in den Worten der Klasse. Jedes Team hat an den Skizzen der anderen gesehen, welche Angabe auf seinem Zettel gefehlt hat. In der zweiten Runde hat es genau eine geändert und vorher aufgeschrieben, was sie bewirken soll. Steht dort nur „das Bild wird besser“, frag nach, was genau.`,
+  bleibt: `An der Tafel steht eine Liste, was einen Auftrag genau macht, in den Worten der Klasse. Im Battle hat jedes Team an den Skizzen der anderen gesehen, welche Angabe auf seinem Zettel gefehlt hat. In der zweiten Runde hat es genau eine Angabe geändert und vorher aufgeschrieben, was sie bewirken soll. Steht dort nur „das Bild wird besser“, frag nach, was genau.`,
   kollegium: [
     'Welches Tool zum Erzeugen von Bildern darf am Beamer laufen?',
     'In welchem Fach führen wir das Battle ein, damit es die anderen nur noch anwenden?',

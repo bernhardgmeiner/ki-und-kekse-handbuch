@@ -86,7 +86,7 @@ export default {
 
 In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
 
-Einen Vortrag hältst du nicht, was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben. Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
+Einen Vortrag hältst du nicht. Was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben. Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
 
 <p class="leiste"><button class="knopf voll" data-tun="ablauf">Am Beamer starten</button><a class="knopf" href="#s-fortbildung-skript">Skript zum Ablesen</a><a class="knopf" href="#s-vorlagen">Druckvorlagen</a></p>
 
@@ -121,7 +121,7 @@ Arbeitet ihr auf Papier, streichst du die Datei, das Gerät und den letzten Absa
 ## Druck das aus
 
 - das [Skript zum Ablesen](#s-fortbildung-skript), für dich und für die Person an der Technik
-- [Blatt 9](#blatt-9), das Arbeitsblatt, beidseitig, eines pro Person und zwei als Reserve
+- [Blatt 9](#blatt-9), das Arbeitsblatt, beidseitig, eines pro Person und zwei Reserveblätter pro Raum
 - [Blatt 7](#blatt-7), die Karten für den Schluss, eines pro Tisch
 - [Blatt 10](#blatt-10), das Tischschild mit dem Code zum Prompt, eines pro Tisch. Auf Papier brauchst du es nicht.
 
@@ -137,7 +137,7 @@ Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf neun Einw�
 | --- | --- |
 | 0 bis 5 | Alle schreiben ihre Aufgabe auf und dazu, was die Schüler:innen dabei selbst denken sollen. |
 | 5 bis 15 | Ein Beispiel für alle: Was macht ein Chatbot aus einer Hausübung über Beethoven? |
-| 15 bis 20 | Zu zweit an ein Gerät, Prompt kopieren, Chatbot öffnen. Die zweite Person hilft, wo es hakt. |
+| 15 bis 20 | Zu zweit an ein Gerät, Prompt kopieren, Chatbot öffnen. Die Person an der Technik hilft, wo es hakt. |
 | 20 bis 45 | Eigene Aufgabe, zwölf Minuten für jede, mit {{keks:t09}}. |
 | 45 bis 65 | Klassenprobe. Zwei Paare tauschen ihre Aufgaben, sieben Minuten für jede. Person 1 sucht den bequemsten Weg. Person 2 fängt mit der Aufgabe an und überlegt, woran jemand aus der Klasse hängen bliebe. |
 | 65 bis 75 | Alle ändern eine Stelle und kreuzen an, was bei KI gilt, mit den vier Signalen aus {{keks:n05}}. |

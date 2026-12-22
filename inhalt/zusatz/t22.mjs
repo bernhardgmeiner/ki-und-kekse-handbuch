@@ -17,7 +17,7 @@ export default {
       felder: { f2: 'Löse die Gleichung 3 − 2(x − 4) = 5. Schreib vier Rechenwege statt Texte und lass bei allen vier das Endergebnis weg.', f3: '40', f4: 'Minus vor der Klammer, das Vorzeichen wird nur beim ersten Glied geändert', f5: 'C' },
       md: `**Mathematik.** Statt vier Texten zeigst du vier Rechenwege zur selben Aufgabe. In der Falle steckt ein typischer Fehler: Aus 3 − 2(x − 4) = 5 wird 3 − 2x − 8 = 5. Lass bei allen vier das Endergebnis weg. Stehen drei gleiche Ergebnisse da und ein anderes, liest niemand mehr die Rechnung. Rechne alle vier mit.`,
     },
-    geschichte: { md: `**Geschichte.** Aufgabe: eine Quelle in zwei Sätzen einordnen. Als Falle eignet sich die Antwort, die die Quelle nacherzählt, ohne zu sagen, wer sie wann und wozu verfasst hat. Sie klingt vollständig und beantwortet die Frage nicht.` },
+    geschichte: { md: `**Geschichte.** Aufgabe: eine Quelle in zwei Sätzen einordnen. Als Falle eignet sich eine Antwort, in der die Quelle nur nacherzählt wird. Wer sie wann und wozu verfasst hat, fehlt. Sie klingt vollständig und beantwortet die Frage nicht.` },
     englisch: {
       stufe: 9,
       felder: { f2: 'Schreib auf Englisch, Niveau B1, die Einleitung zu einem Blogeintrag für Jugendliche: „A weekend without my phone“.', f3: '30', f4: 'Der Ton ist zu förmlich, wie in einem Bericht', f5: 'D' },
@@ -26,7 +26,7 @@ export default {
     biologie: { md: `**Biologie.** Aufgabe: einen Versuch auswerten. Die Falle verwechselt Beobachtung und Deutung („Die Pflanze will zum Licht“). Lass die Klasse in jeder Antwort unterstreichen, was man wirklich sehen konnte.` },
   },
   klapptNicht: [
-    { p: 'Die Falle ist sofort zu erkennen.', l: `Gib der KI einen Satz vor, den du wirklich gelesen hast, und lass die Falle darum bauen. Wählt niemand die Falle, habt ihr nichts zu besprechen.` },
+    { p: 'Die Falle ist sofort zu erkennen.', l: `Gib der KI einen Satz vor, den du wirklich gelesen hast, und lass die Falle darum bauen. Heben alle sofort dieselbe Karte, habt ihr nichts zu besprechen.` },
     { p: 'Eine der „richtigen“ Antworten ist auch falsch.', l: `Oft stimmt das Ergebnis, aber die Begründung nicht. Prüf alle vier Satz für Satz, bevor du sie zeigst, und lass die eine neu schreiben: „Antwort C enthält einen Fehler bei …, schreib sie neu.“` },
     { p: 'Alle vier klingen nach derselben Person.', l: `Gib Vorbilder: „A schreibt in kurzen Hauptsätzen, D beginnt mit einem Beispiel.“` },
     { p: 'Die Klasse rät, statt zu begründen.', l: `Frag nach der Stelle: „In welchem Satz steckt der Fehler, und wie müsste er heißen?“ Wer die Karte hebt, muss sein Stichwort aus dem Heft vorlesen können.` },

@@ -8,7 +8,7 @@ export default {
     { t: 'Die Schlussaufgabe festlegen', md: `„Kennt den Wintertourismus“ kannst du nicht überprüfen. Schreib auf, was jede:r am Ende allein macht, in welcher Zeit und mit welchem Material auf dem Tisch.` },
     { t: 'Aufschreiben, woran es hakt', md: `Meistens weißt du aus früheren Jahren, wo eine Klasse bei diesem Thema hängen bleibt. Ist das Thema neu für dich, schick zuerst den zweiten Prompt ab.` },
     { t: 'Prompt abschicken und einen Ablauf wählen', md: `Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
-    { t: 'Streichen', md: `Zähl in der zweiten Spalte die Verben. Vier Verben sind vier Arbeitsphasen. Behalte die, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
+    { t: 'Streichen', md: `In der zweiten Spalte soll pro Stunde ein einziges Verb stehen. Stehen trotzdem vier dort, sind das vier Arbeitsphasen, zu viele für eine Stunde. Behalte die Tätigkeit, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
     { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat: „Arbeite Stunde 1 aus.“ In dieser Stunde zeigst du auch die Schlussaufgabe her. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
   ],
 
@@ -61,7 +61,7 @@ Schreib (?) dazu, wo du nicht sicher bist, dass die Vorstellung wirklich verbrei
     },
   ],
 
-  hinweis: `Für Schaltungen in Physik kam unter anderem: „Das erste Lämpchen verbraucht Strom, das zweite bekommt weniger.“ Dazu die Frage: Zwei gleiche Lämpchen hängen hintereinander, welches leuchtet heller? (Beide gleich.) Stell so eine Frage in der ersten Stunde und lass alle die Antwort aufschreiben. Dann weißt du, ob es die Vorstellung in deiner Klasse gibt.`,
+  hinweis: `Beim Thema Schaltungen in Physik kam auf den zweiten Prompt unter anderem: „Das erste Lämpchen verbraucht Strom, das zweite bekommt weniger.“ Dazu die Frage: Zwei gleiche Lämpchen hängen hintereinander, welches leuchtet heller? (Beide gleich.) Stell so eine Frage in der ersten Stunde und lass alle die Antwort aufschreiben. Dann weißt du, ob es die Vorstellung in deiner Klasse gibt.`,
 
   beispielStandard: 'geographie',
   beispiele: {
@@ -125,7 +125,7 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
       },
       md: `**Satz des Pythagoras, {{8. Schulstufe|8. Klasse}}, 6 Stunden.** Am Ende entscheidet jede:r bei vier Skizzen, ob man mit dem Satz rechnen darf.
 
-**Darauf achtest du:** Nach sechs Aufgaben zur Hypotenuse fragte der Plan: „Die Katheten sind 6 cm und 8 cm lang. Wie lang ist die Hypotenuse?“ Das schafft auch, wer nur nachmacht. Besser sind drei Dreiecke mit den Seiten 6, 8, 10 und 6, 8, 11 und 5, 12, 13 und die Frage, welches keinen rechten Winkel hat. (Das zweite.)`,
+**Darauf achtest du:** Nach sechs Aufgaben zur Hypotenuse fragte der Plan: „Die Katheten sind 6 cm und 8 cm lang. Wie lang ist die Hypotenuse?“ Das schafft auch, wer nur nachmacht. Besser ist: „Drei Dreiecke haben die Seiten 6, 8, 10; 6, 8, 11; 5, 12, 13. Welches hat keinen rechten Winkel?“ (Das zweite.)`,
     },
   },
 
@@ -138,7 +138,7 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
 
 In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“
 
-Noch etwas spricht dagegen, den Plan fertig zu übernehmen: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten (Vorabdruck, siehe [Forschung](#s-forschung)).` },
+Noch etwas spricht dagegen, den Plan unverändert zu übernehmen: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten (Vorabdruck, siehe [Forschung](#s-forschung)).` },
   ],
 
   klapptNicht: [

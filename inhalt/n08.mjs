@@ -61,7 +61,7 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
     physik: {
       stufe: 9,
       felder: { aufgabe: 'Plane einen Versuch, mit dem man den Wirkungsgrad eines Wasserkochers bestimmt.' },
-      md: `**Physik, {{9. Schulstufe|9. Klasse}}.** Ein Versuchsplan zum Wirkungsgrad eines Wasserkochers. Geprüft wird auch, ob der Plan mit unserem Material geht und welche Messung fehlt. In der zweiten Stunde macht die Klasse den Versuch nach dem eigenen Plan.`,
+      md: `**Physik, {{9. Schulstufe|9. Klasse}}.** Ein Versuchsplan zum Wirkungsgrad eines Wasserkochers. Geprüft wird auch, ob der Plan mit unserem Material geht und welche Messung fehlt. Den Versuch nach dem eigenen Plan macht die Klasse in einer dritten Stunde.`,
     },
   },
 
@@ -76,7 +76,7 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
     { t: 'Ein KI-Entwurf für alle', md: `Du lässt vorher einen einzigen Entwurf schreiben und teilst ihn aus. Dann fällt die Zeile „Einsatz“ weg, und die Klasse braucht kein Gerät. Das geht in einer Stunde und passt für den Einstieg und für die {{Unterstufe|Klassen 5 bis 8}}.` },
   ],
 
-  bleibt: `Alle haben drei Aussagen der KI selbst nachgeschlagen und eine eigene Fassung mit der Hand geschrieben. Ob jemand mitgedacht hat, siehst du an dem, was im Entwurf noch nicht stand, und an der Antwort auf „Warum hast du das geändert?“`,
+  bleibt: `Alle haben drei Aussagen der KI selbst nachgeschlagen und eine eigene Fassung mit der Hand geschrieben. Ob jemand mitgedacht hat, siehst du an dem, was gegenüber dem Entwurf neu ist, und an der Antwort auf „Warum hast du das geändert?“`,
 
   hinweis: `Das Muster folgt einem bayerischen Schulversuch für berufliche Schulen. Für andere Schularten und Länder folgt daraus nichts. Deine eigenen Prüfungsregeln gelten unverändert.`,
 

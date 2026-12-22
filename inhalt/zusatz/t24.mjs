@@ -4,7 +4,7 @@ export default {
   klapptNicht: [
     { p: 'Der umgebaute Plan verliert einen der vier Grundsätze.', l: `Prüf die Tabelle gegen die Liste: eigenes Ergebnis pro Tag, tägliche Projektzeit, Termin außerhalb oder Gast, kein Vortrag über 20 Minuten. Fehlt etwas, schreib: „Tag 2 hat kein eigenes Ergebnis der Klasse. Ergänze eines.“` },
     { p: 'Ich finde keinen Gast.', l: `Frag zuerst im eigenen Haus: Eltern, Absolvent:innen, die Informatik-Kollegin. Eine Videoschaltung von 30 Minuten mit vorbereiteten Fragen zählt auch.` },
-    { p: 'Die Klasse darf kein KI-Tool selbst bedienen.', l: `Gib in den Projektstunden jeder Gruppe zehn Minuten an deinem Beamer. Die anderen arbeiten inzwischen ohne KI weiter. Der Rest des Plans kommt ohne Klassen-Tool aus.` },
+    { p: 'Die Klasse darf kein KI-Tool selbst bedienen.', l: `Hol in den Projektstunden an jedem Tag zwei oder drei Gruppen für je zehn Minuten an deinen Beamer. Die anderen arbeiten inzwischen ohne KI weiter. Der Rest des Plans kommt ohne Klassen-Tool aus.` },
     { p: 'Eine Gruppe hat am Mittwoch noch nichts.', l: `Macht das Produkt kleiner, ein Plakat statt eines Videos. Schau dir jeden Tag zwei Minuten lang den Zwischenstand jeder Gruppe an, bevor alle heimgehen, dann merkst du es früher.` },
   ],
   weiter: [

@@ -59,14 +59,14 @@ Abschalten lässt sich die Übersicht nicht. Der Filter „Web“ unter dem Such
 
   klapptNicht: [
     { p: 'Bei meiner Anfrage erscheint keine Übersicht.', l: `Formulier die Anfrage als Frage („Warum …“, „Wie funktioniert …“) und probier es am Vortag aus. Ob die Übersicht an Schulgeräten und für Konten von Jugendlichen erscheint, ist unterschiedlich. Deshalb die Bildschirmfotos.` },
-    { p: 'Alles ist grün.', l: `Nimm eine Anfrage dazu, bei der es auf Abgrenzung, Jahr oder Standpunkt ankommt.` },
+    { p: 'Alles ist grün.', l: `Nimm eine Anfrage dazu, bei der die Antwort davon abhängt, was mitgezählt wird, aus welchem Jahr die Zahl ist oder wen man fragt.` },
     { p: 'Die Klasse findet die Stelle in der Quelle nicht.', l: `Zeig einmal Strg+F am Beamer. Am Handy steht die Suche auf der Seite im Menü des Browsers.` },
     { p: 'Die Quellen sind Videos.', l: `Gib den Auftrag: „Wer spricht in dem Video, und woher weiß die Person das?“ Ganz anschauen müsst ihr es dafür nicht.` },
   ],
 
   weiter: [
     { t: 'Dasselbe mit einem Chatbot', md: `Stell dieselbe Frage einem Chatbot mit Websuche und lass die Klasse die Ampel noch einmal vergeben. Sind die Quellen andere? Stehen die Behauptungen dort?` },
-    { t: 'Zwei Wochen Suchprotokoll', md: `Freiwillig: Wer mag, notiert zwei Wochen lang bei jeder Suche für die Schule, ob er oder sie eine Quelle geöffnet hat. Ausgewertet wird anonym als Strichliste der Klasse und mit den Zahlen der JIM-Studie verglichen.` },
+    { t: 'Zwei Wochen Suchprotokoll', md: `Wer mag, notiert zwei Wochen lang bei jeder Suche für die Schule: Quelle geöffnet, ja oder nein? Ausgewertet wird anonym als Strichliste der Klasse und mit den Zahlen der JIM-Studie verglichen.` },
   ],
 
   bleibt: `Die Klasse hat jede Behauptung einer Übersicht in den Quellen gesucht und daraus eine eigene Regel für die Suche gemacht. Sie kann „steht dort“ von „stimmt“ unterscheiden.`,

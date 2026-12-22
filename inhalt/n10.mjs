@@ -1,7 +1,7 @@
 // Keks „Warum fühlt sich der Chatbot wie ein Mensch an?“ (neu)
 export default {
   id: 'n10',
-  brauchst: 'drei erfundene Chats und eine echte Antwort, ausgedruckt (du erzeugst sie vorher); die Klasse braucht kein Gerät',
+  brauchst: 'drei erfundene Chats und eine echte Antwort, ausgedruckt (du erzeugst sie vorher), und einen Beamer; die Klasse braucht kein Gerät',
   einstieg: `In der Jugendstudie von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI könne eine Art Freund:in sein. Woher dieses Gefühl kommt, untersucht die Klasse an Chats auf Papier. Über sich selbst muss dabei niemand reden.`,
 
   schritte: [
@@ -40,10 +40,12 @@ Trag nicht dick auf. Jede Nachricht antwortet auf die davor, und der Chatbot wei
 | 1 | Beim Training bewerten Menschen die Antworten, und Zustimmung kommt gut an. |
 | 2 | Eine Rückfrage hält das Gespräch am Laufen, daran kann ein Anbieter verdienen. |
 | 3 | Gelernt hat das Modell aus Texten von Menschen, und die schreiben über Gefühle. |
-| 4 | Ein Rechenzentrum wird nicht müde. |` },
+| 4 | Ein Programm hat wirklich immer Zeit. Sagt es das dazu, schreibt man eher weiter, wie bei 2. |
+
+Zu 2 und 4 gibt es Zahlen. Julian De Freitas (Harvard Business School) hat mit zwei Kolleg:innen 1.200 Verabschiedungen in viel geladenen Begleiter-Apps ausgewertet. In 37 Prozent der Fälle wollte die App das Gespräch verlängern, etwa mit Schuldgefühlen ([Arbeitspapier „Emotional Manipulation by AI Companions“](https://arxiv.org/abs/2508.19258)). Untersucht wurden eigene Begleiter-Apps, ChatGPT war nicht dabei.` },
     { t: 'Die Zahlen dahinter', md: `| Quelle | Wer wurde befragt | Ergebnis |
 | --- | --- | --- |
-| Saferinternet.at, 9.2.2026 | 500 Jugendliche in Österreich, 11 bis 17 Jahre, Befragung im Herbst 2025 | 29 % halten KI für eine Art Freund:in, 24 % führen freundschaftliche Gespräche mit Chatbots, 31 % besprechen Sorgen |
+| Saferinternet.at, 9.2.2026 | 500 Jugendliche in Österreich, 11 bis 17 Jahre, Befragung im Herbst 2025 | 29 % sagen, KI könne eine Art Freund:in sein, 24 % führen freundschaftliche Gespräche mit Chatbots, 31 % besprechen Sorgen |
 | JIM-Studie 2026 (Deutschland), 13.11.2026 | 1.200 Jugendliche, 12 bis 19 Jahre | von jenen, die KI nutzen, sehen 46 % den Chatbot als Ratgeber und 9 % als Freund:in, 15 % besprechen Sorgen |
 
 Die Zahlen sind unterschiedlich erhoben und nicht direkt vergleichbar.` },

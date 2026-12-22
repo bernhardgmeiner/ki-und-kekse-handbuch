@@ -31,15 +31,15 @@ export default {
   },
   klapptNicht: [
     { p: 'In der Geschichte steht doch ein Fachwort.', l: `Schreib: „Streich das Wort Inflation aus der Geschichte. Es steht nur in der Zuordnung.“ Die Klasse soll den Begriff ja selbst finden.` },
-    { p: 'Die Klasse findet keine Stelle, die hinkt.', l: `Frag: „Was kann eine Figur in der Geschichte, das die Sache im Fach nicht kann?“` },
-    { p: 'Die Zahlen passen nicht zusammen.', l: `Lass nachrechnen: „Prüf jede Zahl der Geschichte und zeig die Rechnung.“ Beim Buffet reichen zehn Euro für fünf Semmeln zu zwei Euro oder für vier zu 2,40 Euro. Das kann auch die Klasse prüfen.` },
+    { p: 'Die Klasse findet keine Stelle, die hinkt.', l: `Frag: „Was kann eine Figur in der Geschichte, das die Sache im Fach nicht kann? Was geht dort schneller oder einfacher als in Wirklichkeit?“` },
+    { p: 'Die Zahlen passen nicht zusammen.', l: `Lass nachrechnen: „Prüf jede Zahl der Geschichte und zeig die Rechnung.“ Im Beispiel oben reichen zehn Euro für fünf {{Semmeln|Brötchen}} zu zwei Euro oder für vier zu 2,40 Euro. Das kann auch die Klasse prüfen.` },
     { p: 'Die Welt ist der Klasse fremd.', l: `Frag sie. Zwei Minuten an der Tafel: Wo kennt ihr euch aus? Mit der Antwort schreibst du den Prompt neu.` },
   ],
   weiter: [
     { t: 'Zwei Geschichten, ein Begriff', md: `Lass den Begriff zweimal erzählen, einmal am {{Schulbuffet|Schulkiosk}} und einmal im Fußballverein. Die Klasse streicht alles, was nur in einer der beiden Geschichten vorkommt. Mit dem Rest erklärt sie den Begriff.` },
     { t: 'Die Geschichte als Prüfungsfrage', md: `Gib bei der nächsten Wiederholung eine neue Geschichte ohne Zuordnung aus. Die Aufgabe: „Welcher Begriff steckt dahinter, und an welcher Stelle hinkt der Vergleich?“` },
   ],
-  bleibt: `Im Heft steht der Begriff in einem eigenen Satz, ohne Buffet und ohne Semmel. Daneben steht, wo der Vergleich nicht mehr stimmt. Fehlt dieser Schritt, merkt sich die Klasse die Käsesemmel und vergisst die Inflation.`,
+  bleibt: `Im Heft steht der Begriff in einem eigenen Satz, ohne {{Buffet|Kiosk}} und ohne {{Semmel|Brötchen}}. Daneben steht, wo der Vergleich nicht mehr stimmt. Fehlt dieser Schritt, bleibt vielen nur die Geschichte im Kopf.`,
   kollegium: [
     'Welche Begriffe unseres Fachs sitzen nicht, obwohl alle die Definition aufsagen können?',
     'Welche Welten kennen unsere Klassen wirklich?',

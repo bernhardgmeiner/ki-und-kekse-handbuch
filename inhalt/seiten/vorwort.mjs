@@ -23,7 +23,7 @@ Sechs Kekse gehen auf meinen Kollegen Alexander Starkl zurück: {{keks:t07}}, {{
 
 ## Was du wissen solltest
 
-**Der Stand ist Dezember 2026.** Werkzeuge ändern Namen, Preise und Altersgrenzen schneller, als ein Buch nachkommt. Auf jedem Keks steht, wann er geprüft wurde. Wo es geht, funktioniert ein Keks deshalb mit jedem Chatbot.
+**Der Stand ist Dezember 2026.** Werkzeuge ändern Namen, Preise und Altersgrenzen schneller, als ein Buch nachkommt. Wo es geht, funktioniert ein Keks deshalb mit jedem Chatbot. Auf jedem Keks steht, wann er geprüft wurde.
 
 **Das Buch gibt keine Rechtsauskunft.** Welche Werkzeuge deine Klasse verwenden darf und was als Leistung zählt, regeln dein Land und deine Schule. In einen frei verfügbaren Chatbot gehören keine Namen und keine Arbeiten von Schüler:innen. Wo ein Keks mit Texten aus der Klasse arbeitet, ist das Tool gemeint, das deine Schule dafür freigegeben hat. Gibt es keines, nimmst du Mustertexte, die du selbst geschrieben hast.
 

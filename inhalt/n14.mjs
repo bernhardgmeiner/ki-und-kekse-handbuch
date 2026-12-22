@@ -98,10 +98,10 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
 
   weiter: [
     { t: 'Die Klasse sucht den Fehler im Modell', md: `Bitte den Chatbot um eine zweite Fassung mit einem eingebauten fachlichen Fehler (etwa: Bremsweg wächst linear). Die Klasse findet durch Ausprobieren heraus, welche der beiden falsch ist, und begründet es mit einer Rechnung.` },
-    { t: 'Simulationen direkt aus der Antwort', md: `Die Gemini-App baut auf Fragen wie „Zeig mir, wie …“ selbst Modelle mit Reglern: für Privatkonten seit April 2026 mit dem Modell „Pro“, in Workspace-Konten seit Ende August 2026, wenn die Organisation Gemini freigeschaltet hat. Ob das für Schulkonten gilt, sagt Google nicht. Dort gibst du keine Formel vor, also rechne besonders genau nach (Stand Dezember 2026).` },
+    { t: 'Simulationen direkt aus der Antwort', md: `Die Gemini-App baut auf Fragen wie „Zeig mir, wie …“ selbst Modelle mit Reglern: für Privatkonten seit April 2026 mit dem Modell „Pro“, in Workspace-Konten seit Ende August 2026, wenn die Organisation Gemini freigeschaltet hat. Ob das für Schulkonten gilt, sagt Google nicht. Eine Formel gibst du dabei nicht vor, also rechne besonders genau nach (Stand Dezember 2026).` },
   ],
 
-  bleibt: `Jede:r hat eine eigene Vorhersage auf Papier und schreibt darunter, warum die Kurve anders oder genauso verläuft, mit der passenden Stelle in der Formel. Die nächste Vorhersage, etwa für die dreifache Geschwindigkeit, sollte dann stimmen.`,
+  bleibt: `Jede:r hat eine eigene Vorhersage auf Papier und schreibt darunter, warum das Ergebnis anders oder genauso ausgefallen ist, mit der passenden Stelle in der Formel. Die nächste Vorhersage, etwa für die dreifache Geschwindigkeit, sollte dann stimmen.`,
 
   kollegium: [
     'Welche drei Zusammenhänge in unserem Fach wären mit Reglern leichter zu zeigen als an der Tafel?',

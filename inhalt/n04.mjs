@@ -1,7 +1,7 @@
 // Keks „Drei schiefe Zusammenfassungen“ (neu)
 export default {
   id: 'n04',
-  brauchst: 'einen Text, den die Klasse gelesen hat, und einen Chatbot, für die Klasse nur Papier',
+  brauchst: 'einen Text, den die Klasse gelesen hat, und einen Chatbot; die Klasse braucht nur Papier',
   einstieg: `„Fasst den Text zusammen“ erledigt ein Chatbot in Sekunden. Hier sind die Zusammenfassungen schon da, und die Klasse prüft sie am Original. Die Idee stammt von der amerikanischen Schulbibliothekarin Tambra Clark.`,
 
   schritte: [
@@ -67,7 +67,7 @@ Text:
 
   klapptNicht: [
     { p: 'Ein Paar findet bei Fassung A etwas anderes, das fehlt.', l: `Frag nach: „Glaubt man deshalb etwas Falsches?“ Fehlt nur der Name des Attentäters, versteht man die Julikrise trotzdem richtig.` },
-    { p: 'Die Schieflage ist zu offensichtlich.', l: `Schreib: „Mach die Schieflage unauffälliger.“ Für starke Klassen legst du eine vierte Fassung dazu, die stimmt, und sagst: „Mindestens eine ist in Ordnung.“` },
+    { p: 'Die Schieflage ist zu offensichtlich.', l: `Schreib: „Mach die Schieflage unauffälliger.“ Für starke Klassen lässt du eine vierte Fassung schreiben, die stimmt, und sagst dazu: „Mindestens eine ist in Ordnung.“` },
     { p: 'Der Text ist aus dem Schulbuch.', l: `Schreib die Kernaussagen in eigenen Worten in den Prompt. Die Klasse sucht den Beweis trotzdem auf der Buchseite. Ganze Buchseiten gehören nicht in einen frei verfügbaren Chatbot.` },
   ],
 

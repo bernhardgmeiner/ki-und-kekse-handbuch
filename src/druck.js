@@ -156,7 +156,7 @@ function heftAnsicht() {
     if (ks.length < JE_SEITE) mehr = `<section class="heft-mehr"><h2>Außerdem im Web-Buch</h2><div>${['fortbildung', 'werkzeuge'].map((id) => SEITE[id]).filter(Boolean).map((s) => `<a href="${esc(D.basis)}s/${s.id}/">${s.qr}<span><b>${esc(s.titel)}</b>${s.nutzenHtml}</span></a>`).join('')}</div></section>`;
     seiten += seite(ks, i, mehr); i += menge;
   }
-  $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#seiten">← Rund ums Buch</a> Die Kurzfassung zum Ausdrucken und Weitergeben. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
+  $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#seiten">← Extras</a> Die Kurzfassung zum Ausdrucken und Weitergeben. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
   <div class="heft">${deckblatt('Das Heft', `${D.kekse.length} Kekse KI für die Schule, kurz gefasst`)}
   ${heftAnfang()}${seiten}
   ${rueckseite('Dort findest du alle Prompts zum Kopieren und Beispiele für dein Fach, dazu eine fertige Fortbildung in 90 Minuten, Druckvorlagen und eine Übersicht über Werkzeuge. Gratis und ohne Anmeldung.', 'dieses Heft')}</div>`;

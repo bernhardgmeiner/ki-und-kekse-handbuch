@@ -53,14 +53,14 @@ Oder: Ich habe bei dieser Arbeit keine KI verwendet.`,
     { p: 'Jemand hat bei „ohne KI“ erkennbar KI verwendet.', l: `Sag der Schülerin oder dem Schüler unter vier Augen, dass die Übung damit ausgefallen ist, und belass es dabei. Was zu Hause entsteht, kannst du nicht kontrollieren. Was für die Note zählt, lass dir in der Stunde oder im Gespräch zeigen.` },
     { p: 'Die Zeile steht da, und niemand liest sie.', l: `Lass sie in den ersten Wochen zu Beginn der Arbeit von jemandem vorlesen.` },
     { p: 'Die Tabelle bleibt leer oder wird erfunden.', l: `Frag bei zwei oder drei Arbeiten mündlich nach: „Zeig mir, was die KI vorgeschlagen hat und was du geändert hast.“ Ganz verhindern lässt es sich nicht.` },
-    { p: 'Kolleg:innen verwenden andere Regeln.', l: `Bring die vier Signale in die nächste Fachgruppe mit. Bis dahin wissen die Schüler:innen wenigstens bei dir, woran sie sind.` },
+    { p: 'Kolleg:innen verwenden andere Regeln.', l: `Bring die vier Signale in die nächste Fachgruppensitzung mit. Bis dahin wissen die Schüler:innen wenigstens bei dir, woran sie sind.` },
   ],
 
   weiter: [
     { t: 'Ein Signal, eine Prüfform', md: `Wo „KI erlaubt“ steht, lass dir zusätzlich zeigen, was jemand selbst kann: in einem kurzen Gespräch oder mit einer Aufgabe in der Stunde, die an die Arbeit anschließt. Dazu passen die Kekse [„Schreiben mit KI, verteidigen ohne“](#k-schreiben-mit-ki-verteidigen-ohne) und [„KI erlaubt, bewertet wird die Weiterarbeit“](#k-ki-erlaubt-bewertet-wird-die-weiterarbeit).` },
   ],
 
-  bleibt: `Die Schüler:innen können bei einer Aufgabe sagen, was sie dabei üben und ob ihnen die KI diese Übung abnimmt. Unter ihren Arbeiten steht, wofür sie KI verwendet haben. Mach es bei deinen Arbeitsblättern genauso.`,
+  bleibt: `Die Schüler:innen können bei einer Aufgabe sagen, was sie dabei üben und ob ihnen die KI diese Übung abnimmt. Unter ihren Arbeiten steht, wofür sie KI verwendet haben. Schreib auch auf deine eigenen Arbeitsblätter, wofür du KI verwendet hast.`,
 
   quellen: `Vier Signale dieser Art beschreibt Philippe Wampfler nach Sara Alloatti: [KI-Betrug bei Prüfungen, ein Aktionsplan](https://schulesocialmedia.com/2026/11/11/ki-betrug-bei-prufungen-ein-aktionsplan/) (11.11.2026). Die vier Spalten der Tabelle folgen der [KI-Handreichung des Landes Bremen](https://www.bildung.bremen.de/sixcms/media.php/13/2026_KI-Handreichung.pdf) (Der Senator für Kinder und Bildung: „Empfehlung zum Umgang mit auf künstlicher Intelligenz basierenden Tools in Schule“, Juni 2025, überarbeitet im Mai 2026, Abschnitt 1.3.2). Die Textbausteine sind neu geschrieben.`,
 

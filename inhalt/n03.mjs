@@ -6,7 +6,7 @@ export default {
 
   schritte: [
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },
-    { t: 'Den Prompt abschicken', md: `Der Chatbot sucht aus den fünf Spielarten zwei aus, die zu deinem Denkkern passen, und schreibt beide Aufgaben samt Material aus.` },
+    { t: 'Den Prompt abschicken', md: `Der Chatbot sucht aus den fünf Spielarten (Tabelle weiter unten) zwei aus, die zu deinem Denkkern passen, und schreibt beide Aufgaben samt Material aus.` },
     { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen. Textstellen und Seitenzahlen setzt du selbst ein.` },
   ],
 

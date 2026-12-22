@@ -7,7 +7,7 @@ export default {
 
 ## 1. Mehr KI und weniger KI, beides mit Vollgas
 
-„Wir brauchen mehr KI in der Schule. Und wir brauchen weniger KI. Wichtig ist nur, dass wir in beide Richtungen Vollgas geben.“ Der Satz stammt von Florian Nuxoll, Lehrer in Tübingen, und er beschreibt genau, wie ich zu KI im Klassenzimmer stehe. Jugendliche müssen lernen, mit dieser Technik umzugehen, weil sie aus ihrem Alltag nicht mehr verschwindet. Und sie brauchen Übungen ohne Computer und Texte, die in der Klasse beginnen, damit sie den Weg selbst gehen. Deshalb stehen in diesem Buch Kekse mit Chatbot neben Keksen mit Karopapier.
+„Wir brauchen mehr KI in der Schule. Und wir brauchen weniger KI. Wichtig ist nur, dass wir in beide Richtungen Vollgas geben.“ Das Zitat stammt von Florian Nuxoll, Lehrer in Tübingen, und es beschreibt genau, wie ich zu KI im Klassenzimmer stehe. Jugendliche müssen lernen, mit dieser Technik umzugehen, weil sie aus ihrem Alltag nicht mehr verschwindet. Und sie brauchen Übungen ohne Computer und Texte, die in der Klasse beginnen, damit sie den Weg selbst gehen. Deshalb stehen in diesem Buch Kekse mit Chatbot neben Keksen mit Karopapier.
 
 ## 2. Nutzen heißt noch nicht können
 
@@ -25,7 +25,7 @@ Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer 
 
 Es kann nicht der Kern unserer Arbeit sein, Schüler:innen den unerlaubten Einsatz von KI nachzuweisen. KI-Detektoren liefern keinen Beweis, und ein falscher Verdacht richtet Schaden an. Wir prüfen, was jemand verstanden hat, und nicht, woher ein Text kommt. So sind auch die Nachfragen in den Keksen gemeint.
 
-Offen bleibt die Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort ist die Aufgabenstellung: mehr mündliche und spontane Leistungen verlangen, neben dem Ergebnis auch den Weg beurteilen und Aufträge stellen, deren Kontext keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
+Bleibt die Leistungsbeurteilung: Was beurteilen wir, wenn Produkte auf Knopfdruck entstehen? Meine Antwort ist die Aufgabenstellung: mehr mündliche und spontane Leistungen verlangen, neben dem Ergebnis auch den Weg beurteilen und Aufträge stellen, deren Kontext keine Maschine kennt. Das macht mehr Arbeit. Die Kekse dazu: {{keks:t15}}, {{keks:n05}}, {{keks:n08}}.
 
 ## 6. Transparenz gilt für alle
 

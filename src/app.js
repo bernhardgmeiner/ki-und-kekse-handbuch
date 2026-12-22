@@ -109,7 +109,7 @@ function kopfZeichnen() {
 const BRAUCHE = [
   ['t03', 'einen Text in drei Schwierigkeitsstufen'],
   ['t02', 'ein Arbeitsblatt zu einem Video'],
-  ['t09', 'eine Hausübung, die auch mit KI etwas bringt'],
+  ['t09', 'eine {{Hausübung|Hausaufgabe}}, die auch mit KI etwas bringt'],
   ['t13', 'Hilfe beim Korrigieren von Texten'],
   ['n15', 'eine {{Schularbeit|Klassenarbeit}}, die niemand missversteht'],
   ['n09', 'einen Einstieg ins Thema KI, ganz ohne Geräte'],
@@ -123,7 +123,7 @@ function start() {
   $('#ansicht').innerHTML = `
   <section class="auftakt pulli"><div class="auftakt-innen">
     <h1>${n} kurze Anleitungen für KI im Unterricht</h1>
-    <p class="unter">Mit Prompts zum Kopieren und Beispielen nach Fach. Sie heißen Kekse, weil sie klein sind. Gratis und ohne Anmeldung, von Bernhard Gmeiner, Lehrer in Wien.</p>
+    <p class="unter">Sie heißen Kekse, weil sie klein sind. Mit Prompts zum Kopieren und Beispielen nach Fach, gratis und ohne Anmeldung. Von Bernhard Gmeiner, Lehrer in Wien.</p>
     <div class="buntes">${D.kapitel.slice(0, 8).map((k) => keksSvg(k.guss)).join('')}</div>
   </div></section>
   <div class="start-spalten">

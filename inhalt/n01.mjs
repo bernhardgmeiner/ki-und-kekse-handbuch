@@ -1,15 +1,15 @@
 // Keks „Hilfe dosieren“ (neu). Probelauf ungekürzt: arbeit/proben/n01.md
 export default {
   id: 'n01',
-  brauchst: 'eine Übungsaufgabe und einen Chatbot für den Entwurf, die Klasse braucht kein Gerät',
+  brauchst: 'eine Übungsaufgabe und einen Chatbot für den Entwurf; die Klasse braucht kein Gerät',
   einstieg: `Bei einer Textaufgabe hängen oft mehrere an derselben Stelle, und du kannst nur bei einem Tisch stehen. Mit gestuften Karten holen sich die Schüler:innen so viel Hilfe, wie sie brauchen, und schreiben vorher auf, was sie danach allein machen.`,
 
   schritte: [
-    { t: 'Die Stelle finden, an der es hakt', md: `Lös die Aufgabe selbst und markiere den Schritt, an dem die meisten scheitern. Für diese Stelle schreibst du die Hilfen, nicht für die ganze Aufgabe.` },
-    { t: 'Sechs Hilfen entwerfen lassen', md: `Drei Arten, von der schwächsten zur stärksten: eine Denkfrage, ein Hinweis, ein Teilschritt. Jede Karte hat hinten eine kurze Antwort, sonst rufen alle wieder dich.` },
+    { t: 'Die Stelle finden, an der es hakt', md: `Lös die Aufgabe selbst und markiere den Schritt, an dem die meisten scheitern. Nur zu diesem Schritt gibt es Hilfen.` },
+    { t: 'Sechs Hilfen entwerfen lassen', md: `Von jeder Art zwei, die schwächste zuerst: Denkfragen, Hinweise, Teilschritte. Jede Karte hat hinten eine kurze Antwort, sonst rufen alle wieder dich.` },
     { t: 'Kürzen und prüfen', md: `Lies zuerst die Rückseiten, dort steht am ehesten zu viel. Streich jede Karte, die das Ergebnis oder den ganzen schwierigen Schritt verrät, und rechne den Rest nach.` },
     { t: 'Drucken, schneiden, falten', md: `Kopier die Tabelle in ein Dokument. Jede Zeile wird ein Streifen, den du in der Mitte faltest. Ein Satz Karten pro Tisch genügt. Digital geht es mit der [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/) von Lucca Spohn (kostenlos, ohne Anmeldung, laut Seite geht kein Text an einen KI-Dienst).` },
-    { t: 'Einen Satz vor jeder Karte verlangen', md: `Wer eine Karte nimmt, schreibt vorher auf: „Ich hänge bei …, danach mache ich … selbst.“ Am Ende der Aufgabe steht noch ein Satz: Was hat die Hilfe für mich erledigt?` },
+    { t: 'Einen Satz vor jeder Karte verlangen', md: `Wer eine Karte nimmt, schreibt vorher ihre Nummer auf und dazu: „Ich hänge bei …, danach mache ich … selbst.“ Am Ende der Aufgabe steht noch ein Satz: Was hat die Hilfe für mich erledigt?` },
   ],
 
   prompts: [
@@ -71,14 +71,14 @@ Der schwierige Schritt:
         aufgabe: 'Ein Wasserkocher hat 2000 Watt. Wie lange braucht er mindestens, um 1 Liter Wasser von 20 °C auf 100 °C zu erwärmen? Rechne ohne Wärmeverluste.',
         schritt: 'Erkennen, dass zuerst die nötige Energie berechnet wird.',
       },
-      md: `**Energie und Leistung, {{8. Schulstufe|8. Klasse}}.** Gute Denkfragen fragen hier nach Größen und Einheiten: „Watt heißt Joule pro Sekunde. Welche Größe fehlt dir, damit du auf Sekunden kommst?“
+      md: `**Energie und Leistung, {{8. Schulstufe|8. Klasse}}.** Ein Wasserkocher mit 2.000 Watt erwärmt 1 Liter Wasser von 20 auf 100 °C. Wie lange braucht er mindestens? Gute Denkfragen fragen hier nach Größen und Einheiten: „Watt heißt Joule pro Sekunde. Welche Größe fehlt dir, damit du auf Sekunden kommst?“
 
 **Darauf achtest du:** Prüf Formeln und Zahlen auf den Rückseiten selbst und nimm die spezifische Wärmekapazität aus deinem Buch. Zur Kontrolle: Es müssen rund 335 Kilojoule und knapp 3 Minuten herauskommen.`,
     },
   },
 
   klapptNicht: [
-    { p: 'Alle drehen sofort Karte 6 um.', l: `Leg die Karten einzeln aus, sodass man sie der Reihe nach holen muss, und lass auf dem Blatt ankreuzen, welche verwendet wurden. Das wird nicht benotet.` },
+    { p: 'Alle drehen sofort Karte 6 um.', l: `Leg die Karten einzeln aus, sodass man sie der Reihe nach holen muss. Sag dazu, dass die Zahl der Karten nicht in die Note eingeht.` },
     { p: 'Die Hilfen des Chatbots sind alle gleich stark.', l: `Schreib: „Hilfe 1 darf nichts enthalten, was nicht in der {{Angabe|Aufgabenstellung}} steht. Ordne sie neu, die schwächste zuerst.“` },
     { p: 'Niemand nimmt eine Karte, obwohl viele hängen.', l: `Mach Karte 1 zur Pflicht für alle, bei denen nach fünf Minuten nichts weitergeht. Dann muss niemand zugeben, dass er oder sie hängt.` },
     { p: 'Die Klasse übt zu Hause mit einem Chatbot und holt die Lösung.', l: `Gib den Satz mit, den sie dort als Erstes schreiben: „Gib mir nur einen Hinweis zum nächsten Schritt und frag mich dann, wie ich weitermache.“ Kontrollieren kannst du das nicht, aber du kannst es in der Stunde einmal vorzeigen.` },
@@ -86,7 +86,7 @@ Der schwierige Schritt:
 
   weiter: [
     { t: 'Die Klasse schreibt die Karten', md: `Wer fertig ist, schreibt zu einer neuen Aufgabe zwei Denkfragen samt Rückseite für die anderen.` },
-    { t: 'Dieselbe Frage am Schul-Chatbot', md: `Hat eure Schule einen Chatbot für die Klasse, übt dort die vier Schritte: Stelle zeigen, Hilfe wählen und begründen, Hilfe prüfen (war es nur ein Hinweis?), selbst weiterarbeiten und notieren, was die KI übernommen hat. Die ganze Erklärung bleibt erlaubt, aber wer sie will, muss sagen, warum.` },
+    { t: 'Dasselbe mit dem Schul-Chatbot', md: `Hat eure Schule einen Chatbot für die Klasse, übt dort die vier Schritte: Stelle zeigen, Hilfe wählen und begründen, Hilfe prüfen (war es nur ein Hinweis?), selbst weiterarbeiten und notieren, was die KI übernommen hat. Die ganze Erklärung bleibt erlaubt, aber wer sie will, muss sagen, warum.` },
   ],
 
   bleibt: `Auf jedem Blatt steht, welche Karten gebraucht wurden, und ein Satz dazu, was sie erledigt haben. Daran sehen die Schüler:innen und du, an welcher Stelle es hakt. Bei der nächsten Aufgabe dieser Art versuchen sie es mit einer Karte weniger.`,

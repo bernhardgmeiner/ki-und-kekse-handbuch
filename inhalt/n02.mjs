@@ -79,7 +79,7 @@ Gezählt ist richtig, nur ist das Wasserstoffperoxid und kein Wasser.
 
 > Fernseher, 100 W, 30 Minuten. 1. 100 W = 0,1 kW. 2. 30 min = 0,3 h. 3. 0,1 kW · 0,3 h = 0,03 kWh.
 
-Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Für die Kochplatte kommen 0,5 kWh heraus.
+Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Die Ausgangsaufgabe (eine Kochplatte mit 1.500 W läuft 20 Minuten) ergibt 0,5 kWh.
 
 **Darauf achtest du:** Die Einheit gehört in jede Zeile, auch in die Lücken. Lass die Klasse zum Schluss schätzen, ob das Ergebnis zum Gerät passt.`,
     },
@@ -103,16 +103,16 @@ Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Für die Kochplat
   ],
 
   weiter: [
-    { t: 'Die Klasse baut die Fehlersuche', md: `Wer die leere Aufgabe sofort kann, löst eine neue richtig, schreibt sie mit einem absichtlichen Fehler ab und gibt sie weiter.` },
+    { t: 'Die Klasse baut die Fehlersuche', md: `Wer Aufgabe C von Blatt 3 sofort kann, löst eine neue richtig, schreibt sie mit einem absichtlichen Fehler ab und gibt sie weiter.` },
     { t: 'Die rechte Spalte selbst schreiben', md: `Teil ein Lösungsbeispiel aus, bei dem die rechte Spalte leer ist. Die Schüler:innen schreiben zu jedem Schritt, warum er gemacht wird. Neues Material brauchst du dafür nicht.` },
   ],
 
-  bleibt: `Im Heft stehen ein Lösungsweg mit Begründungen, zwei verbesserte Fehler und eine Aufgabe, die jede:r ohne Vorlage gelöst hat. Hör bei der Fehlersuche zu: Wer die Zeile nennt und erklärt, was dort passiert ist, kann gleich mit der leeren Aufgabe anfangen.`,
+  bleibt: `Im Heft stehen ein Lösungsweg mit Begründungen, zwei verbesserte Fehler und eine Aufgabe, die jede:r ohne Vorlage gelöst hat. Hör bei der Fehlersuche zu: Wer die Zeile nennt und erklärt, was dort passiert ist, kann auf Blatt 3 gleich mit Aufgabe C anfangen.`,
 
   quellen: `Die Idee, die drei Formen in einem Zug erzeugen zu lassen, stammt von Eric Curts („Worked Example Generator“ in der Sammlung [AI Prompts for Support & Differentiation](https://www.controlaltachieve.com/2026/10/support-prompts.html), 18.10.2026, englisch). Der Prompt oben ist neu geschrieben.`,
 
   kollegium: [
-    'Bei welchem Aufgabentyp verlieren wir jedes Jahr dieselben Schüler:innen?',
+    'Bei welchem Aufgabentyp steigen jedes Jahr viele aus?',
     'Welche typischen Fehler kennen wir aus den Heften, und wo sammeln wir sie?',
   ],
 };

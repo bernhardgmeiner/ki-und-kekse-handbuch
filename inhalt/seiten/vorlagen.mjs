@@ -54,7 +54,7 @@ export default {
   titel: 'Druckvorlagen',
   kurz: 'Druckvorlagen',
   nutzen: 'Zehn Blätter in A4 für Klasse, Fortbildung und Eltern, einzeln zu drucken.',
-  md: `Zehn Blätter. Fast jedes füllt genau eine A4-Seite (nur Blatt 9 hat zwei); die Hinweise über den Blättern werden nicht mitgedruckt. Du darfst alles verändern und weitergeben (CC BY-SA 4.0).
+  md: `Jedes Blatt füllt eine A4-Seite, nur Blatt 9 hat zwei. Die Hinweise über den Blättern werden nicht mitgedruckt. Du darfst alles verändern und weitergeben (CC BY-SA 4.0).
 
 <div class="blatt-leiste kein-druck"><button class="knopf klein" data-tun="blatt" data-blatt="blatt-1">Blatt 1 drucken</button></div>
 
@@ -96,7 +96,7 @@ Name: ______________________ Arbeit: ______________________
 
 <div class="kein-druck">
 
-Zum Keks {{keks:n01}}. Sechs Hilfen von wenig zu viel: ausfüllen, kopieren, ausschneiden, umgedreht auflegen. Den Streifen unten bekommt jede:r dazu.
+Zum Keks {{keks:n01}}. Sechs Hilfen von wenig zu viel: ausfüllen, kopieren, ausschneiden, umgedreht auflegen. Kurze Antworten legst du auf einem eigenen Blatt dazu. Den Streifen unten bekommt jede:r dazu.
 
 </div>
 
@@ -150,7 +150,7 @@ Suchanfrage: ______________________________
 
 <table class="leer hoch"><thead><tr><th>Behauptung in der Übersicht</th><th>Verlinkte Seite: Wer betreibt sie?</th><th>Steht es dort? (ja / ähnlich / nein)</th><th>Ampel</th></tr></thead><tbody><tr style="height:44px"><td></td><td></td><td></td><td></td></tr><tr style="height:44px"><td></td><td></td><td></td><td></td></tr><tr style="height:44px"><td></td><td></td><td></td><td></td></tr><tr style="height:44px"><td></td><td></td><td></td><td></td></tr><tr style="height:44px"><td></td><td></td><td></td><td></td></tr></tbody></table>
 
-Was fehlt in der Übersicht, das auf den Seiten steht? <span class="linie"></span>
+Zweite Seite zur wichtigsten grünen Behauptung: <span class="linie"></span>
 
 Unsere Regel für die nächste Suche: <span class="linie"></span>
 
@@ -166,13 +166,13 @@ Zum Keks {{keks:n13}}.
 
 <div class="vorlage seite-neu" id="blatt-6">
 
-### Drei Zeilen zu einer Zahl
+### Drei Zeilen zu einer Meldung
 
-Die Zahl: ______________________________
+Die Meldung: ______________________________
 
 1. Wer hat gezählt, und was genau? <span class="linie"></span><span class="linie"></span><span class="linie"></span>
 2. Messung (ist passiert) oder Erwartung (könnte passieren)? <span class="linie"></span><span class="linie"></span>
-3. Was beweist diese Zahl nicht? <span class="linie"></span><span class="linie"></span><span class="linie"></span>
+3. Was beweist sie nicht? <span class="linie"></span><span class="linie"></span><span class="linie"></span>
 
 Meine Schlagzeile (höchstens 12 Wörter, sie muss stimmen): <span class="linie"></span><span class="linie"></span>
 
@@ -182,7 +182,7 @@ ${druckKnopf(7)}
 
 <div class="kein-druck">
 
-Karten für den Schluss der [Fortbildung](#s-fortbildung), ein Blatt pro Tisch. Der Tisch teilt es in vier Karten.
+Karten für den Schluss der [Fortbildung](#s-fortbildung), ein Blatt pro Tisch. Jede Person bekommt eine der vier Karten.
 
 </div>
 

@@ -15,7 +15,7 @@ export default {
       notiz: 'Dreht das Blatt um, dort steht, was herausgekommen ist. Überlegt zu zweit, welchen Teil der Aufgabe die KI ganz übernommen hat.' },
     { t: 'Startklar werden', md: '**Mit Chatbot:** Zu zweit an ein Gerät. Code am Tischschild scannen, Prompt kopieren, Chatbot öffnen. Noch nichts abschicken.\n\n**Auf Papier:** Rückseite lesen, unten stehen vier Umbauten. Welchen habt ihr schon einmal gemacht?', min: 4,
       notiz: 'Setzt euch zu zweit an ein Gerät, holt den Prompt und öffnet den Chatbot. Wer nicht hineinkommt, hebt die Hand. Wer auf Papier arbeitet, liest die vier Umbauten auf der Rückseite.' },
-    { t: 'Eure erste Aufgabe', md: '1. Was übernimmt die KI? Mit Chatbot: Aufgabe einsetzen, abschicken, lesen. Auf Papier: Schritt für Schritt durchgehen.\n2. Einen Umbau wählen\n3. Bei Nummer 3 die neue Aufgabe aufschreiben', min: 12,
+    { t: 'Eure erste Aufgabe', md: '1. Was übernimmt die KI? Schreibt es bei Nummer 2 auf. Mit Chatbot: Aufgabe einsetzen, abschicken, lesen. Auf Papier: Schritt für Schritt durchgehen.\n2. Einen Umbau wählen\n3. Bei Nummer 3 die neue Aufgabe aufschreiben', min: 12,
       notiz: 'Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Schreibt die neue Fassung so auf, dass andere sie lösen können.' },
     { t: 'Eure zweite Aufgabe', md: 'Wechselt.\n\nAm Ende steht auf beiden Blättern bei Nummer 3 eine neue Aufgabe, auch wenn sie halb fertig ist.', min: 12,
       notiz: 'Wechsel. Jetzt ist die zweite Aufgabe dran.' },

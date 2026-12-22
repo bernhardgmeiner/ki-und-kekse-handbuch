@@ -2,10 +2,12 @@
 export default {
   danach: 'deine eigene Rolle, im Kollegium dazu ein Vorhaben mit Namen und Datum',
   probe: {
-    einTitel: 'Aus den Antworten',
+    einTitel: 'Aus dem Gespräch',
     ein: `„Schiedsrichter:in. Bei mir gibt es klare Regeln.“ […]
 
 „Vorige Woche haben zwei beim Physikprotokoll ChatGPT am Handy offen gehabt.“ […]
+
+*Was hast du getan, als du das gesehen hast?*
 
 „Eigentlich nichts. Das Protokoll habe ich nicht benotet.“`,
     ausTitel: 'Was der Selbstcheck dazu sagt',

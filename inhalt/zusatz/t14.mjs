@@ -9,7 +9,7 @@ export default {
     { p: 'Der Tutor verrät die Lösung doch.', l: `Sag der Klasse vorher offen, dass man ihn umgehen kann: mit langem Drängen oder in einem neuen Chat ohne Prompt. Bei der Aufgabe auf Papier hilft das niemandem.` },
     { p: 'Er stellt drei Fragen auf einmal.', l: `Schreib im Chat: „Eine Frage pro Nachricht.“ Kommt es wieder, beginn einen neuen Chat.` },
     { p: 'Die Schülerin schreibt nur „weiß nicht“.', l: `Red nach dem dritten Mal selbst mit ihr. Der Tutor soll ihr dafür eine Frage aufschreiben, manchmal vergisst er das. Wer dreimal „weiß nicht“ sagt, braucht dich oder ein Lösungsbeispiel und keine vierte Frage.` },
-    { p: 'Der Tutor bestätigt etwas Falsches.', l: `Vergleicht Ergebnisse am Lösungsblatt oder mit dir, nie am Chat. Vor allem bei Rechnungen irrt er sich manchmal.` },
+    { p: 'Der Tutor bestätigt etwas Falsches.', l: `Die Klasse prüft Ergebnisse am Lösungsblatt oder fragt dich. Der Tutor irrt sich manchmal, vor allem bei Rechnungen.` },
   ],
   weiter: [
     { t: 'Die Klasse schreibt den Tutor selbst', md: `Gib der Klasse den Prompt als Text und lass sie in Gruppen drei Regeln ändern oder ergänzen. Danach testet jede Gruppe den Tutor einer anderen und notiert drei Schwächen. Eine 10. Klasse in Latein hat ihren Lernpartner so über mehrere Wochen selbst gebaut. Den Bericht von Lisa Born (10.9.2026) findest du [bei Joscha Falck](https://joschafalck.de/lernpartner-latein/).` },

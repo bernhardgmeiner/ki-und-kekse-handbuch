@@ -9,5 +9,5 @@ export default {
 „Jüngere sind vorsichtiger.“ **Rot**, unter 15 verlässt sich knapp ein Drittel nur darauf.`,
     von: 'Die drei Behauptungen sind für dieses Beispiel erfunden.',
   },
-  passt: [['t04', 'bei Bildern nach der Herkunft fragen'], ['n13', 'vier Zahlen genauso prüfen']],
+  passt: [['t04', 'bei Bildern nach der Herkunft fragen'], ['n13', 'vier Meldungen genauso prüfen']],
 };

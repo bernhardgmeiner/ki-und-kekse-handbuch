@@ -129,7 +129,7 @@ Text:
         kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt im Present simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
         text: 'Many teenagers have a bad habit: they go to bed far too late, even on school nights. Some of them chat with friends, others cannot fall asleep before midnight because their body clock changes during puberty. The next morning they are tired, and it is harder for them to concentrate in class. For this reason, some schools have decided to start later. Their students can sleep longer instead of arriving half asleep.',
       },
-      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Fassungen und Fragen bleiben englisch. Zeitform und Niveau von C stehen im Beispiel bei den Kerninhalten. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
+      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Fassungen und Fragen bleiben englisch. Zeitform und Niveau von Fassung C schreibst du zu den Kerninhalten dazu, im Beispiel ist das schon eingetragen. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
 
 **Darauf achtest du:** Beim Vereinfachen verschwinden Vokabeln, die deine Klasse lernen soll. Im Beispieltext wurde bei Claude aus „concentrate“ das Wort „listen“, während „habit“ blieb, weil es im Prompt stand. Nenn deshalb alle Zielvokabeln.`,
     },
@@ -157,7 +157,7 @@ Text:
 
   weiter: [
     { t: 'Fassung A zuerst anhören', md: `Spiel Fassung A vor dem Lesen einmal ab, mit der Vorlesefunktion deines Geräts oder Chatbots. Wer langsam liest, kennt den Inhalt dann schon.` },
-    { t: 'Die Klasse vereinfacht selbst', md: `Die Gruppe mit Fassung C schreibt für zwei Fachbegriffe eine Erklärung, die ein Kind aus der {{3. Klasse Volksschule|3. Klasse Grundschule}} versteht, ohne KI. Danach legt ihr die Erklärungen neben Fassung A und entscheidet, welche besser ist.` },
+    { t: 'Die Klasse vereinfacht selbst', md: `Die Gruppe mit Fassung C erklärt zwei Fachbegriffe ohne KI so, dass ein Kind aus der {{3. Klasse Volksschule|3. Klasse Grundschule}} sie versteht. Danach legt ihr die Erklärungen neben Fassung A und entscheidet, welche besser ist.` },
   ],
 
   bleibt: `Je zwei mit verschiedenen Fassungen beantworten die vier Fragen gemeinsam, ohne in den Text zu schauen. Dabei hörst du, ob beide denselben Inhalt kennen. Wer mit Fassung A begonnen hat, liest danach einen Absatz aus Fassung B. Lässt du das weg, lesen dieselben Kinder das ganze Jahr die leichte.`,

@@ -6,7 +6,7 @@ export default {
 
   schritte: [
     { t: 'Stoff und Aufgabenformen notieren', md: `Was habt ihr geübt, und welche Formen kennt die Klasse? Stichworte reichen, nur beim Wortschatz schreibst du die Wörter dazu. Sonst nimmt die KI welche, die deine Klasse nicht kennt. Texte und Aufgaben aus dem Schulbuch kopierst du nicht hinein.` },
-    { t: 'Zuerst nur den Bauplan ansehen', md: `Der erste Prompt liefert eine Tabelle mit Aufgaben, Punkten und Minuten. Hier änderst du am leichtesten: eine Aufgabe streichen, Punkte verschieben, mehr begründen lassen. Dann schreibst du „weiter“.` },
+    { t: 'Zuerst nur den Bauplan ansehen', md: `Der erste Prompt liefert eine Tabelle mit Aufgaben, Punkten und Minuten. Hier änderst du am leichtesten: eine Aufgabe streichen, Punkte verschieben, mehr begründen lassen. Dann schreibst du „weiter“ und bekommst die beiden Gruppen, nach dem nächsten „weiter“ die Lösungen.` },
     { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes. Zähl dabei nach, ob beide Gruppen gleich viele Lücken und Teilaufgaben haben. Lautet die Lösung einer Zuordnung 1a, 2b, 3c, misch die Reihenfolge.` },
     { t: 'In einem neuen Chat probelösen lassen', md: `Schick dort den zweiten Prompt mit beiden Gruppen ab, ohne Lösungsblatt.` },
     { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach, auch wenn die KI gleich eine Korrektur vorschlägt. Hat sich das Lösungsblatt geirrt, besserst du es aus. Sind beide Antworten vertretbar, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
@@ -69,7 +69,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
       },
       md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle, 12 € im Monat und 4 € pro Besuch gegen 7 € pro Besuch: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
 
-**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam im ersten Anlauf in Gruppe A die Gleichung y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide drei Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
+**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam im ersten Anlauf in Gruppe A die Gleichung y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide Gruppen drei Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
     },
     englisch: {
       stufe: 7,
@@ -78,7 +78,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'past simple und past progressive mit when und while; Steigerung der Adjektive; Wortschatz Reisen und Missgeschicke',
         formen: 'Verb in Klammern einsetzen; Adjektiv in der richtigen Form einsetzen; Lesetext mit true/false und Beleg aus dem Text; Fragen in ganzen Sätzen beantworten',
       },
-      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my mum ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“, dann hat sie eben erst zu kochen begonnen. Neu: „When I ___ (get) home, dinner wasn't ready. My mum ___ still ___ (cook).“
+      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my mum ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“, dann hat sie eben erst zu kochen begonnen. Neu: „When I ___ (get) home, dinner wasn’t ready. My mum ___ still ___ (cook).“
 
 **Darauf achtest du:** Beim Lesetext war die Reihenfolge von true und false in beiden Gruppen gleich. Stell in Gruppe B zwei Sätze um.`,
     },

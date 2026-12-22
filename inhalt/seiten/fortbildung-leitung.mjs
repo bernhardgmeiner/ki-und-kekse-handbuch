@@ -85,7 +85,7 @@ Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, die Persona
 **25 Minuten**
 
 1. Legt drei Aufgaben auf den Tisch, die ihr im Jahr stellt: eine Hausübung, eine größere Arbeit und eine Schularbeit oder mündliche Leistung.
-2. Gebt jeder Aufgabe eines der vier Signale. Bei „KI erlaubt“ schreibt dazu, wofür.
+2. Gebt jeder Aufgabe eines der vier Signale. Bei „KI erlaubt“ schreibt dazu, wofür. Seid ihr euch bei einer Aufgabe nicht einig, merkt sie fürs Plenum vor.
 3. Notiert zu jeder Aufgabe mit „ohne KI“, wie ihr seht, was jemand selbst kann. Fällt euch nichts ein, nehmt diese Aufgabe in euer nächstes Treffen mit.
 4. Bringt zwei Karten ins Plenum mit: „Das können wir sofort so machen.“ und „Dafür brauchen wir Zeit oder eine Auskunft.“
 
@@ -94,8 +94,8 @@ Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, die Persona
 ## Drei Vorschläge, zum Beispiel
 
 - Ab einem festen Datum tragen alle schriftlichen Aufträge eines der vier Signale an derselben Stelle.
-- Die Fachgruppen bekommen zwei Termine im Semester, um ein Format zu erproben, zuerst als Übung ohne Note: {{keks:t15}} oder {{keks:n08}}. Als Rückmeldung, die nie benotet wird, eignet sich {{keks:n07}}. Ob und wie aus einem neuen Format eine Note werden darf, klärt die Leitung mit der Schulaufsicht, bevor es zum ersten Mal zählt.
-- Was auf den Karten „Dafür brauchen wir eine Auskunft“ steht, schickt die Leitung an die zuständige Stelle und berichtet, was zurückkommt. In Österreich plant das Ministerium dafür ab dem Sommersemester 2027 eine [KI-Servicestelle beim OeAD](https://www.bmb.gv.at/Themen/schule/zrp/ki.html).
+- Die Fachgruppen bekommen zwei Termine im {{Semester|Halbjahr}}, um ein Format zu erproben, zuerst als Übung ohne Note: {{keks:t15}} oder {{keks:n08}}. Als Rückmeldung, die nie benotet wird, eignet sich {{keks:n07}}. Ob und wie aus einem neuen Format eine Note werden darf, klärt die Leitung mit der Schulaufsicht, bevor es zum ersten Mal zählt.
+- Die offenen Fragen von den Karten „Dafür brauchen wir Zeit oder eine Auskunft“ schickt die Leitung an die zuständige Stelle und berichtet, was zurückkommt. In Österreich plant das Ministerium dafür ab dem Sommersemester 2027 eine [KI-Servicestelle beim OeAD](https://www.bmb.gv.at/Themen/schule/zrp/ki.html).
 
 Nach weiteren sechs Wochen reichen zwanzig Minuten in einer Konferenz. Die Fachgruppen schicken vorher drei Sätze dazu, was sie erprobt haben. Besprochen wird, was davon die anderen betrifft, und die Leitung sagt, welche Auskünfte eingelangt sind.
 

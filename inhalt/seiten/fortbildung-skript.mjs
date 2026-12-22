@@ -8,7 +8,7 @@ export default {
 
 **Eine Woche vorher** probt ihr zu viert an einem Tisch: du, die Person an der Technik und zwei Kolleg:innen, im richtigen Raum und mit den Blättern. Spielt mit der Uhr durch, was zwischen 14:15 und 15:05 passiert, das sind 50 Minuten. Wo ihr länger braucht, änderst du die Zeit im Skript.
 
-**Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch die Offline-Datei des Buchs, sie liegt unter „Extras“. Dann laufen die Folien ohne Internet. Die Taste N blendet die Sprechnotiz ein, und zwar am Beamer, wo alle sie lesen. Mit N verschwindet sie wieder. Einen Ton hat die Uhr nicht, am Ende steht „Zeit ist um“ auf der Folie.
+**Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch die Offline-Datei des Buchs, sie liegt unter „Extras“. Dann laufen die Folien ohne Internet. Die Taste N blendet die Sprechnotiz ein, und zwar am Beamer, wo alle sie lesen. Mit N verschwindet sie wieder. Auf den Folien mit Uhr ist die Zeit schon eingestellt, du drückst auf „Start“. Einen Ton hat die Uhr nicht, am Ende steht „Zeit ist um“ auf der Folie.
 
 **Eine halbe Stunde vorher** stellt ihr Tische für je vier Personen auf. Auf jeden Tisch kommen ein Tischschild mit dem Namen eures Chatbots, ein Blatt mit vier Karten und Stifte, auf jeden Platz ein Arbeitsblatt.
 
@@ -48,7 +48,7 @@ Die Person an der Technik geht von Hand zu Hand, du gehst zu den Tischen mit Pap
 
 ### 14:20 · Folien 6 und 7 · Eigene Aufgabe, 25 Minuten
 
-> „Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Findet heraus, was die KI davon ganz übernimmt. Mit dem Chatbot setzt ihr die Aufgabe in den Prompt ein und lest, was zurückkommt. Auf Papier geht ihr sie Schritt für Schritt durch: Braucht man dafür etwas, das nur in eurer Stunde vorkam?
+> „Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Findet heraus, was die KI davon ganz übernimmt, und schreibt es bei Nummer 2 auf. Mit dem Chatbot setzt ihr die Aufgabe in den Prompt ein und lest, was zurückkommt. Auf Papier geht ihr sie Schritt für Schritt durch: Braucht man dafür etwas, das nur in eurer Stunde vorkam?
 >
 > Dann wählt ihr einen Umbau und schreibt bei Nummer 3 die neue Aufgabe auf, so, dass andere sie lösen können.“
 
@@ -110,9 +110,9 @@ Zuerst verbrauchst du die fünf Minuten Reserve. Reicht das nicht, dauert das Ä
 
 | Was passiert | Was du tust oder sagst |
 | --- | --- |
-| Jemand will kein Gerät. | „Passt. Der Weg auf Papier steht bei Nummer 2.“ Bei der Klassenprobe ist das beide Male Person 2. |
+| Jemand will kein Gerät. | „Passt. Der Weg auf Papier steht bei Nummer 2.“ Bei der Klassenprobe ist diese Person beide Male Person 2. |
 | Der Chatbot meldet ein Limit oder lässt jemanden nicht hinein. | Zu dritt oder zu viert an ein anderes Gerät, sonst auf Papier. |
-| Die Zahl geht nicht auf. | Zu dritt nehmt ihr acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Sitzen drei Paare an einem Tisch, wandern die Blätter im Kreis. |
+| Die Zahl der Personen geht nicht auf. | Wer zu dritt arbeitet, nimmt acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Sitzen drei Paare an einem Tisch, wandern die Blätter im Kreis. |
 | Eine Person tippt, die andere schaut zu. | „Bei der zweiten Aufgabe tauscht ihr die Plätze.“ |
 | Jemand kennt sich sehr gut aus. | Vor Beginn: „Hilfst du denen, die zum ersten Mal drin sind? Du zeigst, sie tippen.“ |
 | Jemand beginnt eine Grundsatzdebatte. | „Das geht alle an, und dafür reicht die Zeit heute nicht. Schreibst du es auf die Karte? Dann kommt es weiter.“ |

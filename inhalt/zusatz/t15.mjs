@@ -18,7 +18,7 @@ export default {
   ],
   weiter: [
     { t: 'Der Versionsverlauf als Einstieg', md: `In Google Docs und in Word über OneDrive siehst du im Versionsverlauf, wie ein Text gewachsen ist. Kündige vorher an, dass ihr ihn im Gespräch gemeinsam öffnet, und frag nach einer Stelle, die sich stark verändert hat: „Was war hier der Grund?“ Als Beweis taugt der Verlauf nicht, denn eingefügter Text sagt nichts über seine Herkunft.` },
-    { t: 'Nach der {{Hausübung|Hausaufgabe}}', md: `Hier gibt es eine Form ohne Note: Alle beantworten drei Fragen, du liest fünf ausgeloste Zettel. Wie das geht, steht im [Keks „Drei-Fragen-Check mit Zufallsfünf“](#k-drei-fragen-check-mit-zufallsfuenf).` },
+    { t: 'Nach der {{Hausübung|Hausaufgabe}}', md: `Dafür gibt es eine kurze Form ohne Note: Alle beantworten drei Fragen, du liest fünf ausgeloste Zettel. Wie das geht, steht im [Keks „Drei-Fragen-Check mit Zufallsfünf“](#k-drei-fragen-check-mit-zufallsfuenf).` },
   ],
   bleibt: `Alle haben ihre Arbeit einmal ohne Gerät erklärt, im Gespräch oder mit der Hand. Ob jemand versteht, was dort steht, merkst du am eigenen Beispiel: Es passt zur Stelle, oder es wiederholt nur den Text.`,
   kollegium: [

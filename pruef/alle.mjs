@@ -4,7 +4,7 @@ const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 const p = await b.newPage(); const fehler = [];
 p.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); }); p.on('pageerror', (e) => fehler.push(String(e)));
 await p.goto(`http://localhost:${process.env.PORT || 8770}/#start`); await p.waitForSelector('.karte, [data-keks], a[href^="#k-"]');
-const slugs = await p.evaluate(() => JSON.parse(document.getElementById('daten').textContent).kekse.map((k) => [k.id, k.slug]));
+const slugs = await p.evaluate(() => window.KK_DATEN.kekse.map((k) => [k.id, k.slug]));
 const set = new Set(slugs.map((s) => s[1])); let n = 0; const ext = new Set();
 for (const [id, slug] of slugs) {
   for (const land of ['at', 'de']) {
