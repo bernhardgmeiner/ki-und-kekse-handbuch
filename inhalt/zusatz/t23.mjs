@@ -21,6 +21,7 @@ export default {
     { p: 'Ein Team schreibt den längsten Prompt und gewinnt trotzdem nicht.', l: `Sammelt an der Tafel, welche Angaben etwas verändert haben und welche nicht. Länge allein steht dann nicht auf der Liste.` },
   ],
   weiter: [
+    { t: 'Der Weglass-Test', md: `Im Leuchtturm-Prompt stecken fünf Angaben: Motiv, Technik, Farben, Blickwinkel und „ohne Schrift“. Jedes Team streicht eine davon und sagt voraus, was sich am Bild ändert. Dann schickst du den Rest ab. Die Klasse sieht, womit das Tool die Lücke füllt und auf welche Angabe es am meisten ankommt.` },
     { t: 'Vom Spiel zur Leistung', md: `Jede Person dokumentiert einen eigenen Weg in vier Zeilen: erster Prompt, Ergebnis, geänderter Prompt, Begründung für die Änderung. Bewertet wird die Begründung. Die vier Schritte und ein Bewertungsraster für Prompt Engineering stehen im Handbuch [Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf).` },
     { t: 'Battle gegen das Schulbuch', md: `Aufgabe für alle Teams: ein Schaubild oder ein Merktext zum aktuellen Stoff. Am Ende liegt das Ergebnis der KI neben der Seite im Schulbuch. Was erklärt besser, und was ist im generierten Bild fachlich falsch?` },
   ],
