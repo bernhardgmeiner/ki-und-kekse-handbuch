@@ -34,7 +34,7 @@ Für alle, die eine Anleitung aus 2025 vor sich haben und einen Knopf suchen, de
 | Gems (Gemini) | **Skills**. In privaten Konten ab 18 wurden Gems ab 17.11.2026 automatisch umgewandelt und am 17.12.2026 entfernt. In Schulkonten (Workspace for Education) bleiben Gems bis frühestens 1.6.2027 | 2026/27 |
 | Custom GPTs, GPT Store (ChatGPT) | werden durch **Plugins** ersetzt; für Enterprise-Konten hat OpenAI den 11.12.2026 als Ende der GPTs angekündigt, andere Tarife können folgen | Herbst 2026 |
 | ChatGPT Canvas | aus den Standardmodellen entfernt; am nächsten kommt **ChatGPT Sites**, das es in den Gratis-Tarifen nicht gibt | 28.5.2026 |
-| Le Chat (Mistral) | **Mistral Vibe**; Adresse und Konten bleiben | 2026 |
+| Le Chat (Mistral) | **Mistral Vibe**; Adresse und Konten bleiben | 28.5.2026 |
 | Quizizz | **Wayground** | Juni 2025 |
 | fiete.ai | **FelloFish**; die alte Adresse führt inzwischen auf eine fremde Seite. Alte Links entfernen | 17.1.2025 |
 | telli | **AIS.chat**, der Schul-Chatbot an deutschen Schulen; dasselbe Produkt unter neuem Namen. Die richtige Adresse ist ais-chat.schule | 19.5.2026 |

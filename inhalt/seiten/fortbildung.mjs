@@ -94,9 +94,9 @@ Einen Vortrag hältst du nicht. Was du sagst, steht im Skript. Du brauchst eine 
 
 | Ihr seid | Räume mit Beamer | Moderation und Technikhilfe | Geräte, eines zu zweit | Kopien von Blatt 9, beidseitig | Kopien von Blatt 7 und Blatt 10 |
 | --- | --- | --- | --- | --- | --- |
-| bis 35 Personen | 1 | je 1 Person | 18 | 37 | je 9 |
-| bis 70 Personen | 2 | je 2 Personen | 36 | 74 | je 18 |
-| bis 105 Personen | 3 | je 3 Personen | 54 | 111 | je 27 |
+| bis 35 | 1 | je 1 Person | 18 | 37 | je 9 |
+| bis 70 | 2 | je 2 Personen | 36 | 74 | je 18 |
+| bis 105 | 3 | je 3 Personen | 54 | 111 | je 27 |
 
 Gebaut ist der Ablauf für 12 bis 35 Personen pro Raum. Braucht ihr mehrere Räume, teilt nach Fächern auf. Die zusätzlichen Räume übernehmen Leute, die bei den Freiwilligen dabei waren. Fragt vorher nach, ob euer WLAN so viele Geräte auf einmal schafft.
 

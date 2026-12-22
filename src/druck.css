@@ -133,7 +133,7 @@
   .zeile{display:flex;align-items:flex-start;gap:2mm;min-height:0;padding:.5mm 0;font-size:inherit}.zeile .keks{width:4.4mm;height:4.4mm;margin-top:.3mm}.zeile b{display:inline;font-size:inherit;font-weight:600}.zeile small{display:inline;margin-left:1.6mm;font-size:8pt}.zeile::after{display:none}
 
   /* Vorlagen und Kästen zum Ausfüllen */
-  .vorlage{column-span:all;margin:0 0 5mm;padding:3.5mm 4.5mm;border:1pt solid var(--text);break-inside:avoid;hyphens:manual;font-size:9.6pt}
+  .vorlage{column-span:all;margin:0 0 5mm;padding:3.5mm 4.5mm;border:1pt solid var(--text);break-inside:avoid;-webkit-box-decoration-break:clone;box-decoration-break:clone;hyphens:manual;font-size:9.6pt}
   .vorlage p{line-height:1.6}
   .vorlage table.leer{margin:2mm 0}.vorlage table.leer th{background:#f3ece0}.vorlage table.leer th,.vorlage table.leer td{border:.6pt solid #000;font-size:9pt}
   /* Die Seite „Druckvorlagen“ einzeln gedruckt: ein Blatt = eine A4-Seite */

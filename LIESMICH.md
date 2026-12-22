@@ -1,23 +1,41 @@
 # KI & Kekse – das Handbuch
 
-Quelltext des Web-Buchs zu „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA 4.0.
+Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA 4.0. Die Seite ist noch nicht veröffentlicht (Stand 22.12.2026).
 
-- `inhalt/kekse.mjs`: Kapitel und Liste aller Kekse. `inhalt/<id>.mjs`: ein ausgeschriebener Keks.
-- `src/`: Oberfläche. `fremd/`: Pixelraster, Schriften (OFL) und Demo-Werkzeuge aus dem Kalender-Repo `ki-und-kekse`.
-- Bauen: `npm install`, dann `node build.mjs` (Ergebnis in `dist/`).
-- Prüfen: in `dist/` einen Server auf Port 8770 starten (`python3 -m http.server 8770`), dann `node pruefen.mjs`.
+## Wo was liegt
 
-Die Seite ist noch nicht veröffentlicht.
+- `inhalt/kekse.mjs`: Kapitel, Reihenfolge und Titel aller Kekse, dazu Zeiten auf den Karten (`ZEIT_KARTE`), „ohne Geräte“ (`OHNE_GERAETE`), „geht in jedem Fach“ (`JEDES_FACH`), Suchwörter (`STICHWORTE`).
+- `inhalt/<id>.mjs`: ein Keks (t01 bis t03, n01 bis n17). Die übrigen, t04 bis t24, bestehen aus `inhalt/text/<nr>.md` und den Ergänzungen in `inhalt/zusatz/t<nr>.mjs`. Bei allen steht in `inhalt/extra/<id>.mjs` das Beispiel „Was hineingeht, was herauskommt“ samt Fazit.
+- `inhalt/seiten/*.mjs`: Vorwort, Einstieg, Pakete, Haltung, Fortbildung (Ablauf, Skript, Schulleitung), Werkzeuge, Forschung, Glossar, Druckvorlagen. `{{keks:t03}}` wird zum Link mit Nummer und Titel.
+- `inhalt/kurz.mjs`: Kurztexte für das Heft.
+- `src/`: Oberfläche (`app.js`, `stil.css`) und Druck (`druck.js`, `druck.css`). `fremd/`: Pixelraster, Schriften (OFL) und Werkzeuge aus dem Repo `ki-und-kekse`.
+- `{{Wort in Österreich|Wort in Deutschland}}` schaltet mit der Länderwahl um. Häufige Wörter tauscht die Liste `AUTO` in `build.mjs` von selbst. Titel bleiben österreichisch.
 
-## Buchseiten, PDF, Veröffentlichung (Stand 20.12.2026)
+## Bauen und prüfen
 
-- `inhalt/seiten/*.mjs`: Vorwort, Lesepfade, Haltung, Fortbildung (zwei Fassungen), Werkzeuge, Forschung, Neue Namen, Druckvorlagen. Reihenfolge in `SEITEN` (inhalt/kekse.mjs). `{{keks:t03}}` wird zum Link mit Nummer und Titel.
-- `#buch` zeigt das ganze Buch in einer Ansicht, `#heft` die Kurzfassung (drei Kekse pro Seite, Texte aus `inhalt/kurz.mjs`). Ansichten in `src/druck.js`, Satz in `src/druck.css`; `build.mjs` hängt beide an `app.js` und `stil.css`.
-- PDFs: `node build.mjs`, Server auf Port 8770 in `dist/` (oder `PORT=…`), `node buchpdf.mjs alles at` und `node buchpdf.mjs alles de`, dann noch einmal `node build.mjs`. Die vier PDFs und `seiten.json` liegen in `statisch/pdf/` und werden mit eingecheckt; der Bau kopiert sie nach `dist/`, und unter „Extras“ erscheinen die Links zum Herunterladen, je nach Länder-Schalter die österreichische oder die deutsche Fassung. Nach jeder Textänderung neu erzeugen.
-- `buchpdf.mjs` setzt jeden Keks so locker, dass er gerade noch auf ein Blatt passt (Stufen `satz-weit` bis `satz-dicht`), füllt den Rest mit Notizzeilen und meldet, wenn ein Keks länger ist (`Länger als ein Blatt`; die Projektwoche ist es absichtlich), wenn er gerade noch passt (`Am Anschlag`) oder wenn eine Seite im Heft überläuft (`Achtung, zu voll`). Die Schriftschnitte dafür liegen in `fremd/schrift/druck/`.
-- Zählung: GoatCounter-Code in `ZAEHLER`; gezählt wird pro Ansicht unter `handbuch/…`, nicht in der Vorschau und nicht in der Offline-Datei.
-- `.github/workflows/seite.yml` baut und veröffentlicht über GitHub Pages, bis zum Launch nur von Hand (Actions → Run workflow). Vorher in den Repo-Einstellungen Pages auf „GitHub Actions“ stellen und beim DNS-Anbieter einen CNAME `kiundkekse` → `bernhardgmeiner.github.io` anlegen.
+```
+npm install
+node build.mjs                 # Ergebnis in dist/
+cd dist && python3 -m http.server 8770
+node pruefen.mjs               # Bedienung (49 Prüfungen)
+node pruef/alle.mjs            # alle Kekse in beiden Länderfassungen
+node pruef/seiten.mjs          # Buchseiten
+```
 
-## Weitere Prüfskripte (Stand 21.12.2026)
+`build.mjs` legt Startseite, Kekse (`k/<name>/`) und Buchseiten (`s/<name>/`) fertig gerechnet ab, damit sie sofort erscheinen und auch ohne JavaScript lesbar sind. Schalter: `ZIEL=ordner`, `BASIS=https://…/` (andere Adresse), `GESPERRT=1` (für Suchmaschinen sperren), `VORSCHAU=1` (Vorschau in Claude).
 
-`pruef/alle.mjs` (alle Kekse in beiden Länderfassungen, Wörter, Links, Konsolenfehler), `pruef/seiten.mjs` (Buchseiten), `pruef/nach.mjs` (Nachtest früher gemeldeter Fehler), `pruef/de.mjs` (Text beider Fassungen nach /tmp). Alle erwarten den Server auf Port 8770 in `dist/`. `pruef/h.py` und `pruef/ctx.py` sind Hilfen zum Suchen und Ersetzen in `inhalt/`. `DESIGN.md` beschreibt Gestaltung und Bedienung.
+## PDFs
+
+Nach jeder Textänderung neu erzeugen: `node build.mjs`, Server auf Port 8770, `node buchpdf.mjs alles at`, `node buchpdf.mjs alles de`, noch einmal `node build.mjs`. Die vier PDFs und `seiten.json` liegen in `statisch/pdf/` und werden eingecheckt. Unter „Extras“ erscheinen die Links, je nach Länderwahl die österreichische oder die deutsche Fassung.
+
+`buchpdf.mjs` setzt jeden Keks so locker, dass er auf ein Blatt passt, und meldet, wenn einer länger ist (`Länger als ein Blatt`; die Projektwoche ist es mit Absicht), gerade noch passt (`Am Anschlag`) oder eine Heftseite überläuft (`Achtung, zu voll`).
+
+## Veröffentlichen
+
+1. Einmalig: Settings → Pages → Source „GitHub Actions“.
+2. Zum Ausprobieren: Actions → „Handbuch bauen und veröffentlichen“ → Run workflow → `probe`. Die Seite liegt dann gesperrt für Suchmaschinen unter https://bernhardgmeiner.github.io/ki-und-kekse-handbuch/. Wer die Adresse kennt, kann sie lesen.
+3. Für den Start: beim DNS-Anbieter CNAME `kiundkekse` → `bernhardgmeiner.github.io`, dann denselben Workflow mit `start`. Danach in den Pages-Einstellungen „Enforce HTTPS“ einschalten.
+
+Der Workflow läuft nur von Hand. Gezählt wird mit GoatCounter unter `handbuch/…`, nicht in der Vorschau und nicht in der Offline-Datei.
+
+`DESIGN.md` beschreibt Gestaltung und Bedienung.
