@@ -431,12 +431,22 @@ Team 8</textarea>
   $('aus-a').onclick = function () { entscheide('a'); };
   $('aus-b').onclick = function () { entscheide('b'); };
   $('naechste').onclick = function () { S.aktiv = null; S.frage = null; S.meldung = ''; zeige(turnierSieger() !== null ? 'ende' : 'baum'); };
-  $('zum-baum').onclick = function () { zeige('baum'); };
+  $('zum-baum').onclick = function () {
+    if (S.runden[S.aktiv[0]][S.aktiv[1]].sieger !== null) { S.aktiv = null; S.frage = null; S.meldung = ''; }   // Duell ist aus: wie „Zum Turnierbaum“
+    zeige('baum');
+  };
   ['zurueck-baum', 'zurueck-duell', 'zurueck-ende'].forEach(function (id) { $(id).onclick = zuruecknehmen; });
   $('baum-ende').onclick = function () { zeige('baum'); };
   // Ein Fehlklick soll kein Turnier kosten: Rückfrage vor dem Beenden und vor dem Neuladen oder Verlassen
+  // (zweimal tippen statt confirm(): Das sperren manche Apps und eingebettete Seiten, dann täte der Knopf nichts)
   function beende() {
-    if (S && !confirm('Turnier beenden? Der Turnierbaum geht verloren.')) return;
+    var k = this;
+    if (S && !k.dataset.sicher) {
+      k.dataset.sicher = k.textContent; k.textContent = 'Turnierbaum löschen? Noch einmal tippen.';
+      setTimeout(function () { if (k.dataset.sicher) { k.textContent = k.dataset.sicher; delete k.dataset.sicher; } }, 5000);
+      return;
+    }
+    if (k.dataset.sicher) { k.textContent = k.dataset.sicher; delete k.dataset.sicher; }
     S = null; verlauf = []; zeige('start'); pruefeEingabe();
   }
   $('neu').onclick = beende;

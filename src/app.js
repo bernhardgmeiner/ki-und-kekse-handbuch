@@ -10,6 +10,7 @@ const KAP = tabelle(D.kapitel.map((k) => [k.id, k]));
 const KEKS = tabelle(D.kekse.map((k) => [k.id, k]));
 const falten = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { return true; } })();
+if (IM_RAHMEN) document.documentElement.classList.add('im-rahmen');   // dort lässt sich nicht drucken
 
 // Der Suchtext entsteht erst bei der ersten Suche aus den Daten; so bleibt die Seite beim Laden klein.
 const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard']);
@@ -36,14 +37,20 @@ const LANG = new Set(D.kekse.flatMap((k) => (k.prompts || []).flatMap((p) => p.f
 const felderZumSpeichern = () => Object.fromEntries(Object.entries(Z.felder).map(([kid, ps]) => [kid, Object.fromEntries(Object.entries(ps).map(([pid, fs]) => [pid, Object.fromEntries(Object.entries(fs).filter(([f]) => !LANG.has(`${kid}|${pid}|${f}`)))]))]));
 const merken = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ ...Z, felder: felderZumSpeichern() })); } catch {} };
 const F = { q: '', zeit: 0, kapitel: '', ohneGeraete: false, offen: false, fach: false };
+const filterLeeren = () => Object.assign(F, { q: '', zeit: 0, ohneGeraete: false, offen: false, fach: false });
 // Das Buch ist in mehreren Tabs offen: Was dort gemerkt oder eingestellt wird, gilt auch hier
 addEventListener('storage', (e) => {
-  if (e.key !== SCHLUESSEL) return; let r; try { r = JSON.parse(e.newValue || '{}'); } catch { return; }
+  if (e.key !== null && e.key !== SCHLUESSEL) return;
+  if (!e.newValue) { Object.assign(Z, { fach: '', stufe: '', land: 'at', getan: [], dose: [], felder: {} }); kopfZeichnen(); weg(false); return; }   // dort wurde alles gelöscht: hier auch, sonst schreibt der nächste Klick es zurück
+  let r; try { r = JSON.parse(e.newValue); } catch { return; }
+  const vorher = [Z.land, Z.fach, Z.stufe].join();
   for (const n of ['getan', 'dose']) Z[n] = Array.isArray(r[n]) ? r[n].filter((x) => KEKS[x]) : [];
   if (r.land === 'at' || r.land === 'de') Z.land = r.land;
   Z.fach = typeof r.fach === 'string' ? r.fach : ''; Z.stufe = typeof r.stufe === 'string' ? r.stufe : '';
   for (const [kid, ps] of Object.entries(r.felder || {})) if (KEKS[kid] && kid !== aktuell?.id) for (const [pid, fs] of Object.entries(ps)) Object.assign((Z.felder[kid] ??= {})[pid] ??= {}, fs);
   kopfZeichnen(); if (location.hash === '#dose') doseSeite(null);
+  else if (vorher !== [Z.land, Z.fach, Z.stufe].join() && !$('#ansicht iframe.demo') && !location.hash.startsWith('#fach-')) weg(false);   // ein laufendes Werkzeug (Timer, Quiz) bleibt stehen
+  else merkenZeichnen();
 });
 
 // ---------- Kleinteile ----------
@@ -113,6 +120,12 @@ function kopfZeichnen() {
   $$('.zahl-dose').forEach((e) => { e.textContent = Z.dose.length || ''; });
 }
 
+// Knöpfe „Merken“ und „probiert“ auf der gezeigten Seite
+function merkenZeichnen() {
+  $$('#ansicht [data-tun="dose"]').forEach((b) => { const da = inDose(b.dataset.id); b.setAttribute('aria-pressed', da); b.textContent = da ? 'Gemerkt' : 'Merken'; });
+  $$('#ansicht [data-tun="getan"]').forEach((b) => { const da = getan(b.dataset.id); b.setAttribute('aria-pressed', da); b.textContent = da ? 'Probiert ✓' : 'Als probiert abhaken'; });
+}
+
 // ---------- Startseite ----------
 // Oben steht, was jemand braucht, in eigenen Worten; der Titel des Kekses steht darunter.
 const BRAUCHE = [
@@ -164,7 +177,7 @@ function wortDrin(text, x) {
   return MUSTER.get(x).test(text);
 }
 function passt(k) {
-  if (F.kapitel && k.kapitel !== F.kapitel) return false;
+  if (F.kapitel && !falten(F.q).trim() && k.kapitel !== F.kapitel) return false;   // gesucht wird immer in allen Themen
   if (F.zeit && k.zeit > F.zeit) return false;
   if (F.ohneGeraete && !k.ohneGeraete) return false;
   if (F.offen && getan(k.id)) return false;
@@ -208,7 +221,7 @@ function listeZeichnen() {
     h = `<section class="kapitel" style="--guss:${GRAU}"><h2>Mit eigenem Beispiel</h2><ul class="karten">${treffer.map(karte).join('')}</ul></section>${jedes.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>Geht in jedem Fach</h2><ul class="karten">${jedes.map(karte).join('')}</ul></section>` : ''}`;
   }
   $('#liste').innerHTML = h || `<p class="leer">Dazu gibt es keinen eigenen Keks. <button class="textknopf" data-tun="filter-reset">Suche und Filter löschen</button></p>${w.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>Mit fast jedem Thema gehen</h2><ul class="karten">${['t03', 't22', 'n04'].map((id) => karte(KEKS[id])).join('')}</ul></section>` : ''}`;
-  $('#treffer').innerHTML = nurFach ? `${treffer.length} haben ein eigenes Beispiel für ${esc(fachKurz(Z.fach))}, ${D.kekse.filter((k) => k.jedesFach && !treffer.includes(k)).length} weitere gehen in jedem Fach. <button class="textknopf" data-tun="filter-reset">Alle ${D.kekse.length} zeigen</button>` : w.length || filterZahl() ? `${treffer.length} von ${D.kekse.length} Keksen` : '';
+  $('#treffer').innerHTML = nurFach ? `${treffer.length} haben ein eigenes Beispiel für ${esc(fachKurz(Z.fach))}, ${D.kekse.filter((k) => k.jedesFach && !treffer.includes(k)).length} weitere gehen in jedem Fach. <button class="textknopf" data-tun="filter-reset">Alle ${D.kekse.length} zeigen</button>` : w.length || filterZahl() ? `${treffer.length} von ${D.kekse.length} Keksen${w.length && F.kapitel ? ', aus allen Themen' : ''}` : '';
   landAnwenden($('#liste'));
   return treffer;
 }
@@ -291,7 +304,7 @@ function promptHtml(k, p, vor = '') {
   return `<div class="zusammen">${vor}${p.titel ? `<h3>${esc(p.titel)}</h3>` : ''}<div class="prompt" data-prompt-box="${p.id}">
     ${felder ? `<div class="felder">${felder}</div>` : ''}
     <pre>${promptAnzeige(k, p)}</pre>
-    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">${p.knopf || 'Prompt kopieren'}</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder leeren</button>` : ''}</div>
+    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">${p.knopf || 'Prompt kopieren'}</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder zurücksetzen</button>` : ''}</div>
   </div></div>`;
 }
 let beispielFach = '';
@@ -318,7 +331,7 @@ function paketeFuellen(w) {
   });
 }
 const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
-const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}-fenster">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
+const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}-${name}">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
@@ -511,9 +524,10 @@ addEventListener('hashchange', () => { if (location.hash.startsWith('#b-') && $(
 
 // ---------- Ereignisse ----------
 document.addEventListener('click', (e) => {
+  const nav = e.target.closest('a[data-nav],a.marke'); if (nav && !e.ctrlKey && !e.metaKey && !e.shiftKey && nav.getAttribute('href') === (location.hash || '#start') && !$('#ansicht').inert) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
   if (e.target.closest('.sprung')) { e.preventDefault(); $('#ansicht').focus(); $('#ansicht').scrollIntoView(); return; }
   // Wer ein Thema oder „Alle“ antippt, sieht alles; nur die Zurück-Taste behält Suche und Filter
-  if (e.target.closest('a[href="#alle"],a[href^="#thema-"]')) Object.assign(F, { q: '', zeit: 0, ohneGeraete: false, offen: false, fach: false });
+  if (e.target.closest('a[href="#alle"],a[href^="#thema-"]')) filterLeeren();
   const t = e.target.closest('[data-tun],[data-filter],[data-land]'); if (!e.target.closest('#mehr-menue,[data-tun="mehr"]')) mehrZu(); if (!t) return;
   if (t.dataset.land) { Z.land = t.dataset.land; merken(); weg(false); if ($('#einstellungen').open) einstellungenFuellen(); fokusAuf(`[data-land="${Z.land}"]`); return; }
   if (t.dataset.filter) {
@@ -526,36 +540,35 @@ document.addEventListener('click', (e) => {
   if (!k && /^(prompt-|beispiel|beamer)/.test(tun)) return;
   if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'Gemerkt' : 'Merken'; if (location.hash === '#dose') doseSeite(null); else if (!inDose(id)) $('#hinweis').hidden = true; else if (!merkHinweis) { merkHinweis = true; hinweis(`<b>Gemerkt</b>, aber nur in diesem Browser. ${IN_APP ? 'Du bist gerade in einer App: Öffne die Seite über das Menü (⋯) im Browser.' : 'Für ein anderes Gerät:'} <a href="#dose">Auswahl weiterschicken</a>`); } }
   else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); $$(`[data-tun="getan"][data-id="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', getan(id)); b.textContent = getan(id) ? 'Probiert ✓' : 'Als probiert abhaken'; }); const bild = $('.keks-kopf .keks'); if (bild) bild.outerHTML = keksSvg(KAP[KEKS[id].kapitel].guss, getan(id)); }
-  else if (tun === 'filter-reset') { Object.assign(F, { q: '', zeit: 0, ohneGeraete: false, offen: false, fach: false }); if (location.hash === '#alle') alle(''); else location.hash = 'alle'; }
-  else if (tun === 'suchen') { const da = () => { const q = $('#q'); if (q) q.focus(); }; if ($('#q')) da(); else { location.hash = 'alle'; setTimeout(da, 60); } }
+  else if (tun === 'filter-reset') { filterLeeren(); if (location.hash === '#alle') alle(''); else location.hash = 'alle'; }
+  else if (tun === 'suchen') { const da = () => { const q = $('#q'); if (q) q.focus(); }; if ($('#q')) da(); else { filterLeeren(); location.hash = 'alle'; setTimeout(da, 60); } }
   else if (tun === 'sprung') { const z = $$('#ansicht .text h2')[Number(t.dataset.ziel)]; if (z) { z.tabIndex = -1; z.focus({ preventScroll: true }); z.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } }
   else if (tun === 'mehr') { $('#hinweis').hidden = true; const m = $('#mehr-menue'); m.hidden = !m.hidden; t.setAttribute('aria-expanded', String(!m.hidden)); }
   else if (tun === 'zufall') { const l = D.kekse.filter((x) => !getan(x.id)); const pool = l.length ? l : D.kekse; location.hash = `k-${pool[Math.floor(Math.random() * pool.length)].slug}`; }
   else if (tun === 'teilen') weiterschicken(t.dataset.link, t.dataset.titel, t);
-  else if (tun === 'blatt') { const v = $('#' + t.dataset.blatt); v.classList.add('gewaehlt'); document.body.classList.add('ein-blatt'); addEventListener('afterprint', () => { v.classList.remove('gewaehlt'); document.body.classList.remove('ein-blatt'); }, { once: true }); try { window.print(); } catch {} }
   else if (tun === 'mail-kopieren') kopieren(t.dataset.mail, t);
   else if (tun === 'block-kopieren') kopieren($('#' + t.dataset.block).innerText.trim(), t);
   else if (tun === 'hinweis-zu') { $('#hinweis').hidden = true; }
-  else if (tun === 'drucken' && (IN_APP || typeof window.print !== 'function')) { mehrZu(); hinweis('Diese App kann nicht drucken. Öffne die Seite über das Menü (⋯) im Browser und druck sie dort.', true); }
+  else if (/^(drucken|blatt)$/.test(tun) && (IN_APP || typeof window.print !== 'function')) { mehrZu(); hinweis('Diese App kann nicht drucken. Öffne die Seite über das Menü (⋯) im Browser und druck sie dort.', true); }
+  else if (tun === 'blatt') { $$('.gewaehlt').forEach((x) => x.classList.remove('gewaehlt')); const v = $('#' + t.dataset.blatt); v.classList.add('gewaehlt'); document.body.classList.add('ein-blatt'); addEventListener('afterprint', () => { v.classList.remove('gewaehlt'); document.body.classList.remove('ein-blatt'); }, { once: true }); try { window.print(); } catch {} }
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
   else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(offen.some((x) => x.includes(',')) ? '; ' : ', '))}${offen.length > 3 ? ' und mehr' : ''}.` : ''} <a href="#s-einstieg">Noch keinen Chatbot?</a>`); }
   else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); const p = k.prompts.find((x) => x.id === t.dataset.prompt); p.felder.forEach((f) => { const e = document.getElementById(`f-${k.id}-${p.id}-${f.k}`); if (e) e.value = landText(String(feldWert(k, p, f))); }); promptNeu(k, p.id); }
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); fokusAuf(`[data-tun="beispiel"][data-fach="${beispielFach}"]`); }
   else if (tun === 'beispiel-einsetzen') {
     const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0]; if (!p) return;
-    Z.felder[k.id] ??= {}; const hat = (n) => p.felder.some((f) => f.k === n);
-    // Fach und Stufe wandern in die Einstellungen (und folgen damit dem Länder-Schalter), der Rest in die Felder
-    const alt = { ...(Z.felder[k.id][p.id] || {}) }; p.felder.forEach((f) => { if (f.typ === 'fach' || f.typ === 'stufe') delete alt[f.k]; });
-    if (p.felder.some((f) => f.typ === 'fach')) Z.fach = t.dataset.fach;
-    if (p.felder.some((f) => f.typ === 'stufe') && b.stufe) Z.stufe = String((Z.land === 'de' && b.stufeDe) || b.stufe);
-    Z.felder[k.id][p.id] = { ...alt, ...b.felder };
+    // Fach und Stufe des Beispiels stehen nur in den Feldern dieses Kekses, in beiden Länderfassungen; das eigene Fach in den Einstellungen bleibt
+    const f0 = D.faecher.find((x) => x.id === t.dataset.fach) || {}; const angaben = { fach: `{{${f0.at || f0.name}|${f0.de || f0.name}}}`, stufe: b.stufe ? `{{${b.stufe}. Schulstufe|${b.stufeDe || b.stufe}. Klasse}}` : '' };
+    const zu = Z.felder[k.id] ??= {};
+    k.prompts.forEach((q) => q.felder.forEach((f) => { if (angaben[f.typ] && (q === p || zu[q.id]?.[f.k] === undefined)) (zu[q.id] ??= {})[f.k] = angaben[f.typ]; }));
+    zu[p.id] = { ...(zu[p.id] || {}), ...b.felder }; beispielFach = t.dataset.fach;
     merken(); keksSeite(k); $(`[data-prompt-box="${p.id}"]`).scrollIntoView({ block: 'start' }); hinweis('<b>Beispiel eingesetzt.</b> Probier den Prompt so aus oder tausch in den Feldern deine Angaben ein.');
   }
   else if (tun === 'dose-leeren') { Z.dose = []; merken(); kopfZeichnen(); doseSeite(null); }
   else if (tun === 'paket-merken') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); t.textContent = 'Gemerkt ✓'; }
   else if (tun === 'dose-uebernehmen') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); location.hash = 'dose'; }
   else if (tun === 'einstellungen') dialogAuf();
-  else if (tun === 'alles-loeschen') { try { localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
+  else if (tun === 'alles-loeschen') { try { localStorage.removeItem('kk-uebungsapp-demo'); localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
   else if (tun === 'dialog-zu') { dialogZu(); hinweis(`<b>Eingestellt:</b> Begriffe aus ${Z.land === 'at' ? 'Österreich' : 'Deutschland (Titel bleiben österreichisch)'}${Z.fach ? `, Beispiele für ${esc(fachKurz(Z.fach))}` : ''}${Z.stufe ? `, ${stufeText(Z.stufe)}` : ''}.`); }
   else if (tun === 'beamer') beamerAuf(k);
   else if (tun === 'ablauf') { if (D.ablauf) beamerAuf(D.ablauf); }
@@ -572,8 +585,8 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => {
   const s = e.target.dataset.schalter;
-  if (s === 'fachfilter') { F.fach = !!e.target.value; if (e.target.value) Z.fach = e.target.value; merken(); listeZeichnen(); }
-  if (s === 'fach' || s === 'stufe') { const imBuch = !!e.target.closest('#ansicht'); Z[s] = e.target.value; if (s === 'fach') F.fach = !!Z.fach; merken(); weg(false); if (imBuch) fokusAuf(`[data-schalter="${s}"]`); }
+  if (s === 'fachfilter') { F.fach = !!e.target.value; if (e.target.value) Z.fach = e.target.value; merken(); if (location.hash.startsWith('#fach-')) { try { history.replaceState(null, '', F.fach ? '#fach-' + Z.fach : '#alle'); } catch {} alle('', F.fach); document.title = `${F.fach ? fachKurz(Z.fach) : 'Alle Kekse'} – KI & Kekse`; fokusAuf('[data-schalter="fachfilter"]'); } else listeZeichnen(); }
+  if (s === 'fach' || s === 'stufe') { const imBuch = !!e.target.closest('#ansicht'); Z[s] = e.target.value; merken(); weg(false); if (imBuch) fokusAuf(`[data-schalter="${s}"]`); }
   if (e.target.id === 'b-min') { const m = Number(e.target.value); Object.assign(uhrStand(), { min: m, rest: m * 60, ende: 0, aus: false }); uhrZeichnen(); }
 });
 document.addEventListener('input', (e) => {
@@ -591,6 +604,7 @@ document.addEventListener('keydown', (e) => {
 });
 addEventListener('beforeprint', () => tabellenMessen($('#ansicht')));   // breite Tabellen im Druck über beide Spalten (src/druck.js)
 addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.open = true; }));
+$('#einstellungen').addEventListener('close', () => { $('#einstellungen-innen').innerHTML = ''; });
 function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalterHtml(); }
 
 const FERTIG = !!document.documentElement.dataset.hash;   // Inhalt steht schon da: nicht an den Anfang springen

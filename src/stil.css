@@ -268,7 +268,7 @@ table.raster td{width:10%;height:34px}
 .aktion{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .aktion .haupt{flex:1 1 auto}
 .mehr-menue{position:absolute;right:0;top:calc(100% + 6px);z-index:15;display:grid;gap:6px;padding:10px;background:var(--papier);border:2px solid var(--text);box-shadow:0 4px 0 var(--text);min-width:220px}
-.mehr-menue[hidden]{display:none}
+.mehr-menue[hidden],.im-rahmen .blatt-leiste{display:none}
 .mehr-menue .knopf{box-shadow:none;justify-content:flex-start}
 .kopf-innen{height:64px}.oben-nav a{padding:6px 12px}
 .sprung-zeile{position:sticky;top:64px;z-index:10;display:flex;gap:6px;margin:14px -14px 0;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--grund);border-bottom:2px solid var(--linie)}
