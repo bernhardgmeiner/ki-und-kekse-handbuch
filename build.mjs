@@ -47,7 +47,7 @@ const kopf = (nr) => { const d = `./inhalt/text/${String(nr).padStart(2, '0')}.m
 
 const SEITENZAHL = existsSync('statisch/pdf/seiten.json') ? JSON.parse(readFileSync('statisch/pdf/seiten.json', 'utf8')) : {};
 const VORSCHAU = process.env.VORSCHAU === '1';       // Vorschau-Bau: nur selbst gelesene Demo-Dateien einbetten
-const DEMO_IN_VORSCHAU = new Set(['gruppen-timer']);
+const DEMO_IN_VORSCHAU = new Set(['gruppen-timer', 'anhalteweg', 'echt-oder-ki', 'prompt-baukasten', 'quizturnier', 'uebungs-app']);
 const KALENDER = 'https://advent.bernhardgmeiner.com/';
 const spalten = (h) => h.replace(/<table>[\s\S]*?<\/table>/g, (t) => {
   const k = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => klartext(m[1]).trim()); let i = 0;
