@@ -35,7 +35,8 @@ Bau die Aufgabe zweimal um. Nimm die zwei Muster, die am besten zum Denkkern pas
 
 Zu jedem Umbau:
 - die neue {{Angabe|Aufgabenstellung}}, so wie die Klasse sie bekommt, in höchstens vier Schritten,
-- das Material dazu, fertig zum Austeilen (Fall, Liste oder ein KI-Text mit mindestens fünf Sätzen), Erfundenes gekennzeichnet,
+- das Material dazu, fertig zum Austeilen (Fall, Liste oder ein KI-Text mit mindestens fünf Sätzen),
+- getrennt davon für mich: was am Material erfunden ist und welche Fehler darin stecken,
 - woran ich am Ergebnis sehe, dass jemand selbst gedacht hat,
 - was sich auch an dieser Fassung noch an eine KI abgeben lässt.
 
@@ -74,7 +75,7 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
         aufgabe: 'Verfasse eine Erörterung zum Thema „Soll das Wahlalter auf {{14|16}} gesenkt werden?“',
         denkkern: 'Ein Gegenargument ernst nehmen und entkräften.',
       },
-      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht. Die andere Person entkräftet es mit der Hand, in fünf Sätzen. Dieser Absatz gehört in die Erörterung, die zu Hause fertig wird.`,
+      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht mit jemandem, der dieselbe Meinung hat. Wer den Zettel bekommt, entkräftet das Argument mit der Hand, in fünf Sätzen. Der Absatz kommt in die eigene Erörterung, die zu Hause fertig wird.`,
     },
     mathematik: {
       stufe: 8,
@@ -82,7 +83,7 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
         aufgabe: 'Tarif A kostet 10 Euro im Monat und 2 Euro pro Gigabyte, Tarif B 20 Euro und 1 Euro pro Gigabyte. Berechne, ab wann Tarif B günstiger ist.',
         denkkern: 'Erkennen, was der Schnittpunkt für die Entscheidung einer bestimmten Person bedeutet.',
       },
-      md: `**Zwei Handytarife, {{8. Schulstufe|8. Klasse}}.** Umbau mit Antizipation: Jede:r schätzt den eigenen Verbrauch im Monat und legt sich ohne Rechnung auf einen Tarif fest. Dann rechnen alle (Schnittpunkt bei 10 Gigabyte). Auftrag: „Bleibst du dabei? Für wen passt der andere Tarif?“`,
+      md: `**Zwei Handytarife (10 Euro im Monat und 2 Euro pro Gigabyte oder 20 Euro und 1 Euro), {{8. Schulstufe|8. Klasse}}.** Umbau mit Antizipation: Jede:r schätzt den eigenen Verbrauch im Monat und legt sich ohne Rechnung auf einen Tarif fest. Dann rechnen alle (Schnittpunkt bei 10 Gigabyte). Auftrag: „Bleibst du dabei? Für wen passt der andere Tarif?“`,
     },
     biologie: {
       stufe: 8,
@@ -106,7 +107,7 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
     { t: 'Eine Aufgabe, fünf Fassungen', md: `In der Fachgruppe: Alle nehmen dieselbe Aufgabe, jede:r baut sie mit einer anderen Spielart um. Nach zwanzig Minuten liegen fünf Fassungen {{am|auf dem}} Tisch, und ihr entscheidet, welche in welcher Klasse drankommt.` },
   ],
 
-  bleibt: `Im Heft steht eine eigene Entscheidung, die vor der KI-Antwort da war. Die Schüler:innen können begründen, warum sie dabei bleiben oder sie ändern. Sie können sagen, wo der Chatbot danebenliegt.`,
+  bleibt: `Im Heft steht eine eigene Entscheidung mit Begründung. War eine KI-Antwort dabei, können die Schüler:innen sagen, wo sie danebenliegt und warum sie bei ihrer Entscheidung bleiben oder sie ändern.`,
 
   quellen: `Die fünf Spielarten stammen von Joscha Falck: [Spielarten der Provokation](https://joschafalck.de/spielarten-der-provokation/) (17.11.2026). Den Begriff Denkkern übernimmt er von Lucca Spohn, den Stresstest von Hauke Pölert. Die Kurzbeschreibungen der Spielarten folgen seiner Dialog-Datei (CC BY-SA 4.0). Die Beispiele und der Prompt hier sind neu geschrieben.`,
 

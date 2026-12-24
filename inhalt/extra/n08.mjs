@@ -11,5 +11,5 @@ export default {
 **Eigene Fassung:** „Wir messen mit dem Energiemessgerät, wie viel Energie der Kocher wirklich aufnimmt.“`,
     von: 'Entwurf von Claude, Dezember 2026. Notiz und eigene Fassung sind erfunden.',
   },
-  passt: [['n05', 'auf der {{Angabe|Aufgabe}} festhalten, was erlaubt ist'], ['t15', 'eine größere Arbeit im Gespräch prüfen']],
+  passt: [['n05', 'auf die {{Angabe|Aufgabe}} kommen „KI verlangt“ und „ohne KI, in der Stunde“'], ['t15', 'eine größere Arbeit im Gespräch prüfen']],
 };

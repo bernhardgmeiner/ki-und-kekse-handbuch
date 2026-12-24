@@ -8,7 +8,7 @@ export default {
     { t: 'Die Stelle finden, an der es hakt', md: `Lös die Aufgabe selbst und markiere den Schritt, an dem die meisten scheitern. Nur zu diesem Schritt gibt es Hilfen.` },
     { t: 'Sechs Hilfen entwerfen lassen', md: `Von jeder Art zwei, die schwächste zuerst: Denkfragen, Hinweise, Teilschritte. Jede Karte hat hinten eine kurze Antwort, sonst rufen alle wieder dich.` },
     { t: 'Kürzen und prüfen', md: `Lies zuerst die Rückseiten, dort steht am ehesten zu viel. Streich jede Karte, die das Ergebnis oder den ganzen schwierigen Schritt verrät, und rechne den Rest nach.` },
-    { t: 'Drucken, schneiden, falten', md: `Kopier die Tabelle in ein Dokument. Jede Zeile wird ein Streifen, den du in der Mitte faltest. Ein Satz Karten pro Tisch genügt. Digital geht es mit der [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/) von Lucca Spohn (kostenlos, ohne Anmeldung, laut Seite geht kein Text an einen KI-Dienst).` },
+    { t: 'Drucken, schneiden, falten', md: `Kopier die Tabelle in ein Dokument. Jede Zeile wird ein Streifen, den du in der Mitte faltest. Ein Satz Karten pro Tisch genügt. Wenn du sie lieber mit der Hand schreibst, nimm [Druckvorlage 3](#s-vorlagen); dort kommen die Antworten auf ein eigenes Blatt. Digital geht es mit der [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/) von Lucca Spohn (kostenlos, ohne Anmeldung, laut Seite geht kein Text an einen KI-Dienst).` },
     { t: 'Einen Satz vor jeder Karte verlangen', md: `Wer eine Karte nimmt, schreibt vorher ihre Nummer auf und dazu: „Ich hänge bei …, danach mache ich … selbst.“ Am Ende der Aufgabe steht noch ein Satz: Was hat die Hilfe für mich erledigt?` },
   ],
 
@@ -47,13 +47,13 @@ Der schwierige Schritt:
         aufgabe: 'Eine Klasse lässt T-Shirts bedrucken. Firma A verlangt 20 Euro für die Vorlage und 9 Euro pro T-Shirt. Firma B verlangt 60 Euro für die Vorlage und 5 Euro pro T-Shirt. Ab wie vielen T-Shirts ist Firma B günstiger?',
         schritt: 'Aus dem Text zwei Terme aufstellen und gleichsetzen.',
       },
-      md: `**Textaufgabe zu linearen Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die T-Shirt-Aufgabe steht oben. So geht es nach Karte 3 weiter:
+      md: `**Textaufgabe zu linearen Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die T-Shirt-Aufgabe und Karte 3 stehen oben. Karte 4 verlangt dieselbe Rechnung für sieben T-Shirts, danach geht es so weiter:
 
 > **5, vorne:** Schreib in der Rechnung für Firma A statt der Anzahl ein x. **Hinten:** 20 + x · 9, meistens schreibt man 20 + 9x.
 >
 > **6, vorne:** Mach dasselbe bei Firma B. Was gilt für die beiden Terme, wenn beide Firmen gleich viel verlangen? **Hinten:** 60 + 5x. Dann sind beide Terme gleich groß.
 
-**Darauf achtest du:** Karte 6 verrät zu viel, hinten stehen der zweite Term und die Gleichheit. Streich „60 + 5x“ und schreib stattdessen: „Setz zur Probe x = 3 ein, es müssen 75 Euro herauskommen.“ Bei genau 10 T-Shirts verlangen beide Firmen 110 Euro, günstiger ist B erst ab dem elften.`,
+**Darauf achtest du:** Karte 6 verrät zu viel, hinten stehen der zweite Term und die Gleichheit. Streich die zweite Frage und die ganze Rückseite. Hinten steht dann nur: „Setz zur Probe x = 3 ein, es müssen 75 Euro herauskommen.“ Die beiden Terme gleichzusetzen bleibt der Klasse. Bei genau 10 T-Shirts verlangen beide Firmen 110 Euro, günstiger ist B erst ab dem elften.`,
     },
     englisch: {
       stufe: 6,
@@ -61,7 +61,7 @@ Der schwierige Schritt:
         aufgabe: 'Write five sentences about what you did last weekend. Use the past simple.',
         schritt: 'Unregelmäßige Verben richtig bilden. Nenn nirgends eine Form, die in den fünf Sätzen gebraucht wird.',
       },
-      md: `**Grammatik, {{6. Schulstufe|6. Klasse}}.** Die Karten führen zur Liste im Buch: „Welche Verben sind regelmäßig: play, go, watch, see?“ und „Such go in der Liste und lies alle drei Formen laut. Welche brauchst du hier?“
+      md: `**Past Simple, {{6. Schulstufe|6. Klasse}}.** Die Klasse schreibt fünf Sätze über das letzte Wochenende. Die Karten führen zur Liste der unregelmäßigen Verben im Buch: „Welche Verben sind regelmäßig: play, go, watch, see?“ und „Such go in der Liste und lies alle drei Formen laut. Welche brauchst du hier?“
 
 **Darauf achtest du:** Teilschritte in Sprachen sind schnell die Lösung. Deshalb zeigen Karte 5 und 6 ein anderes Verb: „Aus eat wird ate. Such dein erstes Verb in derselben Liste.“`,
     },
@@ -80,7 +80,7 @@ Der schwierige Schritt:
   klapptNicht: [
     { p: 'Alle drehen sofort Karte 6 um.', l: `Leg die Karten einzeln aus, sodass man sie der Reihe nach holen muss. Sag dazu, dass die Zahl der Karten nicht in die Note eingeht.` },
     { p: 'Die Hilfen des Chatbots sind alle gleich stark.', l: `Schreib: „Hilfe 1 darf nichts enthalten, was nicht in der {{Angabe|Aufgabenstellung}} steht. Ordne sie neu, die schwächste zuerst.“` },
-    { p: 'Niemand nimmt eine Karte, obwohl viele hängen.', l: `Mach Karte 1 zur Pflicht für alle, bei denen nach fünf Minuten nichts weitergeht. Dann muss niemand zugeben, dass er oder sie hängt.` },
+    { p: 'Niemand nimmt eine Karte, obwohl viele hängen.', l: `Nach fünf Minuten lesen alle Karte 1, auch wer schon weiter ist. Dann muss niemand zugeben, dass er oder sie hängt.` },
     { p: 'Die Klasse übt zu Hause mit einem Chatbot und holt die Lösung.', l: `Gib den Satz mit, den sie dort als Erstes schreiben: „Gib mir nur einen Hinweis zum nächsten Schritt und frag mich dann, wie ich weitermache.“ Kontrollieren kannst du das nicht, aber du kannst es in der Stunde einmal vorzeigen.` },
   ],
 

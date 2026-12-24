@@ -2,7 +2,7 @@ export default {
   titel: 'Fertige Pakete',
   kurz: 'Pakete',
   ort: 'vorn',
-  nutzen: 'Acht Auswahlen für einen bestimmten Zweck. Jede kannst du als einen Link weiterschicken.',
+  nutzen: 'Acht Pakete, jedes für einen bestimmten Zweck. Du kannst jedes mit einem Link weiterschicken.',
   md: `## Zum Ausprobieren in der ersten Stunde
 
 Nur du brauchst ein Konto, und nach zehn Minuten hast du etwas für den Unterricht.
@@ -37,7 +37,7 @@ In dieser Reihenfolge: sehen, was ein Chatbot aus deiner Aufgabe macht, die Aufg
 
 ## KI zum Thema machen
 
-Sechs Einheiten, in denen die Klasse versteht, wie die Technik arbeitet und was sie mit ihr macht. Die kürzesten dauern 30 Minuten. Für eine ganze Woche gibt es {{keks:t24}}.
+Sechs Einheiten darüber, wie die Technik arbeitet und was sie mit Menschen macht. Die kürzesten dauern 30 Minuten, die letzten beiden sind für die Oberstufe. Für eine ganze Woche gibt es {{keks:t24}}.
 
 {{paket:n09,t04,n12,n10,n13,n11}}
 

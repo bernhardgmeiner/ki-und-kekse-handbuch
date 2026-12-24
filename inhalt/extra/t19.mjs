@@ -1,6 +1,6 @@
 // „Prompt-Baukasten für Lernspiele“: Kopfzeile, Probe, Anschluss. Volle Antwort: arbeit/proben/t19.md
 export default {
-  danach: 'ein spielbares Lernspiel, in dem nur deine eigenen Inhalte vorkommen',
+  danach: 'ein spielbares Lernspiel mit deinen eigenen Inhalten oder mit Vorschlägen, die du geprüft hast',
   probe: {
     einTitel: 'Deine Angaben',
     ein: `Mathematik, 6. {{Schulstufe|Klasse}}, Handy, Test nächste Woche. 1/2 = 0,5 · 3/6 = 0,5 und sechs weitere Brüche`,

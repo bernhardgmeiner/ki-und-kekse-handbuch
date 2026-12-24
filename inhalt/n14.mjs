@@ -3,7 +3,7 @@ export default {
   id: 'n14',
   demo: 'anhalteweg', demoOben: 'Zum Ausprobieren: das Ergebnis für Physik',
   brauchst: 'einen Chatbot, der Webseiten bauen und anzeigen kann (Claude oder Gemini mit Canvas), einen Taschenrechner und einen Beamer',
-  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie wirkt der Zinssatz auf ein Sparguthaben nach dreißig Jahren? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit zwei oder drei Schiebereglern.
+  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie wirkt der Zinssatz auf ein Sparguthaben nach dreißig Jahren? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit ein paar Schiebereglern.
 
 Für viele klassische Themen gibt es fertige Simulationen, etwa bei PhET oder GeoGebra. Such zuerst dort. Selbst bauen lohnt sich, wenn du Formel, Werte und Beschriftung bestimmen willst.`,
 
@@ -72,10 +72,10 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
       felder: {
         thema: 'Bevölkerungsentwicklung eines Landes',
         formel: 'Bevölkerung im nächsten Jahr = Bevölkerung + Geburten − Sterbefälle + Wanderungssaldo; Geburten und Sterbefälle als Rate pro 1.000 Einwohner:innen',
-        regler: 'Bevölkerung am Anfang 1 bis 150 Millionen; Geburtenrate 5 bis 45 pro 1.000; Sterberate 5 bis 20 pro 1.000; Wanderungssaldo −10 bis +10 pro 1.000; Zeitraum 10 bis 80 Jahre',
+        regler: 'Bevölkerung am Anfang 1 bis 350 Millionen; Geburtenrate 4 bis 45 pro 1.000; Sterberate 1 bis 20 pro 1.000; Wanderungssaldo −10 bis +10 pro 1.000; Zeitraum 10 bis 80 Jahre',
         achse: 'die Jahre',
       },
-      md: `**Bevölkerung, {{8. Schulstufe|8. Klasse}}.** Die Klasse stellt die Werte eines Landes aus dem Atlas ein, klickt auf „Merken“ und vergleicht mit einem zweiten Land. Frage danach: Warum bleiben die Raten in Wirklichkeit nicht 80 Jahre gleich?`,
+      md: `**Bevölkerung, {{8. Schulstufe|8. Klasse}}.** Die Klasse stellt die Werte eines Landes aus dem Atlas ein und sagt voraus, ob dort in 80 Jahren mehr oder weniger Menschen leben. Dann klickt sie auf „Zeigen“ und „Merken“ und macht dasselbe mit einem zweiten Land. Frage danach: Warum bleiben die Raten in Wirklichkeit nicht 80 Jahre gleich?`,
     },
     biologie: {
       stufe: 9,
@@ -103,7 +103,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
     { t: 'Simulationen direkt aus der Antwort', md: `Die Gemini-App baut auf Fragen wie „Zeig mir, wie …“ selbst Modelle mit Reglern: für Privatkonten seit April 2026 mit dem Modell „Pro“, in Workspace-Konten seit Ende August 2026, wenn die Organisation Gemini freigeschaltet hat. Ob das für Schulkonten gilt, sagt Google nicht. Eine Formel gibst du dabei nicht vor, also rechne besonders genau nach (Stand Dezember 2026).` },
   ],
 
-  bleibt: `Jede:r hat eine eigene Vorhersage auf Papier und schreibt darunter, warum das Ergebnis anders oder genauso ausgefallen ist, mit der passenden Stelle in der Formel. Die nächste Vorhersage, etwa für die dreifache Geschwindigkeit, sollte dann stimmen.`,
+  bleibt: `Jede:r hat eine eigene Vorhersage auf Papier und schreibt darunter, warum das Ergebnis anders oder genauso ausgefallen ist, mit der passenden Stelle in der Formel. Die nächste Vorhersage, etwa für die dreifache Geschwindigkeit (30 und 90 km/h), sollte dann stimmen.`,
 
   kollegium: [
     'Welche drei Zusammenhänge in unserem Fach wären mit Reglern leichter zu zeigen als an der Tafel?',

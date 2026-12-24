@@ -3,7 +3,7 @@
 const BUCH = 'https://kiundkekse.bernhardgmeiner.com/';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/\n/g, '&#10;');
 const knopf = (betreff, text) => `<p class="leiste"><a class="knopf klein" href="mailto:?subject=${encodeURIComponent(betreff)}&amp;body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}">Als E-Mail öffnen</a><button class="knopf klein" data-tun="mail-kopieren" data-mail="${esc(text)}">Text kopieren</button></p>`;
-const brief = (betreff, text) => `<div style="overflow-wrap:anywhere">\n\n> **${betreff}**\n>\n${text.replace('Grüße\n', 'Grüße  \n').replace('https:', 'https\\:').split('\n').map((z) => `> ${z}`).join('\n')}\n\n</div>\n\n${knopf(betreff, text)}`;
+const brief = (betreff, text) => `<div style="overflow-wrap:anywhere">\n\n> **${betreff}**\n>\n${text.replace('Grüße\n', 'Grüße  \n').replace('https:', 'https\\:').split('\n').map((z) => `> ${z}${/#dose-/.test(z) ? '  ' : ''}`).join('\n')}\n\n</div>\n\n${knopf(betreff, text)}`;
 
 const BITTE = `Hallo [Name],
 
@@ -42,7 +42,7 @@ Danke und liebe Grüße
 
 const KOLLEGIUM = `Liebe Kolleg:innen,
 
-am [Datum] bauen wir eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Einen Vortrag gibt es nicht, Vorwissen braucht ihr keines. Das Kommen ist [freiwillig / Pflicht], als Fortbildung zählt es [ja / nein].
+am [Datum] bauen wir 90 Minuten lang eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Es gibt keinen Vortrag, und ihr braucht kein Vorwissen. Das Kommen ist [freiwillig / Pflicht], als Fortbildung zählt es [ja / nein].
 
 Bitte bringt mit:
 
@@ -68,7 +68,7 @@ const DANACH = `Liebe Kolleg:innen,
 
 danke fürs Mitmachen. Das steht auf euren Zetteln: Zeit [Zahl]-mal, ein Werkzeug [Zahl]-mal, eine Auskunft [Zahl]-mal. Am öftesten genannt: [zwei oder drei Punkte]. [Name der Schulleitung] bekommt diese Zusammenfassung auch.
 
-Der Prompt von gestern: ${BUCH}k/stresstest-fuer-die-hausuebung/
+Der Prompt für den Stresstest: ${BUCH}k/stresstest-fuer-die-hausuebung/
 
 Für euer nächstes Treffen im Fach gibt es Pakete mit je vier kurzen Anleitungen. Nehmt euch eine davon vor.
 
@@ -87,7 +87,7 @@ export default {
 
 In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
 
-Einen Vortrag hältst du nicht. Was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben ([Anleitung für den Anfang](#s-einstieg)). Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
+Du hältst keinen Vortrag; was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben ([Anleitung für den Anfang](#s-einstieg)). Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
 
 <p class="leiste"><button class="knopf voll" data-tun="ablauf">Am Beamer starten</button><a class="knopf" href="#s-fortbildung-skript">Skript zum Ablesen</a><a class="knopf" href="#s-vorlagen">Druckvorlagen</a></p>
 
@@ -103,13 +103,15 @@ Gebaut ist der Ablauf für 12 bis 35 Personen pro Raum. Braucht ihr mehrere Räu
 
 ## Schick das
 
-**Wenn es schon nächste Woche ist:** Arbeitet auf Papier, außer deine Schule hat schon einen Chatbot freigegeben. Schick der Schulleitung heute die erste Mail, die Erinnerung lässt du weg. Bevor du das Kollegium einlädst, brauchst du zwei Antworten: ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Findest du für den Probelauf keine vier Leute, spiel mit der Person an der Technik wenigstens 14:20 bis 14:33 und 14:45 bis 14:54 durch. Den Satz mit dem Probelauf in der Mail änderst du dann.
+**Wenn es schon in ein, zwei Wochen ist:** Arbeitet auf Papier, außer deine Schule hat schon einen Chatbot freigegeben. Schick der Schulleitung heute die erste Mail, die Erinnerung lässt du weg. Bevor du das Kollegium einlädst, brauchst du zwei Antworten: ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Findest du für den Probelauf keine vier Leute, spiel mit der Person an der Technik wenigstens 14:20 bis 14:33 und 14:45 bis 14:54 durch. Den Satz mit dem Probelauf in der Mail änderst du dann.
 
 ### Sechs bis acht Wochen vorher an die Schulleitung
 
 ${brief('Bitte um einen KI-Nachmittag am [Datum] oder [Datum]', BITTE)}
 
 Seid ihr per Sie, änderst du die Anrede.
+
+Hat die Schulleitung zugesagt, kündigst du den Termin gleich an, in der Konferenz oder per Mail: „Am [Datum] bauen wir von [Uhrzeit] bis [Uhrzeit] eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Das Kommen ist [freiwillig / Pflicht]. Wer kommt, sagt mir bitte bis [Tag] Bescheid.“ Dann weißt du auch, wie viele Tische und Kopien du brauchst.
 
 ### Eine Woche vorher zur Erinnerung
 
@@ -128,7 +130,7 @@ Arbeitet ihr auf Papier, streichst du die Datei, das Gerät und den letzten Absa
 - [Blatt 7](#blatt-7), die Karten für den Schluss, eines pro Tisch
 - [Blatt 10](#blatt-10), das Tischschild mit dem Code zum Prompt, eines pro Tisch. Auf Papier brauchst du es nicht.
 
-Dazu kommen Stifte, eine Schere pro Tisch und Tische für je vier Personen.
+Dazu kommen Stifte, Schmierpapier, eine Schere pro Tisch und Tische für je vier Personen.
 
 ## Sag das
 
@@ -153,7 +155,13 @@ Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf zwölf Ein
 
 Am nächsten Tag zählst du die Zettel aus und schickst die Zusammenfassung ans Kollegium und an die Schulleitung. In derselben Mail stehen der Prompt und ein Paket für jede Fachgruppe.
 
-${knopf('Nach dem KI-Nachmittag', DANACH)}
+<div class="kein-druck">
+
+${brief('Nach dem KI-Nachmittag', DANACH)}
+
+</div>
+
+<p class="nur-druck">Die fertige Mail dafür steht im Web-Buch auf der Seite Fortbildung.</p>
 
 ${PAKETE.map(([n, ids, zusatz]) => `- ${n}: ${ids.map((i) => `{{keks:${i}}}`).join(', ')}${zusatz} – [Paket öffnen](#dose-${ids.join('-')})`).join('\n')}
 
@@ -161,9 +169,9 @@ Etwa sechs Wochen später nehmt ihr euch zehn Minuten in der Konferenz. Alle set
 
 ## Wenn du weniger oder mehr Zeit hast
 
-**45 Minuten:** Jedes Paar nimmt nur eine Aufgabe, die Folien 7 und 9 überspringst du. Ankommen 4, Beispiel 5, Start am Gerät 5, eigene Aufgabe 13, Klassenprobe 10, ändern 4, Karte 4. Reserve bleibt keine. Die Uhr stellst du auf Folie 10 auf 2 Minuten, auf den Folien 11 und 12 auf 3.
+**45 Minuten:** Jedes Paar nimmt nur eine Aufgabe, die Folien 7 und 9 überspringst du. Ankommen 4, Beispiel 5, Start am Gerät 5, eigene Aufgabe 13, Klassenprobe 10, ändern 4, Karte 4. Es bleibt keine Reserve. Die Uhr stellst du auf Folie 8 auf 5 Minuten, auf Folie 10 auf 2, auf den Folien 11 und 12 auf 3.
 
 **Zwei Stunden:** Beginnt mit {{keks:n09}} (30 Minuten, ohne Gerät). Dabei sieht man, warum ein Chatbot überzeugend klingt und trotzdem Falsches schreibt. Pro Paar kommen [Blatt 4](#blatt-4) und ein Würfel dazu, danach läuft alles wie oben.
 
-*Vormachen, außerhalb der Klasse proben und ein Plan für die Umsetzung gehören zu den Bausteinen, die der Leitfaden [Effective Professional Development](https://warwick.ac.uk/fac/soc/cte/professionaldevelopment/trn/professionaldevelopment/eef-effective-professional-development-guidance-report_1.pdf) der Education Endowment Foundation nennt (Joe Collin, Ellen Smith).*`,
+*Vormachen, außerhalb der Klasse proben und ein Plan für die Umsetzung gehören zu den Bausteinen, die der Leitfaden [Effective Professional Development](https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/effective-professional-development) der Education Endowment Foundation nennt (Joe Collin, Ellen Smith).*`,
 };

@@ -84,10 +84,12 @@ async function buch() {
   // Auch die Seiten zur Fortbildung sollen je auf ein Blatt; danach ist die erste Seite, die einfach weiterläuft
   const extra = await p.evaluate(() => [...document.querySelectorAll('.buch-teil.hinten article.blatt')].map((a) => a.id));
   const danach = await p.evaluate(() => document.querySelector('.buch-teil.hinten article:not(.blatt)').id);
+  // Forschung und Glossar etwas enger, damit das erste Druckblatt noch unter seine Überschrift passt
+  await p.evaluate(() => ['b-s-forschung', 'b-s-glossar'].forEach((id) => document.getElementById(id)?.classList.add('satz-eng')));
   const blaetter = [...kekse, ...extra]; const naechstes = (i) => blaetter[i + 1] || danach;
   const dichte = (karte) => p.evaluate((k) => { for (const [id, s] of Object.entries(k)) { const e = document.getElementById(id); e.className = e.className.replace(/\bsatz-\w+/g, '').trim(); e.classList.add('satz-' + s); } }, karte);
   // Seiten je Keks bei jeder Stufe
-  const wahl = {}; const laenge = {}; let vorn = '';   // Vorspann: Keks 1 soll auf Seite 7 beginnen, also auf einer Vorderseite
+  const wahl = {}; const laenge = {}; const luftigste = {}; let vorn = '';   // Vorspann: Keks 1 soll auf Seite 7 beginnen, also auf einer Vorderseite
   const vornSetzen = (s) => p.evaluate((x) => { const e = document.querySelector('.buch-teil.vorn'); e.className = 'buch-teil vorn satz-' + x; }, s);
   for (const stufe of STUFEN) {
     const offen = blaetter.filter((id) => !wahl[id]); if (!offen.length && vorn) break;
@@ -95,11 +97,11 @@ async function buch() {
     await dichte(Object.fromEntries(offen.map((id) => [id, stufe])));
     const z = anfaenge(await setzen());
     if (!vorn && z[kekse[0]].seite <= 7) vorn = stufe;
-    blaetter.forEach((id, i) => { if (wahl[id]) return; const n = z[naechstes(i)].seite - z[id].seite; laenge[id] = Math.min(laenge[id] || 99, n); if (n <= 2) wahl[id] = stufe; });
+    blaetter.forEach((id, i) => { if (wahl[id]) return; const n = z[naechstes(i)].seite - z[id].seite; if (n < (laenge[id] || 99)) { laenge[id] = n; luftigste[id] = stufe; } if (n <= 2) wahl[id] = stufe; });
   }
-  // Was auch dicht gesetzt nicht auf ein Blatt geht, bekommt wieder Luft
+  // Was auch dicht gesetzt nicht auf ein Blatt geht, bekommt die luftigste Stufe, die keine weitere Seite kostet
   const lang = blaetter.filter((id) => !wahl[id]);
-  await dichte(Object.fromEntries(lang.map((id) => [id, 'normal'])));
+  await dichte(Object.fromEntries(lang.map((id) => [id, luftigste[id]])));
   // Bleibt am Ende eines Kekses mehr als ein Sechstel der Seite frei, kommen dort Zeilen für Notizen hin
   await p.evaluate((ids) => ids.forEach((id, i) => { const t = document.querySelector(`#${CSS.escape(id)}>.text`); const m = document.createElement('div'); m.className = 'messpunkt'; m.dataset.nr = i; m.textContent = `MESS${i}PUNKT`; m.style.cssText = 'font-size:1px;line-height:1px;height:1px;color:#fefefe'; t.after(m); }), kekse);
   { const probe = `${tmpdir()}/kk-probe-${process.pid}.pdf`; writeFileSync(probe, await drucken());

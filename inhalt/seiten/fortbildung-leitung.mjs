@@ -30,11 +30,11 @@ Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fangt deshalb mi
 
 ### Wen du vorher fragst
 
-Wollt ihr mit einem Chatbot arbeiten, sprich mit Schulerhalter und Schulaufsicht und plan dafür mehr als eine Woche ein. Ist der Nachmittag für alle gedacht, red vorher mit {{der Personalvertretung|dem Personalrat}}. Das Kollegium wird fragen, ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Gib der Moderation beide Antworten mit.
+Wollt ihr mit einem Chatbot arbeiten, sprich mit Schulerhalter und Schulaufsicht und plan dafür mehr als eine Woche ein. Ist der Nachmittag für alle gedacht, red vorher mit {{der Personalvertretung|dem Personalrat oder Lehrerrat}}. Das Kollegium wird fragen, ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Gib der Moderation beide Antworten mit.
 
 ### Wenn noch kein Chatbot freigegeben ist
 
-Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In|An deutschen Schulen gibt es AIS.chat, in 13 Bundesländern und für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Frag beim Schulträger, ob eure Schule einen Zugang hat. In}} Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen: Die Pilotphase läuft im Sommersemester 2027, Bestellung und Testphase vom 22. Februar bis 23. März 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag auf einen Termin danach.
+Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In|An deutschen Schulen gibt es AIS.chat, in 13 Bundesländern und für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Freigeschaltet wird es meist über die Schulplattform des Landes. Frag die Person, die sie bei euch verwaltet. In}} Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen: Die Pilotphase läuft im Sommersemester 2027, Bestellung und Testphase vom 22. Februar bis 23. März 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag auf einen Termin danach.
 
 *Das Handbuch ist von Bernhard Gmeiner, Lehrer in Wien, erarbeitet mit Claude von Anthropic ([Vorwort](#s-vorwort)).*
 
@@ -58,7 +58,7 @@ Er passt etwa sechs Wochen nach dem ersten, wenn alle ihre umgebaute Aufgabe in 
 
 Habt ihr über die Erfahrungen schon in der Konferenz geredet, bekommen die Fachgruppen die erste Viertelstunde. Das Plenum reicht für sechs Gruppen zu je drei Minuten. Habt ihr mehr, plan zwei Stunden ein: Mit den 30 Minuten dazu kommen 16 Gruppen dran.
 
-Gab es keinen ersten Nachmittag, beginnt ihr anders: Jede:r klebt einen Punkt auf die Rollen-Grafik aus {{keks:t06}} und erklärt ihn der Person daneben. Zur Vorbereitung passt meine Kolumne [Blindflug oder Kompass](https://www.derstandard.at/story/3000000341361/blindflug-oder-kompass-wo-steht-ihre-schule-bei-ki) (September 2026) mit Stufen, auf denen sich eine Schule einordnen kann.
+Gab es keinen ersten Nachmittag, beginnt ihr anders: Jede:r sucht auf der Rollen-Grafik aus {{keks:t06}} die eigene Rolle und erzählt der Person daneben von einer Stunde, in der das so war. Zur Vorbereitung passt meine Kolumne [Blindflug oder Kompass](https://www.derstandard.at/story/3000000341361/blindflug-oder-kompass-wo-steht-ihre-schule-bei-ki) (September 2026) mit Stufen, auf denen sich eine Schule einordnen kann.
 
 ## Vier Fragen, die nur die Leitung klären kann
 
@@ -76,7 +76,7 @@ Eine Arbeit wirkt generiert, Eltern beschweren sich, zwei Kolleg:innen handhaben
 
 ### Wer muss zustimmen oder informiert werden?
 
-Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, {{die Personalvertretung|der Personalrat}} und die Vertretungen der Eltern und der Schüler:innen. Frag früh nach, wer bei euch wann dran ist. Bis dahin bleibt alles, was am Nachmittag entsteht, ein Entwurf.
+Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, {{die Personalvertretung|der Personalrat oder Lehrerrat}} und die Vertretungen der Eltern und der Schüler:innen. Frag früh nach, wer bei euch wann dran ist. Bis dahin bleibt alles, was am Nachmittag entsteht, ein Entwurf.
 
 ## Der Arbeitsauftrag für die Fachgruppen
 
@@ -95,7 +95,7 @@ Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, {{die Perso
 
 - Ab einem festen Datum tragen alle schriftlichen Aufträge eines der vier Signale an derselben Stelle.
 - Die Fachgruppen bekommen zwei Termine im {{Semester|Halbjahr}}, um ein Format zu erproben, zuerst als Übung ohne Note: {{keks:t15}} oder {{keks:n08}}. Als Rückmeldung, die nie benotet wird, eignet sich {{keks:n07}}. Ob und wie aus einem neuen Format eine Note werden darf, klärt die Leitung mit der Schulaufsicht, bevor es zum ersten Mal zählt.
-- Die offenen Fragen von den Karten „Dafür brauchen wir Zeit oder eine Auskunft“ schickt die Leitung an die zuständige Stelle und berichtet, was zurückkommt. In Österreich plant das Ministerium dafür ab dem Sommersemester 2027 eine [KI-Servicestelle beim OeAD](https://www.bmb.gv.at/Themen/schule/zrp/ki.html).
+- Die offenen Fragen von den Karten „Dafür brauchen wir Zeit oder eine Auskunft“ schickt die Leitung an die zuständige Stelle und berichtet, was zurückkommt. In Österreich plant das Ministerium dafür ab dem Sommersemester 2027 eine [KI-Servicestelle beim OeAD](https://www.bmb.gv.at/Themen/schule/zrp/ki.html). Bis dahin sammelt es dort Antworten unter „FAQs zum Einsatz von KI in der Schule“.
 
 Nach weiteren sechs Wochen reichen zwanzig Minuten in einer Konferenz. Die Fachgruppen schicken vorher drei Sätze dazu, was sie erprobt haben. Besprochen wird, was davon die anderen betrifft, und die Leitung sagt, welche Auskünfte eingelangt sind.
 

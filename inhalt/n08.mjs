@@ -6,7 +6,7 @@ export default {
 
   schritte: [
     { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Ein Sachtext, ein Konzept oder ein Plan mit Bezug auf die Klasse, den Ort oder eigene Daten.` },
-    { t: 'Drei Zeilen ankündigen', md: `Beurteilt werden der Einsatz (Was hast du gefragt?), die Prüfung (Was hast du nachgeschlagen, und wo?) und die Weiterarbeit (Was hast du daraus gemacht?).` },
+    { t: 'Das Raster ankündigen', md: `Es hat drei Zeilen: Einsatz (Was hast du gefragt?), Prüfung (Was hast du nachgeschlagen, und wo?) und Weiterarbeit (Was hast du daraus gemacht?).` },
     { t: 'Erste Stunde, mit Gerät', md: `Alle lassen sich vom Chatbot der Schule einen Entwurf schreiben und schlagen drei Aussagen daraus nach. Eingaben, Entwurf und Notizen kommen in ein Dokument, das du bis zur zweiten Stunde ausdruckst.` },
     { t: 'Zweite Stunde, ohne Gerät', md: `Die eigene Fassung entsteht mit der Hand, neben dem Ausdruck. Diesen Teil kann die KI nicht auch noch übernehmen.` },
     { t: 'Zwischendurch fragen', md: `Während die anderen schreiben, gehst du zu acht oder zehn Tischen: „Zeig mir eine Stelle, die du geändert hast. Warum?“` },
@@ -21,7 +21,7 @@ export default {
       vorlage: `Aufgabe: {aufgabe}
 
 Erste Stunde, mit {werkzeug}:
-1. Einsatz: Lass dir einen Entwurf schreiben. Gib an, was die KI nicht wissen kann (Ort, Zielgruppe, eigene Daten), und frag nach, wo etwas fehlt.
+1. Einsatz: Lass dir einen Entwurf schreiben. Gib an, was die KI nicht wissen kann (Ort, Zielgruppe, eigene Messwerte), aber nichts Persönliches und keine Namen. Frag nach, wo etwas fehlt.
 2. Prüfung: Schlag drei wichtige Aussagen außerhalb des Chats nach. Schreib zu jeder: stimmt, stimmt zum Teil oder stimmt nicht, und wo du nachgesehen hast. Eine bestätigte Aussage zählt so viel wie ein gefundener Fehler. Notier auch, was fehlt.
 Gib alles in einem Dokument ab: deine Eingaben, den Entwurf, deine Notizen.
 
@@ -78,7 +78,7 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
 
   bleibt: `Alle haben drei Aussagen der KI selbst nachgeschlagen und eine eigene Fassung mit der Hand geschrieben. Ob jemand mitgedacht hat, siehst du an dem, was gegenüber dem Entwurf neu ist, und an der Antwort auf „Warum hast du das geändert?“`,
 
-  hinweis: `Das Muster folgt einem bayerischen Schulversuch für berufliche Schulen. Für andere Schularten und Länder folgt daraus nichts. Deine eigenen Prüfungsregeln gelten unverändert.`,
+  hinweis: `Das Muster folgt einem bayerischen Schulversuch für berufliche Schulen. Für andere Schularten und Länder folgt daraus nichts. An deiner Schule gelten die bisherigen Prüfungsregeln weiter.`,
 
   quellen: `Bekanntmachung des Bayerischen Staatsministeriums für Unterricht und Kultus vom 9. Juli 2026 über den Schulversuch „Einsatz von Künstlicher Intelligenz bei Leistungserhebungen an beruflichen Schulen …“, [BayMBl. 2026 Nr. 300](https://www.gesetze-bayern.de/Content/Document/BayVV_2236_1_K_15747/true), in Kraft vom 1.8.2026 bis 31.7.2029. Nr. 5.2 verlangt dasselbe KI-Modell für alle innerhalb einer Aufgabe; Nr. 5.3 nennt als beurteilbar die Anwendung, die kritische Reflexion und die Weiterentwicklung des Ergebnisses; Nr. 5.4 verlangt, dass die persönliche Auseinandersetzung sichtbar wird, etwa im Gespräch. Auftrag und Raster oben sind eine eigene Ausarbeitung.`,
 

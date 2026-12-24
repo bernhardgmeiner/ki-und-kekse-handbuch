@@ -25,8 +25,8 @@ const BEISPIEL = `<div style="font-size:12pt;line-height:1.42"><h3 style="font-s
   ['Etwas aus der Stunde verlangen', 'Notizen vom Hören, eigene Messwerte, eine Skizze, der Text, den ihr gemeinsam gelesen habt'],
   ['In der Stunde beginnen', 'Der erste Entwurf entsteht in der Schule. Zu Hause wird überarbeitet, mit zwei Sätzen dazu, was geändert wurde.'],
   ['Eine fertige Lösung prüfen', 'Die Klasse bekommt eine Lösung mit einem Fehler oder einen KI-Text und prüft fünf Angaben mit dem Schulbuch.'],
-  ['Selbst erheben', 'Ein Interview, eigene Fotos, eine Zählung im Schulumfeld. Das Material darf die KI ordnen.'],
-].map(([a, b]) => `<div style="display:grid;grid-template-columns:min(52mm,36%) minmax(0,1fr);gap:4mm;padding:2.2mm 0;border-top:1px solid #000"><b>${a}</b><span>${b}</span></div>`).join('')}<p style="line-height:1.3;margin:5mm 0 0;font-size:8.5pt">Nach dem Keks „Stresstest für die {{Hausübung|Hausübung}}“ von Alexander Starkl, KI &amp; Kekse – das Handbuch, CC BY-SA 4.0</p></div>`;
+  ['Selbst erheben', 'Ein Interview, eigene Fotos ohne Personen, eine Zählung im Schulumfeld. Ordnen lässt sich das auch mit KI: im Tool der Schule, ohne Namen.'],
+].map(([a, b]) => `<div style="display:grid;grid-template-columns:min(52mm,36%) minmax(0,1fr);gap:4mm;padding:2.2mm 0;border-top:1px solid #000"><b>${a}</b><span>${b}</span></div>`).join('')}<p style="line-height:1.3;margin:5mm 0 0;font-size:8.5pt">Nach dem Keks „Stresstest für die {{Hausübung|Hausübung}}“ (Idee: Alexander Starkl), KI &amp; Kekse – das Handbuch, CC BY-SA 4.0</p></div>`;
 
 const SCHILD = (oben) => `<div${oben ? ' aria-hidden="true"' : ''} style="min-height:112mm;padding:4mm 0;display:grid;grid-template-columns:min(44mm,30%) minmax(0,1fr);gap:min(9mm,5%);align-items:center;align-content:center;overflow-wrap:anywhere;font-size:15pt;line-height:1.35;${oben ? 'transform:rotate(180deg)' : ''}"><div>${QR}</div><div><b style="font-size:21pt">Hier ist der Prompt</b><br>Code scannen oder <b>${HAUS}</b> öffnen und „Stresstest“ suchen.<br><br>Unser Chatbot: ${strich(62)}</div><div style="grid-column:1/3;border-top:2px solid #000;padding-top:5mm"><b>In den Chat kommen keine Namen und keine Arbeiten von Schüler:innen.</b><br>Schon fertig? Schickt die neue Aufgabe noch einmal durch den Stresstest.</div></div>`;
 
@@ -196,7 +196,7 @@ Karten für den Schluss der [Fortbildung](#s-fortbildung), ein Blatt pro Tisch. 
 
 <div class="kein-druck">
 
-Was in eckigen Klammern steht, ersetzt oder streichst du. Lass den Brief vor dem Aussenden von der Schulleitung lesen.
+Was in eckigen Klammern steht, ersetzt oder streichst du. Lass den Brief vor dem {{Aussenden|Verschicken}} von der Schulleitung lesen.
 
 </div>
 
@@ -210,7 +210,7 @@ Liebe Eltern und Erziehungsberechtigte,
 
 in [Fach] arbeite ich in diesem {{Semester|Halbjahr}} an einigen Stellen mit KI. Damit Sie wissen, was das für Ihr Kind heißt:
 
-**Was ich selbst mit KI mache.** Ich lasse mir bei der Vorbereitung helfen, etwa bei Übungsaufgaben oder bei einem Text in mehreren Schwierigkeitsstufen. Ich prüfe alles, bevor es in die Klasse kommt. Noten vergebe ich selbst.
+**Was ich selbst mit KI mache.** Ich lasse mir bei der Vorbereitung helfen, etwa bei Übungsaufgaben oder bei einem Text in mehreren Schwierigkeitsstufen. [Texte der Klasse lasse ich ohne Namen in ______, einem Werkzeug, das unsere Schule dafür freigegeben hat, auf Fehler durchsuchen.] Ich prüfe alles, bevor es in die Klasse kommt. Noten vergebe ich selbst.
 
 **Was Ihr Kind mit KI macht.** [Nichts; die Klasse arbeitet ohne Geräte. / Die Klasse arbeitet in der Schule mit ___, einem Werkzeug, das unsere Schule dafür freigegeben hat.] Ein privates Konto braucht Ihr Kind für meinen Unterricht nicht.
 
@@ -232,7 +232,7 @@ ${FORTBILDUNG}
 
 <div class="kein-druck">
 
-Die ABCD-Karten zum Keks {{keks:t22}} gibt es [als PDF](https://writing.bernhardgmeiner.com/karten-abcd.pdf). Die Rollen-Grafik zum Keks {{keks:t06}} druckst du mit dem Keks aus.
+Die ABCD-Karten zum Keks {{keks:t22}} gibt es [als PDF](https://writing.bernhardgmeiner.com/karten-abcd.pdf). Die Rollen-Grafik öffnest du im Keks {{keks:t06}} in voller Größe und druckst sie aus.
 
 </div>`,
 };

@@ -49,7 +49,7 @@ Aufgabe:
       },
       md: `**Prozentrechnung, {{6. Schulstufe|7. Klasse}}.** Aus den Blättern 1 und 3:
 
-> **Blatt 1, Zeile 3.** Links: 0,15 · 80 € = 12 €. Rechts: So viel wird die Jacke billiger. Das ist noch nicht der neue Preis.
+> **Blatt 1, Zeile 1.** Links: Alter Preis: 80 €. Rabatt: 15 %. Gesucht: der neue Preis. Rechts: Ich prüfe zuerst, wonach gefragt ist, damit ich am Ende nicht beim Rabatt stehen bleibe.
 >
 > **Blatt 3, Aufgabe B.** Ein Buch kostet 25 € und wird um 12 % billiger. […] 2. 12 % = 0,12. 3. \\_\\_\\_\\_ 4. \\_\\_\\_\\_
 
@@ -61,7 +61,7 @@ Aufgabe:
         fehler: 'Indizes verändert statt Koeffizienten gesetzt; Sauerstoff als O statt O₂',
         aufgabe: 'Stelle die Reaktionsgleichung für die Verbrennung von Magnesium auf und gleiche sie aus.',
       },
-      md: `**Reaktionsgleichungen ausgleichen, {{8. Schulstufe|8. Klasse}}.** Aus der Fehlersuche:
+      md: `**Reaktionsgleichungen ausgleichen, {{8. Schulstufe|8. Klasse}}.** Aus der Fehlersuche, Wasserstoff verbrennt zu Wasser:
 
 > Links zwei O, rechts eines. H₂ + O₂ → H₂O₂
 
@@ -89,9 +89,9 @@ Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Die Ausgangsaufga
         fehler: 'will-future im if-Satz; fehlendes -s in der dritten Person',
         aufgabe: 'Complete: If it (rain) tomorrow, we (stay) at home.',
       },
-      md: `**Grammatik, {{7. Schulstufe|7. Klasse}}.** Aus dem Rechenweg werden Entscheidungen, etwa: „Ich suche zuerst das Wort if, denn die zwei Teile brauchen verschiedene Zeiten.“
+      md: `**Grammatik, {{7. Schulstufe|7. Klasse}}, am Satz „If it (rain) tomorrow, we (stay) at home.“** Aus dem Rechenweg werden Entscheidungen, etwa: „Ich suche zuerst das Wort if, denn die zwei Teile brauchen verschiedene Zeiten.“
 
-**Darauf achtest du:** Oft stimmen mehrere Antworten, hier zum Beispiel „we will stay“ und „we'll stay“. Schau nach, ob das Lösungsblatt sie nennt.`,
+**Darauf achtest du:** Oft stimmen mehrere Antworten, hier zum Beispiel „we will stay“ und „we’ll stay“. Schau nach, ob das Lösungsblatt sie nennt.`,
     },
   },
 

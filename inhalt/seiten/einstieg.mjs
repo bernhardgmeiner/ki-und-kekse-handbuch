@@ -12,13 +12,13 @@ export default {
 - Claude: [claude.ai](https://claude.ai)
 - Mistral Vibe: [chat.mistral.ai](https://chat.mistral.ai)
 
-Hat deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}}, nimm das. Weißt du es nicht, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Daten aus der Schule. Die Prompts in diesem Buch sind für alle geschrieben, du kannst also nichts falsch auswählen.
+Wenn deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} hat, nimm das. Wenn du es nicht weißt, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Daten aus der Schule. Für den Anfang passt jeder davon, du kannst also nichts falsch auswählen. Braucht ein Keks einen bestimmten, steht das dort bei „Du brauchst“.
 
-Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Bei den anderen legst du beim ersten Mal ein Konto an. Dafür brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
+Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Die anderen fragen dich beim ersten Mal meist nach einem Konto. Zum Anlegen brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
 
-Bist du über Instagram hierhergekommen, öffne diese Seite zuerst im Browser deines Handys (über das Menü mit den drei Punkten). Innerhalb von Instagram kann die Anmeldung beim Chatbot scheitern.
+<p class="kein-druck">Bist du über Instagram hierhergekommen, öffne diese Seite zuerst im Browser deines Handys (über das Menü mit den drei Punkten). Innerhalb von Instagram kann die Anmeldung beim Chatbot scheitern.</p>
 
-Der Chatbot öffnet sich in einem neuen Tab, das Buch bleibt daneben offen. Am Handy wechselst du mit dem Quadrat-Symbol des Browsers zwischen den beiden.
+<p class="kein-druck">Der Chatbot öffnet sich in einem neuen Tab, das Buch bleibt daneben offen. Am Handy wechselst du mit dem Quadrat-Symbol des Browsers zwischen den beiden.</p>
 
 ## 2. Den ersten Auftrag abschicken
 

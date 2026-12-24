@@ -1,6 +1,6 @@
 // „Reverse Prompting und Prompt-Battle“: Kopfzeile, Probe, Anschluss. Volle Antworten: arbeit/proben/t23.md
 export default {
-  danach: 'an der Tafel eine Liste, was einen Auftrag genau macht',
+  danach: 'an der Tafel eine Liste, was in einen genauen Auftrag gehört',
   probe: {
     einTitel: 'Zwei Aufträge',
     ein: `**A:** „Schreib eine Durchsage fürs Schulfest.“

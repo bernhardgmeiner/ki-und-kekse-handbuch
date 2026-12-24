@@ -16,7 +16,7 @@ export default {
     { t: 'Die Klasse baut das Notebook', md: `Vor einer Prüfung wählt jede Gruppe zwei Unterlagen aus, die hineinmüssen, und begründet die Wahl. Du lädst sie hoch. Beim Auswählen geht die Gruppe den Stoff schon einmal durch.` },
     { t: 'Lernseite aus dem eigenen {{Skriptum|Skript}}', md: `Im Studio entsteht seit November 2026 auch eine fertige Lernseite. Prüf sie Zeile für Zeile. Ob und wie sie sich mit der Klasse teilen lässt, hängt von euren Konten ab (Stand Dezember 2026).` },
   ],
-  bleibt: `Vom Abfragen hat jede:r einen Zettel mit den eigenen Antworten. Stehen dort zu einer Frage zwei, die falsche und die verbesserte, hat jemand nachgelesen. Bei den Wahlprogrammen hat jede Gruppe eine Tabellenzeile am Original geprüft und ergänzt, was fehlt.`,
+  bleibt: `Vom Abfragen hat jede:r einen Zettel mit den eigenen Antworten. Wo die erste falsch war, steht die verbesserte darunter. Bei den Wahlprogrammen hat jede Gruppe eine Tabellenzeile am Original geprüft und ergänzt, was fehlt.`,
   kollegium: [
     'Welche eigenen Unterlagen dürfen in ein Notebook, und welche Schulbuchseiten nicht?',
     'Hat unsere Schule Schulkonten von Google, und ist das Notebook dort freigeschaltet?',

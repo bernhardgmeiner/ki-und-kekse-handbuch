@@ -277,8 +277,8 @@ function promptText(k, p, alsHtml) {
   }).join('');
 }
 // Felder ohne Inhalt: Der Chatbot fragt danach, statt mit Klammern zu raten.
-const offeneFelder = (k, p) => (p.fragt === false ? [] : p.felder.filter((f) => !landText(String(feldWert(k, p, f))).trim()).map((f) => (f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : landText(f.label))));
-const nachfrage = (k, p) => { const o = offeneFelder(k, p); return o.length ? `\n\nNoch offen: ${o.join(', ')}. Frag mich zuerst danach, alles in einer Nachricht, und fang erst an, wenn du die Antworten hast.` : ''; };
+const offeneFelder = (k, p) => (p.fragt === false ? [] : p.felder.filter((f) => !landText(String(feldWert(k, p, f))).trim()).map((f) => (f.typ === 'stufe' ? (Z.land === 'at' ? 'Schulstufe' : 'Klasse') : landText(f.label).replace(/^Dein(?=e?[rnms]?\b)/, 'Mein'))));
+const nachfrage = (k, p) => { const o = offeneFelder(k, p); return o.length ? `\n\nNoch offen: ${o.join(o.some((x) => x.includes(',')) ? '; ' : ', ')}. Frag mich zuerst danach, alles in einer Nachricht, und fang erst an, wenn du die Antworten hast.` : ''; };
 const promptAnzeige = (k, p) => promptText(k, p, true) + (nachfrage(k, p) ? `<span class="nachfrage">${esc(nachfrage(k, p))}</span>` : '');
 function promptHtml(k, p, vor = '') {
   const felder = p.felder.map((f) => {
@@ -343,7 +343,7 @@ function keksHtml(k, buch) {
     ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
     ${k.stufe === 'ober' ? `<dt>Für</dt><dd><span class="land-wort" data-at="Oberstufe" data-de="ab Klasse 9">Oberstufe</span></dd>` : ''}
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
-    <dt class="nur-druck">Geprüft</dt><dd class="nur-druck">${esc(k.stand)}</dd>
+    <dt class="nur-druck">Stand</dt><dd class="nur-druck">${esc(k.stand)}</dd>
   </dl>
   ${buch ? '' : `<div class="aktion">
     ${k.prompts && k.prompts.length ? `<button class="knopf voll haupt" data-tun="prompt-kopieren" data-prompt="${hauptPrompt(k).id}">${esc(hauptPrompt(k).knopf || 'Prompt kopieren')}</button>` : `<button class="knopf voll haupt" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button>`}
@@ -384,12 +384,12 @@ function keksHtml(k, buch) {
     ${k.demo && !k.demoOben ? demoHtml(k) : ''}`;
   }
   h += `${k.creditHtml ? `<p class="herkunft">${k.creditHtml}</p>` : ''}
-  <p class="herkunft geprueft">Werkzeuge und Links geprüft: ${esc(k.stand)}</p>
-  </div>${k.druckbogenHtml ? `<section class="nur-druck druckbogen">${k.druckbogenHtml}</section>` : ''}<p class="nur-druck druckfuss">${esc(adresse(k).replace(/^https?:\/\//, ''))}<br>KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · geprüft: ${esc(k.stand)}</p></article>
+  <p class="herkunft geprueft">Stand: ${esc(k.stand)}</p>
+  </div>${k.druckbogenHtml ? `<section class="nur-druck druckbogen">${k.druckbogenHtml}</section>` : ''}<p class="nur-druck druckfuss">${esc(adresse(k).replace(/^https?:\/\//, ''))}<br>KI &amp; Kekse – das Handbuch · Bernhard Gmeiner · bernhardgmeiner.com · CC BY-SA 4.0 · Stand: ${esc(k.stand)}</p></article>
   ${buch ? '' : passtDazu(k)}`;
   return h;
 }
-const KURZ_H2 = [[/^So geht/, 'So geht’s'], [/^(Zum Kopieren|Der Prompt)/, 'Prompt'], [/^Der Baukasten/, 'Baukasten'], [/Fach/, 'Beispiele'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
+const KURZ_H2 = [[/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Kopieren'], [/^Der Prompt/, 'Prompt'], [/^Der Baukasten/, 'Baukasten'], [/Fach/, 'Beispiele'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
 function keksSeite(k) {
   $('#ansicht').innerHTML = keksHtml(k, false); landAnwenden($('#ansicht'));
   const z = $('#sprung-zeile'); if (z) z.innerHTML = $$('#ansicht .text h2').map((h, i) => { const m = KURZ_H2.find(([re]) => re.test(h.textContent)); return m ? `<button class="chip" data-tun="sprung" data-ziel="${i}">${m[1]}</button>` : ''; }).join('');
@@ -538,7 +538,7 @@ document.addEventListener('click', (e) => {
   else if (tun === 'hinweis-zu') { $('#hinweis').hidden = true; }
   else if (tun === 'drucken' && (IN_APP || typeof window.print !== 'function')) { mehrZu(); hinweis('Diese App kann nicht drucken. Öffne die Seite über das Menü (⋯) im Browser und druck sie dort.', true); }
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
-  else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(', '))}${offen.length > 3 ? ' und mehr' : ''}.` : ''} <a href="#s-einstieg">Noch keinen Chatbot?</a>`); }
+  else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(offen.some((x) => x.includes(',')) ? '; ' : ', '))}${offen.length > 3 ? ' und mehr' : ''}.` : ''} <a href="#s-einstieg">Noch keinen Chatbot?</a>`); }
   else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); const p = k.prompts.find((x) => x.id === t.dataset.prompt); p.felder.forEach((f) => { const e = document.getElementById(`f-${k.id}-${p.id}-${f.k}`); if (e) e.value = landText(String(feldWert(k, p, f))); }); promptNeu(k, p.id); }
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); fokusAuf(`[data-tun="beispiel"][data-fach="${beispielFach}"]`); }
   else if (tun === 'beispiel-einsetzen') {

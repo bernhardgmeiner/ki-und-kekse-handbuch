@@ -6,7 +6,7 @@ export default {
 
   schritte: [
     { t: 'Kärtchen austeilen', md: `Sie stehen unten. Kärtchen 1 und 2 bekommen alle, von 3 und 4 jedes Zweierteam eines.` },
-    { t: 'Drei Zeilen pro Kärtchen', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen).` },
+    { t: 'Drei Zeilen pro Kärtchen', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen), eines pro Kärtchen. Danach berichtet je ein Team kurz zu Kärtchen 3 und 4. ` },
     { t: 'Zwei Institute nebeneinander', md: `Was wurde auf Kärtchen 1 und 2 anders gezählt, und womit wird verglichen? Was ist im Berufsleben mit 22 anders als mit 28? Danach schreibt jedes Team einen Satz, was es aus beiden Zahlen schließen würde. Erst dann liest du aus der Tabelle „Für dich“ vor, was die Institute schließen.` },
     { t: 'Zwei Schlagzeilen prüfen', md: `Schreib an die Tafel: „KI kostet junge Leute die Jobs“ und „KI: Entwarnung für den Berufseinstieg“. Welche Zahl stützt welche? Welche Schlagzeile geht weiter, als die Zahl erlaubt?` },
     { t: 'Eine eigene Schlagzeile schreiben', md: `Jede:r schreibt eine Schlagzeile mit höchstens zwölf Wörtern, die stimmt. Die Klasse wählt die genaueste.` },
@@ -40,8 +40,8 @@ Bis 2032 entstehen weltweit 217 Millionen neue Jobs, 128 Millionen fallen weg.`,
   mehr: [
     { t: 'Für dich: Was die Institute schließen und was offen bleibt', md: `| Kärtchen | Was daraus geschlossen wird | Was das Kärtchen nicht zeigt |
 | --- | --- | --- |
-| 1, IAB | „Entwarnung mit Vorbehalt“ (Titel). Einen statistisch signifikanten Zusammenhang zwischen KI-Betroffenheit und Beschäftigung findet die Auswertung nicht. Die schwache Konjunktur wirkt laut den Autor:innen stärker. | Eine Ursache. Gemessen wird, wie stark ein Beruf von KI betroffen sein könnte, und nicht, ob dort KI eingesetzt wird. |
-| 2, ifo | Schlechtere Jobchancen für Berufsanfänger:innen, aber kein breiter Stellenabbau. Das ifo warnt davor, den Rückgang allein der KI zuzuschreiben. | Ob KI der Grund ist. Auch längere Ausbildung oder schwache Auftragslage kommen infrage. Auf dem Kärtchen fehlt, wie es 20- bis 24-Jährigen in anderen Berufen ging. |
+| 1, IAB | „Entwarnung mit Vorbehalt“ (Titel). Einen statistisch signifikanten Zusammenhang zwischen KI-Betroffenheit und Beschäftigung findet die Auswertung nicht, bei den 20- bis 29-Jährigen wird er zuletzt aber deutlicher negativ. Die schwache Konjunktur wirkt laut den Autor:innen stärker. | Eine Ursache. Gemessen wird, wie stark ein Beruf von KI betroffen sein könnte, und nicht, ob dort KI eingesetzt wird. |
+| 2, ifo | KI verschlechtert laut ifo die Jobchancen von Berufsanfänger:innen, einen breiten Stellenabbau sieht es nicht. Das ifo warnt davor, den Rückgang allein der KI zuzuschreiben. | Ob KI der Grund ist. Auch längere Ausbildung oder schwache Auftragslage kommen infrage. Auf dem Kärtchen fehlt, wie es 20- bis 24-Jährigen in anderen Berufen ging. |
 | 3, OECD | Sprachmodelle erklären den Trend bisher kaum, beobachten müsse man ihn trotzdem. | Wie groß der Unterschied ist. |
 | 4, WEF | Es entstehen mehr Jobs, als wegfallen. | Das sind Erwartungen aus einer Befragung von über 1.500 Unternehmen. Über einen bestimmten Beruf in Österreich oder Deutschland sagt die Zahl nichts. |
 
@@ -66,7 +66,7 @@ Das IAB zählt 20- bis 29-Jährige und vergleicht mit weniger betroffenen Berufe
 
   klapptNicht: [
     { p: '„Nicht signifikant“ versteht niemand.', l: `Wirf eine Münze zehnmal. Sechsmal Kopf beweist nicht, dass sie gezinkt ist, so ein Unterschied entsteht auch durch Zufall. „Nicht signifikant“ heißt: Gemessen an den Schwankungen in den Daten ist der Unterschied so klein, dass Zufall als Erklärung nicht auszuschließen ist. Dass es keinen Unterschied gibt, ist damit nicht bewiesen.` },
-    { p: 'Die Klasse will wissen, was denn nun stimmt.', l: `Nenn beide Hälften: Das IAB findet bei den 20- bis 29-Jährigen keinen klaren KI-Effekt, das ifo sieht bei den 20- bis 24-Jährigen einen deutlichen Rückgang in stark betroffenen Berufen. Dass KI der einzige Grund ist, sagt keines der beiden.` },
+    { p: 'Die Klasse will wissen, was denn nun stimmt.', l: `Nenn beide Hälften: Das IAB gibt insgesamt Entwarnung und sieht bei den 20- bis 29-Jährigen einen wachsenden, statistisch noch nicht gesicherten Rückstand. Das ifo sieht bei den 20- bis 24-Jährigen einen deutlichen Rückgang und macht dafür auch KI verantwortlich. Dass KI der einzige Grund ist, sagt keines der beiden.` },
     { p: 'Jemand ist beunruhigt, weil der Wunschberuf „betroffen“ ist.', l: `Erklär, was „betroffen“ hier heißt: KI könnte Teile der Tätigkeit übernehmen. In den stark betroffenen Berufen ist die Beschäftigung insgesamt gestiegen. Für die konkrete Berufswahl ist die Berufsberatung die richtige Stelle ({{AMS|Agentur für Arbeit}}).` },
     { p: 'Die Zahlen sind beim Lesen schon alt.', l: `Such für die nächste Klasse zwei neue Schlagzeilen. Die drei Fragen passen zu jeder Zahl.` },
   ],

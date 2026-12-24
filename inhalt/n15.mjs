@@ -2,14 +2,14 @@
 export default {
   id: 'n15',
   brauchst: 'einen Chatbot, den Stoff in Stichworten, Papier und eine Uhr',
-  einstieg: `Eine missverständliche {{Angabe|Aufgabenstellung}} fällt oft erst auf, wenn die Klasse schon schreibt. Du selbst liest darüber hinweg, weil du weißt, was gemeint ist. Deshalb entsteht die {{Schularbeit|Klassenarbeit}} hier in einem Chat und wird in einem zweiten gelöst, der das Lösungsblatt nicht kennt. Gehen die beiden Lösungen auseinander, ist entweder die {{Angabe|Aufgabenstellung}} unklar oder das Lösungsblatt falsch.`,
+  einstieg: `Eine missverständliche {{Angabe|Aufgabenstellung}} fällt oft erst auf, wenn die Klasse schon schreibt. Du selbst liest darüber hinweg, weil du weißt, was gemeint ist. Deshalb entsteht die {{Schularbeit|Klassenarbeit}} hier in einem Chat und wird in einem zweiten gelöst, der das Lösungsblatt nicht kennt. Gehen die beiden Lösungen auseinander, ist die {{Angabe|Aufgabenstellung}} unklar, oder einer der beiden Chats hat sich geirrt.`,
 
   schritte: [
     { t: 'Stoff und Aufgabenformen notieren', md: `Was habt ihr geübt, und welche Formen kennt die Klasse? Stichworte reichen, nur beim Wortschatz schreibst du die Wörter dazu. Sonst nimmt die KI welche, die deine Klasse nicht kennt. Texte und Aufgaben aus dem Schulbuch kopierst du nicht hinein.` },
     { t: 'Zuerst nur den Bauplan ansehen', md: `Der erste Prompt liefert eine Tabelle mit Aufgaben, Punkten und Minuten. Hier änderst du am leichtesten: eine Aufgabe streichen, Punkte verschieben, mehr begründen lassen. Dann schreibst du „weiter“ und bekommst die beiden Gruppen, nach dem nächsten „weiter“ die Lösungen.` },
     { t: 'Gruppen und Lösungen trennen', md: `Kopier Gruppe A und B in ein Dokument und die Lösungen in ein anderes. Zähl dabei nach, ob beide Gruppen gleich viele Lücken und Teilaufgaben haben. Lautet die Lösung einer Zuordnung 1a, 2b, 3c, misch die Reihenfolge.` },
-    { t: 'In einem neuen Chat probelösen lassen', md: `Schick dort den zweiten Prompt mit beiden Gruppen ab, ohne Lösungsblatt.` },
-    { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach, auch wenn die KI gleich eine Korrektur vorschlägt. Hat sich das Lösungsblatt geirrt, besserst du es aus. Sind beide Antworten vertretbar, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
+    { t: 'In einem neuen Chat probelösen lassen', md: `Schick dort den zweiten Prompt mit beiden Gruppen ab, ohne Lösungsblatt. Merkt sich dein Chatbot frühere Chats, nimm einen temporären Chat (in Claude heißt er Inkognito-Chat).` },
+    { t: 'Die zwei Lösungen vergleichen', md: `Bei jeder Abweichung rechnest du selbst nach, auch wenn die KI gleich eine Korrektur vorschlägt. Einen Fehler im Lösungsblatt besserst du aus. Wenn beide Antworten vertretbar sind, schreibst du die {{Angabe|Aufgabenstellung}} um und lässt sie noch einmal lösen.` },
     { t: 'Selbst durchrechnen, mit der Hand und der Uhr', md: `Das bleibt Pflicht, auch wenn beide Chats dasselbe sagen. Lös beide Gruppen auf Papier und stopp die Zeit. Deine Klasse braucht länger als du; wie viel länger, weißt du von früheren Arbeiten.` },
   ],
 
@@ -69,7 +69,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
       },
       md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle, 12 € im Monat und 4 € pro Besuch gegen 7 € pro Besuch: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
 
-**Darauf achtest du:** Bei der Geraden durch zwei Punkte kam im ersten Anlauf in Gruppe A die Gleichung y = 3x + 2 heraus, in Gruppe B y = 3x − 5. In der Tabelle standen für beide Gruppen drei Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
+**Darauf achtest du:** Eine andere Aufgabe verlangt die Gleichung einer Geraden durch zwei Punkte. Im ersten Anlauf kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5, also mit einem Minus. Die Tabelle vom Probelösen zeigte den Unterschied nicht, dort standen für beide Gruppen sechs Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
     },
     englisch: {
       stufe: 7,
@@ -78,7 +78,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'past simple und past progressive mit when und while; Steigerung der Adjektive; Wortschatz Reisen und Missgeschicke',
         formen: 'Verb in Klammern einsetzen; Adjektiv in der richtigen Form einsetzen; Lesetext mit true/false und Beleg aus dem Text; Fragen in ganzen Sätzen beantworten',
       },
-      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my mum ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“, dann hat sie eben erst zu kochen begonnen. Neu: „When I ___ (get) home, dinner wasn’t ready. My mum ___ still ___ (cook).“
+      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my dad ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“. Das heißt dann: Zuerst komme ich heim, danach beginnt er zu kochen. Neu: „When I ___ (get) home, dinner wasn’t ready. My dad ___ still ___ (cook).“
 
 **Darauf achtest du:** Beim Lesetext war die Reihenfolge von true und false in beiden Gruppen gleich. Stell in Gruppe B zwei Sätze um.`,
     },
@@ -100,18 +100,19 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'Bau des Herzens; Lungenkreislauf und Körperkreislauf; Aufgabe der roten Blutkörperchen',
         formen: 'Stationen der Reihe nach nennen; einen Zusammenhang in zwei bis drei Sätzen erklären',
       },
-      md: `**Blutkreislauf, {{8. Schulstufe|8. Klasse}}.** „Beschreib den Weg des Blutes durch das Herz“: Das Lösungsblatt hatte sechs Stationen, die Probelösung acht, weil sie Lungenarterie und Lungenvene mitgezählt hat. Neu: „Nenn der Reihe nach die sechs Stationen zwischen dem rechten Vorhof und der Aorta. Blutgefäße zählen mit.“
+      md: `**Blutkreislauf, {{8. Schulstufe|8. Klasse}}.** „Beschreib den Weg des Blutes durch das Herz“: Das Lösungsblatt hatte sechs Stationen. Wer Lungenarterie und Lungenvene mitzählt, kommt auf acht. Neu: „Nenn der Reihe nach die sechs Stationen zwischen dem rechten Vorhof und der Aorta. Blutgefäße zählen mit.“
 
 **Darauf achtest du:** Steht in der {{Angabe|Aufgabenstellung}}, wie viele Punkte, Gründe oder Stationen du erwartest?`,
     },
     geographie: {
       stufe: 7,
+      stufeDe: 5,
       felder: {
         minuten: '20',
         stoff: 'die Bundesländer mit Hauptstädten, Fläche und Einwohnerzahl; warum Menschen in Städte ziehen',
         formen: 'kurze Wissensfragen; Zahlen aus einer Tabelle vergleichen; eine Entwicklung in zwei Sätzen begründen',
       },
-      md: `**Bundesländer, {{7. Schulstufe|7. Klasse}}.** „Welches Bundesland ist das größte?“ Nach der Fläche ist es {{Niederösterreich|Bayern}}, nach der Einwohnerzahl {{Wien|Nordrhein-Westfalen}}. Neu: „Welches Bundesland hat die größte Fläche?“
+      md: `**Bundesländer, {{7. Schulstufe|5. Klasse}}.** „Welches Bundesland ist das größte?“ Nach der Fläche ist es {{Niederösterreich|Bayern}}, nach der Einwohnerzahl {{Wien|Nordrhein-Westfalen}}. Neu: „Welches Bundesland hat die größte Fläche?“
 
 **Darauf achtest du:** Such in allen Aufgaben nach Wörtern wie „groß“, „wichtig“ oder „reich“ und schreib dazu, wonach gemessen wird.`,
     },

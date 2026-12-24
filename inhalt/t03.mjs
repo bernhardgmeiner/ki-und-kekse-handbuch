@@ -11,7 +11,7 @@ export default {
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
     { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. B1 verträgt Nebensätze, und wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
     { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
-    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“. Lies vor allem die Sätze, die einen Fachbegriff erklären. Ob ein Kerninhalt vollständig da ist, siehst du an den zitierten Sätzen in der Tabelle. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
+    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“, obwohl das Tier dabei stark auskühlt und nur noch selten atmet. Lies vor allem die Sätze, die einen Fachbegriff erklären. Ob ein Kerninhalt vollständig da ist, siehst du an den zitierten Sätzen in der Tabelle. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
   ],
 
@@ -27,7 +27,7 @@ Fassung C, anspruchsvoller: Fachsprache, Sätze bis 25 Wörter, am Ende ein Absa
 Diese Kerninhalte stehen in jeder Fassung: {kerninhalte}
 Nur der Vertiefungsabsatz darf über den Text hinausgehen.
 
-Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, so einfach formuliert wie Fassung A. Gib zu jeder die Lösung und einen Satzanfang für die Antwort an.
+Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, so einfach formuliert wie Fassung A. Gib zu jeder einen Satzanfang für die Antwort an. Die Lösungen stehen getrennt darunter, nur für mich, auch die zu einer Frage im Vertiefungsabsatz.
 Zitier zum Schluss in einer Tabelle zu jedem Kerninhalt die Sätze aus A und aus C, in denen er steht. Fehlt etwas davon, schreib „fehlt“.
 
 Text:
@@ -77,7 +77,7 @@ Text:
       stufe: 6,
       felder: {
         aspekt: 'die Aufgabe des Blattgrüns (Chlorophyll)',
-        kerninhalte: 'Pflanzen stellen Traubenzucker selbst her. Dafür brauchen sie Licht, Wasser und Kohlenstoffdioxid. Dabei entsteht auch Sauerstoff. Die Fotosynthese läuft in den grünen Teilen der Pflanze ab.',
+        kerninhalte: 'Pflanzen stellen Traubenzucker selbst her. Dafür brauchen sie Licht und Wasser und nehmen Kohlenstoffdioxid aus der Luft auf. Dabei entsteht auch Sauerstoff. Die Fotosynthese läuft in den grünen Teilen der Pflanze ab.',
         text: 'Pflanzen stellen Traubenzucker selbst her. Dieser Vorgang wird Fotosynthese genannt und läuft in den grünen Teilen der Pflanze ab, vor allem in den Blättern. Benötigt werden dafür Wasser aus dem Boden und Kohlenstoffdioxid aus der Luft, die Energie liefert das Sonnenlicht. Dabei entsteht auch Sauerstoff, der durch winzige Spaltöffnungen an die Luft abgegeben wird. Ein Teil des Traubenzuckers wird in Stärke umgewandelt und gespeichert, bei der Kartoffel zum Beispiel in den Knollen.',
       },
       md: `**Fotosynthese, {{6. Schulstufe|6. Klasse}}.**
@@ -144,8 +144,8 @@ Text:
       felder: {
         niveau: 'A1 bis A2',
         aspekt: 'was gegen einen späteren Schulbeginn spricht',
-        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt im Present simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
-        text: 'Many teenagers have a bad habit: they go to bed far too late, even on school nights. Some of them chat with friends, others cannot fall asleep before midnight because their body clock changes during puberty. The next morning they are tired, and it is harder for them to concentrate in class. For this reason, some schools have decided to start later. Their students can sleep longer instead of arriving half asleep.',
+        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt im Present Simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
+        text: 'Many teenagers have a bad habit: they go to bed far too late, even on school nights. Some of them chat with friends, while others cannot fall asleep before midnight because their body clock changes during puberty. The next morning they are tired, and it is harder for them to concentrate in class. For this reason, some schools now start later. Their students can sleep longer instead of arriving half asleep.',
       },
       md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Fassungen und Fragen bleiben englisch. Zeitform und Niveau von Fassung C schreibst du zu den Kerninhalten dazu, im Beispiel ist das schon eingetragen. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
 
@@ -160,7 +160,7 @@ Text:
       },
       md: `**Kommentar zum Handyverbot, {{7. Schulstufe|7. Klasse}}.**
 
-> **Fassung A, Schluss:** Der Text nennt die Regel ein „Wundermittel“. Das ist Spott. Spott heißt: Man meint es nicht ernst.
+> **Fassung A, Schluss:** Der Text nennt die Regel ein „Wundermittel“. Das ist Spott. Spott heißt: Man macht sich über etwas lustig.
 
 **Darauf achtest du:** Ironie und Wertung gehen beim Vereinfachen als Erstes verloren. Hier blieb der Spott, weil er bei den Kerninhalten steht. Für Gedichte und Erzählungen taugt das Verfahren nicht, denn dort geht es um die Sprache selbst.`,
     },

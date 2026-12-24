@@ -5,7 +5,7 @@
 export default {
   titel: 'Fortbildung in 90 Minuten',
   schritte: [
-    { t: 'Willkommen', md: 'Setz dich neben jemanden aus deinem Fach oder einem verwandten. Zwei Paare teilen sich einen Tisch. Auf dem Blatt kannst du bei Nummer 1 anfangen.',
+    { t: 'Willkommen', md: 'Setz dich neben jemanden aus deinem Fach oder einem verwandten. Zwei Paare teilen sich einen Tisch. Auf dem Blatt kannst du bei Nummer 1 anfangen.\n\n**Mit Chatbot:** Melde dich jetzt schon an.',
       notiz: 'Setz dich bitte neben jemanden aus deinem Fach oder einem verwandten. Auf dem Blatt kannst du bei Nummer 1 gleich anfangen.' },
     { t: 'Eine Aufgabe, zwei Fassungen', md: 'Nummer 1: Schreib deine Aufgabe in Stichworten auf. Was sollen die Schüler:innen dabei selbst denken?', min: 3,
       notiz: 'Einen Vortrag gibt es heute nicht. In neunzig Minuten habt ihr einen Entwurf für eine neue Fassung eurer Aufgabe und wisst, in welcher Stunde ihr ihn ausprobiert. An der Benotung ändert sich heute nichts.' },
@@ -19,7 +19,7 @@ export default {
       notiz: 'Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Schreibt die neue Fassung so auf, dass andere sie lösen können.' },
     { t: 'Eure zweite Aufgabe', md: 'Wechselt. Mit Chatbot: im selben Chat „Mach dasselbe mit dieser Aufgabe“ schreiben und sie dazusetzen.\n\nAm Ende steht auf beiden Blättern bei Nummer 3 eine neue Aufgabe, auch wenn sie halb fertig ist.', min: 12,
       notiz: 'Wechsel. Jetzt ist die zweite Aufgabe dran.' },
-    { t: 'Klassenprobe, erstes Blatt', md: 'Tauscht die Blätter mit dem Paar gegenüber. Sagt dazu, was die Klasse aus der Stunde schon im Heft hat.\n\n**Person 1** sucht den bequemsten Weg: mit dem Chatbot oder als Liste von Fragen, die man ihm stellen würde.\n\n**Person 2** fängt mit der Aufgabe an, ohne KI. Woran bliebe jemand aus deiner Klasse hängen?\n\nIn der letzten Minute füllt ihr Nummer 4 aus.', min: 7,
+    { t: 'Klassenprobe, erstes Blatt', md: 'Tauscht die Blätter mit dem Paar gegenüber. Sagt dazu, was die Klasse aus der Stunde schon im Heft hat.\n\n**Person 1** sucht den bequemsten Weg: in einem neuen Chat oder als Liste von Fragen, die man dem Chatbot stellen würde.\n\n**Person 2** fängt mit der Aufgabe an, ohne KI. Woran bliebe jemand aus deiner Klasse hängen?\n\nIn der letzten Minute füllt ihr Nummer 4 aus.', min: 7,
       notiz: 'Schreibt in der letzten Minute bei Nummer 4 auf, was euch aufgefallen ist.' },
     { t: 'Klassenprobe, zweites Blatt', md: 'Nehmt das andere Blatt. Person 1 und Person 2 tauschen die Rollen.', min: 7,
       notiz: 'Jetzt das andere Blatt, mit getauschten Rollen.' },

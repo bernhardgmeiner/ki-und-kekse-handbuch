@@ -11,5 +11,5 @@ export default {
 „spannend, lehrreich und verbindend“ – Fakt fehlt: Wann und wo findet der Vormittag statt?`,
     von: 'Antwort von Claude, Dezember 2026, gekürzt',
   },
-  passt: [['t01', 'die KI vorher nach Fakten fragen lassen'], ['n17', 'eine heikle Nachricht ohne Floskeln schreiben']],
+  passt: [['t01', 'die KI vorher nach Fakten fragen lassen'], ['n17', 'den Entwurf mit den Augen der Eltern lesen lassen']],
 };

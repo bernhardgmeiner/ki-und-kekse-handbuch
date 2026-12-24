@@ -9,7 +9,7 @@ export default {
     ausTitel: 'Beim Nachlösen fällt auf',
     aus: `„Were made“ stimmt hier auch. Die App hätte es als falsch gewertet.
 
-**An den Chat:** „Passive Voice, Aufgabe 3: Schreib davor ‚Today‘, sonst passt auch were made. Dann bau die App.“`,
+**An den Chat:** „Passive Voice, Aufgabe 3: Schreib in die Klammer ‚make, present simple‘, sonst passt auch were made. Dann bau die App.“`,
     von: 'Aufgabe von Claude, Dezember 2026. Die Schularbeit dazu ist erfunden.',
   },
   passt: [['n15', 'die nächste Arbeit vorher probelösen'], ['t18', 'ohne App abfragen lassen']],

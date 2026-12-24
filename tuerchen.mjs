@@ -32,6 +32,7 @@ export function tuerchenLesen(nr, verweis, ersetze = [], keineFelder = []) {
   // Verschachtelte Klammern bei Verweisen vermeiden: (Keks 23 („Titel“)) wird (Keks 23, „Titel“)
 
   // Verweise auf andere Türchen werden Verweise auf Kekse
+  text = text.replace(/\b(aus|in) Türchen (?=\d+(?!\d*(?:,| und \d)))/g, (_, w) => (w === 'in' ? 'im Türchen ' : 'aus dem Türchen '));
   text = text.replace(/(den )?Türchen (\d+(?:, \d+)*(?: und \d+)?)/g, (_, den, zahlen) => { const viele = /,| und /.test(zahlen); return `${den || viele ? (den ? 'den Keksen' : 'Kekse') : 'Keks'} ${zahlen.replace(/\d+/g, (n) => verweis(Number(n), viele))}`; });
 
   const prompts = []; const teile = []; let schritte = null;

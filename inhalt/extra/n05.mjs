@@ -1,6 +1,6 @@
 // „Eine Zeile auf jeder Angabe“: Kopfzeile, Probe, Anschluss
 export default {
-  danach: 'drei Aufgaben, auf denen steht, was gilt und warum',
+  danach: 'drei Aufgaben, auf denen steht, was gilt',
   probe: {
     ausTitel: 'Vier Aufgaben, vier Zeilen',
     aus: `Inhaltsangabe zu einer Kurzgeschichte<br>**Ohne KI.** Du übst dabei: Wichtiges von Unwichtigem trennen.

@@ -11,7 +11,7 @@ export default {
   beispiele: {
     deutsch: { md: `**Deutsch.** Vorlage ist ein kurzer Text statt eines Bildes: eine Durchsage am Bahnhof, ein Klappentext, eine Entschuldigung an die Nachbarin. Die Teams rekonstruieren Textsorte, Adressat:in und Ton. Gewonnen hat der Prompt, dessen Ergebnis sich am Beamer am wenigsten vom Original unterscheidet.` },
     mathematik: { md: `**Mathematik.** Vorlage ist eine Textaufgabe mit Lösung. Die Teams schreiben den Prompt, der genau diese Aufgabe erzeugt: Thema, Zahlenraum, Kontext, ein oder zwei Rechenschritte. Wer „Aufgabe zu Prozent“ schreibt, sieht am Ergebnis, wie viel offen geblieben ist.` },
-    englisch: { md: `**Englisch.** Die Teams schreiben den Prompt fürs Battle auf Englisch. Wer das Wort für „Linolschnitt“ nicht kennt, muss umschreiben und übt damit genau das, was man im Gespräch ständig braucht.` },
+    englisch: { md: `**Englisch.** Die Teams schreiben ihren Prompt zum Leuchtturm-Bild (Variante 1) auf Englisch. Wer das Wort für „Linolschnitt“ nicht kennt, muss umschreiben und übt damit genau das, was man im Gespräch ständig braucht.` },
     geographie: { felder: { f0: 'ein Flussdelta, das sich ins Meer verzweigt,', f1: 'Holzschnitt', f2: 'drei', f3: 'Grün, Ocker und Blau', f4: 'senkrecht von oben gesehen' }, md: `**{{Geographie|Erdkunde}}.** Vorlage ist ein Flussdelta von oben, als Holzschnitt in drei Farben. Wer „Delta“ und „Mündungsarm“ kennt, braucht weniger Wörter. Die anderen beschreiben, was sie sehen.` },
   },
   klapptNicht: [
@@ -22,10 +22,11 @@ export default {
   ],
   weiter: [
     { t: 'Der Weglass-Test', md: `Im Leuchtturm-Prompt stecken fünf Angaben: Motiv, Technik, Farben, Blickwinkel und „ohne Schrift“. Jedes Team streicht eine davon und sagt voraus, was sich am Bild ändert. Dann schickst du den Rest ab. Die Klasse sieht, womit das Tool die Lücke füllt und auf welche Angabe es am meisten ankommt.` },
-    { t: 'Vom Spiel zur Leistung', md: `Jede Person dokumentiert einen eigenen Weg in vier Zeilen: erster Prompt, Ergebnis, geänderter Prompt, Begründung für die Änderung. Bewertet wird die Begründung. Die vier Schritte und ein Bewertungsraster für Prompt Engineering stehen im Handbuch [Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf).` },
+    { t: 'Vom Spiel zur Leistung', md: `Jede Person dokumentiert einen eigenen Weg in vier Zeilen: erster Prompt, Ergebnis, geänderter Prompt, Begründung für die Änderung. Bewertet wird die Begründung. Dafür braucht die Klasse ein Werkzeug, das die Schule freigegeben hat. Die vier Schritte und ein Bewertungsraster für Prompt Engineering stehen in meinem Handbuch [Ohne Shortcut zur Leistung](https://bernhardgmeiner.com/wp-content/uploads/2026/06/ohne-shortcut-zur-leistung_final.pdf) (Juni 2025).` },
     { t: 'Battle gegen das Schulbuch', md: `Aufgabe für alle Teams: ein Schaubild oder ein Merktext zum aktuellen Stoff. Am Ende liegt das Ergebnis der KI neben der Seite im Schulbuch. Was erklärt besser, und was ist im generierten Bild fachlich falsch?` },
   ],
-  bleibt: `An der Tafel steht eine Liste, was einen Auftrag genau macht, in den Worten der Klasse. Im Battle hat jedes Team an den Skizzen der anderen gesehen, welche Angabe auf seinem Zettel gefehlt hat. In der zweiten Runde hat es genau eine Angabe geändert und vorher aufgeschrieben, was sie bewirken soll. Steht dort nur „das Bild wird besser“, frag nach, was genau.`,
+  bleibt: `An der Tafel steht in den Worten der Klasse, was in einen genauen Auftrag gehört. Im Battle hat jedes Team an den Skizzen der anderen gesehen, welche Angabe auf seinem Zettel gefehlt hat. In der zweiten Runde hat es genau eine Angabe geändert und vorher aufgeschrieben, was sie bewirken soll. „Das Bild wird besser“ ist dafür zu ungenau.`,
+  quellen: `Das Format Prompt Battle haben Sebastian Schmieg und Florian A. Schmidt 2022 mit Studierenden an der [HTW Dresden](https://www.htw-dresden.de/news/prompt-battle-1-in-dresden-hellerau) entwickelt.`,
   kollegium: [
     'Welches Tool zum Erzeugen von Bildern darf am Beamer laufen?',
     'In welchem Fach führen wir das Battle ein, damit es die anderen nur noch anwenden?',

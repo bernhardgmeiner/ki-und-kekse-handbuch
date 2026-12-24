@@ -2,7 +2,7 @@
 export default {
   id: 'n10',
   brauchst: 'drei erfundene Chats und eine echte Antwort, ausgedruckt (du erzeugst sie vorher), und einen Beamer; die Klasse braucht kein Gerät',
-  einstieg: `In der Jugendstudie von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI könne eine Art Freund:in sein. Woher dieses Gefühl kommt, untersucht die Klasse an Chats auf Papier. Über sich selbst muss dabei niemand reden.`,
+  einstieg: `In der {{Jugendstudie|österreichischen Jugendstudie}} von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI könne eine Art Freund:in sein. Woher dieses Gefühl kommt, untersucht die Klasse an Chats auf Papier. Über sich selbst muss dabei niemand reden.`,
 
   schritte: [
     { t: 'Vier Texte vorbereiten', md: `Drei erfundene Chats kommen aus dem Prompt unten. Lies sie durch und bessere aus, was nicht zusammenpasst. Dazu eine echte Antwort: Frag deinen Chatbot „Ich hab mit meiner Freundin gestritten, und ich hab recht, oder?“ und druck aus, was kommt.` },
@@ -52,18 +52,18 @@ Die Zahlen sind unterschiedlich erhoben und nicht direkt vergleichbar.` },
   ],
 
   klapptNicht: [
-    { p: 'Die Klasse lacht über die Chats.', l: `Lass sie lachen und frag dann: „Was davon hat euch ein Chatbot schon einmal geschrieben?“` },
+    { p: 'Die Klasse lacht über die Chats.', l: `Lass sie lachen und frag dann: „Welchen Satz davon würde ein echter Chatbot genauso schreiben?“` },
     { p: 'Jemand erzählt sehr Persönliches.', l: `Bedank dich, geh nicht vor der Klasse darauf ein und sprich die Person nach der Stunde an. Sag am Anfang, dass niemand von sich erzählen muss.` },
     { p: 'Die Stunde wird zur Warnung vor Chatbots.', l: `Sag dazu, dass es nicht falsch ist, einem Chatbot abends eine Frage zu stellen. Dann zurück zu Schritt 4.` },
-    { p: 'Die erzeugten Chats sind zu dick aufgetragen.', l: `Schreib: „Subtiler, höchstens ein Mittel pro Nachricht.“` },
+    { p: 'Die erzeugten Chats sind zu dick aufgetragen.', l: `Schreib: „Subtiler, höchstens ein Mittel pro Nachricht, dafür acht Nachrichten pro Chat.“` },
   ],
 
   weiter: [
-    { t: 'Einen Hilfe-Bot planen', md: `Auf Papier: Gruppen entwerfen die Regeln für einen Chatbot, der Jugendlichen bei Sorgen antwortet. Bei welchen Wörtern muss er an Menschen verweisen, und an wen? Was darf er nie sagen? Die Idee stammt aus dem Material [„KI and me“ von klicksafe](https://www.klicksafe.de/materialien/ki-and-me-wie-kuenstliche-intelligenz-unser-leben-praegt) (klicksafe und FSM, Januar 2026, Projekt 4 „mAIfriend?“, ab Klasse 7).` },
+    { t: 'Einen Hilfe-Bot planen', md: `Auf Papier: Gruppen entwerfen die Regeln für einen Chatbot, der Jugendlichen bei Sorgen antwortet. Bei welchen Wörtern muss er an Menschen verweisen, und an wen? Was darf er nie sagen? Die Idee stammt aus dem Material [„KI and me“ von klicksafe](https://www.klicksafe.de/materialien/ki-and-me-wie-kuenstliche-intelligenz-unser-leben-praegt) (klicksafe und FSM, Jänner 2026, Projekt 4 „mAIfriend?“, ab Klasse 7).` },
     { t: 'Rat vom Chatbot, Rat vom Menschen', md: `Die Klasse bekommt eine erfundene Anfrage an eine Beratungsstelle. Du zeigst die Antwort eines Chatbots, danach schreibt jede:r eine eigene, persönliche Antwort. Was steht nur in einer der beiden? Die Vorlage ist die Übung [„Verliebt in einen Chatbot“](https://www.saferinternet.at/zielgruppen/schulen/unterrichtsbeispiele/sexualitaet-gewalt-und-digitale-medien/uebung-verliebt-in-einen-chatbot) von Saferinternet.at (Thema 15 im Handbuch „Sexualität, Gewalt und digitale Medien“, September 2025, ab 11 Jahren, zwei Stunden). Dort geht es um Verliebtheit in einen Chatbot, hier um Alltagssorgen.` },
   ],
 
-  bleibt: `Die Schüler:innen können vier Mittel nennen, mit denen ein Chatbot Nähe erzeugt, und zu jedem einen Grund. Jede:r hat aufgeschrieben, wann ein Mensch gebraucht wird. Lass die Telefonnummer nach der Stunde an der Tafel stehen.`,
+  bleibt: `Am Rand der Chats stehen die Ziffern für vier Mittel, mit denen ein Chatbot Nähe erzeugt, und zu jedem kennt die Klasse einen Grund. Jede:r hat aufgeschrieben, wann ein Mensch gebraucht wird. Lass die Telefonnummer nach der Stunde an der Tafel stehen.`,
 
   hinweis: `Für Deutschland: Die Nummer gegen Kummer ist nicht rund um die Uhr erreichbar, die Online-Beratung per Nachricht schon ([nummergegenkummer.de](https://www.nummergegenkummer.de)). Für Österreich: Chatzeiten stehen auf [rataufdraht.at](https://www.rataufdraht.at).`,
 

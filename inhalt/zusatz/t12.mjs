@@ -10,7 +10,7 @@ export default {
   klapptNicht: [
     { p: 'Eine Aufgabe wertet eine richtige Antwort als falsch.', l: `Mach eine Auswahlaufgabe daraus: „Aufgabe 7 bitte mit drei Antworten zum Anklicken.“ Bei getippten Antworten fehlt leicht eine gültige Schreibweise.` },
     { p: 'Die App vergisst die Punkte beim Neuladen.', l: `Lad die Datei herunter und öffne sie direkt. In manchen Vorschauen neben dem Chat funktioniert das Speichern nicht.` },
-    { p: 'Die Datei ist zu groß oder bricht beim Bauen ab.', l: `Bau zuerst zwei Bereiche und lass die anderen in einer zweiten Runde ergänzen. Ein Hör-Audio gehört nicht in die Datei.` },
+    { p: 'Die Datei ist zu groß oder bricht beim Bauen ab.', l: `Bau zuerst zwei Bereiche und lass die anderen in einer zweiten Runde ergänzen. Die Audiodatei zum Hörverstehen gehört nicht hinein.` },
     { p: 'Am Handy der Kinder sieht alles winzig aus.', l: `Schreib: „Teste das Layout für 360 Pixel Breite, Schrift mindestens 16 Pixel, Knöpfe mindestens 44 Pixel hoch.“ Probier es danach an einem echten Handy.` },
   ],
   weiter: [

@@ -52,7 +52,7 @@ const KALENDER = 'https://advent.bernhardgmeiner.com/';
 const spalten = (h) => h.replace(/<table>[\s\S]*?<\/table>/g, (t) => {
   const k = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => klartext(m[1]).trim()); let i = 0;
   if (k.length === 2) return t.replace('<table>', '<table class="schmal">');
-  if (k.length < 4 || k.some((x) => !x)) return t;
+  if (k.length < 4 || k.length > 6 || k.some((x) => !x)) return t;   // sehr breite Tabellen bleiben Tabellen und werden gewischt
   return t.replace('<table>', '<table class="stapel">').replace(/<tr>|<td>/g, (x) => { if (x === '<tr>') { i = 0; return x; } return `<td data-k="${esc(k[i++])}">`; });
 });
 const tabellen = (h) => spalten(h).replace(/<th>/g, '<th scope="col">').replace(/<table([^>]*)>/g, '<div class="tabelle" tabindex="0" role="region" aria-label="Tabelle"><table$1>').replace(/<\/table>/g, '</table></div>');
@@ -215,7 +215,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
 </div></header>
 <main id="ansicht" tabindex="-1">${ort.inhalt ? `<noscript><p class="ankunft">Dein Browser führt kein JavaScript aus. Lesen kannst du diese Seite trotzdem; Suche, Knöpfe und die Links zu anderen Keksen funktionieren nicht.</p></noscript>${ort.inhalt}` : '<noscript><p>Das Handbuch braucht JavaScript.</p></noscript>'}</main>${ort.inhalt && !ort.wurzel ? `<script>if(location.hash&&location.hash!=='#start')document.getElementById('ansicht').innerHTML=''</script>` : ''}
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
-  <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
+  <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a>, <a href="#s-vorwort">wie es entstanden ist</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
   <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
   <p><a href="https://bernhardgmeiner.com/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://bernhardgmeiner.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></p>
   ${einzeln ? '' : '<p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>'}

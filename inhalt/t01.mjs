@@ -2,7 +2,7 @@
 export default {
   id: 't01',
   brauchst: 'einen Chatbot ([welchen?](#s-einstieg))',
-  einstieg: `Schreibst du einem Chatbot nur „Mach mir einen Einstieg zur Industrialisierung“, weiß er nicht, was deine Klasse schon kennt und wie viel Zeit du hast. Er antwortet trotzdem, und zwar mit etwas, das in jeder Klasse halbwegs geht.
+  einstieg: `Wenn du einem Chatbot nur „Mach mir einen Einstieg zur Industrialisierung“ schreibst, weiß er nicht, was deine Klasse schon kennt und wie viel Zeit du hast. Er antwortet trotzdem, und zwar mit etwas, das in jeder Klasse halbwegs geht.
 
 Was ihm fehlt, musst du nicht selbst herausfinden. Bitte ihn am Ende deines Prompts (so heißt der Auftrag, den du ihm schreibst), zuerst nachzufragen.`,
 
@@ -50,7 +50,7 @@ Du antwortest: „10 von {{50|45}} Minuten. Danach Kinderarbeit. Dampfmaschine k
     englisch: {
       stufe: 9,
       felder: { anliegen: 'Ich brauche eine Sprechübung in Paaren zum Thema Reisen, {{9. Schulstufe|9. Klasse}}, Niveau B1.' },
-      md: `**Sprechübung zum Thema Reisen, {{9. Schulstufe|9. Klasse}}.**
+      md: `**Sprechübung in Paaren zum Thema Reisen, {{9. Schulstufe|9. Klasse}}.**
 
 **Das sagst du in deinen Antworten:** welche Wörter und Strukturen der Einheit vorkommen sollen und dass beide etwas herausfinden müssen. Dann bekommt jede:r eine Karte mit Angaben, die dem Gegenüber fehlen: Abfahrt, Preis, Gepäck.`,
     },

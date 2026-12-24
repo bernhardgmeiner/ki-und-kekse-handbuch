@@ -49,7 +49,7 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
 <h2 style="margin-top:16px">Deine Punkte bei der Schularbeit</h2>
 <div id="eingaben"></div>
 <div class="vorschlag" id="vorschlag" hidden></div>
-<p class="klein">Spitzname und Punkte bleiben nur in diesem Browser. Nichts wird verschickt.</p>
+<p class="klein">Spitzname und Punkte bleiben nur in diesem Browser. Nichts wird verschickt. <button type="button" id="loeschen" style="border:0;background:none;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Meine Angaben löschen</button></p>
 </section>
 
 <!-- Übung -->
@@ -122,7 +122,7 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
       { q: 'The winners ___ next week.', o: ['will be announced', 'will announce', 'are announce'], e: 'Passiv in der Zukunft: will be + 3. Form.' },
       { q: 'Our car ___ right now, so we are taking the bus.', o: ['is being repaired', 'is repaired', 'was repairing'], e: 'Was gerade passiert: am/is/are being + 3. Form.' },
       { q: 'The thief ___ by the police last night.', o: ['was caught', 'was catched', 'caught'], e: '„catch“ ist unregelmäßig: catch, caught, caught.' },
-      { q: 'Rewrite in the passive: “Someone stole my bike.” → My bike ___ .', t: ['was stolen'], e: 'Vergangenheit, also was + 3. Form; steal, stole, stolen.' },
+      { q: 'Rewrite in the passive: “Someone stole my bike.” → My bike ___ .', t: ['was stolen', 'was stolen by someone'], e: 'Vergangenheit, also was + 3. Form; steal, stole, stolen.' },
       { q: 'Rewrite in the passive: “They clean the classrooms every day.” → The classrooms ___ every day.', t: ['are cleaned'], e: 'Gegenwart und Mehrzahl: are + 3. Form.' },
       { q: 'These photos ___ by my grandfather in 1975.', o: ['were taken', 'were took', 'have taken'], e: 'Nach „were“ steht die 3. Form: take, took, taken.' },
       { q: 'Has the homework ___ yet?', o: ['been checked', 'checked', 'be checked'], e: 'Present Perfect im Passiv: has/have been + 3. Form.' }
@@ -135,7 +135,7 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
       { q: 'If she ___ harder, she will pass the test.', o: ['studies', 'will study', 'studied'], e: 'Im if-Teil steht kein will, sondern die Gegenwart.' },
       { q: 'What would you do if you ___ a famous person in the street?', o: ['saw', 'see', 'will see'], e: 'Zu „would“ im Hauptsatz gehört die Vergangenheit im if-Teil.' },
       { q: 'If I were you, I ___ that jacket. It is too expensive.', o: ['wouldn’t buy', 'won’t buy', 'didn’t buy'], e: 'Mit „If I were you“ gibst du einen Rat, dazu gehört would.' },
-      { q: 'Complete: If we leave now, we ___ (catch) the bus.', t: ['will catch', '\'ll catch', 'we\'ll catch', 'we will catch'], e: 'Erster If-Satz: Hauptsatz mit will + Grundform.' },
+      { q: 'Complete with will: If we leave now, we ___ (catch) the bus.', t: ['will catch', '\'ll catch', 'we\'ll catch', 'we will catch'], e: 'Erster If-Satz: Hauptsatz mit will + Grundform.' },
       { q: 'Complete: If he ___ (have) more time, he would learn the guitar.', t: ['had'], e: 'Zweiter If-Satz: im if-Teil die Vergangenheit, „had“.' },
       { q: 'Unless you hurry, you ___ late.', o: ['will be', 'would be', 'are'], e: '„Unless“ heißt „wenn nicht“ und funktioniert hier wie der erste If-Satz.' }
     ],
@@ -147,9 +147,9 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
       { q: 'Which word is the opposite of “cheap”?', o: ['expensive', 'free', 'poor'], e: '„cheap“ heißt billig, das Gegenteil ist „expensive“.' },
       { q: 'We stayed at a ___, a cheap place for young travellers with shared rooms.', o: ['youth hostel', 'campsite', 'guided tour'], e: 'Ein „youth hostel“ ist eine Jugendherberge.' },
       { q: 'Cars and factories ___ the air.', o: ['pollute', 'protect', 'prevent'], e: '„pollute“ heißt verschmutzen.' },
-      { q: 'Which word fits? The place where trains stop for passengers: st______', t: ['station', 'train station', 'railway station'], e: 'Der Bahnhof heißt „station“ oder „train station“.' },
+      { q: 'Which word fits? The place where trains stop for passengers: st_____', t: ['station', 'train station', 'railway station'], e: 'Der Bahnhof heißt „station“ oder „train station“.' },
       { q: '“Sightseeing” means ___.', o: ['visiting famous places', 'sleeping late', 'watching the sky'], e: 'Beim „sightseeing“ besichtigst du Sehenswürdigkeiten.' },
-      { q: 'Take the train instead of the plane to reduce your ___ footprint.', o: ['carbon', 'water', 'travel'], e: 'Der „carbon footprint“ ist der CO₂-Fußabdruck.' }
+      { q: 'Take the train instead of the plane to reduce your ___ footprint.', o: ['carbon', 'water', 'plastic'], e: 'Der „carbon footprint“ ist der CO₂-Fußabdruck.' }
     ]
   };
 
@@ -175,6 +175,13 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-
   });
   $('spitzname').value = daten.spitzname;
   $('spitzname').addEventListener('input', function () { daten.spitzname = this.value.trim(); speichere(); start(); });
+
+  $('loeschen').addEventListener('click', function () {
+    try { localStorage.removeItem(SCHLUESSEL); } catch (e) {}
+    daten = { spitzname: '', punkte: {} }; $('spitzname').value = '';
+    BEREICHE.forEach(function (b) { $('p-' + b.id).value = ''; });
+    start(); $('spitzname').focus();
+  });
 
   function komma(p) { return String(p).replace('.', ','); }
   function anteil(b) { var p = daten.punkte[b.id]; return p === '' || p === undefined ? null : p / b.max; }

@@ -26,7 +26,7 @@ export default {
     biologie: { md: `**Biologie.** Aufgabe: einen Versuch auswerten. Die Falle verwechselt Beobachtung und Deutung („Die Pflanze will zum Licht“). Lass die Klasse in jeder Antwort unterstreichen, was man wirklich sehen konnte.` },
   },
   klapptNicht: [
-    { p: 'Die Falle ist sofort zu erkennen.', l: `Gib der KI einen Satz vor, den du wirklich gelesen hast, und lass die Falle darum bauen. Heben alle sofort dieselbe Karte, habt ihr nichts zu besprechen.` },
+    { p: 'Die Falle ist sofort zu erkennen.', l: `Beschreib der KI den Fehler genauer, so wie er in Heften vorkommt, aber in deinen Worten. Am Beamer soll niemand den eigenen Satz wiedererkennen. Heben alle sofort dieselbe Karte, habt ihr nichts zu besprechen.` },
     { p: 'Eine der „richtigen“ Antworten ist auch falsch.', l: `Oft stimmt das Ergebnis, aber die Begründung nicht. Prüf alle vier Satz für Satz, bevor du sie zeigst, und lass die eine neu schreiben: „Antwort C enthält einen Fehler bei …, schreib sie neu.“` },
     { p: 'Alle vier klingen nach derselben Person.', l: `Gib Vorbilder: „A schreibt in kurzen Hauptsätzen, D beginnt mit einem Beispiel.“` },
     { p: 'Die Klasse rät, statt zu begründen.', l: `Frag nach der Stelle: „In welchem Satz steckt der Fehler, und wie müsste er heißen?“ Wer die Karte hebt, muss sein Stichwort aus dem Heft vorlesen können.` },

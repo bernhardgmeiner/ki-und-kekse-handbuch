@@ -100,6 +100,7 @@
   .text p:has(+.zusammen),.text p:has(+blockquote),.text p:has(+ul),.text p:has(+ol){break-after:avoid}
   .fach-druck>p:first-child:not(:last-child){break-after:avoid}
   .text p:has(>a[href*="#dose-"]:only-child){break-before:avoid}
+  #seite .text blockquote{break-inside:avoid}
   .text blockquote{margin:0 0 calc(var(--ab)*2);padding:1.6mm 2.4mm;border-left:2pt solid var(--guss);background:#faf5ec}
   .fach-druck{margin:0 0 calc(var(--ab)*2);padding:0 0 0 2.4mm;border-left:2pt solid var(--guss)}
   .fach-druck blockquote{border-left:0}
@@ -163,6 +164,8 @@
   .buch .vorlage[style*="min-height"],.buch .vorlage [style*="min-height:222mm"]{min-height:0!important}
   .buch .vorlage .linie{height:4.9mm}.buch .kartenbogen{margin:1.5mm 0}.buch .kartenbogen>div{min-height:0;padding:1.6mm 3mm}
   .buch .vorlage table.leer tr{height:7mm!important}.buch .vorlage table.leer thead tr{height:auto!important}.buch .vorlage table.hoch tr{height:9mm!important}.buch .vorlage table.raster tr,.buch .vorlage table.raster td{height:6.3mm!important}
+  .text-tab table{table-layout:auto}.text-tab td,.text-tab th{hyphens:auto;overflow-wrap:normal;word-break:normal;white-space:normal}.mit-tabelle{white-space:normal}
+  .buch #blatt-7{padding-top:8mm}.buch #blatt-2 table.leer tr{height:5.2mm!important}.buch #blatt-1,.buch #blatt-2,.buch #blatt-3{margin-bottom:2mm;padding-top:2mm;padding-bottom:2mm}.buch #blatt-3 .linie{height:4.4mm}
   .vorlage+p{column-span:all}
   .grafik{margin:0;break-inside:avoid}.grafik img{display:block;width:100%}.grafik figcaption{font-size:8pt}
   .notizen{margin:5mm 0 0;break-inside:avoid;overflow:hidden;font-size:9pt}

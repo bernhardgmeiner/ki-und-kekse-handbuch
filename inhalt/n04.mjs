@@ -2,7 +2,7 @@
 export default {
   id: 'n04',
   brauchst: 'einen Text, den die Klasse gelesen hat, und einen Chatbot; die Klasse braucht nur Papier',
-  einstieg: `„Fasst den Text zusammen“ erledigt ein Chatbot in Sekunden. Hier sind die Zusammenfassungen schon da, und die Klasse prüft sie am Original. Die Idee stammt von der amerikanischen Schulbibliothekarin Tambra Clark.`,
+  einstieg: `Wer einen Text zusammenfassen soll, kann das einem Chatbot überlassen. Hier liegen drei Zusammenfassungen schon fertig da, und die Klasse prüft sie am Original. Die Idee stammt von der amerikanischen Schulbibliothekarin Tambra Clark.`,
 
   schritte: [
     { t: 'Drei schiefe Fassungen erzeugen', md: `Schick den Prompt unten mit deinem Text ab. Eine Fassung lässt etwas Wichtiges weg, eine übertreibt, eine verdreht Ursache und Folge.` },
@@ -45,7 +45,7 @@ Text:
         woerter: '40',
         text: 'Am 28. Juni 1914 erschoss Gavrilo Princip in Sarajevo den Thronfolger Franz Ferdinand und dessen Frau Sophie. Die Regierung in Wien gab Serbien eine Mitschuld. Sie fragte zuerst in Berlin nach, und das Deutsche Reich sagte Anfang Juli seine volle Unterstützung zu. Am 23. Juli stellte Österreich-Ungarn Serbien ein Ultimatum mit zehn Forderungen und einer Frist von 48 Stunden. Serbien nahm die meisten Forderungen an, einige mit Vorbehalt. Eine lehnte es ab: Beamte aus Österreich-Ungarn sollten nicht an der gerichtlichen Untersuchung in Serbien mitwirken. Am 28. Juli erklärte Österreich-Ungarn Serbien den Krieg.',
       },
-      md: `**Julikrise 1914, {{8. Schulstufe|8. Klasse}}.** Mit diesem kurzen Text probierst du den Prompt ohne eigenes Material aus. Am meisten bringt hier Fassung C: Wer wollte was, und was kam zuerst?
+      md: `**Julikrise 1914, {{8. Schulstufe|8. Klasse}}.** Im Web-Buch setzt du dazu mit einem Klick einen kurzen Text ein und probierst den Prompt ohne eigenes Material aus. Am meisten bringt hier Fassung C: Wer wollte was, und was kam zuerst?
 
 **Darauf achtest du:** Vergleich jedes Datum mit dem Original, bevor du druckst.`,
     },
@@ -61,7 +61,7 @@ Text:
     },
     biologie: {
       stufe: 8,
-      md: `**Sachtext, {{8. Schulstufe|8. Klasse}}.** In Naturwissenschaften ist die typische Schieflage die Übertreibung: Aus „Wer raucht, erkrankt häufiger an Lungenkrebs“ wird „Wer raucht, bekommt Lungenkrebs“. Lass die Klasse die Wörter sammeln, an denen der Unterschied hängt (kann, häufig, in manchen Fällen).`,
+      md: `**Sachtext, {{8. Schulstufe|8. Klasse}}.** In Naturwissenschaften ist die typische Schieflage die Übertreibung: Aus „Wer raucht, erkrankt häufiger an Lungenkrebs“ wird „Wer raucht, bekommt Lungenkrebs“. Lass die Klasse die Wörter sammeln, an denen der Unterschied hängt (kann, häufiger, in manchen Fällen).`,
     },
   },
 

@@ -28,7 +28,7 @@ export default {
 | köln | | 1 | | | | | | | |
 | deutschland | | | | 1 | | | | | |
 
-Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Was hat das Modell in Schritt 5 anders gemacht? Nichts. Über Städte weiß es nichts. Es kennt nur, was wie oft aufeinander folgt.` },
+Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Text, zwei neue und wahre („berlin ist in deutschland .“, „wien ist hauptstadt .“) und vier neue und falsche. Die Antwort auf die Frage aus Schritt 5: Das Modell hat beide Male dasselbe getan. Über Städte weiß es nichts, es kennt nur, was wie oft aufeinander folgt.` },
     { t: 'Was ein großes Modell anders macht', md: `Ein großes Modell arbeitet mit Wortteilen und berücksichtigt tausende davon, eure Tabelle nur ein Wort. Es führt auch keine Strichliste: Im Training werden Milliarden Zahlen so lange nachgestellt, bis es in riesigen Textmengen den nächsten Wortteil gut vorhersagt. Gleich bleibt: Es wählt das nächste Stück nach Wahrscheinlichkeit, meist mit etwas Zufall.` },
   ],
 
@@ -56,7 +56,7 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
 
   weiter: [
     { t: 'Einen Satz doppelt schreiben', md: `Schreibt „wien ist in österreich .“ ein zweites Mal dazu und zählt neu. Bei vier Strichen in einer Zeile gehört zu jedem Strich eine Zahl, bei 5 und 6 würfelt ihr noch einmal. Jetzt entsteht „köln ist in österreich“ doppelt so oft wie „köln ist in deutschland“, weil „österreich“ im Text öfter steht.` },
-    { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“ …). „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
+    { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“, „. wien“ …). Drei Zeilen beginnen mit dem Punkt, der Würfel entscheidet, mit welcher es losgeht. „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
     { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, zur Hauptstunde mit Folien und Druckvorlagen. Die kürzeste dauert 10 bis 30 Minuten (ab {{5. Schulstufe|Klasse 5}}).` },
   ],
 

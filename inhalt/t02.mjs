@@ -81,14 +81,14 @@ Transkript:
 >
 > **Lösung zu Frage 4** Rot (3:52), blau und bei mehr Seifenlauge grünlich (4:14)
 
-Der Wert 5 kommt im Video nicht vor. An Frage 5 siehst du also, wer die Skala anwenden kann und wer nur mitgeschrieben hat.`,
+Der Wert 5 kommt im Video nicht vor. An Frage 5 siehst du also, wer die Skala anwenden kann und wer nur mitgeschrieben hat. Bei der Farbe ist Knallrot falsch: Der Saft wird nur rötlich violett, viel schwächer als mit Zitronensaft.`,
     },
     geschichte: {
       stufe: 8,
       felder: { ziel: 'Die Klasse kann unterscheiden, was das Video belegt und was es nur behauptet. Eine der Fragen lautet: Wer spricht im Video, und woher weiß er oder sie das?' },
       md: `**Ausschnitt aus einer Dokumentation, {{8. Schulstufe|8. Klasse}}.**
 
-**Darauf achtest du:** Das Blatt fragt von sich aus nur ab, was gesagt wird. Schreib deshalb zum Ziel der Stunde eine eigene Frage dazu: „Wer spricht im Video, und woher weiß er oder sie das?“ Nachgestellte Szenen erkennt die KI im Transkript nicht. Markier sie selbst in der Gliederung.`,
+**Darauf achtest du:** Wer im Video spricht und woher die Person etwas weiß, fragt das Blatt nicht von sich aus. Schreib deshalb zum Ziel der Stunde eine eigene Frage dazu: „Wer spricht im Video, und woher weiß er oder sie das?“ Nachgestellte Szenen erkennt die KI im Transkript nicht. Markier sie selbst in der Gliederung.`,
     },
     englisch: {
       stufe: 9,
@@ -117,7 +117,7 @@ Gemini liest den YouTube-Link direkt, wenn du angemeldet bist und „Aktivitäte
     { p: 'Das Video hat kein Transkript.', l: `Nimm ein anderes Video, oder gib Gemini den Link und prüf jede Zeitmarke und jede Lücke am Video nach.` },
     { p: 'Die Zeitmarken im Blatt stimmen nicht.', l: `Blend die Zeitangaben im Transkript ein und kopier noch einmal. Beim ersten Mal waren sie vermutlich ausgeblendet.` },
     { p: 'Im Lückentext stehen Wörter, die im Video nicht fallen.', l: `Schreib: „Nenn zu jeder Lücke die Zeitmarke, an der das Wort gesprochen wird.“ Was keine bekommt, streichst du.` },
-    { p: 'Das Transkript ist zu lang für eine Nachricht.', l: `Speicher es als Textdatei und häng die Datei an.` },
+    { p: 'Das Transkript ist zu lang für eine Nachricht.', l: `Speichere es als Textdatei und häng die Datei an.` },
   ],
 
   weiter: [
@@ -127,7 +127,7 @@ Gemini liest den YouTube-Link direkt, wenn du angemeldet bist und „Aktivitäte
 
   probier: `Nimm ein Video, das du in den nächsten zwei Wochen ohnehin zeigen wolltest, und lass dir das Blatt dazu schreiben. Schau das Video danach einmal mit dem Blatt in der Hand an, bevor du kopierst.`,
 
-  bleibt: `Die Schüler:innen haben zweimal aufgeschrieben, was sie erwarten, bevor das Video es zeigt, und die Begriffe danach aus dem Gedächtnis eingesetzt. Ob sie die Sache verstanden haben, siehst du an den beiden Fragen zum Nachdenken, denn deren Antworten kommen im Video nicht vor.`,
+  bleibt: `Die Schüler:innen haben zweimal aufgeschrieben, was sie erwarten, bevor das Video es zeigt, und die Begriffe danach aus dem Gedächtnis eingesetzt. Lies zuerst die Antworten auf die beiden Fragen zum Nachdenken, denn die konnte niemand aus dem Video mitschreiben.`,
 
   kollegium: [
     'Welche Videos zeigen wir Jahr für Jahr, ohne dass es ein Blatt dazu gibt?',

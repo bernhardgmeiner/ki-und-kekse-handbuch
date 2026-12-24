@@ -164,14 +164,13 @@ textarea{min-height:150px;resize:vertical}
     for (var i = a.length - 1; i > 0; i--) { var j = zufall(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  // Wie viele Gruppen? Wer übrig bleibt, kommt in eine bestehende Gruppe, solange keine Gruppe
-  // dadurch um mehr als eine Person von der gewählten Größe abweicht; sonst gibt es eine Gruppe mehr.
+  // Wie viele Gruppen? Es gewinnt die Aufteilung, deren Gruppen zusammen am wenigsten von der gewählten
+  // Größe abweichen; bei Gleichstand die mit weniger Gruppen.
   function gruppenzahl(n, g) {
     var k = Math.floor(n / g);
     if (k < 1) return 1;
-    var abw = function (a) { return Math.max(Math.abs(Math.ceil(n / a) - g), Math.abs(Math.floor(n / a) - g)); };
-    if (abw(k) <= 1) return k;
-    return abw(k + 1) <= abw(k) ? k + 1 : k;
+    var abw = function (a) { var r = n % a, f = Math.floor(n / a); return r * Math.abs(f + 1 - g) + (a - r) * Math.abs(f - g); };
+    return abw(k + 1) < abw(k) ? k + 1 : k;
   }
   // Am breiten Bildschirm die Schrift so weit verkleinern, dass alle Gruppen ohne Scrollen sichtbar sind
   function passeKarten() {

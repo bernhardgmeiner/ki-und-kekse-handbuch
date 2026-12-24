@@ -26,7 +26,7 @@ export const KEKSE = [
   tuer(1, 'vorbereiten', 5, { nutzen: 'Häng vier Sätze an deinen Auftrag, und die KI fragt nach, bevor sie loslegt. Das erspart dir oft das Nachbessern.' }),
   neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten, die Suche nach Material kommt dazu'),
   tuer(2, 'vorbereiten', 10, { nutzen: 'Aus dem Transkript eines Videos macht die KI ein Arbeitsblatt mit Fragen, Lückentext und Lösungen. Für dich markiert sie zwei Stellen, an denen du das Video anhältst.' }),
-  tuer(22, 'vorbereiten', 25),
+  tuer(22, 'vorbereiten', 15),
   tuer(7, 'vorbereiten', 5),
   // Differenzieren und Sprachhürden senken
   tuer(3, 'differenzieren', 10, { nutzen: 'Dein Sachtext bekommt eine leichtere und eine anspruchsvollere Fassung, dazu vier Fragen für alle. Auf Wunsch mit Wortliste für Deutsch als Zweitsprache.' }),
@@ -36,8 +36,8 @@ export const KEKSE = [
   // Aufgaben stellen, die Denken verlangen
   tuer(9, 'aufgaben', 10),
   neu('n03', 'aufgaben', 'Fünf Spielarten der Provokation', 'Aus einer Aufgabe, die ein Chatbot sofort löst, wird eine, bei der die Klasse selbst abwägen muss.', 20, '20 Minuten pro Aufgabe'),
-  neu('n04', 'aufgaben', 'Drei schiefe Zusammenfassungen', 'Drei kurze KI-Zusammenfassungen, jede führt anders in die Irre. Die Klasse sucht im Original den Beweis.', 35, '10 Minuten Vorbereitung, 25 im Unterricht'),
-  neu('n05', 'aufgaben', 'Eine Zeile auf jeder Angabe', 'Auf {{jedem Arbeitsauftrag|jedem Aufgabenblatt (in Österreich: Angabe)}} steht, ob KI erlaubt ist, wofür und warum.', 10, '10 Minuten für drei Aufgaben, 10 mit der Klasse', { konto: 'niemand' }),
+  neu('n04', 'aufgaben', 'Drei schiefe Zusammenfassungen', 'Drei kurze KI-Zusammenfassungen, jede führt anders in die Irre. Die Klasse sucht im Original den Beweis.', 25, '10 Minuten Vorbereitung, 25 im Unterricht'),
+  neu('n05', 'aufgaben', 'Eine Zeile auf jeder Angabe', 'Auf {{jedem Arbeitsauftrag|jedem Aufgabenblatt (in Österreich: Angabe)}} steht, ob KI erlaubt ist und wofür.', 10, '10 Minuten für drei Aufgaben, 10 mit der Klasse', { konto: 'niemand' }),
   // Mit der Klasse mit KI arbeiten
   tuer(11, 'klasse', 50),
   tuer(23, 'klasse', 50),
@@ -51,7 +51,7 @@ export const KEKSE = [
   neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 75, '60 bis 90 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
-  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, was sie danach aus dem Ergebnis machen.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),
+  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, wie sie es einsetzen, das Ergebnis prüfen und damit weiterarbeiten.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),
   // KI verstehen und kritisch prüfen
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
@@ -61,7 +61,7 @@ export const KEKSE = [
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 30, '30 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Meldungen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
-  tuer(5, 'bauen', 10, { konto: 'niemand' }),
+  tuer(5, 'bauen', 5, { konto: 'niemand' }),
   tuer(12, 'bauen', 60),
   tuer(19, 'bauen', 15),
   tuer(21, 'bauen', 50),
@@ -103,6 +103,7 @@ export const KONTOTEXT = {
   t14: 'die Klasse arbeitet in einem freigegebenen Tool; ohne Tool reicht dein Konto am Beamer',
   t15: 'niemand braucht ein Konto; nur der Zusatz-Prompt braucht einen Chatbot',
   t16: 'die Klasse nur mit freigegebenem Tool der Schule; zu zweit reicht dein Konto',
+  n07: 'niemand braucht ein Konto; nur der Prompt für die Fragen braucht einen Chatbot',
   t06: 'niemand braucht ein Konto; nur der Selbstcheck am Ende braucht einen Chatbot',
   n13: 'niemand braucht ein Konto; nur der Zusatz am Ende braucht den Schul-Chatbot',
   t05: 'niemand braucht ein Konto; nur zum Selberbauen brauchst du eines',
@@ -118,7 +119,7 @@ export const ZEIT_KARTE = {
   n08: 'zwei Unterrichts\u00ADstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '60 bis 90 Min.', t12: 'eine Stunde',
 };
 // Kekse für die Stunde, bei denen die Klasse kein Gerät braucht (höchstens ein Beamer)
-export const OHNE_GERAETE = ['t22', 'n01', 'n02', 'n04', 'n05', 't11', 't23', 'n07', 't04', 'n09', 'n10', 'n11', 'n12', 'n13', 't21'];
+export const OHNE_GERAETE = ['t22', 'n01', 'n02', 'n04', 'n05', 't11', 't23', 't15', 'n07', 't04', 'n09', 'n10', 'n11', 'n12', 'n13', 't21'];
 // Kekse, die ohne eigenes Beispiel in jedem Fach gehen
 export const JEDES_FACH = ['t01', 'n16', 't02', 't22', 't07', 't03', 'n01', 't09', 'n03', 'n04', 'n05', 't16', 'n15', 't15', 'n07', 't18', 't19', 't21'];
 // Beamer-Modus nur, wo die Schritte Arbeitsaufträge für die Klasse sind

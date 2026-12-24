@@ -3,7 +3,7 @@ export default {
   klapptNicht: [
     { p: 'Im Protokoll steht ein Beschluss, den niemand gefasst hat.', l: `Vergleich jeden fett gedruckten Satz mit deinen Notizen. Steht er dort nicht, streich ihn und schreib im Chat: „Markiere jeden Satz, der nicht aus meinen Stichworten folgt.“` },
     { p: 'Es gibt keine Fragezeichen, obwohl vieles unklar war.', l: `Dann hat die KI geraten. Schick die Stichworte in einem neuen Chat noch einmal und stell den Satz „Wo etwas unklar ist, setz (?)“ an den Anfang.` },
-    { p: 'Die Kürzel wurden aufgelöst, und zwar falsch.', l: `Der Prompt sagt, sie sollen stehen bleiben. Hilft das nicht, gib eine Liste mit: {{„EV = Elternverein, KV = Klassenvorstand.“|„EB = Elternbeirat, KL = Klassenleitung.“}}` },
+    { p: 'Die Kürzel wurden aufgelöst, und zwar falsch.', l: `Der Prompt sagt, sie sollen stehen bleiben. Hilft das nicht, gib eine Liste mit: {{„EV = Elternverein, KV = Klassenvorstand.“|„SL = Schulleitung, KL = Klassenleitung.“}}` },
     { p: 'Ein Satz sagt etwas anderes als deine Notiz.', l: `Umgangssprache versteht die KI manchmal falsch und setzt dann kein (?). Aus „Beamer wieder hin“ kann „Der Beamer ist wieder im Raum“ werden. Schreib beim Abtippen „kaputt“ und vergleich jeden Punkt mit deinem Zettel.` },
     { p: 'Das Protokoll ist viel zu lang.', l: `Schreib eine Obergrenze dazu: „Höchstens eine halbe Seite.“ Die Tabelle am Ende bleibt.` },
   ],

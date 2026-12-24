@@ -10,7 +10,7 @@ export default {
 
 **Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch die Offline-Datei des Buchs, sie liegt unter „Extras“. Dann laufen die Folien ohne Internet. Die Taste N blendet die Sprechnotiz ein, und zwar am Beamer, wo alle sie lesen. Mit N verschwindet sie wieder. Auf den Folien mit Uhr ist die Zeit schon eingestellt, du drückst auf „Start“. Einen Ton hat die Uhr nicht, am Ende steht „Zeit ist um“ auf der Folie.
 
-**Eine halbe Stunde vorher** stellt ihr Tische für je vier Personen auf. Auf jeden Tisch kommen ein Tischschild mit dem Namen eures Chatbots, ein Blatt mit vier Karten, eine Schere und Stifte, auf jeden Platz ein Arbeitsblatt.
+**Eine halbe Stunde vorher** stellt ihr Tische für je vier Personen auf. Auf jeden Tisch kommen ein Tischschild, auf das ihr Namen und Adresse eures Chatbots schreibt, ein Blatt mit vier Karten, eine Schere, Stifte und ein paar Blätter Schmierpapier, auf jeden Platz ein Arbeitsblatt.
 
 ## Der Ablauf
 
@@ -48,7 +48,7 @@ Die Person an der Technik geht von Hand zu Hand, du gehst zu den Tischen mit Pap
 
 ### 14:20 · Folien 6 und 7 · Eigene Aufgabe, 25 Minuten
 
-> „Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Findet heraus, was die KI davon ganz übernimmt, und schreibt es bei Nummer 2 auf. Mit dem Chatbot schickt ihr den Prompt ab, wie er ist. Der Chatbot fragt dann nach Fach, {{Schulstufe|Klasse}} und Aufgabe. Antwortet in einer Nachricht und nehmt den Wortlaut, den die Klasse bekommt. Die Antwort hat vier Punkte: Punkt 2 braucht ihr für Nummer 2, Punkt 4 ist ein fertiger Vorschlag für Nummer 3. Auf Papier geht ihr sie Schritt für Schritt durch: Braucht man dafür etwas, das nur in eurer Stunde vorkam?
+> „Zuerst ist die eine Aufgabe dran, nach zwölf Minuten die andere. Findet heraus, was die KI davon ganz übernimmt, und schreibt es bei Nummer 2 auf. Mit dem Chatbot schickt ihr den Prompt ab, wie er ist. Der Chatbot fragt dann nach Fach, {{Schulstufe|Klasse}} und Aufgabe. Antwortet in einer Nachricht und nehmt den Wortlaut, den die Klasse bekommt. Die Antwort hat vier Punkte: Punkt 2 braucht ihr für Nummer 2, Punkt 4 ist ein fertiger Vorschlag für Nummer 3. Auf Papier geht ihr die Aufgabe Schritt für Schritt durch: Braucht man dafür etwas, das nur in eurer Stunde vorkam?
 >
 > Dann wählt ihr einen Umbau und schreibt bei Nummer 3 die neue Aufgabe auf, so, dass andere sie lösen können.“
 
@@ -64,7 +64,7 @@ An den Tischen fragst du nur: „Was hat die KI übernommen?“
 
 Wart, bis alle getauscht haben.
 
-> „Person 1 sucht den bequemsten Weg zu etwas, das man abgeben könnte. Mit dem Chatbot: Fotografier die neue Aufgabe oder tipp sie ab, und fehlende Notizen lässt du erfinden. Auf Papier: Schreib auf, was du den Chatbot fragen würdest.“
+> „Person 1 sucht den bequemsten Weg zu etwas, das man abgeben könnte. Mit dem Chatbot: Öffne einen neuen Chat, fotografier die neue Aufgabe oder tipp sie ab, und fehlende Notizen lässt du erfinden. Auf Papier: Schreib auf, was du den Chatbot fragen würdest.“
 
 Kurze Pause.
 
@@ -120,7 +120,7 @@ Bist du um 14:30 noch nicht auf Folie 6, nimmt jedes Paar nur eine Aufgabe. Die 
 | --- | --- |
 | Jemand will kein Gerät. | „Passt. Der Weg auf Papier steht bei Nummer 2.“ Bei der Klassenprobe ist diese Person beide Male Person 2. |
 | Der Chatbot meldet ein Limit oder lässt jemanden nicht hinein. | Das Paar macht auf Papier weiter, bei der Nummer, bei der es gerade ist. |
-| Die Zahl der Personen geht nicht auf. | Wer zu dritt arbeitet, nimmt acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Bei der Klassenprobe bleibt eines der drei Blätter in der Gruppe: Jemand, von dem es nicht ist, nimmt es als Person 2. Sitzen drei Paare an einem Tisch, wandern die Blätter im Kreis. |
+| Die Zahl der Personen geht nicht auf. | Wer zu dritt arbeitet, nimmt acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Bei der Klassenprobe bleibt eines der drei Blätter in der Gruppe: Jemand, von dem es nicht ist, nimmt es als Person 2. Bleibt ein Paar allein, setzt es sich zu zwei anderen, und die Blätter wandern im Kreis. |
 | Eine Person tippt, die andere schaut zu. | „Bei der zweiten Aufgabe tauscht ihr die Plätze.“ |
 | Jemand kennt sich sehr gut aus. | Vor Beginn: „Hilfst du denen, die zum ersten Mal drin sind? Du zeigst, sie tippen.“ |
 | Jemand beginnt eine Grundsatzdebatte. | „Das geht alle an, und dafür reicht die Zeit heute nicht. Schreibst du es auf die Karte? Dann kommt es weiter.“ |
@@ -136,7 +136,7 @@ Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es
 
 **„Zählt das als Fortbildung?“** „Das habe ich vorher gefragt: [Antwort der Schulleitung].“
 
-**„Wer hat das geschrieben, eine KI?“** „Ein Lehrer gemeinsam mit einer KI. Bernhard Gmeiner aus Wien hat das Handbuch mit Claude recherchiert, entworfen und gebaut. Im Vorwort steht das offen, auch dass er jeden Satz verantwortet. Ob es für unsere Aufgaben taugt, sehen wir heute selbst.“
+**„Wer hat das geschrieben, eine KI?“** „Ein Lehrer, mit KI als Unterstützung. Bernhard Gmeiner aus Wien hat mit Claude recherchiert, entworfen und gebaut und jeden Keks selbst gelesen und geändert. Das steht im Vorwort. Ob es für unsere Aufgaben taugt, sehen wir heute selbst.“
 
 **„Darf ich das überhaupt? Und der Datenschutz?“** „Verbindlich kann ich dir das nicht sagen. Für heute hat [Name der Schulleitung] uns [Chatbot] freigegeben, und es kommen keine Namen und keine Arbeiten von Schüler:innen hinein. Schreib deine Frage auf die Karte, ich gebe sie weiter.“
 
@@ -148,9 +148,9 @@ Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es
 
 **„Hat das schon irgendwo funktioniert?“** „Das weiß ich nicht. Im Handbuch steht offen, dass die Minuten geplant sind und noch in keinem Kollegium gemessen wurden. Am [Datum] reden wir darüber, was in unseren Klassen passiert ist.“
 
-**„Wann soll ich das auch noch machen?“** „Nimm eine Aufgabe, die du ohnehin stellst. Braucht ihr im Fach Zeit dafür, schreib auf die Karte, wie viel. Die Schulleitung bekommt das zusammengefasst.“
+**„Wann soll ich das auch noch machen?“** „Nimm eine Aufgabe, die du ohnehin stellst. Braucht ihr im Fach Zeit dafür, schreib auf die Karte, wie viel.“
 
-**„Das ist das Ende der Bildung.“** „Wenn die Klasse das Denken abgibt, geht etwas verloren, da hast du recht. Bei welcher von deinen Aufgaben macht es dir am meisten Sorgen? Nimm heute die.“
+**„Das ist das Ende der Bildung.“** „Wenn die Klasse das Denken abgibt, geht etwas verloren, da hast du recht. Welche deiner Aufgaben macht dir die meisten Sorgen? Nimm heute die.“
 
 **„Die schummeln doch alle. Gibt es kein Programm, das KI erkennt?“** „Programme gibt es, einen Beweis liefern sie nicht. An der Aufgabe können wir heute etwas ändern.“
 

@@ -5,7 +5,7 @@ export default {
     einTitel: 'Begriff: Inflation',
     ein: `Die Klasse glaubt: „Inflation heißt, dass ein Produkt teurer wird.“`,
     ausTitel: 'Was zurückkommt',
-    aus: `Im Oktober schenkt der {{Elternverein|Förderverein}} allen 300 Kindern einen {{Buffet-Gutschein|Kiosk-Gutschein}} über zehn Euro. […] Am Dienstag hängt eine neue Preisliste.
+    aus: `Am Buffet kostet die Käsesemmel zwei Euro, der Apfelsaft 1,50 und der Toast drei Euro. Frau Berger bekommt jeden Morgen gleich viel geliefert, mehr passt nicht in den Wagen. Im Oktober schenkt der {{Elternverein|Förderverein}} allen 300 Kindern einen {{Buffet-Gutschein|Kiosk-Gutschein}} über zehn Euro. […] Am Dienstag hängt eine neue Preisliste.
 
 „{{Die Semmel|Das Brötchen}} kostet jetzt 2,40“, sagt Jonas. „Dann nehme ich eben Apfelsaft.“ Der kostet 1,80. „Und der Toast?“ Der kostet 3,60.
 

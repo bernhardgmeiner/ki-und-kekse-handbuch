@@ -1,5 +1,6 @@
 // Zusatz zu „Quizturnier am Beamer“ (Türchen 21)
 export default {
+  promptFelder: { p0: { f3: { label: 'Zahl der Fragen' } }, p1: { f0: { label: 'Punkte bis zum Weiterkommen' } } },
   beispiele: {
     mathematik: { md: `**Mathematik.** Kopfrechenfragen mit drei Ergebnissen, von denen zwei typische Fehler sind (Vorzeichen, Kommastelle). Gib pro Frage etwa 20 Sekunden. Rechne jede Lösung selbst nach, bei 30 Fragen ist leicht eine falsche dabei.` },
     englisch: { md: `**Englisch.** Vokabeln im Satz statt einzeln: „Which word fits?“ mit drei Wörtern, die ähnlich klingen oder aussehen. Gib die Wortliste der Einheit als Unterlage, sonst fragt die KI Wörter ab, die niemand gelernt hat.` },

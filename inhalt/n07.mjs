@@ -1,7 +1,7 @@
 // Keks „Drei-Fragen-Check mit Zufallsfünf“ (neu)
 export default {
   id: 'n07',
-  brauchst: 'Papier, Lose oder einen Zufallsgenerator und die {{Hausübung|Hausaufgabe}} von gestern',
+  brauchst: 'Papier, Lose oder einen Zufallsgenerator, die {{Hausübung|Hausaufgabe}} von gestern, auf Wunsch einen Chatbot',
   einstieg: `Einer fehlerfreien {{Hausübung|Hausaufgabe}} siehst du nicht an, ob jemand den Stoff am nächsten Tag noch ohne Hilfe kann. Drei Fragen zeigen es dir, und die ganze Klasse wiederholt dabei, was sie geübt hat.
 
 Anlass ist ein Arbeitspapier über Schulen in China: Nachdem Jugendliche begonnen hatten, Chatbots zu verwenden, wurden ihre {{Hausübungen|Hausaufgaben}} besser benotet und ihre Prüfungen ohne Hilfsmittel schlechter. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
@@ -10,7 +10,7 @@ Anlass ist ein Arbeitspapier über Schulen in China: Nachdem Jugendliche begonne
     { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird, dass langsam kein Makel ist und was du ungefähr erwartest („etwa 25 Minuten“). Die Zeile hilft dir beim Planen: Du siehst, ob die Aufgabe zu lang oder zu kurz war.` },
     { t: 'Drei Fragen vorbereiten', md: `Eine verlangt den wichtigsten Schritt noch einmal, eine fragt nach dem Weg („Woran merkst du, dass …?“), eine ändert die {{Angabe|Aufgabenstellung}} ein wenig. Der Prompt unten schlägt welche vor. Beantworte sie selbst, bevor du sie an die Tafel schreibst, und prüf auch, was der Chatbot als gute Antwort nennt.` },
     { t: 'Alle schreiben', md: `Am nächsten Tag stehen die drei Fragen an der Tafel. Alle antworten auf einem Zettel, fünf Minuten, ohne Unterlagen.` },
-    { t: 'Erst danach fünf auslosen', md: `Sichtbar für alle, etwa mit dem [Gruppen-Zufall](#k-gruppen-zufall-und-timer): Stell Fünfergruppen ein und nimm eine davon. Diese fünf Zettel sammelst du ein. Wer dran war, kann wieder drankommen.` },
+    { t: 'Erst danach fünf auslosen', md: `Sichtbar für alle, etwa mit dem [Gruppen-Zufall](#k-gruppen-zufall-und-timer): Stell Fünfergruppen ein und nimm eine, in der fünf sind. Diese fünf Zettel sammelst du ein. Wer dran war, kann wieder drankommen.` },
     { t: 'Auflösen', md: `Ihr besprecht die drei Antworten, und alle anderen bessern den eigenen Zettel aus.` },
     { t: 'Fünf Zettel lesen', md: `Sie sagen dir, womit die nächste Stunde beginnt. Eine Note gibt es darauf nicht: Bei einer Ziehung pro Woche sind nach vier Wochen im Schnitt elf von 26 noch nie drangekommen.` },
   ],
@@ -59,33 +59,33 @@ Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer 
     englisch: {
       stufe: 8,
       felder: { aufgabe: 'Write an email to your exchange partner (120 words): tell them about your school day and ask two questions.' },
-      md: `**E-Mail, {{8. Schulstufe|8. Klasse}}.** „Describe your first lesson today in one sentence.“ „You want to know when your partner’s school starts. Write the question and underline the word that makes it a question.“ „How would you start the email if you wrote to a teacher?“`,
+      md: `**E-Mail, {{8. Schulstufe|8. Klasse}}.** „Describe your first lesson today in one sentence.“ „You want to know when your partner’s school starts. Write the question and underline the helping verb.“ „How would you start the email if you were writing to a teacher?“`,
     },
     geschichte: {
       stufe: 7, stufeDe: 8,
       felder: { aufgabe: 'Lies den Text über das Jahr 1789 (Generalstände, Nationalversammlung, Sturm auf die Bastille) und erkläre schriftlich, warum sich der dritte Stand zur Nationalversammlung erklärte.' },
-      md: `**Textarbeit, {{7. Schulstufe|8. Klasse}}.** Hier bringt die dritte Frage am meisten: „Angenommen, bei den Generalständen hätte jede Person eine Stimme gehabt und nicht jeder Stand: Wem hätte das genützt, und warum?“ Eine gute Antwort passt in einen Satz.`,
+      md: `**Textarbeit, {{7. Schulstufe|8. Klasse}}.** Hier bringt die dritte Frage am meisten: „Angenommen, bei den Generalständen hätte jeder Abgeordnete eine Stimme gehabt und nicht jeder Stand: Wem hätte das genützt, und warum?“ Eine gute Antwort passt in einen Satz: dem dritten Stand, weil er etwa so viele Abgeordnete hatte wie die beiden anderen zusammen.`,
     },
   },
 
   klapptNicht: [
     { p: 'Bei der Zeit steht überall „20 Minuten“.', l: `Frag gelegentlich die Klasse: „Wer hat länger als 30 Minuten gebraucht? Woran lag es?“ Die Zahl ist eine Selbstauskunft und bleibt ungenau, für deine Planung reicht sie.` },
-    { p: 'Die Ausgelosten fühlen sich vorgeführt.', l: `Lies keinen Zettel vor. Gib den fünf ihren am nächsten Tag mit einem Satz von dir zurück.` },
+    { p: 'Die Ausgelosten fühlen sich vorgeführt.', l: `Lies keinen Zettel vor. Gib den fünf ihren in der nächsten Stunde mit einem Satz von dir zurück.` },
     { p: 'Jemand kann keine der drei Fragen beantworten.', l: `Frag unter vier Augen nach: „Wie bist du an die Aufgabe herangegangen?“ Steht auf mehreren Zetteln nichts, wiederholst du den Schritt mit allen.` },
     { p: 'Das frisst jede Stunde zehn Minuten.', l: `Mach es einmal pro Woche, an wechselnden Tagen.` },
   ],
 
   weiter: [
     { t: 'Die Zahlen mit der Klasse lesen', md: `Zeig der Klasse die Tabelle oben, ohne Kommentar, und frag: „Was ist hier passiert?“ Danach macht ihr aus, wofür {{Hausübungen|Hausaufgaben}} bei euch da sind und was das für den Umgang mit KI heißt.` },
-    { t: 'Die {{Hausübung|Hausaufgabe}} umbauen', md: `Zeigt der Check über Wochen, dass die Klasse eine bestimmte Art von Aufgabe fast immer der KI überlässt, ändere die Aufgabe. Wie das geht, steht im [Keks „Fünf Spielarten der Provokation“](#k-fuenf-spielarten-der-provokation).` },
+    { t: 'Die {{Hausübung|Hausaufgabe}} umbauen', md: `Zeigt der Check über Wochen, dass nach einer bestimmten Art von Aufgabe am nächsten Tag wenig sitzt, ändere die Aufgabe. Wie das geht, steht im [Keks „Fünf Spielarten der Provokation“](#k-fuenf-spielarten-der-provokation).` },
   ],
 
-  bleibt: `Alle haben den wichtigsten Schritt der {{Hausübung|Hausaufgabe}} am nächsten Tag noch einmal ohne Gerät gemacht. Bis auf die fünf Ausgelosten haben sie den eigenen Zettel gleich ausgebessert. Stell zwei Wochen später eine der drei Fragen noch einmal, dann siehst du, was geblieben ist.`,
+  bleibt: `Der wichtigste Schritt der {{Hausübung|Hausaufgabe}} war am nächsten Tag noch einmal dran, diesmal ohne Gerät. Wer nicht ausgelost wurde, hat den eigenen Zettel gleich ausgebessert. Stell zwei Wochen später eine der drei Fragen noch einmal, dann siehst du, was geblieben ist.`,
 
   quellen: `David Strömberg, Victor Lei, Yanhui Wu: „The Generative AI Learning Penalty: Evidence from Chinese Secondary Education“, [CEPR Discussion Paper 21577](https://cepr.org/publications/dp21577), Juni 2026. Zusammenfassung der Autor:innen auf [VoxEU](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school). Die Form mit drei Fragen und fünf ausgelosten Zetteln ist hier ergänzt.`,
 
   kollegium: [
-    'Wofür geben wir {{Hausübungen|Hausaufgaben}}, und was sagt die Note darauf noch aus?',
+    'Wofür geben wir {{Hausübungen|Hausaufgaben}}, und wie zählen sie bei der Beurteilung?',
     'Probieren zwei von uns den Check vier Wochen lang aus und berichten?',
   ],
 };

@@ -3,9 +3,12 @@
 //   #buch  das ganze Buch, gesetzt mit src/druck.css; buchpdf.mjs macht daraus das PDF
 //   #heft  die Kurzfassung fürs Konferenzzimmer
 
+// Kekse, bei denen es Textbausteine, Blätter oder Kärtchen zu kopieren gibt und keinen Prompt
+const NUR_VORLAGE = new Set(['n05', 'n08', 'n12', 'n13']);
+
 // QR-Code im Kopf eines Kekses; nur im Druck sichtbar
 function kopfQr(k) {
-  return `<div class="nur-druck kopf-qr">${k.qr}<span>${k.prompts && k.prompts.length ? 'Prompt zum Kopieren' : 'im Web-Buch'}</span></div>`;
+  return `<div class="nur-druck kopf-qr">${k.qr}<span>${k.prompts && k.prompts.length ? (NUR_VORLAGE.has(k.id) ? 'Vorlage zum Kopieren' : 'Prompt zum Kopieren') : 'im Web-Buch'}</span></div>`;
 }
 
 // Spaltenbreiten der Datenleiste nach Textlänge, damit sie im Druck höchstens drei Zeilen hoch wird
@@ -29,15 +32,53 @@ function druckFein(w) {
   $$('a[href^="#"]:not([href^="#b-"])', w).forEach((a) => { if (!document.getElementById(a.getAttribute('href').slice(1))) a.setAttribute('href', D.basis + a.getAttribute('href')); });
   $$('a[href^="grafiken/"],a[href^="werkzeuge/"]', w).forEach((a) => { a.setAttribute('href', D.basis + a.getAttribute('href')); });
   $$('.prompt .nachfrage', w).forEach((e) => e.remove());   // „Noch offen: …“ hängt die Seite nur beim Kopieren leerer Felder an
+  textTabellen(w);
   // Leerzeilen im Prompt werden zu halben Zeilen
-  $$('.prompt pre', w).forEach((e) => { e.innerHTML = e.innerHTML.split(/\n[ \t]*\n+/).map((x) => `<span class="absatz">${x}</span>`).join(''); });
+  $$('.prompt pre:not(.mit-tabelle)', w).forEach((e) => { e.innerHTML = e.innerHTML.split(/\n[ \t]*\n+/).map((x) => `<span class="absatz">${x}</span>`).join(''); });
+  druckWorte(w);
   tabellenMessen(w);
+}
+// Auf Papier gibt es keine Knöpfe und kein „unten im Web“: feste Ersetzungen, nur im Druck
+const DRUCK_WORTE = [
+  ['Tipp auf „Prompt kopieren“. Dein Gerät merkt sich den Text.', 'Im Web-Buch tippst du auf „Prompt kopieren“. Vom Papier tippst du den Text ab.'],
+  ['dessen Felder du gleich auf der Seite ausfüllst', 'dessen Felder du im Web-Buch ausfüllst'],
+  ['Du kannst jedes mit einem Link weiterschicken.', 'Im Web-Buch kannst du jedes mit einem Link weiterschicken.'],
+  ['das Bilderset unten', 'das Bilderset im Web-Buch'], ['den Baukasten unten', 'den Baukasten im Web-Buch'],
+  ['Tipp ein Beispiel an und ändere, was nicht passt. Deine Inhalte fügst du ein, einen Eintrag pro Zeile. Der Knopf darunter kopiert den fertigen Prompt.', 'Im Web-Buch tippst du ein Beispiel an, änderst, was nicht passt, und fügst deine Inhalte ein, einen Eintrag pro Zeile. Ein Knopf kopiert dann den fertigen Prompt.'],
+  ['öffnest du das Werkzeug über den Link darunter in einem eigenen Tab', 'öffnest du das Werkzeug im Web-Buch in einem eigenen Tab'],
+  ['das fertige Werkzeug von dieser Seite', 'das fertige Werkzeug aus dem Web-Buch'],
+  ['dem Werkzeug auf dieser Seite', 'dem Werkzeug im Web-Buch'], ['im Werkzeug auf dieser Seite', 'im Werkzeug im Web-Buch'], ['Aus der Simulation auf dieser Seite', 'Aus der Simulation im Web-Buch'],
+  ['das Werkzeug oben', 'das Werkzeug im Web-Buch'], ['ins Werkzeug oben', 'ins Werkzeug im Web-Buch'], ['im Werkzeug oben', 'im Werkzeug im Web-Buch'], ['die Demo oben', 'die Demo im Web-Buch'],
+  ['Grafik in voller Größe öffnen (zum Ausdrucken)', 'Die Grafik in voller Größe zum Ausdrucken findest du im Web-Buch.'],
+  ['Paket öffnen', 'Paket im Web-Buch'],
+  ['Jedes Blatt füllt eine A4-Seite, nur Blatt 9 hat zwei. Die Hinweise über den Blättern werden nicht mitgedruckt.', 'Im Buch stehen manche Blätter zu zweit auf einer Seite. Einzeln druckst du sie im Web-Buch auf der Seite Druckvorlagen.'],
+];
+function druckWorte(w, mehr = []) {
+  $$('a', w).filter((e) => e.textContent.trim() === 'welchen?').forEach((e) => { const v = e.previousSibling; const n = e.nextSibling; if (v?.nodeType === 3) v.nodeValue = v.nodeValue.replace(/\s*\($/, ''); if (n?.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^\)/, ''); e.remove(); });
+  const lauf = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); const knoten = []; while (lauf.nextNode()) knoten.push(lauf.currentNode);
+  knoten.forEach((n) => {
+    let t = n.nodeValue; if (!t.trim() || n.parentElement.closest('style,script')) return;
+    [...DRUCK_WORTE, ...mehr].forEach(([a, b]) => { if (t.includes(a)) t = t.split(a).join(b); });
+    t = t.replace(/(\d) (?=(?:€|\$|Ω|°C|kWh|kg|km\/h|km|cm|mm|m²|MB|V|W|A)(?![\wäöüß]))/g, '$1\u00A0');   // Zahl und Einheit bleiben in einer Zeile
+    if (t !== n.nodeValue) n.nodeValue = t;
+  });
+}
+// Texte zum Kopieren mit Spalten (a | b | c) werden auf Papier zu echten Tabellen
+function textTabellen(w) {
+  $$('.prompt pre', w).forEach((pre) => {
+    const zeilen = pre.textContent.split('\n'); const ist = (z) => (z.match(/\|/g) || []).length >= 3 && /^\s*\||\|\s*$|\S \| \S/.test(z);
+    if (zeilen.filter(ist).length < 2 || !zeilen.some((z, i) => ist(z) && ist(zeilen[i + 1] || ''))) return;
+    const teile = []; let block = [];
+    const fertig = () => { if (block.length > 1) { const zellen = block.filter((z) => !/^[\s|:-]+$/.test(z) || !z.includes('-')).map((z) => z.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())); teile.push(`<div class="tabelle eng text-tab"><table>${zellen.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${esc(c) || '&nbsp;'}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</table></div>`); } else if (block.length) teile.push(esc(block[0]) + '\n'); block = []; };
+    zeilen.forEach((z) => { if (ist(z)) block.push(z); else { fertig(); if (z.trim()) teile.push(`<span class="absatz">${esc(z)}</span>`); } }); fertig();
+    pre.innerHTML = teile.join(''); pre.classList.add('mit-tabelle');
+  });
 }
 // Breite Tabellen und Kästen laufen über beide Spalten, samt Überschrift und kurzem Vorspann (die stünden sonst allein in der
 // rechten Spalte). Kleine Tabellen bleiben in der Spalte.
 function tabellenMessen(w) {
   $$('.tabelle,.text .vorlage:not(.seite-neu)', w).forEach((t) => {
-    if (t.closest('.breit')) return;
+    if (t.closest('.breit,.prompt')) return;
     if (t.classList.contains('tabelle') && !t.closest('.ablauf')) {
       const z = $('tr', t); if (!z || t.closest('.vorlage')) return;
       const spalten = z.cells.length; const jeZeile = t.textContent.length / $$('tr', t).length;
@@ -78,10 +119,10 @@ function deckblatt(titel, unter, klasse = '') {
     <div class="deck-text"><h1>${titel}</h1><p class="deck-unter">${unter}</p><p class="autor">Bernhard Gmeiner</p><p class="klein">Stand: ${esc(D.stand)} · CC BY-SA 4.0 · ${esc(D.basis.replace(/^https?:\/\/|\/$/g, ''))}</p></div></section>`;
 }
 
-function rueckseite(text, was) {
+function rueckseite(text, was, herkunft = '') {
   return `<section class="deckblatt rueckseite">${strickBild(60, 85, [], '#27405e', 'strick')}<div class="rs-kasten">
     <a class="rs-qr" href="${esc(D.basis)}">${D.qr}</a><h2>${esc(D.basis.replace(/^https?:\/\/|\/$/g, ''))}</h2>
-    <p>${text}</p>
+    <p>${text}</p>${herkunft ? `<p>${herkunft}</p>` : ''}
     <p>Du darfst ${was} kopieren, verändern und weitergeben: Lizenz CC BY-SA 4.0, Bernhard Gmeiner, bernhardgmeiner.com.</p>
     <p class="klein">Stand: ${esc(D.stand)} · Instagram: @bernhard_gmeiner</p></div></section>`;
 }
@@ -124,7 +165,7 @@ function heftKeks(k) {
       <ol>${k.kurzHtml.map((x) => `<li>${x}</li>`).join('')}</ol>
     </div>
     <p class="hk-klein"><b>Zeit</b> ${esc(k.zeitText)}${k.brauchstHtml ? `<br><b>Du brauchst</b> ${k.brauchstHtml.replace(/ unten\b/g, ' im Web-Buch')}` : ''}<br><b>Konto</b> ${esc(k.kontoText || konto)}${k.stufe === 'ober' ? ` · <b>nur ${OBER()}</b>` : ''}${idee ? `<br>${idee}` : ''}</p>
-    <a class="hk-qr" href="${esc(adresse(k))}">${k.qr}<span>${k.prompts && k.prompts.length ? 'Zum Prompt' : 'Zum Keks'}</span></a></article>`;
+    <a class="hk-qr" href="${esc(adresse(k))}">${k.qr}<span>${k.prompts && k.prompts.length && !NUR_VORLAGE.has(k.id) ? 'Zum Prompt' : 'Zum Keks'}</span></a></article>`;
 }
 function heftAnfang() {
   const erster = KEKS.t01; const p = erster && erster.prompts && erster.prompts[0];
@@ -132,7 +173,7 @@ function heftAnfang() {
   const liste = (ks) => ks.map((k) => `<span class="ha-keks" style="--guss:${KAP[k.kapitel].guss}"><b>${k.nr}</b> ${esc(k.titel)}</span>`).join('');
   return `<section class="heft-seite heft-anfang"><h1>So fängst du an</h1>
     <ol class="ha-schritte">
-      <li><b>Öffne einen Chatbot.</b> Nimm das KI-Werkzeug, das deine Schule für ${landText('{{Lehrpersonen|Lehrkräfte}}')} freigegeben hat. Gibt es keines, probierst du privat ChatGPT, Claude, Gemini oder Mistral aus. Für den Anfang genügt der Gratis-Tarif.</li>
+      <li><b>Öffne einen Chatbot.</b> Nimm das KI-Werkzeug, das deine Schule für ${landText('{{Lehrpersonen|Lehrkräfte}}')} freigegeben hat. Gibt es keines, probierst du privat ChatGPT, Claude, Gemini oder Mistral Vibe aus. Für den Anfang genügt der Gratis-Tarif.</li>
       <li><b>Such dir einen Keks.</b> So heißen die ${D.kekse.length} Einheiten in diesem Heft. Bei jedem steht, was er bringt, wie lange er dauert und was du tust.</li>
       <li><b>Scann den QR-Code.</b> Er öffnet den Keks im Web-Buch, gratis und ohne Anmeldung. Dort füllst du die Felder aus und kopierst den fertigen Prompt in deinen Chatbot.</li>
       <li><b>Lies das Ergebnis wie einen ersten Entwurf.</b> Rechne nach, lies gegen und streich, was nicht stimmt.</li>
@@ -159,7 +200,7 @@ function heftAnsicht() {
   $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#seiten">← Extras</a> Die Kurzfassung zum Ausdrucken und Weitergeben. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
   <div class="heft">${deckblatt('Das Heft', `${D.kekse.length} Kekse KI für die Schule, kurz gefasst`)}
   ${heftAnfang()}${seiten}
-  ${rueckseite('Dort findest du alle Prompts zum Kopieren und Beispiele für dein Fach, dazu eine fertige Fortbildung in 90 Minuten, Druckvorlagen und eine Übersicht über Werkzeuge. Gratis und ohne Anmeldung.', 'dieses Heft')}</div>`;
-  landAnwenden($('#ansicht'));
+  ${rueckseite('Dort findest du alle Prompts zum Kopieren und Beispiele für dein Fach, dazu eine fertige Fortbildung in 90 Minuten, Druckvorlagen und eine Übersicht über Werkzeuge. Gratis und ohne Anmeldung.', 'dieses Heft', 'Recherchiert, entworfen und gebaut hat es Bernhard Gmeiner gemeinsam mit einer KI, Claude von Anthropic. Mehr dazu steht im Vorwort des Web-Buchs.')}</div>`;
+  landAnwenden($('#ansicht')); druckWorte($('.heft'), [['(siehe „Wenn es nicht klappt“)', '(klär das vorher mit der Schulleitung)']]);
 }
 

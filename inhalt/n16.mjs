@@ -7,9 +7,9 @@ export default {
   schritte: [
     { t: 'Die Schlussaufgabe festlegen', md: `„Kennt den Wintertourismus“ kannst du nicht überprüfen. Schreib auf, was jede:r am Ende allein macht, in welcher Zeit und mit welchem Material auf dem Tisch.` },
     { t: 'Aufschreiben, woran es hakt', md: `Meistens weißt du aus früheren Jahren, wo eine Klasse bei diesem Thema hängen bleibt. Ist das Thema neu für dich, schick zuerst den zweiten Prompt ab.` },
-    { t: 'Prompt abschicken und einen Ablauf wählen', md: `Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
+    { t: 'Prompt abschicken und einen Ablauf wählen', md: `Zuerst fragt dich der Chatbot, was ihm fehlt, dann kommen die Abläufe. Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
     { t: 'Streichen', md: `In der zweiten Spalte soll pro Stunde ein einziges Verb stehen. Stehen trotzdem vier dort, sind das vier Arbeitsphasen, zu viele für eine Stunde. Behalte die Tätigkeit, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
-    { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat: „Arbeite Stunde 1 aus.“ In dieser Stunde {{zeigst du auch die Schlussaufgabe her|zeigst du der Klasse auch die Schlussaufgabe}}. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
+    { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat, welchen Ablauf du nimmst und was du gestrichen hast, und dann: „Arbeite Stunde 1 aus.“ In dieser Stunde {{zeigst du auch die Schlussaufgabe her|zeigst du der Klasse auch die Schlussaufgabe}}. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
   ],
 
   prompts: [
@@ -103,13 +103,13 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
       stufe: 6,
       felder: {
         stunden: '6 Stunden zu {{50|45}} Minuten',
-        thema: 'Past simple, „My weekend“',
+        thema: 'Past Simple, „My weekend“',
         schluss: 'Jede:r erzählt zwei Minuten lang von einem Wochenende, echt oder erfunden, mit mindestens sechs Verben in der Vergangenheit. Erlaubt ist ein Zettel mit fünf Stichwörtern.',
         vorwissen: 'present simple, Wochentage und Uhrzeiten, rund 20 Verben',
         haengen: '„I didn’t went“ und „Did you went?“',
         pflicht: 'regelmäßige und zehn unregelmäßige Verben, Fragen mit did',
       },
-      md: `**Past simple, {{6. Schulstufe|6. Klasse}}, 6 Stunden.** Am Ende erzählt jede:r zwei Minuten lang von einem Wochenende.
+      md: `**Past Simple, {{6. Schulstufe|6. Klasse}}, 6 Stunden.** Am Ende erzählt jede:r zwei Minuten lang von einem Wochenende.
 
 **Darauf achtest du:** In Ablauf A wurde in drei von vier Übungsstunden geschrieben. Halt die zweite Spalte neben die Schlussaufgabe. Wird am Ende gesprochen, tauschst du den Lückentext gegen eine Stunde aus Ablauf B: „Erzählt zu fünf Bildern, was Tom am Samstag gemacht hat, zuerst mit der Verbliste, dann ohne.“`,
     },
@@ -138,7 +138,7 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
 
 In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“
 
-Noch etwas spricht dagegen, den Plan unverändert zu übernehmen: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten (Vorabdruck, siehe [Forschung](#s-forschung)).` },
+Auch das Vorbereiten mit KI kann etwas kosten: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten (Vorabdruck, siehe [Forschung](#s-forschung)).` },
   ],
 
   klapptNicht: [
@@ -155,6 +155,8 @@ Noch etwas spricht dagegen, den Plan unverändert zu übernehmen: An einer türk
   ],
 
   bleibt: `Die Schüler:innen kennen die Schlussaufgabe seit der ersten Stunde und haben nach jeder Stunde eine Frage dazu allein beantwortet. Lies diese Antworten nebeneinander. Steht überall derselbe Satz, haben sie ihn vermutlich von der Tafel. Dann stell die Frage in der nächsten Stunde noch einmal, mit einem anderen Beispiel.`,
+
+  quellen: `Vom Ende her planen: bekannt als Backward Design (Grant Wiggins, Jay McTighe).`,
 
   kollegium: [
     'Können sich zwei Parallelklassen auf dieselbe Schlussaufgabe einigen und verschiedene Wege dorthin gehen?',

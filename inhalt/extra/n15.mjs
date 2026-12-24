@@ -6,10 +6,10 @@ export default {
     ausTitel: 'Was beim Probelösen auffällt',
     aus: `Lösungsblatt: „Ab 11 Minuten ist Anbieter 1 günstiger.“
 
-Probelösung: „Anbieter 1 ist bei jeder Fahrt günstiger, die länger als 10 Minuten dauert. […] Es fehlt: wie angefangene Minuten verrechnet werden.“
+Probelösung im neuen Chat: „Zählen nur volle Minuten, lautet die Antwort ‚ab 11 Minuten‘. Zählen auch Teile von Minuten, lautet sie ‚bei mehr als 10 Minuten‘. […] Es fehlt die Angabe, ob nach vollen Minuten abgerechnet wird.“
 
 Neu: „Jede angefangene Minute wird voll verrechnet. Ab wie vielen verrechneten Minuten ist Anbieter 1 günstiger?“`,
-    von: 'Antwort von Claude, Dezember 2026, gekürzt',
+    von: 'Beide Antworten von Claude, Dezember 2026, gekürzt; der zweite Chat kannte das Lösungsblatt nicht',
   },
   passt: [['n02', 'vorher in drei Formen üben'], ['t12', 'nach der Rückgabe gezielt nachüben']],
 };
