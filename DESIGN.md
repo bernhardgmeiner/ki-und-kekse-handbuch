@@ -58,7 +58,7 @@ Bilder gibt es zwei Arten: den Pixel-Keks (SVG, harte Kanten, `image-rendering: 
 - **Themenzeile** (`.themen a`): Kapitel mit 10 px Guss am linken Rand und Anzahl rechts.
 - **Karte** (`.karte`): Keks, Titel, ein Satz Nutzen, Zeit, rechts oben „Merken“. Nur in der Liste.
 - **Keks-Kopf** (`.keks-kopf`): Gussfläche mit Strick, Titel und Nutzen. Darunter die Daten: Danach hast du, Zeit, Du brauchst, Konto.
-- **Probe** (`.probe`): Kasten direkt unter dem Kopf mit einem echten Stück Vorlage und Ergebnis, samt Herkunft.
+- **Beispiel** (`.bsp`): Abschnitt „Ein Beispiel“ nach der Einleitung. Ein, zwei Sätze Ausgangslage, zwei Kästen mit kurzer Überschrift und ganzen Sätzen (der zweite, `.k.gut`, ist hervorgehoben und trägt das Ergebnis; mit `.gleich` sind beide gleichrangig), ein fetter Satz, klein die Herkunft.
 - **Prompt-Kasten**: Felder oben, fertiger Prompt darunter, ein Knopf „Prompt kopieren“. Sind Felder leer, hängt der Prompt eine Bitte um Nachfrage an.
 - **Kasten** (`.kasten`): Gussfläche für „Was bleibt bei den Schüler:innen?“ und für Hinweise.
 
@@ -66,9 +66,9 @@ Bilder gibt es zwei Arten: den Pixel-Keks (SVG, harte Kanten, `image-rendering: 
 
 Vier Orte, immer erreichbar: Kekse, Pakete, Extras, Gemerkt. Am Handy liegen sie unten in Daumenhöhe, ab 721 px im Kopf. „Suchen“ steht immer rechts oben und führt zur Liste.
 
-Die Startseite sagt in einer Zeile, was das ist. Darunter steht „Ich brauche …“ mit acht Anliegen in Alltagsworten, dann alle Kekse nach Thema. Suche und Filter liegen auf einer eigenen Seite (`#alle`, pro Kapitel `#thema-<id>`).
+Die Startseite sagt in einer Zeile, was das ist. Darunter steht „Ich brauche …“ mit neun Anliegen in Alltagsworten, dann alle Kekse nach Thema. Suche und Filter liegen auf einer eigenen Seite (`#alle`, pro Kapitel `#thema-<id>`).
 
-Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Als probiert abhaken“), daneben „Merken“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt. Am Ende stehen zwei Kekse, die dazu passen, mit einem Grund.
+Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Merken“), daneben „Merken“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt. Am Ende stehen zwei Kekse, die dazu passen, mit einem Grund.
 
 Jeder Keks hat eine eigene Adresse (`k/<slug>/`) mit eigenem Vorschaubild (`teilbilder.mjs`); sie führt ins Buch.
 
@@ -88,7 +88,7 @@ Satzspiegel A4, zwei Spalten, Figtree 9,3 bis 10 pt, Nebentexte ab 8 pt. Guss al
 
 ## 7. Sprache der Oberfläche
 
-Du-Form, kurze Sätze, Verben. Knöpfe sagen, was passiert: „Prompt kopieren“, „In die Dose“, „Als probiert abhaken“. Österreichische Schulwörter stehen im Länder-Schalter (`{{Schularbeit|Klassenarbeit}}`). Gegendert wird mit Doppelpunkt. Der Monat heißt Jänner. Die Einheiten heißen Kekse.
+Du-Form, kurze Sätze, Verben. Knöpfe sagen, was passiert: „Prompt kopieren“, „Merken“, „Weiterschicken“. Österreichische Schulwörter stehen im Länder-Schalter (`{{Schularbeit|Klassenarbeit}}`). Gegendert wird mit Doppelpunkt. Der Monat heißt Jänner. Die Einheiten heißen Kekse.
 
 ## 8. Was hier nie vorkommt
 

@@ -18,7 +18,7 @@ const land = args.includes('de') ? 'de' : 'at';
 const was = args.find((a) => /^(buch|heft|alles)$/.test(a)) || 'alles';
 const ADRESSE = `http://localhost:${process.env.PORT || 8770}/`;
 const STUFEN = ['weit', 'normal', 'eng', 'knapp', 'dicht'];
-const ZIEL = 'statisch/pdf'; mkdirSync(ZIEL, { recursive: true });
+const ZIEL = process.env.PDFZIEL || 'statisch/pdf'; mkdirSync(ZIEL, { recursive: true });
 
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const p = await b.newPage();

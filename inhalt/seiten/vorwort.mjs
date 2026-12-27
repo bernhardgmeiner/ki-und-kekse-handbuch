@@ -17,7 +17,7 @@ Im Web-Buch stellst du unter [„Extras“](#seiten) dein Fach und dein Land ein
 
 ## Wie das Buch entstanden ist
 
-Überlegt, ausgewählt und entworfen habe ich die Kekse. Beim Schreiben, Umschreiben, Redigieren und Strukturieren war es eine Koproduktion mit Claude, einer KI von Anthropic, auch die Website ist so entstanden. Ich habe jeden Keks gelesen, geändert und verantworte jeden Satz. Wo eine Zahl aus zweiter Hand stammt, steht das dabei. Wo ich weiß, von wem eine Idee stammt, steht der Name beim Keks. Unter vielen Beispielen steht „von Claude“, weil ich dieses Werkzeug verwende. Eine Empfehlung für die Klasse ist das nicht, denn Claude ist erst ab 18 erlaubt; die meisten Prompts gehen mit jedem Chatbot.
+Überlegt, ausgewählt und entworfen habe ich die Kekse. Beim Schreiben, Umschreiben, Redigieren und Strukturieren war es eine Koproduktion mit Claude, einer KI von Anthropic, auch die Website ist so entstanden. Ich habe jeden Keks gelesen, geändert und verantworte jeden Satz. Wo eine Zahl aus zweiter Hand stammt, steht das dabei. Wo ich weiß, von wem eine Idee stammt, steht der Name beim Keks. Unter vielen Beispielen steht „Chatbot Claude“, weil ich diesen verwende. Eine Empfehlung für die Klasse ist das nicht, denn Claude ist erst ab 18 erlaubt; die meisten Prompts gehen mit jedem Chatbot.
 
 Sechs Kekse gehen auf meinen Kollegen Alexander Starkl zurück: {{keks:t07}}, {{keks:t09}}, {{keks:t13}}, {{keks:t17}}, {{keks:t20}} und {{keks:t21}}. Danke dafür! Folg ihm unbedingt auf Instagram: Unter [@starkler.unterricht](https://www.instagram.com/starkler.unterricht/) veröffentlicht er immer wieder extrem spannende Ideen für den Unterricht.
 

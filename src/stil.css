@@ -183,10 +183,13 @@ details.hilfe p:last-child{margin:0}
 .demo{width:100%;height:560px;border:2px solid var(--text);background:#fff}
 .passt{max-width:68ch;margin:40px 0 0}.passt h2{margin:0 0 10px;font-size:20px;font-weight:800}
 .bsp{margin:26px 0 8px}.text .bsp h2{margin-top:0}.bsp .auf{margin:0 0 12px}
-.bsp .k{padding:12px 16px 14px;border:2px solid var(--linie);background:#fff}.bsp .k.gut{margin-top:10px;border:2px solid var(--text);border-left:8px solid var(--guss)}
+.bsp .k{padding:12px 16px 14px;border:2px solid var(--linie);background:#fff}.bsp .k.gut{margin-top:10px}
 .text .bsp h3{margin:0 0 6px;font-size:16px;font-weight:800}
 .bsp .k p,.bsp .k ul,.bsp .k ol{margin:0 0 8px;font-size:17px;line-height:1.5}.bsp .k>:last-child{margin-bottom:0}
 .bsp .merk{margin:14px 0 0;font-weight:700}.text .bsp .von{margin:6px 0 0;font-size:14px;color:var(--leise)}
+.bsp img{display:block;width:100%;height:auto;margin:0 0 8px}
+@media screen{.bsp .k.gut{border:2px solid var(--text);box-shadow:inset 8px 0 0 var(--guss)}.bsp.gleich .k.gut{border:2px solid var(--linie);box-shadow:none}.bsp p,.bsp li{text-wrap:pretty}.bsp .merk{text-wrap:balance}.keks-kopf h1{display:flow-root}}
+@media (min-width:720px){.bsp img{max-width:360px}}
 .prompt pre .nachfrage{color:var(--leise)}
 #hinweis{position:fixed;left:50%;bottom:20px;z-index:45;width:min(94vw,560px);transform:translateX(-50%);padding:12px 16px;background:var(--text);color:var(--creme);font-size:16px;line-height:1.4}
 #hinweis a,#hinweis button{color:var(--gelb);font-weight:700}#hinweis button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline}#hinweis textarea{display:block;width:100%;margin-top:8px;color:var(--text)}
@@ -293,7 +296,7 @@ table.raster td{width:10%;height:34px}
   .stapel thead{display:none}
   .text .stapel tr{margin:0 0 10px;padding:10px 12px;background:var(--papier);border:2px solid var(--linie)}
   .text .stapel td{border:0;padding:3px 0}
-  .stapel td:first-child{font-size:17px}
+  .stapel td:first-child{font-size:17px;font-weight:800}
   .stapel td:not(:first-child)::before{content:attr(data-k) ": ";font-weight:700}
 }
 /* Druckvorlagen: ein Blatt = eine A4-Seite */

@@ -380,9 +380,10 @@ const ohneHtml = (t) => String(t).replace(/<span class="land-wort" data-at="([^"
 const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(ohneHtml(titel))}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}-${name}">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
-// „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
-const beispielKasten = (k) => (!k.bsp ? '' : `<section class="bsp"><h2>Ein Beispiel</h2><p class="auf">${k.bsp.aufHtml}</p>
-    <div class="k"><h3>${esc(landText(k.bsp.at))}</h3>${k.bsp.aHtml}</div><div class="k gut"><h3>${esc(landText(k.bsp.bt))}</h3>${k.bsp.bHtml}</div>
+// „Ein Beispiel“: Ausgangslage, zwei Kästen, ein fetter Satz, Herkunft; steht nach der Einleitung (Inhalt in inhalt/beispiel/)
+const bspBild = (b) => (b ? `<img src="${b.src}" alt="${esc(b.alt)}" width="560" height="360">` : '');
+const beispielKasten = (k) => (!k.bsp ? '' : `<section class="bsp${k.bsp.gleich ? ' gleich' : ''}"><h2>Ein Beispiel</h2><p class="auf">${k.bsp.aufHtml}</p>
+    <div class="k"><h3>${esc(landText(k.bsp.at))}</h3>${bspBild(k.bsp.aBild)}${k.bsp.aHtml}</div><div class="k gut"><h3>${esc(landText(k.bsp.bt))}</h3>${bspBild(k.bsp.bBild)}${k.bsp.bHtml}</div>
     <p class="merk">${k.bsp.merkHtml}</p>${k.bsp.von ? `<p class="von">${esc(landText(k.bsp.von))}</p>` : ''}</section>`);
 const hauptPrompt = (k) => k.prompts.find((p) => p.id === k.haupt) || k.prompts[0];
 function keksHtml(k, buch) {
@@ -392,7 +393,7 @@ function keksHtml(k, buch) {
   <article id="${buch ? 'b-' + k.slug : 'keks'}"${!buch && k.satz ? ` class="satz-${k.satz[Z.land === 'de' ? 1 : 0]}"` : ''} data-nr="${k.nr}" style="--guss:${kap.guss}">
   <header class="keks-kopf">
     <div class="oben">${keksSvg(kap.guss, getan(k.id))}<span class="nur-druck">Keks <b>${k.nr}</b><span class="oben-kap"> · ${esc(kap.titel)}</span></span></div>
-    <h1>${esc(k.titel)}</h1><p class="nutzen">${k.nutzenHtml}</p>
+    <h1>${esc(k.titel).replace('Gruppen-Zufall', '<span style="white-space:nowrap">Gruppen-Zufall</span>')}</h1><p class="nutzen">${k.nutzenHtml}</p>
     ${kopfQr(k)}
   </header>
   <dl class="daten"${datenSpalten([k.zeitText, k.brauchstHtml, k.stufe === 'ober' ? OBER(k) + (k.jung ? '; ' + k.jung : '') : '', k.kontoText || konto, k.stand])}>
@@ -447,7 +448,7 @@ function keksHtml(k, buch) {
   ${buch ? '' : passtDazu(k)}`;
   return h;
 }
-const KURZ_H2 = [[/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Kopieren'], [/^Der Prompt/, 'Prompt'], [/^Der Baukasten/, 'Baukasten'], [/Fach/, 'Beispiele'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
+const KURZ_H2 = [[/^Ein Beispiel$/, 'Beispiel'], [/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Kopieren'], [/^Der Prompt/, 'Prompt'], [/^Der Baukasten/, 'Baukasten'], [/F[aä]ch/, 'Fächer'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
 function keksSeite(k) {
   $('#ansicht').innerHTML = keksHtml(k, false); landAnwenden($('#ansicht'));
   const z = $('#sprung-zeile'); if (z) z.innerHTML = $$('#ansicht .text h2').map((h, i) => { const m = KURZ_H2.find(([re]) => re.test(h.textContent)); return m ? `<button class="chip" data-tun="sprung" data-ziel="${i}">${m[1]}</button>` : ''; }).join('');

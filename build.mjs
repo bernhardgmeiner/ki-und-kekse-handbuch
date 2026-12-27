@@ -38,6 +38,8 @@ const balken = (s) => auto(s).replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '{{$1¦$2}}'
 const land = (html) => html.replace(/<(p|li)>\{\{nur (at|de)\}\}\s*/g, '<$1 class="nur-$2">').replace(/\{\{([^|¦}]*)[|¦]([^}]*)\}\}/g, (_, at, de) => (/</.test(at + de) ? `<span class="nur-at">${at}</span><span class="nur-de" hidden>${de}</span>` : `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`));
 const apo = (s) => s.replace(/(geht|Probier|gibt|wär|hab|klappt)'s\b/g, '$1’s').replace(/(\d) (?=(?:Ω|V|A|W|kWh|kg|g|m|km|cm|mm|€|\$|°C|%)(?![\wäöüß]))/g, '$1\u00a0');   // Zahl und Einheit bleiben in einer Zeile
 const md = (s) => land(marked.parse(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+// Zahl und Einheit nicht am Zeilenende trennen (für die Beispiele)
+const fest = (s) => String(s).replace(/(\d) (?=(?:Euro|Minuten?|Stunden?|Jahren?|Uhr|Metern?|Prozent|Watt)\b)/g, '$1\u00a0').replace(/\b(Stunde|Nummer|Aufgabe|Anbieter|Zeile|Frage) (?=\d)/g, '$1\u00a0');
 const mdZeile = (s) => land(marked.parseInline(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
 const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{nur (at|de)\}\}/g, ' ').replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
 const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -141,12 +143,14 @@ for (const k of roh) {
     if (x.passt) { for (const [id] of x.passt) if (!KEKSE.some((y) => y.id === id)) throw new Error(`Keks ${k.id}: „passt“ verweist auf unbekannten Keks ${id}`); k.passt = x.passt.map(([id, g]) => [id, auto(g)]); }
     such = such.concat(x.danach);
   }
-  // inhalt/beispiel/<id>.mjs: { auf, a: { t, md }, b: { t, md }, merk, von, vor } – steht nach der Einleitung, mit „vor“ vor der Überschrift dieses Namens
+  // inhalt/beispiel/<id>.mjs: { auf, a: { t, md, bild, alt }, b: { … }, merk, von, vor, gleich }
+  // Steht nach der Einleitung, mit „vor“ vor der Überschrift dieses Namens. „gleich: true“: zwei gleichrangige Kästen, keiner hervorgehoben.
   const bspDatei = `./inhalt/beispiel/${k.id}.mjs`;
   if (existsSync(bspDatei)) {
     const x = (await import(bspDatei)).default;
     for (const f of ['auf', 'a', 'b', 'merk']) if (!x[f]) throw new Error(`Beispiel ${k.id}: ${f} fehlt`);
-    k.bsp = { aufHtml: mdZeile(auto(x.auf)), at: auto(x.a.t), aHtml: mdT(x.a.md), bt: auto(x.b.t), bHtml: mdT(x.b.md), merkHtml: mdZeile(auto(x.merk)), von: x.von && auto(x.von) };
+    const bild = (y) => (y.bild ? { src: 'data:image/jpeg;base64,' + readFileSync(`./inhalt/beispiel/bild/${y.bild}.jpg`).toString('base64'), alt: y.alt } : undefined);
+    k.bsp = { aufHtml: mdZeile(fest(auto(x.auf))), at: auto(x.a.t), aHtml: mdT(fest(x.a.md)), aBild: bild(x.a), bt: auto(x.b.t), bHtml: mdT(fest(x.b.md)), bBild: bild(x.b), merkHtml: mdZeile(fest(auto(x.merk))), von: x.von && auto(x.von), gleich: !!x.gleich };
     if (k.teile) {
       const re = x.vor ? new RegExp(`<h2[^>]*>${x.vor}</h2>`) : /<h2/;
       const i = k.teile.findIndex((t) => t.art === 'html' && re.test(t.html));
