@@ -2,7 +2,7 @@
 export default {
   id: 't01',
   brauchst: 'einen Chatbot ([welchen?](#s-einstieg))',
-  einstieg: `Wenn du einem Chatbot nur „Mach mir einen Einstieg zur Industrialisierung“ schreibst, weiß er nicht, was deine Klasse schon kennt und wie viel Zeit du hast. Er antwortet trotzdem, und zwar mit etwas, das in jeder Klasse halbwegs geht.
+  einstieg: `Wenn du einem Chatbot nur einen einzigen Satz schreibst, weiß er nicht, was deine Klasse schon kennt und wie viel Zeit du hast. Er antwortet trotzdem, und zwar mit etwas, das in jeder Klasse halbwegs geht.
 
 Was ihm fehlt, musst du nicht selbst herausfinden. Bitte ihn am Ende deines Prompts (so heißt der Auftrag, den du ihm schreibst), zuerst nachzufragen.`,
 

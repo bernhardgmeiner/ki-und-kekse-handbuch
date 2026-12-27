@@ -6,13 +6,13 @@ export default {
     biologie: { md: `**Biologie.** Am Anfang „Paare zuordnen“ mit Organ und Aufgabe, vor dem Test dieselbe Liste als „Lernkarten“. Bilder lässt du weg oder lieferst sie selbst. Generierte Abbildungen von Zellen und Organen sind oft falsch beschriftet.` },
   },
   klapptNicht: [
-    { p: 'Im Spiel tauchen Inhalte auf, die ich nicht eingegeben habe.', l: `Schreib: „Entferne alle Inhalte, die nicht in meiner Liste stehen, und zeig mir die Liste, die du verwendest.“ Der Prompt verbietet das Erfinden, trotzdem kommt es vor.` },
+    { p: 'Im Spiel tauchen Inhalte auf, die ich nicht eingegeben habe.', l: `Schreib: „Entferne alle Inhalte, die nicht in meiner Liste stehen, und zeig mir die Liste, die du verwendest.“` },
     { p: 'Die Vorschau erscheint nicht.', l: `Nimm denselben Prompt in einem der anderen genannten Werkzeuge. Ob die Vorschau erscheint, hängt vom Konto ab und ändert sich (Stand Dezember 2026).` },
     { p: 'Das Spiel läuft am Beamer, am Handy nicht.', l: `Schreib im Folgeauftrag, auf welchem Gerät was nicht geht: „Am Handy im Hochformat sind die Karten zu klein zum Antippen.“` },
     { p: 'Nach fünf Runden ist es schlechter als nach zwei.', l: `Fang einen neuen Chat an, füg den Prompt ein und schreib dazu, welche zwei Änderungen sich bewährt haben und was schiefging. Dasselbe hilft, wenn ein Fehler dreimal wiederkommt.` },
   ],
   weiter: [
-    { t: 'Die Klasse liefert die Inhalte', md: `Jede Gruppe schreibt acht Paare oder Fragen zum Stoff auf Papier, du prüfst sie und baust daraus das Spiel für die Parallelklasse. Beim Schreiben der Aufgaben wiederholen die Gruppen den Stoff.` },
+    { t: 'Die Klasse liefert die Inhalte', md: `Jede Gruppe schreibt acht Paare oder Fragen zum Stoff auf Papier, du prüfst sie und baust daraus das Spiel für die Parallelklasse.` },
     { t: 'Eine Simulation statt eines Spiels', md: `Wo es um Zusammenhänge geht, passt ein Modell mit Schiebereglern besser als ein Quiz. Wie das geht, steht im [Keks „Eine Simulation mit Schiebereglern“](#k-eine-simulation-mit-schiebereglern).` },
   ],
   bleibt: `Nach dem Spiel sieht jede:r in der Übersicht, was beim ersten Versuch richtig war und was noch offen ist. Die offenen Einträge schreiben die Schüler:innen ohne Gerät noch einmal aus dem Kopf auf. Kommen sie beim Zuordnen auf alles und beim Aufschreiben auf nichts, haben sie nur wiedererkannt. Dann ist es Zeit für „Lückentext“ oder „Lernkarten“.`,

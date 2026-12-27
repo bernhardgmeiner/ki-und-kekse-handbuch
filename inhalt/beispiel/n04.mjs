@@ -1,8 +1,8 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Die Klasse liest einen Text über die Julikrise 1914. Dazu bekommt sie drei kurze Zusammenfassungen, und jede führt in die Irre. Hier eine davon.`,
-  a: { t: `Das steht im Text`, md: `„Serbien nimmt die meisten Forderungen an, eine nicht. Am 28. Juli erklärt Wien den Krieg.“` },
-  b: { t: `Das steht in der Zusammenfassung`, md: `„Serbien lehnte die Forderungen ab.“` },
-  merk: `Das klingt glaubwürdig. Dass Serbien nur eine einzige Forderung abgelehnt hat, merkt man erst beim Nachlesen im Original.`,
-  von: `Zusammenfassung von Claude, Dezember 2026, gekürzt`,
+  auf: `Die Klasse hat einen Text über die Julikrise 1914 gelesen und bekommt dazu die drei Zusammenfassungen A, B und C. Ein Satz aus B:`,
+  a: { t: `Aus Zusammenfassung B`, md: `„Serbien lehnte die Forderungen ab.“` },
+  b: { t: `Der Beweis im Text`, md: `„Serbien nahm die meisten Forderungen an, einige mit Vorbehalt. Eine lehnte es ab […].“` },
+  merk: `Die Stelle im Text sucht die Klasse selbst. Erst mit ihr kann sie zeigen, was an der Zusammenfassung schief ist.`,
+  von: `Text für dieses Buch geschrieben, Zusammenfassung vom Chatbot Claude, Dezember 2026, beides gekürzt`,
 };

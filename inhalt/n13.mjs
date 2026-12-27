@@ -2,7 +2,7 @@
 export default {
   id: 'n13',
   brauchst: 'die vier Kärtchen unten und Druckvorlage 6, beides ausgedruckt; kein Gerät',
-  einstieg: `„Vielleicht gibt es meinen Traumberuf Grafikerin in zehn Jahren gar nicht mehr“, sagt eine Schülerin in meiner Kolumne [Eine Woche KI im Klassenzimmer](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren). Im Herbst 2026 erschienen zwei Auswertungen deutscher Forschungsinstitute zu dieser Frage. Die eine meldet bei jungen Beschäftigten minus 3,8 Prozent, die andere minus 14, und beide stützen sich auf Daten der Bundesagentur für Arbeit. Wie das zusammenpasst, klärt die Klasse mit vier Kärtchen. Sie fragt jedes Mal: Wer hat was gezählt, und was beweist die Zahl nicht?`,
+  einstieg: `„Vielleicht gibt es meinen Traumberuf Grafikerin in zehn Jahren gar nicht mehr“, sagt eine Schülerin in meiner Kolumne [Eine Woche KI im Klassenzimmer](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren). Im Herbst 2026 haben zwei deutsche Forschungsinstitute dazu Zahlen vorgelegt. In Berufen, in denen KI viel übernehmen könnte, zählt das eine 3,8 Prozent weniger junge Vollzeitbeschäftigte, das andere 14 Prozent weniger. Beide stützen sich auf Daten der Bundesagentur für Arbeit. Wie das zusammenpasst, klärt die Klasse mit vier Kärtchen. Sie fragt jedes Mal: Wer hat was gezählt, und was beweist die Zahl nicht?`,
 
   schritte: [
     { t: 'Kärtchen austeilen', md: `Jedes Zweierteam bekommt Kärtchen 1 und 2 und dazu entweder 3 oder 4. Den Text findest du unten.` },
@@ -52,7 +52,7 @@ Das IAB zählt 20- bis 29-Jährige und vergleicht mit weniger betroffenen Berufe
   beispiele: {
     geographie: {
       stufe: 10,
-      md: `**{{Geographie und wirtschaftliche Bildung|Wirtschaft, Politik}}, {{10. Schulstufe|10. Klasse}}.** Häng die Frage an: Was verändert einen Arbeitsmarkt außer Technik? Die Klasse sammelt (Konjunktur, Demografie, Ausbildungsdauer, Energiepreise) und überlegt, welcher Faktor welches Kärtchen miterklären könnte.`,
+      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde, auch Wirtschaft oder Politik}}, {{10. Schulstufe|10. Klasse}}.** Häng die Frage an: Was verändert einen Arbeitsmarkt außer Technik? Die Klasse sammelt (Konjunktur, Demografie, Ausbildungsdauer, Energiepreise) und überlegt, welcher Faktor welches Kärtchen miterklären könnte.`,
     },
     mathematik: {
       stufe: 10,

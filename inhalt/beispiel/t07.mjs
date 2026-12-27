@@ -1,10 +1,10 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `An der Tafel steht der Wasserkreislauf, das letzte Wort ist verwischt. Du fotografierst die Tafel und gibst das Bild dem Chatbot.`,
-  a: { t: `Das ist auf dem Foto zu lesen`, md: `„4. Wasser fließt zurück: Bäche, Flüsse, …“` },
-  b: { t: `Das schreibt der Chatbot`, md: `„4. Wasser fließt zurück: Bäche, Flüsse, (unleserlich?) Vermutung: Grundwasser“
+  auf: `An der Tafel steht der Wasserkreislauf in vier Punkten, in Punkt 4 ist ein Wort verwischt. Du fotografierst die Tafel, und der Chatbot macht aus dem Foto einen getippten Hefteintrag.`,
+  a: { t: `Punkt 4 auf dem Foto`, md: `„4. Wasser fließt zurück: Bäche, Flüsse,“ und danach ein Wort, das verwischt ist.` },
+  b: { t: `Punkt 4 im Hefteintrag`, md: `„4. Wasser fließt zurück: Bäche, Flüsse, (unleserlich?) Vermutung: Grundwasser“
 
-Darunter stehen drei Wiederholungsfragen, zum Beispiel: „Am Morgen ist auf dem Schulhof eine große Pfütze. Am Mittag scheint die Sonne, und die Pfütze ist weg. Ist das Wasser verloren gegangen?“` },
-  merk: `Der Eintrag ist fast fertig. Du schaust nach, ob „Grundwasser“ stimmt, und vergleichst den Rest mit dem Foto.`,
-  von: `Antwort von Claude, Dezember 2026, gekürzt. Das Tafelbild ist für dieses Beispiel am Computer gezeichnet.`,
+Unter den Eintrag schreibt der Chatbot drei Wiederholungsfragen, zum Beispiel: „Am Morgen ist auf dem Schulhof eine große Pfütze. Am Mittag scheint die Sonne, und die Pfütze ist weg. Ist das Wasser verloren gegangen?“` },
+  merk: `Der Chatbot sagt dazu, wo er nur rät. Dieses Wort trägst du selbst ein, dann geht der Eintrag an die zwei Kinder, die gefehlt haben.`,
+  von: `Antwort vom Chatbot Claude, Dezember 2026, gekürzt. Das Tafelbild ist für dieses Beispiel am Computer gezeichnet.`,
 };

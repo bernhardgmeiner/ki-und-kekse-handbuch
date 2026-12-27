@@ -1,10 +1,8 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Der Chatbot hat 20 Übungsaufgaben zum Passiv entworfen. Du löst sie selbst, bevor er die App baut, und bei Aufgabe 3 stimmt etwas nicht.`,
-  a: { t: `So steht sie in der Tabelle`, md: `These phones \\_\\_\\_ (make) in South Korea.
-
-Lösung: are made` },
-  b: { t: `Das fällt dir auf`, md: `„Were made“ ist hier auch richtig. Die App hätte es als Fehler gewertet. Du schreibst dem Chatbot: „Aufgabe 3: Schreib in die Klammer ‚make, {{present simple|simple present}}‘. Dann bau die App.“` },
-  merk: `Solche Aufgaben findest du nur, wenn du alle 20 selbst löst.`,
-  von: `Aufgabe von Claude, Dezember 2026. Die {{Schularbeit|Klassenarbeit}} dazu ist erfunden.`,
+  auf: `Aus deiner Englisch-{{Schularbeit|Klassenarbeit}} hat ein Chatbot eine Übungs-App gebaut. Eine Schülerin öffnet sie am Handy und tippt ein, wie viele Punkte sie in jedem Bereich hatte.`,
+  a: { t: `Die App sagt ihr, wo sie anfängt`, md: `„Am meisten fehlt dir bei Passive Voice (3 von 10). Fang dort an.“` },
+  b: { t: `Dann übt sie genau das`, md: `„The letters \\_\\_\\_ yesterday.“ Sie tippt auf „was sent“ und darf es noch einmal versuchen. Nach „were sent“ steht dort: „‚The letters‘ ist Mehrzahl, deshalb ‚were‘.“` },
+  merk: `Jede:r übt dort, wo die meisten Punkte fehlen. Die Aufgaben schreibt der Chatbot, und du löst jede selbst, bevor er die App baut.`,
+  von: `Aus der Demo-App zu diesem Keks. Die Schülerin ist erfunden.`,
 };

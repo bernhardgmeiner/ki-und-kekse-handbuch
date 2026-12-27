@@ -1,12 +1,12 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Zwei Teams wollen eine Durchsage fürs Schulfest. Das eine schreibt dem Chatbot einen Satz, das andere sagt genau, was es braucht.`,
-  a: { t: `Der kurze Auftrag`, md: `„Schreib eine Durchsage fürs Schulfest.“
+  auf: `Reverse Prompting: Am Beamer steht ein Bild, das du vorher mit dem Chatbot erzeugt hast. Es zeigt einen Leuchtturm bei Sturm, als Linolschnitt in Dunkelblau und Ocker, von unten gesehen. Die Teams raten, welcher Auftrag dahintersteckt.`,
+  a: { t: `Team A schreibt`, md: `„Leuchtturm im Sturm, cool gezeichnet“
 
-Das kommt zurück: „Für das leibliche Wohl ist am Buffet im Schulhof gesorgt, und um [Uhrzeit] beginnt auf der Bühne unser buntes Programm.“` },
-  b: { t: `Der genaue Auftrag`, md: `„Schreib eine Durchsage fürs Schulfest: für Zehnjährige, höchstens zwei Sätze. Um 14 Uhr beginnt beim Brunnen die Schnitzeljagd, mitbringen soll man einen Stift.“
+Technik, Farben und Blickwinkel fehlen. Die sucht der Chatbot dann selbst aus.` },
+  b: { t: `Team B schreibt`, md: `„Zeichne einen Leuchtturm im Sturm, gedruckt wie mit einem Stempel, nur in Blau und Gelb, von unten gesehen“
 
-Das kommt zurück: „Um 14 Uhr startet beim Brunnen die Schnitzeljagd! Kommt hin und nehmt einen Stift mit, mehr braucht ihr nicht.“` },
-  merk: `Das Buffet und die Bühne hat der Chatbot dazuerfunden. Was im Auftrag fehlt, denkt er sich aus.`,
-  von: `Antworten von Claude, Dezember 2026, die erste gekürzt. Die Aufträge sind erfunden.`,
+Das Wort Linolschnitt kennt das Team nicht, aber es beschreibt, was es sieht.` },
+  merk: `Du tippst beide Aufträge ein. An den Unterschieden zum Original sieht die Klasse, welche Angaben auf dem Zettel gefehlt haben.`,
+  von: `Die Aufträge der Teams sind erfunden. Den Prompt für das Bild findest du weiter unten.`,
 };

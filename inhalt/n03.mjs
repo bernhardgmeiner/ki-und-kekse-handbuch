@@ -2,7 +2,7 @@
 export default {
   id: 'n03',
   brauchst: 'eine Aufgabe, die du schon stellst, und einen Chatbot',
-  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Was Lena aus ihrem Dorf wegzieht und was sie hält, muss die Klasse selbst abwägen. Dafür legst du zuerst fest, was die Schüler:innen selbst denken sollen, und änderst nur, was dafür nötig ist. Joscha Falck nennt das Provokation und hat fünf Arten beschrieben. Schneller geht es mit dem [Stresstest](#k-stresstest-fuer-die-hausuebung).`,
+  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Nachgedacht hat dabei niemand aus der Klasse. Deshalb legst du zuerst fest, was die Schüler:innen selbst denken sollen, und änderst an deiner Aufgabe nur, was dafür nötig ist. Joscha Falck nennt solche Umbauten Provokation und beschreibt fünf Spielarten. Schneller geht es mit dem Keks [Stresstest für die {{Hausübung|Hausaufgabe}}](#k-stresstest-fuer-die-hausuebung).`,
 
   schritte: [
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },
@@ -77,7 +77,7 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
       },
       md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht mit jemandem, der dieselbe Meinung hat. Wer den Zettel bekommt, schreibt mit der Hand in fünf Sätzen, was gegen das Argument spricht. Der Absatz kommt in die eigene Erörterung, die zu Hause fertig wird.
 
-**Beschreibung einer Figur aus der Klassenlektüre, {{7. Schulstufe|7. Klasse}}.** Umbau mit Rollenumkehr: Am Beamer stehen sechs Sätze eines Chatbots über die Hauptfigur. Zu zweit suchen alle im Buch: Welcher Satz stimmt, und auf welcher Seite steht das? Welcher steht nirgends? Danach schreibt jede:r drei Sätze über eine Eigenschaft, die der Chatbot vergessen hat, und nennt die Stelle, an der man sie merkt.`,
+**Beschreibung einer Figur aus der Klassenlektüre, {{7. Schulstufe|7. Klasse}}.** Umbau mit Rollenumkehr: Am Beamer stehen sechs Sätze eines Chatbots über die Hauptfigur. Zu zweit suchen alle im Buch, auf welcher Seite das steht und was nirgends steht. Danach schreibt jede:r drei Sätze über eine Eigenschaft, die der Chatbot vergessen hat, mit Textstelle.`,
     },
     mathematik: {
       stufe: 8,

@@ -3,7 +3,7 @@
 export default {
   id: 'n09',
   brauchst: 'kariertes Papier oder [Druckvorlage 4](#s-vorlagen) und pro Paar einen Würfel, kein Gerät',
-  einstieg: `Die Klasse zählt in drei Sätzen, welches Wort auf welches folgt, und würfelt danach neue. Aus „Wien ist in Österreich“ und „Köln ist in Deutschland“ wird dabei auch „Wien ist in Deutschland“. Der Satz ist fehlerfreies Deutsch, steht nirgends in der Vorlage und stimmt nicht. Auf ähnliche Weise entsteht, was bei Chatbots Halluzination heißt. Die Übung stammt aus dem Projekt LLMs Unplugged von Ben Swift.`,
+  einstieg: `Die Klasse zählt in drei Sätzen, welches Wort auf welches folgt, und würfelt danach neue. Manche davon sind fehlerfreies Deutsch, stehen nirgends in der Vorlage und sind falsch. Auf ähnliche Weise erfinden Chatbots Dinge, die nicht stimmen. Das nennt man Halluzination. Die Übung stammt aus dem Projekt LLMs Unplugged von Ben Swift.`,
 
   schritte: [
     { t: 'Drei Sätze an die Tafel', md: `„berlin ist hauptstadt . wien ist in österreich . köln ist in deutschland .“ Alles klein geschrieben, der Punkt zählt als Wort.` },

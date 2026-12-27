@@ -325,6 +325,8 @@ dialog:not([open]){display:none}
 .karte h3,.zeile b,.text h2,.kapitel h2,h1{overflow-wrap:anywhere}
 .zeile>span{min-width:0}
 @media (max-width:300px){
+  .daten{grid-template-columns:minmax(0,1fr)}.daten dd{margin:0 0 6px}h1 span{white-space:normal!important}
+  .keks-kopf .nutzen,.daten,.text,.passt{overflow-wrap:anywhere;hyphens:auto}
   .karte h3,.zeile b,.text h2,.kapitel h2,h1{hyphens:auto}
   .fachwahl .chip{white-space:normal;flex:0 1 auto}
   .karte{grid-template-columns:auto minmax(0,1fr)}.merken{grid-column:2;grid-row:auto;justify-self:start;margin-left:-10px}

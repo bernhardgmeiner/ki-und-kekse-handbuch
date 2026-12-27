@@ -124,14 +124,16 @@
   .text th{background:var(--guss);border-bottom:0}
   .text tr{break-inside:avoid}.text thead{display:table-header-group}
   .herkunft{margin:calc(var(--ab)*3) 0 0;font-size:8.4pt}
-  /* „Ein Beispiel“: zwei Kästen nebeneinander über beide Spalten */
-  .bsp{column-span:all;display:grid;grid-template-columns:1fr 1.25fr;margin:calc(var(--ab)*1.6) 0 calc(var(--ab)*3.2);border:1pt solid var(--text);break-inside:avoid;font-size:var(--neben)}
-  .text .bsp h2{grid-column:1/-1;margin:0;padding:1.4mm 2.6mm 0;border:0;font-size:10.4pt}.bsp .auf{grid-column:1/-1;margin:0;padding:.4mm 2.6mm 1.4mm}
+  /* „Ein Beispiel“: zwei Kästen nebeneinander über beide Spalten, Breite nach Textmenge (--k), Herkunft rechts in der Kopfzeile */
+  .bsp{column-span:all;display:grid;grid-template-columns:var(--k,1fr 1.25fr);margin:calc(var(--ab)*1.6) .35mm calc(var(--ab)*3.2) 0;border:1pt solid var(--text);break-inside:avoid;font-size:1em;text-wrap:pretty}
+  .text .bsp h2{grid-area:1/1/2/-1;margin:0;padding:1.4mm 2.6mm 0;border:0;font-size:10.4pt}
+  .text .bsp .von{grid-area:1/1/2/-1;justify-self:end;align-self:end;margin:0;padding:0 2.6mm 0 30mm;font-size:8pt}
+  .bsp .auf{grid-column:1/-1;margin:0;padding:.4mm 2.6mm 1.4mm}
   .bsp .k{padding:1.4mm 2.6mm;border:0;border-top:.5pt solid #cdbfa9;background:#faf5ec}.bsp .k.gut{margin:0;border:0;border-top:.5pt solid #cdbfa9;border-left:2pt solid var(--guss);background:#fff}
   .bsp.gleich .k.gut{border-left:.5pt solid #cdbfa9;background:#faf5ec}.bsp img{width:100%;max-width:46mm;margin:0 0 1mm}
   .text .bsp h3{margin:0 0 .6mm;font-size:8.8pt;color:#7a4718}
   .bsp p,.bsp .k p,.bsp .k ul,.bsp .k ol{font-size:inherit;line-height:inherit}.bsp .k p,.bsp .k ul,.bsp .k ol{margin:0 0 .8mm}
-  .bsp .merk{grid-column:1/-1;margin:0;padding:1.2mm 2.6mm;border-top:.5pt solid #cdbfa9}.text .bsp .von{grid-column:1/-1;margin:0;padding:0 2.6mm 1.2mm;font-size:8pt}
+  .bsp .merk{grid-column:1/-1;margin:0;border-top:.5pt solid #cdbfa9;padding:1.2mm 2.6mm 1.4mm}
   /* Pakete: Liste der Kekse */
   .paket{break-inside:avoid;margin:0 0 calc(var(--ab)*2)}.zeilen.rahmen{border:0;background:none}.text .zeilen li{margin:0;border:0!important}
   .zeile{display:flex;align-items:flex-start;gap:2mm;min-height:0;padding:.5mm 0;font-size:inherit}.zeile .keks{width:4.4mm;height:4.4mm;margin-top:.3mm}.zeile b{display:inline;font-size:inherit;font-weight:600}.zeile small{display:inline;margin-left:1.6mm;font-size:8pt}.zeile::after{display:none}
@@ -225,4 +227,15 @@
   .ha-keks{margin:0 3.4mm .6mm 0;padding-left:1.6mm;border-left:2mm solid var(--guss)}
   .deckblatt.rueckseite{break-before:page}
   .rueckseite .rs-kasten{position:absolute;left:30mm;right:30mm;top:62mm;padding:14mm 12mm 10mm;font-size:11pt}.rs-qr svg{width:62mm;margin-bottom:8mm}.rs-kasten h2{font-size:17pt;font-weight:800;margin:0 0 6mm;white-space:nowrap}.rs-kasten p{margin:0 0 4mm}.rs-kasten .klein{margin:0}
+  /* Einleitung über beide Spalten, in einem Zug lesbar */
+  .text>div[style]:has(+.bsp),.text>div>:is(p,blockquote):has(~.bsp):not(h2~*){column-span:all}
+  /* Überschriften links und rechts unter dem Kasten auf gleicher Höhe */
+  .text .bsp+*,.text .bsp+*>h2:first-child{margin-top:0}
+  /* Lange Prompts dürfen in die nächste Spalte laufen; der offene Rahmen zeigt, dass es weitergeht */
+  .prompt:has(.absatz:nth-child(4)),.zusammen:has(.absatz:nth-child(4)),#keks .prompt,#keks .zusammen:has(>.prompt){break-inside:auto}
+  #keks .prompt pre{orphans:5;widows:5}
+  .prompt .absatz{orphans:3;widows:3}.prompt .absatz:nth-child(-n+2){break-after:avoid}.prompt .absatz:nth-last-child(2){break-after:avoid}
+  .prompt{margin-right:.35mm}
+  /* Einleitungssatz bleibt bei seiner Tabelle */
+  .text p:has(+.tabelle){break-after:avoid}
 }

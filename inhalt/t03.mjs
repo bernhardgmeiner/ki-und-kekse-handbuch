@@ -9,9 +9,9 @@ export default {
 
   schritte: [
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
-    { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. Bei B1 dürfen Nebensätze vorkommen. Wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
+    { t: 'Das Niveau von Fassung A einstellen', md: `A2 heißt: kurze Texte aus Alltagswörtern. Bei B1 dürfen Nebensätze vorkommen. Wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
     { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
-    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“, obwohl das Tier dabei stark auskühlt und nur noch selten atmet. Lies vor allem die Sätze, die einen Fachbegriff erklären. Ob ein Kerninhalt vollständig da ist, siehst du an den zitierten Sätzen in der Tabelle. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
+    { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“. Lies vor allem die Sätze, die einen Fachbegriff erklären. Ob ein Kerninhalt vollständig da ist, siehst du an den zitierten Sätzen in der Tabelle. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
   ],
 
@@ -61,17 +61,11 @@ Text:
       },
       md: `**Plattentektonik, {{5. Schulstufe|7. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 189, denn kurze Sätze und erklärte Fachwörter brauchen Platz.
 
-> **Letzte Frage für alle:** Wo liegt Island? Denk an die Platten.
->
-> **Satzanfang für die Antwort:** Island liegt auf …
-
 | Wort | Erklärung | Türkisch |
 | --- | --- | --- |
 | die Platte, die Platten | ein sehr großes Stück der Gesteinshülle; ganze Länder liegen darauf | levha |
 | zähplastisch | nicht flüssig, aber ein bisschen weich; es verformt sich sehr langsam | yarı akışkan (?) |
-| ausbrechen, er bricht aus, er ist ausgebrochen | hier: Aus dem Vulkan kommen heißes Gestein, Asche und Gas heraus | püskürmek |
-
-**Darauf achtest du:** Magma ist flüssig, der Erdmantel nicht. Er ist fest und verformt sich nur sehr langsam. Steht in einer Fassung „flüssiger Erdmantel“, bessere es aus.`,
+| ausbrechen, er bricht aus, er ist ausgebrochen | hier: Aus dem Vulkan kommen heißes Gestein, Asche und Gas heraus | püskürmek |`,
     },
     biologie: {
       stufe: 6,

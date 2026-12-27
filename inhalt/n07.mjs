@@ -4,7 +4,7 @@ export default {
   brauchst: 'Papier, Lose oder einen Zufallsgenerator, die {{Hausübung|Hausaufgabe}} von gestern, auf Wunsch einen Chatbot',
   einstieg: `Einer fehlerfreien {{Hausübung|Hausaufgabe}} siehst du nicht an, ob jemand den Stoff am nächsten Tag noch ohne Hilfe kann. Drei Fragen zeigen es dir, und die ganze Klasse wiederholt dabei, was sie geübt hat.
 
-Den Anstoß gab ein Arbeitspapier über Schulen in China. Mit Chatbots bekamen Jugendliche dort bessere Noten auf die {{Hausübung|Hausaufgabe}} und schnitten bei Prüfungen ohne Hilfsmittel schlechter ab. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
+Den Anstoß gab eine Studie über Schulen in China, die noch nicht begutachtet ist. Mit Chatbots bekamen Jugendliche dort bessere Noten auf die {{Hausübung|Hausaufgabe}} und schnitten bei Prüfungen ohne Hilfsmittel schlechter ab. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
 
   schritte: [
     { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird, dass langsam kein Makel ist und was du ungefähr erwartest („etwa 25 Minuten“). Die Zeile hilft dir beim Planen: Du siehst, ob die Aufgabe zu lang oder zu kurz war.` },

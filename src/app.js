@@ -13,7 +13,7 @@ const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { re
 if (IM_RAHMEN) document.documentElement.classList.add('im-rahmen');   // dort lässt sich nicht drucken
 
 // Der Suchtext entsteht erst bei der ersten Suche aus den Daten; so bleibt die Seite beim Laden klein.
-const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard', 'haupt', 'hauptFach', 'satz']);
+const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard', 'haupt', 'hauptFach', 'satz', 'src']);
 const texte = (x) => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(texte).join(' ') : x && typeof x === 'object' ? Object.entries(x).map(([s, w]) => (NICHT_SUCHEN.has(s) ? '' : texte(w))).join(' ') : '');
 [...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...[...Object.keys(k.beispiele || {}), k.hauptFach].map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de, f.such].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
 
@@ -382,7 +382,9 @@ const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „Ein Beispiel“: Ausgangslage, zwei Kästen, ein fetter Satz, Herkunft; steht nach der Einleitung (Inhalt in inhalt/beispiel/)
 const bspBild = (b) => (b ? `<img src="${b.src}" alt="${esc(b.alt)}" width="560" height="360">` : '');
-const beispielKasten = (k) => (!k.bsp ? '' : `<section class="bsp${k.bsp.gleich ? ' gleich' : ''}"><h2>Ein Beispiel</h2><p class="auf">${k.bsp.aufHtml}</p>
+// --k: Breite der zwei Kästen im Druck, je nach Textmenge
+const bspBreite = (b) => { const n = (h) => h.replace(/<[^>]+>/g, '').length; const x = Math.round(100 * Math.min(.62, Math.max(.38, n(b.aHtml) / (n(b.aHtml) + n(b.bHtml))))); return `${x}fr ${100 - x}fr`; };
+const beispielKasten = (k) => (!k.bsp ? '' : `<section class="bsp${k.bsp.gleich ? ' gleich' : ''}" style="--k:${bspBreite(k.bsp)}"><h2>Ein Beispiel</h2><p class="auf">${k.bsp.aufHtml}</p>
     <div class="k"><h3>${esc(landText(k.bsp.at))}</h3>${bspBild(k.bsp.aBild)}${k.bsp.aHtml}</div><div class="k gut"><h3>${esc(landText(k.bsp.bt))}</h3>${bspBild(k.bsp.bBild)}${k.bsp.bHtml}</div>
     <p class="merk">${k.bsp.merkHtml}</p>${k.bsp.von ? `<p class="von">${esc(landText(k.bsp.von))}</p>` : ''}</section>`);
 const hauptPrompt = (k) => k.prompts.find((p) => p.id === k.haupt) || k.prompts[0];

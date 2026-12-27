@@ -13,14 +13,13 @@ export default {
     { p: 'Jemand kann die eigene Arbeit nicht erklären.', l: `Beurteile, was im Gespräch gezeigt wird, denn so war es angekündigt. Einen Verdacht musst du nicht aussprechen. Biete ein zweites Gespräch mit denselben Kriterien an.` },
     { p: 'Die Fragen der KI passen auf jede Arbeit.', l: `Beschreib den Aufbau genauer: welche Beispiele, welche Quellen, welche Reihenfolge.` },
     { p: 'Die Stichworte zur guten Antwort stimmen nicht.', l: `Lies sie vor dem Gespräch gegen die Arbeit. Streich alles, was nie Stoff war.` },
-    { p: 'Die Klasse ist während der Gespräche unruhig.', l: `Gib den anderen einen schriftlichen Auftrag, den sie am Ende der Stunde abgeben.` },
     { p: 'Bei Frage B steht überall: „Dann wäre es unvollständig.“', l: `Gib den Satzanfang vor: „Ohne diese Stelle weiß man nicht mehr, …“` },
   ],
   weiter: [
     { t: 'Der Versionsverlauf als Einstieg', md: `In Google Docs und in Word über OneDrive siehst du im Versionsverlauf, wie ein Text gewachsen ist. Kündige vorher an, dass ihr ihn im Gespräch gemeinsam öffnet, und frag nach einer Stelle, die sich stark verändert hat: „Was war hier der Grund?“ Als Beweis taugt der Verlauf nicht, denn eingefügter Text sagt nichts über seine Herkunft.` },
     { t: 'Nach der {{Hausübung|Hausaufgabe}}', md: `Dafür gibt es eine kurze Form ohne Note: Alle beantworten drei Fragen, du liest fünf ausgeloste Zettel. Wie das geht, steht im [Keks „Drei-Fragen-Check mit Zufallsfünf“](#k-drei-fragen-check-mit-zufallsfuenf).` },
   ],
-  bleibt: `Alle haben ihre Arbeit einmal ohne Gerät erklärt, im Gespräch oder mit der Hand. Achte auf das eigene Beispiel: Passt es zur Stelle, oder wiederholt es nur den Text?`,
+  bleibt: `Alle haben ihre Arbeit einmal ohne Gerät erklärt, im Gespräch oder mit der Hand.`,
   kollegium: [
     'Bei welcher Arbeit im Jahr führen wir das Gespräch ein, und wie viel zählt es?',
     'Wer übernimmt die Klasse, während fünf Gespräche laufen?',

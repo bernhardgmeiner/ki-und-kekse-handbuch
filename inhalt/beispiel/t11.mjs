@@ -1,8 +1,10 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Der Chatbot spielt Cicero. Eine Schülerin fragt ihn: „Was haben Sie heute früh gegessen?“`,
-  a: { t: `Während des Interviews`, md: `Cicero antwortet: „Etwas Brot, in Wein getaucht, dazu ein paar Oliven und ein Stück Käse.“` },
-  b: { t: `Nach „Interview Ende“`, md: `Der Chatbot legt die Rolle ab und sagt: „Was Cicero an diesem Morgen aß, ist nirgends überliefert. Ich habe ein typisches römisches Frühstück eingesetzt.“` },
-  merk: `Ein Teil der Antworten ist erfunden, auch wenn alles gleich überzeugend klingt. Was stimmt, prüft die Klasse nach dem Interview.`,
-  von: `Antworten von Claude, Dezember 2026, gekürzt`,
+  auf: `Am Beamer spielt der Chatbot den Konsul Cicero. Du tippst eine Frage aus der Klasse ein: „Warum haben Sie Catilina nicht einfach verhaften lassen?“`,
+  a: { t: `Cicero antwortet`, md: `„Weil ich nur Berichte hatte und keinen Beweis, der jeden Senator überzeugt hätte. […] Noch in derselben Nacht hat er Rom verlassen.“` },
+  b: { t: `Der Faktencheck einer Gruppe`, md: `„Er hatte nur Berichte.“ **Vereinfacht.** Beim Geschichtsschreiber Sallust steht, dass der Senat den Konsuln schon Vollmachten gegeben hatte (Catilina 29).
+
+„Catilina verließ Rom in derselben Nacht.“ **Stimmt** (Sallust, Catilina 32).` },
+  merk: `Die Antwort klingt überzeugend, und doch fehlt darin etwas Wichtiges. Das merkt die Gruppe nur, weil sie in der Quelle nachliest.`,
+  von: `Antwort vom Chatbot Claude, Dezember 2026, gekürzt. Die Frage und das Blatt der Gruppe sind erfunden.`,
 };

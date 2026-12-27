@@ -31,7 +31,7 @@ export const KEKSE = [
   // Differenzieren und Sprachhürden senken
   tuer(3, 'differenzieren', 10, { nutzen: 'Dein Sachtext bekommt eine leichtere und eine anspruchsvollere Fassung, dazu vier Fragen für alle. Auf Wunsch mit Wortliste für Deutsch als Zweitsprache.' }),
   tuer(10, 'differenzieren', 20, { nutzen: 'Ein sperriger Fachbegriff wird zur kurzen Alltagsgeschichte. Die Klasse findet den Begriff darin und sucht, wo der Vergleich hinkt.' }),
-  neu('n01', 'differenzieren', 'Hilfe dosieren', 'Sechs Hilfekarten zu der Stelle, an der die meisten hängen. Die Schüler:innen entscheiden selbst, wie viele sie brauchen.', 20, '20 Minuten Vorbereitung'),
+  neu('n01', 'differenzieren', 'Hilfe dosieren', 'Die KI entwirft sechs Hilfekarten zu der Stelle, an der die meisten hängen. Die Schüler:innen entscheiden selbst, wie viele sie brauchen.', 20, '20 Minuten Vorbereitung'),
   neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Die Klasse liest einen fertigen Lösungsweg, sucht in einem zweiten den Fehler und rechnet dann selbst zu Ende. Das geht überall, wo man in festen Schritten arbeitet, auch in der Grammatik.', 20, '15 bis 25 Minuten'),
   // Aufgaben stellen, die Denken verlangen
   tuer(9, 'aufgaben', 10),
@@ -50,7 +50,7 @@ export const KEKSE = [
   // Prüfen und beurteilen
   neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 75, '60 bis 90 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
-  neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
+  neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantwortet die ganze Klasse drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
   neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, wie sie es einsetzen, das Ergebnis prüfen und damit weiterarbeiten.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober', jung: 'als Variante mit einem Entwurf für alle auch früher' }),
   // KI verstehen und kritisch prüfen
   tuer(4, 'verstehen', 50),
@@ -104,7 +104,7 @@ export const KONTOTEXT = {
   t15: 'niemand braucht ein Konto; nur der Zusatz-Prompt braucht einen Chatbot',
   t16: 'die Klasse nur mit freigegebenem Tool der Schule; zu zweit reicht dein Konto',
   n07: 'niemand braucht ein Konto; nur der Prompt für die Fragen braucht einen Chatbot',
-  t06: 'niemand braucht ein Konto; nur der Selbstcheck am Ende braucht einen Chatbot',
+  t06: 'niemand braucht ein Konto; nur der Selbstcheck braucht einen Chatbot',
   n13: 'niemand braucht ein Konto; nur der Zusatz am Ende braucht den Schul-Chatbot',
   t05: 'niemand braucht ein Konto; nur zum Selberbauen brauchst du eines',
   t21: 'für das Rhetorik Rumble niemand; für Fragen zu deinem Fach nur du',

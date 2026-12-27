@@ -1,10 +1,10 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Zu Hause hat die Klasse Gleichungen geübt. Am nächsten Tag beantworten alle drei Fragen dazu, ohne Unterlagen und in fünf Minuten.`,
-  a: { t: `Das war die {{Hausübung|Hausaufgabe}}`, md: `„Löse und mach die Probe: a) 3(x − 2) = 12, b) 4(2x + 1) = 28, c) 5 − (x + 3) = 0.“` },
-  b: { t: `Das fragst du am nächsten Tag`, md: `1. Lös 2(x − 5) = 8.
-2. Woran merkst du bei der Probe, dass ein Ergebnis falsch ist?
-3. Was ändert sich, wenn die Gleichung 10 − 2(x − 5) = 8 heißt?` },
-  merk: `Frage 3 beantwortet nur, wer verstanden hat, was ein Minus vor der Klammer macht: Aus −5 wird +10, und x ist 6.`,
-  von: `Fragen von Claude, Dezember 2026, gekürzt`,
+  auf: `Zu Hause hat die Klasse Gleichungen geübt. Aus der {{Hausübung|Hausaufgabe}} macht der Chatbot drei Fragen für den nächsten Tag. Die ganze Klasse beantwortet sie in fünf Minuten auf einem Zettel, ohne Unterlagen.`,
+  a: { t: `Die {{Hausübung|Hausaufgabe}}`, md: `Drei Gleichungen lösen und die Probe machen: a) 3(x\u00a0−\u00a02)\u00a0=\u00a012, b) 4(2x\u00a0+\u00a01)\u00a0=\u00a028, c) 5\u00a0−\u00a0(x\u00a0+\u00a03)\u00a0=\u00a00.` },
+  b: { t: `Die drei Fragen vom Chatbot`, md: `1. „Lös 2(x\u00a0−\u00a05)\u00a0=\u00a08.“
+2. „Woran merkst du bei der Probe, dass ein Ergebnis falsch ist?“
+3. „Was ändert sich, wenn die Gleichung 10\u00a0−\u00a02(x\u00a0−\u00a05)\u00a0=\u00a08 heißt?“` },
+  merk: `Du lost fünf Zettel aus und liest nur diese. An Frage 3 siehst du, wer auf das Minus vor der Klammer achtet: x ist dann 6 statt 9.`,
+  von: `Fragen vom Chatbot Claude, Dezember 2026, gekürzt`,
 };

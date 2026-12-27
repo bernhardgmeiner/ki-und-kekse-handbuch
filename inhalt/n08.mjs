@@ -2,7 +2,7 @@
 export default {
   id: 'n08',
   brauchst: 'einen Chatbot, den alle in der Klasse gleich nutzen können, und einen Drucker',
-  einstieg: `Einen Versuchsplan für den Wasserkocher schreibt ein Chatbot in Sekunden. Dass auf dem Typenschild eures Kochers etwas anderes steht, merkt nur, wer nachsieht. Beurteilt wird hier dieses Nachsehen und das, was jemand danach mit der Hand daraus macht. Berufliche Schulen in Bayern dürfen das seit August 2026 in einem Schulversuch erproben. Du probierst es zuerst als Übung, ohne Note.`,
+  einstieg: `Einen ersten Entwurf schreibt ein Chatbot in Sekunden. Ob er stimmt, merkt nur, wer nachsieht. Beurteilt wird hier dieses Nachsehen und das, was jemand danach mit der Hand daraus macht. Berufliche Schulen in Bayern dürfen das seit August 2026 in einem Schulversuch erproben. Du probierst es zuerst als Übung, ohne Note.`,
 
   schritte: [
     { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Das ist so, wenn etwas vorkommt, das nur ihr wissen könnt: was auf eurem Gerät steht oder wie viele Wohnungen in eurer Gemeinde leer stehen.` },

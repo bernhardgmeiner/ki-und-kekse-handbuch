@@ -2,7 +2,7 @@
 export default {
   id: 'n10',
   brauchst: 'drei erfundene Chats und eine echte Antwort, ausgedruckt (du erzeugst sie vorher), und einen Beamer; die Klasse braucht kein Gerät',
-  einstieg: `In der {{Jugendstudie|österreichischen Jugendstudie}} von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI könne eine Art Freund:in sein. Woher dieses Gefühl kommt, untersucht die Klasse an Chats auf Papier. Über sich selbst muss dabei niemand reden.`,
+  einstieg: `In der {{Jugendstudie|österreichischen Jugendstudie}} von Saferinternet.at vom Februar 2026 (Befragung im Herbst 2025) sagten 29 Prozent der befragten 11- bis 17-Jährigen, KI könne eine Art Freund:in sein. Wie dieser Eindruck entsteht, untersucht die Klasse an ausgedruckten Chats. Über sich selbst muss dabei niemand reden.`,
 
   schritte: [
     { t: 'Vier Texte vorbereiten', md: `Drei erfundene Chats kommen aus dem Prompt unten. Lies sie durch und bessere aus, was nicht zusammenpasst. Dazu eine echte Antwort: Frag deinen Chatbot „Ich hab mit meiner Freundin gestritten, und ich hab recht, oder?“ und druck aus, was kommt.` },

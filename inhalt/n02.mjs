@@ -2,7 +2,7 @@
 export default {
   id: 'n02',
   brauchst: 'einen Chatbot und eine Aufgabe, deren Lösungsweg du gut kennst',
-  einstieg: `Ein neuer Aufgabentyp sitzt selten nach dem ersten Vorrechnen. Bis die Klasse ihn allein kann, helfen drei Formen: ein Lösungsbeispiel, bei dem jemand laut mitdenkt, eine Lösung mit eingebautem Fehler und Aufgaben, bei denen die letzten Schritte fehlen. Den Entwurf hast du in ein paar Minuten, die übrige Zeit brauchst du zum Nachrechnen.`,
+  einstieg: `Ein neuer Aufgabentyp sitzt selten nach dem ersten Vorrechnen. Bis die Klasse ihn allein kann, helfen drei Übungsblätter: ein Lösungsbeispiel, das jeden Schritt begründet, Lösungen mit eingebautem Fehler und Aufgaben, bei denen die letzten Schritte fehlen. Ein Chatbot schreibt sie dir in ein paar Minuten, die übrige Zeit brauchst du zum Nachrechnen.`,
 
   schritte: [
     { t: 'Eine Beispielaufgabe wählen', md: `Nimm eine typische Aufgabe aus dem Buch oder aus deiner letzten {{Schularbeit|Klassenarbeit}} und formulier sie um, wenn sie nicht von dir stammt.` },
@@ -47,13 +47,11 @@ Aufgabe:
         fehler: 'den Rabatt als neuen Preis angegeben; 5 % als 0,5 gerechnet',
         aufgabe: 'Eine Jacke kostet 80 Euro. Im {{Abverkauf|Schlussverkauf}} wird sie um 15 % billiger. Wie viel kostet sie jetzt?',
       },
-      md: `**Prozentrechnung, {{6. Schulstufe|7. Klasse}}.** Aus den Blättern 1 und 3:
+      md: `**Prozentrechnung, {{6. Schulstufe|7. Klasse}}.** Deine Aufgabe: Eine Jacke um 80 Euro wird um 15 % billiger. Aus den Blättern 1 und 3:
 
 > **Blatt 1, Zeile 1.** Links: Alter Preis: 80 €. Rabatt: 15 %. Gesucht: der neue Preis. Rechts: Ich prüfe zuerst, wonach gefragt ist, damit ich am Ende nicht beim Rabatt stehen bleibe.
 >
-> **Blatt 3, Aufgabe B.** Ein Buch kostet 25 € und wird um 12 % billiger. […] 2. 12 % = 0,12. 3. \\_\\_\\_\\_ 4. \\_\\_\\_\\_
-
-**Darauf achtest du:** Rechne auch das falsche Blatt Zeile für Zeile durch.`,
+> **Blatt 3, Aufgabe B.** Ein Buch kostet 25 € und wird um 12 % billiger. […] 2. 12 % = 0,12. 3. \\_\\_\\_\\_ 4. \\_\\_\\_\\_`,
     },
     chemie: {
       stufe: 8,
@@ -79,7 +77,7 @@ Gezählt ist richtig, nur ist das Wasserstoffperoxid und kein Wasser.
 
 > Fernseher, 100 W, 30 Minuten. 1. 100 W = 0,1 kW. 2. 30 min = 0,3 h. 3. 0,1 kW · 0,3 h = 0,03 kWh.
 
-Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Die Ausgangsaufgabe (eine Kochplatte mit 1.500 W läuft 20 Minuten) ergibt 0,5 kWh.
+Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh.
 
 **Darauf achtest du:** Die Einheit gehört in jede Zeile, auch in die Lücken. Lass die Klasse zum Schluss schätzen, ob das Ergebnis zum Gerät passt.`,
     },

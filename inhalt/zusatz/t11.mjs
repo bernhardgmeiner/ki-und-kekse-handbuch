@@ -15,7 +15,7 @@ export default {
     geographie: { stufe: 8, felder: { f0: 'Alexander von Humboldt im Jahr 1802, kurz nach dem Aufstieg am Chimborazo', f3: '14' }, md: `**{{Geographie|Erdkunde}}.** Alexander von Humboldt im Jahr 1802, nach dem Aufstieg am Chimborazo. Höhen und Vegetationsstufen prüft die Klasse am Atlas. Ein Interview mit „einem Reisbauern in Vietnam“ lässt du weg: Eine erfundene Person steht dann für Millionen echte, und die Klasse kann ihre Antworten an keiner Quelle prüfen.` },
   },
   klapptNicht: [
-    { p: 'Alle Antworten stimmen.', l: `Fragt nach dem, was fehlt: Cicero erzählt seine Sicht, und Catilina kommt nicht zu Wort. Seht euch dann die Antwort zum Alltag an. Sie klingt genauso sicher wie die anderen, und im Schulbuch steht nichts davon.` },
+    { p: 'Alle Antworten stimmen.', l: `Fragt nach dem, was fehlt: Cicero erzählt seine Sicht, und Catilina kommt nicht zu Wort.` },
     { p: 'Die Antworten klingen nach heute.', l: `Lass die Klasse die Wörter markieren, die es zur Zeit der Figur nicht gab, und besprecht sie beim Vergleichen.` },
     { p: 'Die Figur erfindet ein Zitat.', l: `Frag bei jedem Satz in Anführungszeichen: Wo steht das? Der Prompt verbietet erfundene Zitate, manchmal kommt trotzdem eines. Findet die Gruppe keine Quelle, ist es „nicht überprüfbar“, und niemand zitiert es weiter.` },
   ],

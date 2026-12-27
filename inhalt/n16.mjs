@@ -1,8 +1,8 @@
 // Keks „Eine Unterrichtseinheit vom Ende her planen“ (neu)
 export default {
   id: 'n16',
-  brauchst: 'einen Chatbot und eine Idee, was am Ende jede:r allein können soll',
-  einstieg: `„Plan mir sechs Stunden zum Wintertourismus.“ Darauf bekommst du einen vollständigen Plan: Foto beschreiben, Diagramm auswerten, Gruppenarbeit, Plakat. Worauf die sechs Stunden hinauslaufen, steht nicht dabei. Leg deshalb zuerst fest, was am Ende alle allein können sollen, und plan von dort zurück.`,
+  brauchst: 'einen Chatbot und eine Idee für die Schlussaufgabe',
+  einstieg: `„Plan mir sechs Stunden zum Wintertourismus.“ Darauf schickt dir ein Chatbot einen vollständigen Plan: Foto beschreiben, Diagramm auswerten, Gruppenarbeit, Plakat. Worauf die sechs Stunden hinauslaufen, steht nicht dabei. Leg deshalb zuerst fest, was am Ende alle allein können sollen, und plan von dort zurück.`,
 
   schritte: [
     { t: 'Die Schlussaufgabe festlegen', md: `„Kennt den Wintertourismus“ kannst du nicht überprüfen. Schreib auf, was jede:r am Ende allein macht, in welcher Zeit und mit welchem Material auf dem Tisch.` },
@@ -136,15 +136,15 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
 >
 > **Nachher:** Sammelt aus der Gästetabelle und den fünf Rollenkarten Gründe für und gegen den Lift
 
-In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“` },
+In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor.` },
   ],
 
   klapptNicht: [
     { p: 'Im Plan stehen trotzdem Lehrplanstellen, Buchseiten oder Links.', l: `Glaub keiner Angabe, die du nicht selbst aufgeschlagen hast. Schreib: „Streich alle Verweise und setz dafür [suchen].“ Aus dem Lehrplan kopierst du die zwei, drei passenden Sätze selbst ins Feld „Pflichtstoff“.` },
-    { p: 'Im Plan steht etwas fachlich Falsches.', l: `Schlag Zahlen und Vergleiche nach, bevor du sie übernimmst. In einem Probelauf mit Claude zu Säuren und Basen stand, zwischen pH 3 und pH 5 liege eine Zehnerpotenz. Es sind zwei, also der Faktor 100.` },
+    { p: 'Im Plan steht etwas fachlich Falsches.', l: `Schlag Zahlen und Vergleiche nach, bevor du sie übernimmst.` },
     { p: 'Die zwei Abläufe sind fast gleich.', l: `Lass nur B neu schreiben: „In Stunde 1 von Ablauf B arbeitet jede:r 15 Minuten allein an der Schlussaufgabe. Erklärt wird erst ab Stunde 2.“` },
     { p: 'In der zweiten Spalte steht „hört zu“ oder „bespricht“.', l: `Frag nach: „Was steht nach dieser Stunde bei jeder und jedem auf dem Blatt?“ Kommt nichts Brauchbares, ersetz die Stunde.` },
-    { p: 'Nach zwei Stunden passt der Plan nicht mehr.', l: `Schreib in denselben Chat, was bei der Frage am Ende herausgekommen ist, ohne Namen: „Etwa die Hälfte hat nur beschrieben.“ Lass dann nur die restlichen Stunden ändern. Die Pufferstunde ist dafür da.` },
+    { p: 'Nach zwei Stunden passt der Plan nicht mehr.', l: `Schreib in denselben Chat, was bei der Frage am Ende herausgekommen ist, ohne Namen: „Etwa die Hälfte hat nur beschrieben.“ Lass dann nur die restlichen Stunden ändern.` },
   ],
 
   weiter: [

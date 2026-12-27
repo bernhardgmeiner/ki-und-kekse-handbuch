@@ -146,9 +146,13 @@ for (const k of roh) {
   // inhalt/beispiel/<id>.mjs: { auf, a: { t, md, bild, alt }, b: { … }, merk, von, vor, gleich }
   // Steht nach der Einleitung, mit „vor“ vor der Überschrift dieses Namens. „gleich: true“: zwei gleichrangige Kästen, keiner hervorgehoben.
   const bspDatei = `./inhalt/beispiel/${k.id}.mjs`;
+  if (k.fertig && !existsSync(bspDatei)) throw new Error(`Keks ${k.id}: ${bspDatei} fehlt`);
   if (existsSync(bspDatei)) {
     const x = (await import(bspDatei)).default;
-    for (const f of ['auf', 'a', 'b', 'merk']) if (!x[f]) throw new Error(`Beispiel ${k.id}: ${f} fehlt`);
+    for (const [f, w] of [['auf', x.auf], ['a.t', x.a?.t], ['a.md', x.a?.md], ['b.t', x.b?.t], ['b.md', x.b?.md], ['merk', x.merk]]) if (!w) throw new Error(`Beispiel ${k.id}: ${f} fehlt`);
+    for (const f of Object.keys(x)) if (!['auf', 'a', 'b', 'merk', 'von', 'vor', 'gleich'].includes(f)) throw new Error(`Beispiel ${k.id}: unbekanntes Feld ${f}`);
+    for (const y of [x.a, x.b]) if (y.bild && !y.alt) throw new Error(`Beispiel ${k.id}: Bild ${y.bild} ohne alt`);
+    if (x.vor && !k.teile) throw new Error(`Beispiel ${k.id}: „vor“ geht nur bei Keksen aus inhalt/text/`);
     const bild = (y) => (y.bild ? { src: 'data:image/jpeg;base64,' + readFileSync(`./inhalt/beispiel/bild/${y.bild}.jpg`).toString('base64'), alt: y.alt } : undefined);
     k.bsp = { aufHtml: mdZeile(fest(auto(x.auf))), at: auto(x.a.t), aHtml: mdT(fest(x.a.md)), aBild: bild(x.a), bt: auto(x.b.t), bHtml: mdT(fest(x.b.md)), bBild: bild(x.b), merkHtml: mdZeile(fest(auto(x.merk))), von: x.von && auto(x.von), gleich: !!x.gleich };
     if (k.teile) {

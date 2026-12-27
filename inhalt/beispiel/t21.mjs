@@ -1,8 +1,8 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Zwei Teams stehen vorn. Am Beamer erscheint die Frage: „Bis zu wie vielen Punkten geht ein normaler Satz im Volleyball?“ Zur Wahl stehen A 15, B 21 und C 25.`,
-  a: { t: `Team Violett`, md: `Es hebt die Karte B. Das ist falsch, Violett scheidet aus.` },
-  b: { t: `Team Blau`, md: `Es hebt die Karte C. Das ist richtig, Blau kommt weiter.` },
-  merk: `Liegen beide richtig oder beide falsch, kommt die nächste Frage. Die übrige Klasse hebt jedes Mal mit.`,
-  von: `Durchgespielt im Werkzeug auf dieser Seite, die Teams sind erfunden`,
+  auf: `Mit eigenen Fragen geht das in jedem Fach. Hier hat dir ein Chatbot aus deinen Musteraufgaben 30 Mathematikfragen geschrieben, und du hast jede nachgerechnet. Zwei Teams stehen vorn, am Beamer erscheint „0,3 · 0,2 = ?“ mit den Antworten A 0,6, B 0,06 und C 0,5.`,
+  a: { t: `Team Violett hebt die Karte A`, md: `0,6 ist der typische Fehler. Violett scheidet aus.` },
+  b: { t: `Team Blau hebt die Karte B`, md: `0,06 ist richtig, Blau kommt weiter.` },
+  merk: `Auch alle anderen heben bei jeder Frage eine Karte. So wiederholt die ganze Klasse, und du siehst, wie viele bei A landen.`,
+  von: `So wertet das Werkzeug zu diesem Keks. Die Szene ist erfunden.`,
 };

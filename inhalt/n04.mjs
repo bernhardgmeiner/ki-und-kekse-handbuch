@@ -2,10 +2,10 @@
 export default {
   id: 'n04',
   brauchst: 'einen Text, den die Klasse gelesen hat, und einen Chatbot; die Klasse braucht nur Papier',
-  einstieg: `Wer einen Text zusammenfassen soll, kann das einem Chatbot überlassen. Hier liegen drei Zusammenfassungen schon fertig da, und die Klasse prüft sie am Original. Die Idee stammt von der amerikanischen Schulbibliothekarin Tambra Clark.`,
+  einstieg: `Wer einen Text zusammenfassen soll, kann das einem Chatbot überlassen. Hier schreibt der Chatbot vorab drei Zusammenfassungen, die absichtlich in die Irre führen, und die Klasse prüft sie am Original. Die Idee stammt von der amerikanischen Schulbibliothekarin Tambra Clark.`,
 
   schritte: [
-    { t: 'Drei schiefe Fassungen erzeugen', md: `Schick den Prompt unten mit deinem Text ab. Eine Fassung lässt etwas Wichtiges weg, eine übertreibt, eine verdreht Ursache und Folge.` },
+    { t: 'Drei schiefe Zusammenfassungen erzeugen', md: `Schick den Prompt unten mit deinem Text ab. Fassung A lässt etwas Wichtiges weg, B übertreibt, C verdreht Ursache und Folge.` },
     { t: 'Prüfen und ausdrucken', md: `Führt jede Fassung wirklich in die Irre, und merkt man es nur am Text? Streich, was erfunden ist. Druck die Fassungen ohne die Lösung und nummerier die Zeilen im Original.` },
     { t: 'Zu zweit den Beweis suchen', md: `Auftrag: „Jede Zusammenfassung lässt etwas weg, das ist erlaubt. Findet bei A, B und C das eine, wodurch man etwas Falsches glaubt, und die Zeile im Original, die es zeigt.“ Zehn Minuten.` },
     { t: 'Im Plenum streiten', md: `Welche Fassung richtet am meisten Schaden an, wenn jemand nur sie liest? Jedes Paar legt sich fest und nennt einen Grund.` },
@@ -45,7 +45,7 @@ Text:
         woerter: '40',
         text: 'Am 28. Juni 1914 erschoss Gavrilo Princip in Sarajevo den Thronfolger Franz Ferdinand und dessen Frau Sophie. Die Regierung in Wien gab Serbien eine Mitschuld. Sie fragte zuerst in Berlin nach, und das Deutsche Reich sagte Anfang Juli seine volle Unterstützung zu. Am 23. Juli stellte Österreich-Ungarn Serbien ein Ultimatum mit zehn Forderungen und einer Frist von 48 Stunden. Serbien nahm die meisten Forderungen an, einige mit Vorbehalt. Eine lehnte es ab: Beamte aus Österreich-Ungarn sollten nicht an der gerichtlichen Untersuchung in Serbien mitwirken. Am 28. Juli erklärte Österreich-Ungarn Serbien den Krieg.',
       },
-      md: `**Julikrise 1914, {{8. Schulstufe|8. Klasse}}.** Im Web-Buch setzt du dazu mit einem Klick einen kurzen Text ein und probierst den Prompt ohne eigenes Material aus. Am meisten bringt hier Fassung C: Wer wollte was, und was kam zuerst?
+      md: `**Julikrise 1914, {{8. Schulstufe|8. Klasse}}.** Im Web-Buch setzt du dazu mit einem Klick einen kurzen Text ein und probierst den Prompt ohne eigenes Material aus. Am meisten bringt hier Fassung C: Dort holt sich Wien die Unterstützung aus Berlin erst nach dem Ultimatum. Im Text hatte es sie schon vorher.
 
 **Darauf achtest du:** Vergleich jedes Datum mit dem Original, bevor du druckst.`,
     },

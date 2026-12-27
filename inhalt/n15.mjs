@@ -67,9 +67,9 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'lineare Funktionen {{y = k·x + d|y = m·x + b}}; Wertetabelle und Gerade zeichnen; {{k und d|m und b}} aus einem Graphen ablesen; Gleichung aus zwei Punkten; prüfen, ob ein Punkt auf der Geraden liegt; zwei Tarife vergleichen',
         formen: 'Wertetabelle ergänzen; Gerade zeichnen; Gleichung aufstellen; Textaufgabe mit Antwortsatz; Aussage beurteilen und begründen',
       },
-      md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe aus dem Beispiel gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle, 12 € im Monat und 4 € pro Besuch gegen 7 € pro Besuch: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
+      md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** In Gruppe B verleihen zwei Firmen E-Scooter: 1 € Startgebühr und 0,20 € pro Minute gegen 0,30 € pro Minute. „Ab wie vielen Minuten ist Anbieter 1 günstiger?“ Das Lösungsblatt sagt „ab 11“, der zweite Chat „bei mehr als 10 Minuten“, denn eine Fahrt kann auch zehneinhalb Minuten dauern. Neu: „Jede angefangene Minute wird voll verrechnet. Ab wie vielen verrechneten Minuten ist Anbieter 1 günstiger?“ Gruppe A vergleicht in einer Kletterhalle die Tarife „Mitglied“ (12 € im Monat und 4 € pro Besuch) und „Einzel“ (7 € pro Besuch). Besuche zählt man nur ganz, dort gibt es eine einzige Antwort (ab 5).
 
-**Darauf achtest du:** Eine andere Aufgabe verlangt die Gleichung einer Geraden durch zwei Punkte. Im ersten Anlauf mit Claude kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5, also mit einem Minus. Die Tabelle vom Probelösen zeigte den Unterschied nicht, dort standen für beide Gruppen sechs Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
+**Darauf achtest du:** Eine andere Aufgabe verlangt die Gleichung einer Geraden durch zwei Punkte. Im ersten Anlauf mit Claude kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5, also mit einem Minus. Der Prompt verlangt inzwischen dieselben Stolperstellen in beiden Gruppen. Kontrollier es trotzdem beim Durchrechnen.`,
     },
     englisch: {
       stufe: 7,
@@ -112,7 +112,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'die Bundesländer mit Hauptstädten, Fläche und Einwohnerzahl; warum Menschen in Städte ziehen',
         formen: 'kurze Wissensfragen; Zahlen aus einer Tabelle vergleichen; eine Entwicklung in zwei Sätzen begründen',
       },
-      md: `**Bundesländer, {{7. Schulstufe|5. Klasse}}.** „Welches Bundesland ist das größte?“ Nach der Fläche ist es {{Niederösterreich|Bayern}}, nach der Einwohnerzahl {{Wien|Nordrhein-Westfalen}}. Neu: „Welches Bundesland hat die größte Fläche?“
+      md: `**Bundesländer, {{7. Schulstufe|5. Klasse}}.** Die Frage nach dem größten Bundesland steht im Beispiel oben.
 
 **Darauf achtest du:** Such in allen Aufgaben nach Wörtern wie „groß“, „wichtig“ oder „reich“ und schreib dazu, wonach gemessen wird.`,
     },
@@ -122,7 +122,6 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
     { p: 'Gruppe B ist schwerer als Gruppe A.', l: `Vergleich, was in den Rechnungen vorkommt: ein Minus, ein Bruch, eine unregelmäßige Form? Dann schreib: „Gib Aufgabe 3 in Gruppe B neue Zahlen, sodass nur positive ganze Zahlen herauskommen wie in Gruppe A.“` },
     { p: 'Beim Probelösen hat die KI an jeder Aufgabe etwas auszusetzen.', l: `Behalt nur Einwände, die zu einer zweiten Lösung führen. Frag nach: „Welche andere Antwort wäre dann richtig?“ Kommt nichts Brauchbares, bleibt die {{Angabe|Aufgabenstellung}} stehen.` },
     { p: 'Beide Lösungen stimmen überein und sind trotzdem falsch.', l: `Rechne jede Aufgabe selbst. Dasselbe Modell macht in zwei Chats leicht denselben Fehler. Stellt deine Schule zwei Chatbots bereit, nimm fürs Probelösen den anderen.` },
-    { p: 'Statt einer Zeichnung kommt nur eine Beschreibung.', l: `Zeichne sie selbst und prüf, ob man die Werte wirklich ablesen kann.` },
     { p: 'Der Chatbot schlägt trotzdem Noten vor.', l: `Lösch sie. Für Umfang, Dauer und Beurteilung gelten die Vorgaben deiner Schulart, und die kennt ein Chatbot nicht verlässlich.` },
   ],
 

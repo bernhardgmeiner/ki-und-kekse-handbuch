@@ -2,7 +2,7 @@
 export default {
   id: 'n01',
   brauchst: 'eine Übungsaufgabe und einen Chatbot für den Entwurf; die Klasse braucht kein Gerät',
-  einstieg: `Bei einer Textaufgabe hängen oft mehrere an derselben Stelle, und du kannst nur bei einem Tisch stehen. Mit gestuften Karten holen sich die Schüler:innen so viel Hilfe, wie sie brauchen. Bevor sie eine Karte nehmen, schreiben sie auf, wo sie hängen.`,
+  einstieg: `Bei einer Textaufgabe hängen oft mehrere an derselben Stelle, und du kannst nur bei einem Tisch stehen. Ein Chatbot entwirft dir dafür sechs Hilfekarten, jede verrät etwas mehr als die davor. Bevor die Schüler:innen eine Karte nehmen, schreiben sie auf, wo sie hängen.`,
 
   schritte: [
     { t: 'Die Stelle finden, an der es hakt', md: `Lös die Aufgabe selbst und markiere den Schritt, an dem die meisten scheitern. Nur zu diesem Schritt gibt es Hilfen.` },
@@ -47,10 +47,8 @@ Der schwierige Schritt:
         aufgabe: 'Eine Klasse lässt T-Shirts bedrucken. Firma A verlangt 20 Euro für die Vorlage und 9 Euro pro T-Shirt. Firma B verlangt 60 Euro für die Vorlage und 5 Euro pro T-Shirt. Ab wie vielen T-Shirts ist Firma B günstiger?',
         schritt: 'Aus dem Text zwei Terme aufstellen und gleichsetzen.',
       },
-      md: `**Textaufgabe zu linearen Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die T-Shirt-Aufgabe und Karte 3 stehen oben. Karte 4 verlangt dieselbe Rechnung für sieben T-Shirts, danach geht es so weiter:
+      md: `**Textaufgabe zu linearen Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die T-Shirt-Aufgabe, Karte 3 und Karte 5 stehen oben. Karte 4 verlangt die Rechnung von Karte 3 noch einmal für sieben T-Shirts. Die letzte Karte:
 
-> **5, vorne:** Schreib in der Rechnung für Firma A statt der Anzahl ein x. **Hinten:** 20 + x · 9, meistens schreibt man 20 + 9x.
->
 > **6, vorne:** Mach dasselbe bei Firma B. Was gilt für die beiden Terme, wenn beide Firmen gleich viel verlangen? **Hinten:** 60 + 5x. Dann sind beide Terme gleich groß.
 
 **Darauf achtest du:** Karte 6 verrät zu viel, hinten stehen der zweite Term und die Gleichheit. Streich die zweite Frage und die ganze Rückseite. Hinten steht dann nur: „Setz zur Probe x = 3 ein, es müssen 75 Euro herauskommen.“ Die beiden Terme gleichzusetzen bleibt der Klasse. Bei genau 10 T-Shirts verlangen beide Firmen 110 Euro, günstiger ist B erst ab dem elften.`,

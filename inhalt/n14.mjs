@@ -3,7 +3,7 @@ export default {
   id: 'n14',
   demo: 'anhalteweg', demoOben: 'Zum Ausprobieren: das Ergebnis für Physik',
   brauchst: 'einen Chatbot, der Webseiten bauen und anzeigen kann (Claude oder Gemini mit Canvas), einen Taschenrechner und einen Beamer',
-  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie viel macht der Zinssatz bei einem Sparguthaben nach dreißig Jahren aus? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit Schiebereglern.
+  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert, etwa den Zinssatz bei einem Sparguthaben über dreißig Jahre. Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit Schiebereglern.
 
 Für viele klassische Themen gibt es fertige Simulationen, etwa bei PhET oder GeoGebra. Such zuerst dort. Selbst bauen lohnt sich, wenn du Formel, Werte und Beschriftung bestimmen willst.`,
 
@@ -11,7 +11,7 @@ Für viele klassische Themen gibt es fertige Simulationen, etwa bei PhET oder Ge
     { t: 'Einen Zusammenhang wählen', md: `Eine Größe, die von zwei oder drei anderen abhängt, und eine Formel, die du kennst und selbst nachrechnen kannst.` },
     { t: 'Prompt abschicken', md: `Mit Formel, Wertebereichen und Einheiten. Nach etwa einer Minute erscheint die Simulation neben dem Chat.` },
     { t: 'Nachrechnen', md: `Der Chatbot rechnet dir zwei Einstellungen vor. Prüf sie mit dem Taschenrechner und stell dieselben Werte an den Reglern ein. Stimmt etwas nicht überein, schreib dem Chatbot, was.` },
-    { t: 'In der Klasse: erst vorhersagen', md: `Ergebnis und Diagramm sind noch verdeckt. Jede:r schreibt auf: „Wenn sich die Geschwindigkeit verdoppelt, wird der Bremsweg …“ Dann klickst du auf „Zeigen“ und „Merken“, stellst die doppelte Geschwindigkeit ein und merkst noch einmal.` },
+    { t: 'In der Klasse: erst vorhersagen', md: `Ergebnis und Diagramm sind noch verdeckt. Jede:r schreibt auf: „Wenn sich die Geschwindigkeit verdoppelt, wird der Bremsweg …“ Dann klickst du auf „Zeigen“ und „Merken“, stellst die doppelte Geschwindigkeit ein und klickst noch einmal auf „Merken“.` },
     { t: 'Nach den Grenzen fragen', md: `„Was hat dieses Modell weggelassen?“ Die Klasse sucht zwei Dinge, die in der Wirklichkeit mitwirken und im Modell fehlen. Dann klappst du den Kasten unter dem Diagramm auf und vergleichst.` },
   ],
 
@@ -51,7 +51,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
         regler: 'Geschwindigkeit 10 bis 130 km/h; Reaktionszeit 0,5 bis 2,5 s; Bremsverzögerung 2 bis 9 m/s² (Schnee etwa 2 bis 3, nass etwa 5, trocken etwa 8)',
         achse: 'die Geschwindigkeit, je eine Linie für Reaktionsweg, Bremsweg und Anhalteweg',
       },
-      md: `**Anhalteweg, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Bei doppelter Geschwindigkeit ist der Bremsweg …?“ Naheliegend ist „doppelt so lang“. In der Tabelle stehen dann 13,8 m und 55,1 m, also das Vierfache. Warum, klärt ihr an der Formel. Der ganze Anhalteweg wächst nur auf das Dreifache (27,7 m und 82,9 m), weil sich der Reaktionsweg bloß verdoppelt. Das ist eine gute zweite Frage.
+      md: `**Anhalteweg, {{9. Schulstufe|9. Klasse}}.** Die Vorhersage zum Bremsweg steht im Beispiel oben. Der ganze Anhalteweg wächst bei doppelter Geschwindigkeit nur auf das Dreifache (27,7 m und 82,9 m), weil sich der Reaktionsweg bloß verdoppelt. Das ist eine gute zweite Frage.
 
 **Darauf achtest du:** Die Umrechnung von km/h in m/s ist die häufigste Fehlerquelle im Code. Zum Prüfen: 50 km/h, 1 s Reaktionszeit und 7 m/s² ergeben rund 13,9 m Reaktionsweg und 13,8 m Bremsweg.`,
     },
