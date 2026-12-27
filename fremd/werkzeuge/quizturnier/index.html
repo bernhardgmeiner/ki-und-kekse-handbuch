@@ -211,11 +211,11 @@ Team 8</textarea>
   }
   function pruefeEingabe() {
     var e = liesFragen($('fragen').value), n = teamsLesen().length, p = +$('punkte').value;
-    var duelle = Math.max(0, n - 1), bedarf = duelle * 3 * p, txt = [], el = $('status');
+    var duelle = Math.max(0, n - 1), bedarf = duelle * [3, 8, 12][p - 1], txt = [], el = $('status');
     if (n < 2) txt.push('Trag mindestens zwei Teams ein.');
     if (n > 16) txt.push('Höchstens 16 Teams.');
     txt.push(e.fragen.length + (e.fragen.length === 1 ? ' Frage erkannt.' : ' Fragen erkannt.'));
-    if (n >= 2) txt.push('Mit ' + n + ' Teams gibt es ' + duelle + (duelle === 1 ? ' Duell' : ' Duelle') + '. Rechne mit etwa ' + 3 * p + ' Fragen pro Duell, also ' + bedarf + '.');
+    if (n >= 2) txt.push('Mit ' + n + ' Teams gibt es ' + duelle + (duelle === 1 ? ' Duell' : ' Duelle') + '. Rechne mit etwa ' + [3, 8, 12][p - 1] + ' Fragen pro Duell, also ' + bedarf + '.');
     if (e.fragen.length && e.fragen.length < bedarf) txt.push('Die Fragen werden knapp: Wenn sie ausgehen, entscheidest du per Klick, wer weiterkommt.');
     if (e.fehler.length) txt.push('Nicht gelesen: ' + e.fehler.slice(0, 4).join('; ') + (e.fehler.length > 4 ? ' …' : ''));
     el.textContent = txt.join(' ');
