@@ -65,7 +65,7 @@ Du antwortest: „10 von {{50|45}} Minuten. Danach Kinderarbeit. Dampfmaschine k
 
   mehr: [{
     t: 'Noch schneller: reden statt tippen',
-    md: `Am Handy tippst du auf das Mikrofon-Symbol der Tastatur, am Windows-Laptop drückst du Windows-Taste + H. Sprechen geht schneller als Tippen, und meistens sagst du dabei auch mehr. Versprichst du dich, korrigier dich im selben Satz („nein, nicht 8., sondern 7. {{Schulstufe|Klasse}}“). Diktier-Apps wie [Wispr Flow](https://wisprflow.ai) streichen Ähs und Satzabbrüche.
+    md: `Am Handy tippst du auf das Mikrofon-Symbol der Tastatur, am Windows-Laptop drückst du Windows-Taste + H. Sprechen geht schneller als Tippen, und meistens sagst du dabei auch mehr. Versprichst du dich, korrigier dich im selben Satz („nein, nicht 8., sondern 7. {{Schulstufe|Klasse}}“).
 
 Im Sprachmodus der großen Chatbots redest du mit der KI wie am Telefon. Dort sagst du statt „alle auf einmal“: „Stell die Fragen einzeln.“`,
   }],

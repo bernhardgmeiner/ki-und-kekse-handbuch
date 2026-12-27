@@ -9,13 +9,13 @@ export default {
 
 In der [Fortbildung in 90 Minuten](#s-fortbildung) sehen alle nach, wie viel von einer eigenen Aufgabe ein Chatbot übernimmt, bauen sie um und lassen sie von einem anderen Paar ausprobieren. Einen Vortrag gibt es nicht. Danach hat jede Person einen Entwurf und eine Stunde, in der er drankommt, und du hast eine Liste, was dein Kollegium braucht. Beschlossen wird nichts, auch an der Benotung ändert sich nichts.
 
-Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fangt deshalb mit 20 bis 30 Freiwilligen an. Wer dabei war, kann danach die Räume für das ganze Kollegium übernehmen.
+Den Stresstest habe ich mit Kollegien schon gemacht, den ganzen Ablauf in dieser Länge noch nicht. Fangt deshalb mit 20 bis 30 Freiwilligen an. Wer dabei war, kann danach die Räume für das ganze Kollegium übernehmen.
 
 ### Was es kostet
 
 - Skript, Folien und Vorlagen sind gratis.
 - Pro Raum braucht ihr zwei Personen (Moderation und Technik), einen Beamer, Tische für je vier, rund 55 Blatt Papier und ein Gerät zu zweit. Ein Raum reicht für 12 bis 35 Personen, bis 70 sind es zwei, bis 105 drei.
-- Die Vorbereitung dauert geschätzt vier Stunden für die Moderation und zwei für die Technik, Probelauf und Auswertung der Zettel eingerechnet.
+- Die Vorbereitung dauert geschätzt vier Stunden für die Moderation und zwei für die Technik, Probelauf und Auswertung der Zettel eingerechnet. Gib den beiden dafür einen Ausgleich: bezahlte Stunden, oder ihr nehmt ihnen Aufsichten ab.
 - Vom Kollegium kommen 90 Minuten, später zehn in einer Konferenz.
 
 ### Was du zusagst
@@ -34,7 +34,7 @@ Wollt ihr mit einem Chatbot arbeiten, sprich mit Schulerhalter und Schulaufsicht
 
 ### Wenn noch kein Chatbot freigegeben ist
 
-Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In|An deutschen Schulen gibt es AIS.chat, in 13 Bundesländern und für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Freigeschaltet wird es meist über die Schulplattform des Landes. Frag die Person, die sie bei euch verwaltet. In}} Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen: Die Pilotphase läuft im Sommersemester 2027, Bestellung und Testphase vom 22. Februar bis 23. März 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag auf einen Termin danach.
+Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen, der Pilot läuft im Sommersemester 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag erst fest, wenn ihr den Zugang habt.|An deutschen Schulen gibt es [AIS.chat](https://ais-chat.schule/), in 13 Bundesländern und für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Freigeschaltet wird es meist über die Schulplattform des Landes. Frag die Person, die sie bei euch verwaltet.}}
 
 *Das Handbuch ist von Bernhard Gmeiner, Lehrer in Wien, erarbeitet mit Claude von Anthropic ([Vorwort](#s-vorwort)).*
 
@@ -95,7 +95,7 @@ Sobald etwas für alle gelten soll, reden andere mit: die Konferenz, {{die Perso
 
 - Ab einem festen Datum tragen alle schriftlichen Aufträge eines der vier Signale an derselben Stelle.
 - Die Fachgruppen bekommen zwei Termine im {{Semester|Halbjahr}}, um ein Format zu erproben, zuerst als Übung ohne Note: {{keks:t15}} oder {{keks:n08}}. Als Rückmeldung, die nie benotet wird, eignet sich {{keks:n07}}. Ob und wie aus einem neuen Format eine Note werden darf, klärt die Leitung mit der Schulaufsicht, bevor es zum ersten Mal zählt.
-- Die offenen Fragen von den Karten „Dafür brauchen wir Zeit oder eine Auskunft“ schickt die Leitung an die zuständige Stelle und berichtet, was zurückkommt. In Österreich plant das Ministerium dafür ab dem Sommersemester 2027 eine [KI-Servicestelle beim OeAD](https://www.bmb.gv.at/Themen/schule/zrp/ki.html). Bis dahin sammelt es dort Antworten unter „FAQs zum Einsatz von KI in der Schule“.
+- Die offenen Fragen von den Karten „Dafür brauchen wir Zeit oder eine Auskunft“ schickt die Leitung an die zuständige Stelle und berichtet, was zurückkommt.{{ In Österreich plant das Ministerium dafür ab dem Sommersemester 2027 eine KI-Servicestelle beim OeAD. Bis dahin sammelt es auf seiner eigenen Website Antworten: [FAQs zum Einsatz von KI in der Schule](https://www.bmb.gv.at/Themen/schule/zrp/ki/faq.html).|}}
 
 Nach weiteren sechs Wochen reichen zwanzig Minuten in einer Konferenz. Die Fachgruppen schicken vorher drei Sätze dazu, was sie erprobt haben. Besprochen wird, was davon die anderen betrifft, und die Leitung sagt, welche Auskünfte eingelangt sind.
 

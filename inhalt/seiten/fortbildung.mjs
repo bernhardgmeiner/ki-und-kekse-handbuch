@@ -7,7 +7,7 @@ const brief = (betreff, text) => `<div style="overflow-wrap:anywhere">\n\n> **${
 
 const BITTE = `Hallo [Name],
 
-ich möchte mit [20 bis 30 Freiwilligen] einen Nachmittag machen, 90 Minuten: Alle bauen eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss. Passt dir der [Datum] oder der [Datum]?
+ich möchte mit [20 bis 30 Freiwilligen] einen Nachmittag machen, 90 Minuten: Alle bauen eine eigene Aufgabe so um, dass die Klasse mehr selbst denkt, auch wenn KI im Spiel ist. Passt dir der [Datum] oder der [Datum]?
 
 Material und Folien sind fertig und gratis. Gemessen hat die Minuten noch niemand, deshalb proben wir vorher zu viert. [Name] kümmert sich um die Technik.
 
@@ -42,7 +42,7 @@ Danke und liebe Grüße
 
 const KOLLEGIUM = `Liebe Kolleg:innen,
 
-am [Datum] bauen wir 90 Minuten lang eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Es gibt keinen Vortrag, und ihr braucht kein Vorwissen. Das Kommen ist [freiwillig / Pflicht], als Fortbildung zählt es [ja / nein].
+am [Datum] bauen wir 90 Minuten lang eigene Aufgaben so um, dass die Klasse mehr selbst denkt, auch wenn KI im Spiel ist. Es gibt keinen Vortrag, und ihr braucht kein Vorwissen. Das Kommen ist [freiwillig / Pflicht], als Fortbildung zählt es [ja / nein].
 
 Bitte bringt mit:
 
@@ -85,7 +85,7 @@ export default {
   nutzen: 'Alle bauen eine eigene Aufgabe um. Mails, Druckvorlagen, Folien und ein Skript zum Ablesen sind fertig.',
   md: `Für die Entscheidung genügt eine A4-Seite: [Vor der Zusage, für die Schulleitung](#s-fortbildung-leitung).
 
-In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse auch mit KI selbst denken muss, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Die Minuten sind geplant und noch in keinem Kollegium gemessen. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
+In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse mehr selbst denkt, auch wenn KI im Spiel ist, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Den Stresstest habe ich mit Kollegien schon gemacht, den ganzen Ablauf in dieser Länge noch nicht. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
 
 Du hältst keinen Vortrag; was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben ([Anleitung für den Anfang](#s-einstieg)). Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
 
@@ -111,7 +111,7 @@ ${brief('Bitte um einen KI-Nachmittag am [Datum] oder [Datum]', BITTE)}
 
 Seid ihr per Sie, änderst du die Anrede.
 
-Hat die Schulleitung zugesagt, kündigst du den Termin gleich an, in der Konferenz oder per Mail: „Am [Datum] bauen wir von [Uhrzeit] bis [Uhrzeit] eigene Aufgaben so um, dass die Klasse auch mit KI selbst denken muss. Das Kommen ist [freiwillig / Pflicht]. Wer kommt, sagt mir bitte bis [Tag] Bescheid.“ Dann weißt du auch, wie viele Tische und Kopien du brauchst.
+Hat die Schulleitung zugesagt, kündigst du den Termin gleich an, in der Konferenz oder per Mail: „Am [Datum] bauen wir von [Uhrzeit] bis [Uhrzeit] eigene Aufgaben so um, dass die Klasse mehr selbst denkt, auch wenn KI im Spiel ist. Das Kommen ist [freiwillig / Pflicht]. Wer kommt, sagt mir bitte bis [Tag] Bescheid.“ Dann weißt du auch, wie viele Tische und Kopien du brauchst.
 
 ### Eine Woche vorher zur Erinnerung
 

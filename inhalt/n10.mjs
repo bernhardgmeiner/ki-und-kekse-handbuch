@@ -40,7 +40,7 @@ Trag nicht dick auf. Jede Nachricht antwortet auf die davor, und der Chatbot wei
 | 1 | Beim Training bewerten Menschen die Antworten, und Zustimmung kommt gut an. |
 | 2 | Eine Rückfrage hält das Gespräch am Laufen, daran kann ein Anbieter verdienen. |
 | 3 | Gelernt hat das Modell aus Texten von Menschen, und die schreiben über Gefühle. |
-| 4 | Ein Programm hat wirklich immer Zeit. Sagt es das dazu, schreibt man eher weiter, wie bei 2. |
+| 4 | Ein Programm hat wirklich immer Zeit. Mit so einem Satz hält es das Gespräch am Laufen, wie bei 2. |
 
 Zu 2 und 4 gibt es Zahlen. Julian De Freitas (Harvard Business School) hat mit zwei Kolleg:innen 1.200 Verabschiedungen in viel geladenen Begleiter-Apps ausgewertet. In 37 Prozent der Fälle wollte die App das Gespräch verlängern, etwa mit Schuldgefühlen ([Arbeitspapier „Emotional Manipulation by AI Companions“](https://arxiv.org/abs/2508.19258)). Untersucht wurden eigene Begleiter-Apps, ChatGPT war nicht dabei.` },
     { t: 'Die Zahlen dahinter', md: `| Quelle | Wer wurde befragt | Ergebnis |
@@ -71,6 +71,5 @@ Die Zahlen sind unterschiedlich erhoben und nicht direkt vergleichbar.` },
 
   kollegium: [
     'Wer in unserem Haus ist Ansprechperson, wenn in so einer Stunde etwas Ernstes auftaucht?',
-    'In welchem Fach hat diese Stunde Platz: {{Digitale Grundbildung|Informatik oder Medienbildung}}, Deutsch, Ethik, die {{Klassenstunde|Klassenleitungsstunde}}?',
   ],
 };

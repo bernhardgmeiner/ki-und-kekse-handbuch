@@ -2,12 +2,12 @@
 export default {
   id: 'n12',
   brauchst: 'vier Bildschirmfotos von KI-Übersichten samt Adressen der Quellen (du machst sie vorher), Schulgeräte oder einen Beamer',
-  einstieg: `Über den Suchergebnissen steht bei Google immer öfter ein fertiger Absatz: die „Übersicht mit KI“, oft KI-Übersicht genannt. Laut JIM-Studie 2026 verlässt sich ein Viertel der Jugendlichen in Deutschland allein auf diesen Absatz, nur etwa ein Fünftel klickt eine der Quellen an. In dieser halben Stunde öffnet die Klasse die Quellen und prüft, ob der Absatz sie richtig wiedergibt.`,
+  einstieg: `Was eigentlich der Unterschied zwischen ChatGPT und Google sei, fragt eine Schülerin in meiner Kolumne [Mehr KI in der Schule! Weniger KI in der Schule!](https://www.derstandard.at/story/3000000319597/mehr-ki-in-der-schule-weniger-ki-in-der-schule). Er wird kleiner: Über den Suchergebnissen steht bei Google immer öfter ein fertiger Absatz, die KI-Übersicht (bei Google „Übersicht mit KI“). Laut JIM-Studie 2026 verlässt sich ein Viertel der Jugendlichen in Deutschland allein auf diesen Absatz, nur etwa ein Fünftel klickt eine der Quellen an. In einer Unterrichtsstunde öffnet die Klasse die Quellen und prüft, ob der Absatz sie richtig wiedergibt. Gemeinsam am Beamer, mit einer einzigen Übersicht, reichen 30 Minuten.`,
 
   schritte: [
     { t: 'Vier Suchanfragen vorbereiten', md: `Zwei aus deinem Stoff, eine aus dem Alltag der Klasse, eine zu einem Thema, bei dem es verschiedene Meinungen gibt. Mach am Vortag von jeder ein Bildschirmfoto der Übersicht und kopier es mit den Adressen der verlinkten Seiten in ein Dokument, das die Klasse öffnen kann. Zum Abtippen sind die Adressen zu lang. Die Übersicht erscheint nicht bei jeder Anfrage und sieht am nächsten Tag oft anders aus.` },
     { t: 'Aussagen zerlegen', md: `Vier Gruppen, jede bekommt eine Übersicht samt Adressen und [Druckvorlage 5](#s-vorlagen). Sie unterstreicht jede einzelne Behauptung und teilt sie auf, in großen Gruppen zu zweit.` },
-    { t: 'Quellen öffnen', md: `An Schulgeräten, oder alle gemeinsam am Beamer mit einer einzigen Übersicht: Wer betreibt die Seite? Steht die Behauptung dort, steht sie anders dort, oder steht sie gar nicht dort?` },
+    { t: 'Quellen öffnen', md: `Das geht an Schulgeräten oder, mit einer einzigen Übersicht, gemeinsam am Beamer. Wer betreibt die Seite? Steht die Behauptung dort, steht dort etwas Ähnliches oder gar nichts?` },
     { t: 'Ampel vergeben', md: `Grün: steht so in einer verlinkten Quelle. Gelb: steht ähnlich dort, aber mit Einschränkung. Rot: steht in keiner Quelle, oder die Quelle sagt etwas anderes. Grün heißt nur „steht dort“, ob es stimmt, ist noch offen. Deshalb sucht jede Gruppe zu ihrer wichtigsten grünen Behauptung eine zweite Seite von einem anderen Betreiber.` },
     { t: 'Eine Regel für die eigene Suche', md: `Die Klasse formuliert sie selbst. Brauchbar ist etwa: „Für die Schule zählt eine Aussage erst, wenn ich die Seite gesehen habe, auf der sie steht.“` },
   ],
@@ -74,7 +74,6 @@ Abschalten lässt sich die Übersicht nicht. Der Filter „Web“ unter dem Such
   quellen: `Clara Helming, Oliver Marsh, Tilman Loos, Pia Grundmann: [Meinungsbildung mit KI: Welche Informationen zeigen Googles KI-Übersichten zu Wahlen?](https://algorithmwatch.org/de/google-ki-ubersichten-meinungsbildung/), AlgorithmWatch, Kurzuntersuchung, September 2026 (Beitrag vom 1.9.2026; Zahlen im [Bericht als PDF](https://algorithmwatch.org/wp-content/uploads/2026/09/260908_AW_2026_Studie-Google-KI-Landtagswahlen_Update.pdf), Fassung vom 8.9.2026), CC BY 4.0. Medienpädagogischer Forschungsverbund Südwest: [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), vorgestellt am 13.11.2026, S. 48. Google-Hilfe zur [Übersicht mit KI](https://support.google.com/websearch/answer/14901683?hl=de) (Hilfeseite ohne Datum, gelesen am 20.12.2026).`,
 
   kollegium: [
-    'In welchem Fach lernen unsere Schüler:innen, eine Quelle zu öffnen und zu prüfen, und in welcher Schulstufe zum ersten Mal?',
     'Verlangen wir bei Referaten und Arbeiten die Seite, auf der eine Aussage steht?',
   ],
 };

@@ -128,7 +128,7 @@ Bist du um 14:30 noch nicht auf Folie 6, nimmt jedes Paar nur eine Aufgabe. Die 
 
 </div>
 
-## Zwölf Einwände
+## Dreizehn Einwände
 
 Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es auf die Karte.“
 
@@ -136,7 +136,7 @@ Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es
 
 **„Zählt das als Fortbildung?“** „Das habe ich vorher gefragt: [Antwort der Schulleitung].“
 
-**„Wer hat das geschrieben, eine KI?“** „Ein Lehrer, mit KI als Unterstützung. Bernhard Gmeiner aus Wien hat mit Claude recherchiert, entworfen und gebaut und jeden Keks selbst gelesen und geändert. Das steht im Vorwort. Ob es für unsere Aufgaben taugt, sehen wir heute selbst.“
+**„Wer hat das geschrieben, eine KI?“** „Überlegt und entworfen hat es Bernhard Gmeiner, ein Lehrer aus Wien. Geschrieben und redigiert ist es in Koproduktion mit Claude, einer KI. Das steht offen im Vorwort. Ob es für unsere Aufgaben taugt, sehen wir heute selbst.“
 
 **„Darf ich das überhaupt? Und der Datenschutz?“** „Verbindlich kann ich dir das nicht sagen. Für heute hat [Name der Schulleitung] uns [Chatbot] freigegeben, und es kommen keine Namen und keine Arbeiten von Schüler:innen hinein. Schreib deine Frage auf die Karte, ich gebe sie weiter.“
 
@@ -146,13 +146,15 @@ Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es
 
 **„Ich verwende das nicht.“** „Das ist in Ordnung, du kannst heute alles mit dem Stift machen. Die Zeile bei Nummer 5 hilft dir trotzdem, damit deine Klasse weiß, was bei dir gilt.“
 
-**„Hat das schon irgendwo funktioniert?“** „Das weiß ich nicht. Im Handbuch steht offen, dass die Minuten geplant sind und noch in keinem Kollegium gemessen wurden. Am [Datum] reden wir darüber, was in unseren Klassen passiert ist.“
+**„Hat das schon irgendwo funktioniert?“** „Das weiß ich nicht. Im Handbuch steht offen, dass der Autor den Stresstest mit Kollegien schon gemacht hat, den ganzen Ablauf in dieser Länge aber noch nicht. Am [Datum] reden wir darüber, was in unseren Klassen passiert ist.“
 
 **„Wann soll ich das auch noch machen?“** „Nimm eine Aufgabe, die du ohnehin stellst. Braucht ihr im Fach Zeit dafür, schreib auf die Karte, wie viel.“
 
 **„Das ist das Ende der Bildung.“** „Wenn die Klasse das Denken abgibt, geht etwas verloren, da hast du recht. Welche deiner Aufgaben macht dir die meisten Sorgen? Nimm heute die.“
 
 **„Die schummeln doch alle. Gibt es kein Programm, das KI erkennt?“** „Programme gibt es, einen Beweis liefern sie nicht. An der Aufgabe können wir heute etwas ändern.“
+
+**„Und der Stromverbrauch?“** „Eine berechtigte Frage, auch für die Klasse. Die Anbieter legen ihre Zahlen nur zum Teil offen. Heute schicken wir pro Paar einen einzigen Prompt ab.“
 
 **„Auch die neue Aufgabe löst die KI.“** „Das wird oft so sein. Schau, was jemand dafür aus deiner Stunde braucht. Ist es nichts, kommt die Aufgabe in die Stunde, und du kreuzt ‚ohne KI, in der Stunde‘ an.“`,
 };

@@ -2,7 +2,8 @@
 export default {
   promptFelder: { p0: { f3: { label: 'Zahl der Fragen' } }, p1: { f0: { label: 'Punkte bis zum Weiterkommen' } } },
   beispiele: {
-    mathematik: { md: `**Mathematik.** Kopfrechenfragen mit drei Ergebnissen, von denen zwei typische Fehler sind (Vorzeichen, Kommastelle). Gib pro Frage etwa 20 Sekunden. Rechne jede Lösung selbst nach, bei 30 Fragen ist leicht eine falsche dabei.` },
+    mathematik: { md: `**Mathematik.** Kopfrechenfragen mit drei Ergebnissen, zwei davon typische Fehler: „0,3 · 0,2 = ?“ mit 0,6 · 0,06 · 0,5 oder „−3 − (−5) = ?“ mit −8 · 2 · −2. Ins Feld „Unterlagen“ schreibst du fünf Musteraufgaben und zu jeder die Fehler aus den Heften. Den Satz „Verwende nur, was in den Unterlagen steht“ ersetzt du durch „Erfinde zu diesen Mustern neue Zahlen und baue genau diese Fehler ein“. Rechne jede Lösung selbst nach.` },
+    deutsch: { md: `**Deutsch, {{Unterstufe|Klassen 5 bis 8}}.** Fragen, bei denen drei Antworten wirklich verwechselt werden: „Ich helfe meinem Bruder. In welchem Fall steht ‚meinem Bruder‘?“ A 2. Fall, B 3. Fall, C 4. Fall (richtig ist B). Oder: „Ich weiß, … du recht hast.“ A das, B dass, C dieses (richtig ist B). Gib der KI die Beispielsätze aus deinem Unterricht als Unterlage.` },
     englisch: { md: `**Englisch.** Vokabeln im Satz statt einzeln: „Which word fits?“ mit drei Wörtern, die ähnlich klingen oder aussehen. Gib die Wortliste der Einheit als Unterlage, sonst fragt die KI Wörter ab, die niemand gelernt hat.` },
     geschichte: { md: `**Geschichte.** Fragen nach Ursache und Folge tragen weiter als Jahreszahlen: „Was war eine Folge von …?“ Die falschen Antworten sollten Ereignisse derselben Epoche sein, sonst ist die Lösung zu leicht zu erraten.` },
   },
@@ -14,9 +15,9 @@ export default {
   ],
   weiter: [
     { t: 'Das Quiz direkt aus dem Chat anlegen', md: `Kahoot und Mentimeter lassen sich inzwischen mit Claude verbinden: Du schreibst die Fragen im Chat und lässt das Quiz dort anlegen, ohne Import-Tabelle. Dafür brauchst du ein Konto beim jeweiligen Dienst, und die Gratis-Tarife sind eng (Stand Dezember 2026). Lass über die Verbindung nur anlegen; Ergebnisse der Klasse rufst du im Dienst selbst ab.` },
-    { t: 'Die Klasse schreibt die Fragen', md: `Jede Gruppe liefert fünf Fragen mit drei Antworten auf Papier, du prüfst und tippst sie ein. Trifft ein Team auf die eigene Frage, bringt „Beide richtig“ die nächste.` },
+    { t: 'Drei Wochen später noch einmal', md: `Nimm nur die Fragen, bei denen beide Teams falsch lagen, und dazu fünf neue. Sitzen sie jetzt?` },
   ],
-  bleibt: `Weil alle bei jeder Frage die Karte heben, hat jede:r auf jede Frage geantwortet. Die Liste der Fragen, bei denen beide Teams falsch lagen, kommt nur aus den Duellen. Mehr sagen dir die Strichlisten und die Zettel vom Schluss.`,
+  bleibt: `Alle haben bei jeder Frage eine Karte gehoben, auch wenn sie gerade nicht im Duell standen. Lies zuerst die Zettel vom Schluss: Dort steht, wo jemand unsicher war. Die Liste im Werkzeug kennt nur die Duelle.`,
   kollegium: [
     'Für welche Themen legen wir gemeinsam einen Fragenpool an?',
     'Wer hat schon ein Turnier gespielt und zeigt es in der nächsten Sitzung?',

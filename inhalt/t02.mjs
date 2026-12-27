@@ -8,7 +8,7 @@ export default {
     { t: 'Transkript holen, nicht nur den Link', md: `Am Computer auf YouTube unter dem Video auf „…mehr“ klicken, dann auf „Transkript anzeigen“. Markier es mit der Maus von der ersten bis zur letzten Zeile und kopier es. Die Zeitangaben kommen mit, solange sie eingeblendet sind.` },
     { t: 'Prompt mit Transkript abschicken', md: `Schreib das Ziel der Stunde dazu, sonst fragt das Blatt alles gleich wichtig ab.` },
     { t: 'Prüfen', md: `Spring im Video zu zwei Stellen und schau, ob die Zeitmarke stimmt. Lies den Lückentext gegen das Video: Automatische Untertitel geben Fachbegriffe oft falsch wieder, aus „Lackmus“ wird dann etwa „Lack muss“. Probier auch, ob eines der zwei überzähligen Wörter doch in eine Lücke passt.` },
-    { t: 'Im selben Chat nachbessern', md: `Zum Beispiel: „Mach aus den Fragen 1 bis 4 ein Quiz mit je vier Antworten.“ Zum Schluss: „Gib mir Blatt und Lösungen als Word-Datei“ (sonst kopierst du den Text in deine Vorlage).` },
+    { t: 'Im selben Chat nachbessern', md: `Zum Beispiel: „Mach aus den Fragen 1 bis 4 ein Quiz mit je vier Antworten.“ Zum Schluss: „Gib mir Blatt und Lösungen als Word-Datei“ (sonst kopierst du den Text in deine Vorlage). Unter das Blatt schreibst du: „Entworfen mit KI, geprüft von [Name].“` },
     { t: 'In der Klasse zweimal anhalten', md: `Lest die Fragen vor dem Video. An beiden Stellen schreiben alle auf, was sie erwarten, dann geht es weiter. Den Lückentext füllen sie danach aus dem Gedächtnis aus und kontrollieren ihn beim zweiten Anschauen.` },
   ],
 
@@ -36,7 +36,9 @@ Transkript:
     ],
   }],
 
-  hinweis: `Der Prompt funktioniert auch mit dem Text eines Podcasts oder einer eigenen Sprachaufnahme. Das Blatt ist für deinen Unterricht: Stell weder Transkript noch Blatt öffentlich ins Netz.`,
+  hinweis: `Der Prompt funktioniert auch mit dem Text eines Podcasts oder einer eigenen Sprachaufnahme. Das Blatt ist für deinen Unterricht: Stell weder Transkript noch Blatt öffentlich ins Netz.
+
+Der gesprochene Text gehört denen, die das Video gemacht haben. Auf der sicheren Seite bist du mit eigenen Videos und solchen mit freier Lizenz (in der YouTube-Suche unter „Filter“, „Creative Commons“). Sonst schreibst du beim Anschauen zehn Stichworte mit Zeitmarke auf und schickst diese statt des Transkripts.`,
 
   beispielStandard: 'chemie',
   beispiele: {

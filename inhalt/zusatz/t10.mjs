@@ -8,9 +8,11 @@ export default {
       felder: { f0: 'Variablen', f3: 'ein Flohmarkt in der Schule', f4: '„5p heißt fünf Piratenhefte“' },
       md: `**Mathematik.** Begriff: Variable, Missverständnis: „5p heißt fünf Piratenhefte.“ Aus der Antwort von Claude (gekürzt):
 
-> Emre nimmt trotzdem gleich fünf. Mia schreibt auf einen Zettel: 5p. „Fünf Piratenhefte, passt“, sagt Emre. […] Sie entscheidet sich für zwei Euro pro Heft, und Emre zahlt zehn Euro. Er schaut noch einmal auf den Zettel. „Da steht fünf. Ich habe aber zehn gezahlt.“
+> Beim Flohmarkt in der Schule verkauft Mia alte Piratenhefte. Einen Preis hat sie noch nicht. Emre nimmt trotzdem gleich fünf. Mia schreibt auf einen Zettel: 5p. „Fünf Piratenhefte, passt“, sagt Emre. […]
 >
-> **Wo der Vergleich hinkt:** Ein Preis ist nie negativ. Eine Variable kann auch für negative Zahlen stehen.`,
+> Sie entscheidet sich für zwei Euro pro Heft, und Emre zahlt zehn Euro. […] Um elf Uhr verlangt sie nur noch 1,50. Lena nimmt auch fünf Hefte und zahlt 7,50. „Brauchst du jetzt einen neuen Zettel?“, fragt Emre. Mia liest nach. „Nein. 5p stimmt immer noch.“
+>
+> **Wo der Vergleich hinkt:** Mia sucht sich den Preis aus. In einer Gleichung wie 5p = 10 kann man p nicht aussuchen, man muss es finden.`,
     },
     physik: {
       stufe: 8,
@@ -20,7 +22,7 @@ export default {
     biologie: {
       stufe: 8,
       felder: { f0: 'die Immunabwehr', f3: 'ein Schulfest mit Einlasskontrolle', f4: '„Der Körper bekämpft jeden Erreger gleich schnell“' },
-      md: `**Biologie.** Begriff: Immunabwehr, erzählt als Schulfest mit Einlasskontrolle. Missverständnis: „Der Körper bekämpft jeden Erreger gleich schnell.“ Achte auf Sätze, in denen Zellen etwas „wollen“ oder „wissen“. Solche Absichten gehören in die dritte Spalte.`,
+      md: `**Biologie.** Begriff: Immunabwehr, erzählt als Einlass beim Schulfest. Missverständnis: „Der Körper bekämpft jeden Erreger gleich schnell.“ Beim ersten Fest dauert es lange, bis das Team am Eingang weiß, woran man den gefälschten Stempel erkennt. Beim nächsten hängt das Muster an der Tür, und dieselbe Fälschung fällt sofort auf. Das Muster steht für die Gedächtniszellen. Eine neue Fälschung kommt wieder eine Weile durch.\n\nAchte auf Sätze, in denen Zellen etwas „wollen“ oder „wissen“. Solche Absichten gehören in die dritte Spalte.`,
     },
     geographie: {
       stufe: 7,

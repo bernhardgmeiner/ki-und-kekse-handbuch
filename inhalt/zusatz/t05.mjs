@@ -15,6 +15,6 @@ export default {
   bleibt: `Wer mit wem arbeitet, was zu tun ist und wie lange noch, steht für alle sichtbar vorn. Mehr als ein praktisches Werkzeug ist das für die Klasse nicht. Du selbst übst beim Bauen, genau zu beschreiben, zu testen und immer nur eine Sache zu ändern.`,
   kollegium: [
     'Welches kleine Werkzeug fehlt uns im Alltag am meisten?',
-    'Wo legen wir selbst gebaute Werkzeuge ab, damit alle sie finden?',
+    'Wann soll der Zufall Gruppen bilden, und wann wir?',
   ],
 };

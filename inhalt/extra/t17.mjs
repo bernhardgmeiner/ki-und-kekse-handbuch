@@ -1,4 +1,4 @@
-// „Protokoll aus Kritzelnotizen“: Kopfzeile, Probe, Anschluss. Der Text von Alexander Starkl bleibt unverändert. Volle Antwort: arbeit/proben/t17.md
+// „Protokoll aus Kritzelnotizen“: Kopfzeile, Probe, Anschluss. Idee: Alexander Starkl. Volle Antwort: arbeit/proben/t17.md
 export default {
   danach: 'ein Protokoll mit Aufgabentabelle, in dem Unklares mit (?) markiert ist',
   probe: {

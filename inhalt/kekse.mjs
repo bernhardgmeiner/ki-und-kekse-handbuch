@@ -24,7 +24,7 @@ const tuer = (t, kapitel, zeit, mehr = {}) => ({ id: 't' + String(t).padStart(2,
 export const KEKSE = [
   // Unterricht vorbereiten
   tuer(1, 'vorbereiten', 5, { nutzen: 'Häng vier Sätze an deinen Auftrag, und die KI fragt nach, bevor sie loslegt. Das erspart dir oft das Nachbessern.' }),
-  neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Aus Thema, Stundenzahl und Schlussaufgabe entstehen zwei Abläufe, von denen du einen auswählst und zusammenstreichst.', 30, '30 Minuten, die Suche nach Material kommt dazu'),
+  neu('n16', 'vorbereiten', 'Eine Unterrichtseinheit vom Ende her planen', 'Du legst fest, was am Ende jede:r allein können soll. Die KI schlägt zwei Wege dorthin vor, und du streichst einen davon zusammen.', 30, '30 Minuten, die Suche nach Material kommt dazu'),
   tuer(2, 'vorbereiten', 10, { nutzen: 'Aus dem Transkript eines Videos macht die KI ein Arbeitsblatt mit Fragen, Lückentext und Lösungen. Für dich markiert sie zwei Stellen, an denen du das Video anhältst.' }),
   tuer(22, 'vorbereiten', 15),
   tuer(7, 'vorbereiten', 5),
@@ -32,7 +32,7 @@ export const KEKSE = [
   tuer(3, 'differenzieren', 10, { nutzen: 'Dein Sachtext bekommt eine leichtere und eine anspruchsvollere Fassung, dazu vier Fragen für alle. Auf Wunsch mit Wortliste für Deutsch als Zweitsprache.' }),
   tuer(10, 'differenzieren', 20, { nutzen: 'Ein sperriger Fachbegriff wird zur kurzen Alltagsgeschichte. Die Klasse findet den Begriff darin und sucht, wo der Vergleich hinkt.' }),
   neu('n01', 'differenzieren', 'Hilfe dosieren', 'Sechs Hilfekarten zu der Stelle, an der die meisten hängen. Die Schüler:innen entscheiden selbst, wie viele sie brauchen.', 20, '20 Minuten Vorbereitung'),
-  neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Aus einer Aufgabe entstehen drei Übungsformen, vor allem für Mathematik und Naturwissenschaften.', 20, '15 bis 25 Minuten'),
+  neu('n02', 'differenzieren', 'Lösungsbeispiel, Fehlersuche, Lückenaufgabe', 'Die Klasse liest einen fertigen Lösungsweg, sucht in einem zweiten den Fehler und rechnet dann selbst zu Ende. Das geht überall, wo man in festen Schritten arbeitet, auch in der Grammatik.', 20, '15 bis 25 Minuten'),
   // Aufgaben stellen, die Denken verlangen
   tuer(9, 'aufgaben', 10),
   neu('n03', 'aufgaben', 'Fünf Spielarten der Provokation', 'Aus einer Aufgabe, die ein Chatbot sofort löst, wird eine, bei der die Klasse selbst abwägen muss.', 20, '20 Minuten pro Aufgabe'),
@@ -43,7 +43,7 @@ export const KEKSE = [
   tuer(23, 'klasse', 50),
   tuer(18, 'klasse', 15),
   tuer(14, 'klasse', 25, { konto: 'klasse' }),
-  tuer(24, 'klasse', 300, { stufe: 'ober' }),
+  tuer(24, 'klasse', 300, { stufe: 'ober', jung: 'für jüngere Klassen gibt es einen Vormittag' }),
   // Rückmelden und korrigieren
   tuer(13, 'rueckmelden', 20),
   tuer(16, 'rueckmelden', 50, { konto: 'klasse' }),
@@ -51,21 +51,21 @@ export const KEKSE = [
   neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 75, '60 bis 90 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
-  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, wie sie es einsetzen, das Ergebnis prüfen und damit weiterarbeiten.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober' }),
+  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, wie sie es einsetzen, das Ergebnis prüfen und damit weiterarbeiten.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober', jung: 'mit einem KI-Entwurf für alle auch früher' }),
   // KI verstehen und kritisch prüfen
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '30 Minuten, mit der Vertiefung eine ganze Stunde', { konto: 'niemand' }),
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichts\u00ADstunde', { konto: 'du' }),
   neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
-  neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Die Klasse prüft die KI-Übersicht der Suchmaschine gegen die Quellen darunter.', 30, '30 Minuten', { konto: 'niemand' }),
+  neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Google antwortet oft gleich selbst. Die Klasse öffnet die Quellen dieser Antwort und schaut nach, ob es dort wirklich so steht.', 50, 'eine Unterrichtsstunde; gemeinsam am Beamer 30 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Meldungen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
   tuer(5, 'bauen', 5, { konto: 'niemand' }),
   tuer(12, 'bauen', 60),
   tuer(19, 'bauen', 15),
   tuer(21, 'bauen', 50),
-  neu('n14', 'bauen', 'Eine Simulation mit Schiebereglern', 'Du lässt dir zu einer Formel aus deinem Fach ein Modell mit Schiebereglern bauen. Die Klasse sagt vorher, was passiert.', 15, '15 Minuten zum Bauen und Nachrechnen'),
+  neu('n14', 'bauen', 'Eine Simulation mit Schiebereglern', 'Du lässt dir zu einer Formel oder einer Regel aus deinem Fach ein Modell mit Schiebereglern bauen. Die Klasse sagt vorher, was passiert.', 15, '15 Minuten zum Bauen und Nachrechnen'),
   // Organisieren, Eltern, Kollegium
   neu('n17', 'anhang', 'Eine heikle Nachricht an Eltern', 'Aus deinen Stichworten wird eine kurze, ruhige Nachricht, und du siehst vor dem Absenden, welcher Satz falsch ankommen könnte.', 10, '10 Minuten'),
   tuer(17, 'anhang', 5),
@@ -114,7 +114,7 @@ export const ZAEHLER = 'kiundkekse';
 
 // Zeit auf den Karten, wo die Minuten in der Klasse zählen (sonst: Minuten für die Lehrperson)
 export const ZEIT_KARTE = {
-  t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: '30 Min. in der Klasse', t14: '20 Min. in der Klasse',
+  t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: 'eine Stunde', t14: '20 Min. in der Klasse',
   t11: 'eine Unterrichts\u00ADstunde', t23: 'eine Unterrichts\u00ADstunde', t16: 'eine Unterrichts\u00ADstunde', t04: 'eine Unterrichts\u00ADstunde', n10: 'eine Unterrichts\u00ADstunde', n13: 'eine Unterrichts\u00ADstunde', t21: 'eine Unterrichts\u00ADstunde',
   n08: 'zwei Unterrichts\u00ADstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '60 bis 90 Min.', t12: 'eine Stunde',
 };

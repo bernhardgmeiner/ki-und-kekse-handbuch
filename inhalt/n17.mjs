@@ -11,7 +11,7 @@ Eine KI kann dir einen Entwurf schreiben und ihn danach mit den Augen der Eltern
     { t: 'Drei Angaben dazuschreiben', md: `Was ist gesichert, was bietest du an, was kannst du nicht zusagen? Gesichert ist, was du selbst gesehen oder schriftlich hast.` },
     { t: 'Den Entwurf schreiben lassen', md: `Er hat höchstens 120 Wörter. Wo der KI etwas fehlt, steht [fehlt].` },
     { t: 'Mit den Augen der Eltern lesen lassen', md: `Schick im selben Chat den zweiten Prompt ab. Du bekommst höchstens zwei Sätze, die falsch ankommen könnten, und zu jedem einen Vorschlag. Was du übernimmst, entscheidest du.` },
-    { t: 'Im Mailprogramm fertig machen', md: `Anrede, Namen und Termin kommen erst dort dazu. Ist der Streit schon da, ruf an und nimm den Entwurf als Notizzettel.` },
+    { t: 'Im Mailprogramm fertig machen', md: `Anrede, Namen und Termin kommen erst dort dazu. Schreib auch hin, dass dir eine KI beim Formulieren geholfen hat, oder sag es allen Eltern einmal am Schulanfang ([Elterninformation](#blatt-8)). Ist der Streit schon da, ruf an und nimm den Entwurf als Notizzettel.` },
   ],
 
   prompts: [
@@ -83,7 +83,7 @@ Für eine heikle Nachricht reicht diese Kontrolle nicht. Lass sie von jemandem �
   ],
 
   klapptNicht: [
-    { p: 'Im Entwurf steht ein Angebot, das nicht von dir kommt.', l: `Streich es und vergleich auch die anderen Sätze mit deinen Angaben. In einem ersten Versuch bot die KI Tipps gegen Nervosität an, obwohl nur von einem Gespräch die Rede war. Deshalb steht im Prompt jetzt „versprich nichts, was ich nicht anbiete“.` },
+    { p: 'Im Entwurf steht ein Angebot, das nicht von dir kommt.', l: `Streich es und vergleich auch die anderen Sätze mit deinen Angaben. In einem ersten Versuch mit Claude bot die KI Tipps gegen Nervosität an, obwohl nur von einem Gespräch die Rede war. Deshalb steht im Prompt jetzt „versprich nichts, was ich nicht anbiete“.` },
     { p: 'Nach dem Gegenlesen ist alles so weich, dass niemand mehr weiß, worum es geht.', l: `Hol die Beobachtung zurück, mit der du angefangen hast. „Fünf von acht Hausübungen fehlen“ darf dastehen, auch wenn das niemand gern liest.` },
     { p: 'Eure Schule hat einen freigegebenen Chatbot, und du würdest die Mail gern dort einfügen.', l: `Beschreib den Anlass trotzdem selbst. Für den Entwurf braucht die KI die Mail nicht, und beim Zusammenfassen merkst du, was die Eltern eigentlich wollen.` },
     { p: 'Die Eltern kündigen eine Beschwerde an.', l: `Red mit der Schulleitung, bevor du antwortest. Auskünfte zu Noten und Beschwerden holst du dir dort und nicht vom Chatbot.` },
@@ -99,6 +99,6 @@ Für eine heikle Nachricht reicht diese Kontrolle nicht. Lass sie von jemandem �
   kollegium: [
     'Wer liest bei uns eine heikle Nachricht gegen, und ab wann rufen wir an?',
     'Für welche Sprachen haben wir jemanden, der eine Übersetzung prüfen kann?',
-    'Sagen wir Eltern dazu, wenn eine Nachricht mit KI entstanden ist?',
+    'Wie sagen wir Eltern, dass bei Nachrichten manchmal eine KI mitschreibt: jedes Mal oder einmal am Schulanfang?',
   ],
 };

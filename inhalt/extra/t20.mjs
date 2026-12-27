@@ -1,4 +1,4 @@
-// „Sitzplan mit Bedingungen“: Kopfzeile, Probe, Anschluss. Der Text von Alexander Starkl bleibt unverändert. Volle Antwort: arbeit/proben/t20.md
+// „Sitzplan mit Bedingungen“: Kopfzeile, Probe, Anschluss. Idee: Alexander Starkl. Volle Antwort: arbeit/proben/t20.md
 export default {
   danach: 'einen Sitzplan mit Kürzeln und eine Prüfliste zu jeder Bedingung',
   probe: {

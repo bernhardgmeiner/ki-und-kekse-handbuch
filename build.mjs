@@ -34,12 +34,12 @@ const AUTO = [
 ];
 const GESCHUETZT = /(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+⟧|\{\w+\})/;
 const auto = (s) => AUTO.reduce((x, [a, b]) => x.split(GESCHUETZT).map((t, i) => (i % 2 ? t : t.replace(a, b))).join(''), String(s));
-const balken = (s) => auto(s).replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
-const land = (html) => html.replace(/\{\{([^|¦}]+)[|¦]([^}]+)\}\}/g, (_, at, de) => `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`);
+const balken = (s) => auto(s).replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
+const land = (html) => html.replace(/<(p|li)>\{\{nur (at|de)\}\}\s*/g, '<$1 class="nur-$2">').replace(/\{\{([^|¦}]*)[|¦]([^}]*)\}\}/g, (_, at, de) => (/</.test(at + de) ? `<span class="nur-at">${at}</span><span class="nur-de" hidden>${de}</span>` : `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`));
 const apo = (s) => s.replace(/(geht|Probier|gibt|wär|hab|klappt)'s\b/g, '$1’s');
 const md = (s) => land(marked.parse(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
 const mdZeile = (s) => land(marked.parseInline(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
-const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
+const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{nur (at|de)\}\}/g, ' ').replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
 const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Kopfzeilen (Titel, Nutzen, Zeit): zuerst die Fassung des Buchs in inhalt/text/, sonst die aus dem Kalender

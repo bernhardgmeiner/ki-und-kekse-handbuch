@@ -16,7 +16,7 @@ export default {
   prompts: [],
 
   mehr: [
-    { t: 'Sechs Folgen, die sich eignen', md: `Im Original verlangen die Folgen ein sicheres B2, mit Untertiteln geht es früher. Um KI geht es am ehesten in „Be Right Back“ und „Metalhead“. Die anderen vier zeigen digitale Kopien von Menschen, Bewertungssysteme und Geschäftsmodelle.
+    { t: 'Sechs Folgen, die sich eignen', md: `Mit englischen Untertiteln geht es ab B1+, ohne Untertitel verlangen die Folgen ein sicheres B2. Um KI geht es am ehesten in „Be Right Back“ und „Metalhead“; hast du nur für eine Folge Zeit und willst ein KI-Thema, nimm die erste. Die anderen vier zeigen digitale Kopien von Menschen, Bewertungssysteme und Geschäftsmodelle.
 
 | Folge | Worum es geht | Im Unterricht | Streitfrage |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Gedacht ist die Auswahl ab der {{10. Schulstufe|10. Klasse}}, für den Einstieg 
 
 - „Nosedive“: Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Das KI-Gesetz der EU (AI Act) verbietet bestimmte Formen von Social Scoring, also der Bewertung von Menschen nach ihrem Verhalten (Stand Dezember 2026).
 - „Be Right Back“: KI-Avatare von Verstorbenen kann man heute kaufen.
-- „White Christmas“: Forschende bauen Menschen auf Basis langer Interviews als KI-Agenten nach.
+- „White Christmas“: Ein Team um Joon Sung Park (Stanford) hat 2024 gut tausend Menschen zwei Stunden lang befragen lassen und jeden als KI-Agenten nachgebaut ([„Generative Agent Simulations of 1,000 People“](https://arxiv.org/abs/2411.10109)).
 - „Common People“: Abos mit Werbung und laufend höheren Preisen kennt jede:r vom Streaming.
 - „San Junipero“: Sein Bewusstsein hochladen kann niemand.` },
   ],
@@ -41,7 +41,7 @@ Gedacht ist die Auswahl ab der {{10. Schulstufe|10. Klasse}}, für den Einstieg 
   beispiele: {
     englisch: {
       stufe: 11,
-      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch, als Schreibauftrag die Textsorten aus der Tabelle: Blogpost zu „Nosedive“, Essay zu „San Junipero“. {{Beide sind Textsorten der schriftlichen Matura an der AHS.|In Österreich sind beide am Gymnasium Textsorten der Matura, des Gegenstücks zum Abitur.}} Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
+      md: `**Englisch, Oberstufe.** Die Folge läuft im Original mit englischen Untertiteln. Beobachtungsaufträge und Streitfrage auf Englisch, als Schreibauftrag die Textsorten aus der Tabelle: Blogpost zu „Nosedive“, Essay zu „San Junipero“. {{Beide sind Textsorten der schriftlichen Matura an der AHS.|Für eine Klausur stellst du die Streitfrage als Aufgabe mit comment oder discuss.}} Wortschatz vorab: rating, to downvote, terms and conditions, consent.`,
     },
     deutsch: {
       stufe: 10,
@@ -51,24 +51,31 @@ Gedacht ist die Auswahl ab der {{10. Schulstufe|10. Klasse}}, für den Einstieg 
       stufe: 11,
       md: `**{{Politische Bildung|Politik}}, Ethik, Religion.** Stell neben „Nosedive“ einen Text zu Bewertungssystemen aus der Wirklichkeit (Fahrdienste, Kreditauskunft, Plattformen) und lass die Klasse eine Regel formulieren: Wer darf wen bewerten, und was darf von der Zahl abhängen?`,
     },
+    mathematik: {
+      stufe: 10,
+      md: `**Mathematik, {{10. Schulstufe|10. Klasse}}.** Hat die Klasse „Nosedive“ in einem anderen Fach gesehen, reichen dir zehn Minuten. Lacie steht am Anfang bei 4,2 und braucht 4,5 für den Rabatt auf ihre Wunschwohnung. Angenommen, ihre Zahl ist der Mittelwert aus 100 Bewertungen: Wie viele Fünfer braucht sie noch, wenn sonst nichts dazukommt? (60.) Wie weit zieht eine einzige Eins sie hinunter? (Auf knapp 4,17.) Danach: Was ändert sich, wenn die Stimme von jemandem mit 4,8 doppelt zählt?`,
+    },
   },
 
   klapptNicht: [
     { p: 'Die Folge ist zu lang für eine Stunde.', l: `Plan eine Doppelstunde ein, die Folgen dauern zwischen etwa 40 und 75 Minuten. Oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
     { p: 'Nach dem Abspann will niemand reden.', l: `Lass zuerst fünf Minuten still schreiben, mit dem Satzanfang aus Schritt 4. Das bringt mehr als die Frage „Wie hat es euch gefallen?“.` },
     { p: 'Die Diskussion bleibt bei „Die Technik ist schuld“.', l: `Lass die Gruppe mit dem Auftrag „Wer verdient daran?“ als erste reden.` },
-    { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `Klär mit deiner Schulleitung, ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen. Das hängt vom Land und vom Abo ab, und Streaming-Abos sind meist nur für den privaten Gebrauch gedacht. Frag auch nach den Bildungsmedien, die dein Land für Schulen lizenziert. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
+    { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `{{Schulen dürfen Filme vorführen, wenn sie zum Unterricht gehören (§ 56c Urheberrechtsgesetz). Offen ist, woher die Folge kommt, denn Streaming-Abos sind meist nur für den privaten Gebrauch gedacht. Klär das mit deiner Schulleitung.|Klär mit deiner Schulleitung, ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen. Das hängt vom Land und vom Abo ab, und Streaming-Abos sind meist nur für den privaten Gebrauch gedacht.}} Frag auch nach den Bildungsmedien, die dein Land für Schulen lizenziert. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
   ],
 
   weiter: [
     { t: 'Die Klasse schreibt eine eigene Folge', md: `In Gruppen entsteht eine halbe Seite Exposé: eine Technik, die es fast schon gibt, eine Hauptfigur und der Moment, an dem es kippt. Die Gruppen stellen einander die Ideen vor und wählen die Folge, die sie am ehesten für möglich halten.` },
-    { t: 'Kurzgeschichte statt Serie', md: `Wer nicht streamen will oder kann, nimmt eine Science-Fiction-Kurzgeschichte als Fall. Der Ablauf bleibt gleich.` },
+    { t: 'Kurzgeschichte statt Serie', md: `Wer nicht streamen will oder kann, nimmt eine Kurzgeschichte. Der Ablauf bleibt gleich, und in beiden Geschichten geht es um KI.
+
+**„The Fun They Had“** von Isaac Asimov (auf Deutsch „Die Schule“, geschrieben Anfang der 50er) ist etwa drei Seiten lang und geht schon ab der {{7. Schulstufe|7. Klasse}}, auf Englisch ein bis zwei Jahre später. Margie, elf Jahre alt, lernt im Jahr 2157 allein zu Hause bei einem mechanischen Lehrer. Dann findet Tommy ein Buch aus Papier, in dem von Schulen die Rede ist. Streitfrage: Soll jedes Kind einen eigenen Lernroboter bekommen und dafür nicht mehr in die Klasse gehen?
+
+**„The Perfect Match“** von Ken Liu (2012, auf Englisch frei zu lesen beim [Lightspeed Magazine](https://www.lightspeedmagazine.com/fiction/the-perfect-match/)) ist länger und passt in die Oberstufe. Die Assistentin Tilly sucht für Sai Musik, Essen und Verabredungen aus, seine Nachbarin Jenny will damit nichts zu tun haben. Streitfrage: Tilly trifft fast immer Sais Geschmack. Entscheidet er noch selbst?` },
   ],
 
   bleibt: `Die Schüler:innen haben ihre Position zur Folge aufgeschrieben und sich im Raum dazu aufgestellt. Wer die Ecke gewechselt hat, kann sagen, warum.`,
 
   kollegium: [
-    'Welche Folge passt in welches Fach, damit die Klasse nicht dreimal dieselbe sieht?',
     'Wie ist bei uns geregelt, was aus Streamingdiensten gezeigt werden darf?',
   ],
 };

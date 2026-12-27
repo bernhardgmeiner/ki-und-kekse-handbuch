@@ -2,13 +2,13 @@
 export default {
   id: 'n16',
   brauchst: 'einen Chatbot und eine Idee, was am Ende jede:r allein können soll',
-  einstieg: `„Plan mir sechs Stunden zum Wintertourismus.“ Darauf bekommst du einen vollständigen Plan: Foto beschreiben, Diagramm auswerten, Gruppenarbeit, Plakat. Worauf die sechs Stunden hinauslaufen, steht nicht dabei. Fang deshalb hinten an. Du legst fest, was am Ende jede:r allein können soll. Die KI schlägt zwei Wege dorthin vor, du wählst einen und streichst ihn zusammen.`,
+  einstieg: `„Plan mir sechs Stunden zum Wintertourismus.“ Darauf bekommst du einen vollständigen Plan: Foto beschreiben, Diagramm auswerten, Gruppenarbeit, Plakat. Worauf die sechs Stunden hinauslaufen, steht nicht dabei. Im Kasten oben steht es zuerst: Jede:r schreibt am Ende allein eine Empfehlung, ob der Ort den alten Schlepplift erneuern soll. Von dort planst du zurück.`,
 
   schritte: [
     { t: 'Die Schlussaufgabe festlegen', md: `„Kennt den Wintertourismus“ kannst du nicht überprüfen. Schreib auf, was jede:r am Ende allein macht, in welcher Zeit und mit welchem Material auf dem Tisch.` },
     { t: 'Aufschreiben, woran es hakt', md: `Meistens weißt du aus früheren Jahren, wo eine Klasse bei diesem Thema hängen bleibt. Ist das Thema neu für dich, schick zuerst den zweiten Prompt ab.` },
     { t: 'Prompt abschicken und einen Ablauf wählen', md: `Zuerst fragt dich der Chatbot, was ihm fehlt, dann kommen die Abläufe. Ablauf A baut Schritt für Schritt auf und passt, wenn fast alles neu ist. In Ablauf B versucht sich die Klasse gleich in der ersten Stunde an der Aufgabe, und du siehst, was schon sitzt.` },
-    { t: 'Streichen', md: `In der zweiten Spalte soll pro Stunde ein einziges Verb stehen. Stehen trotzdem vier dort, sind das vier Arbeitsphasen, zu viele für eine Stunde. Behalte die Tätigkeit, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
+    { t: 'Streichen', md: `Jeder Ablauf kommt als Tabelle, in der zweiten Spalte steht, was alle in der Stunde tun. Dort soll ein einziges Verb stehen. „Sammelt, hält fest, trägt vor und schreibt mit“ ist zu viel für eine Stunde. Behalte die Tätigkeit, die der Schlussaufgabe am ähnlichsten ist. Eine Stunde, ohne die man die Schlussaufgabe genauso schafft, fällt ganz weg.` },
     { t: 'Nur die nächste Stunde ausarbeiten lassen', md: `Schreib im selben Chat, welchen Ablauf du nimmst und was du gestrichen hast, und dann: „Arbeite Stunde 1 aus.“ In dieser Stunde {{zeigst du auch die Schlussaufgabe her|zeigst du der Klasse auch die Schlussaufgabe}}. Was Stunde 3 braucht, zeigen dir die Antworten aus Stunde 2.` },
   ],
 
@@ -103,13 +103,13 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
       stufe: 6,
       felder: {
         stunden: '6 Stunden zu {{50|45}} Minuten',
-        thema: 'Past Simple, „My weekend“',
-        schluss: 'Jede:r erzählt zwei Minuten lang von einem Wochenende, echt oder erfunden, mit mindestens sechs Verben in der Vergangenheit. Erlaubt ist ein Zettel mit fünf Stichwörtern.',
-        vorwissen: 'present simple, Wochentage und Uhrzeiten, rund 20 Verben',
+        thema: '{{Past Simple|Simple Past}}, „My weekend“',
+        schluss: 'Jede:r erzählt einer anderen Person eine Minute lang von einem Wochenende, echt oder erfunden, mit mindestens sechs Verben in der Vergangenheit, und beantwortet zwei Fragen dazu. Erlaubt ist ein Zettel mit fünf Stichwörtern.',
+        vorwissen: '{{present simple|simple present}}, Wochentage und Uhrzeiten, rund 20 Verben',
         haengen: '„I didn’t went“ und „Did you went?“',
         pflicht: 'regelmäßige und zehn unregelmäßige Verben, Fragen mit did',
       },
-      md: `**Past Simple, {{6. Schulstufe|6. Klasse}}, 6 Stunden.** Am Ende erzählt jede:r zwei Minuten lang von einem Wochenende.
+      md: `**{{Past Simple|Simple Past}}, {{6. Schulstufe|6. Klasse}}, 6 Stunden.** Am Ende erzählt jede:r einer anderen Person eine Minute lang von einem Wochenende und beantwortet zwei Fragen dazu. Alle Paare sprechen gleichzeitig, du hörst bei fünf zu.
 
 **Darauf achtest du:** In Ablauf A wurde in drei von vier Übungsstunden geschrieben. Halt die zweite Spalte neben die Schlussaufgabe. Wird am Ende gesprochen, tauschst du den Lückentext gegen eine Stunde aus Ablauf B: „Erzählt zu fünf Bildern, was Tom am Samstag gemacht hat, zuerst mit der Verbliste, dann ohne.“`,
     },
@@ -136,14 +136,12 @@ In Stunde 3 sollte die Klasse die Spannung an jedem Lämpchen messen und dann �
 >
 > **Nachher:** Sammelt aus der Gästetabelle und den fünf Rollenkarten Gründe für und gegen den Lift
 
-In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“
-
-Auch das Vorbereiten mit KI kann etwas kosten: An einer türkischen Schulkette sank die Motivation der Klassen leicht, wenn Lehrkräfte mit einem KI-Werkzeug vorbereiteten (Vorabdruck, siehe [Forschung](#s-forschung)).` },
+In der Schlussaufgabe liest jede:r allein eine Tabelle und schreibt Gründe auf, ein Plakat kommt dort nicht vor. Die Frage am Ende der Stunde bleibt gleich: „Wer im Ort verdient am Lift, ohne dort zu arbeiten? Nenn zwei.“` },
   ],
 
   klapptNicht: [
     { p: 'Im Plan stehen trotzdem Lehrplanstellen, Buchseiten oder Links.', l: `Glaub keiner Angabe, die du nicht selbst aufgeschlagen hast. Schreib: „Streich alle Verweise und setz dafür [suchen].“ Aus dem Lehrplan kopierst du die zwei, drei passenden Sätze selbst ins Feld „Pflichtstoff“.` },
-    { p: 'Im Plan steht etwas fachlich Falsches.', l: `Schlag Zahlen und Vergleiche nach, bevor du sie übernimmst. In einem Probelauf zu Säuren und Basen stand, zwischen pH 3 und pH 5 liege eine Zehnerpotenz. Es sind zwei, also der Faktor 100.` },
+    { p: 'Im Plan steht etwas fachlich Falsches.', l: `Schlag Zahlen und Vergleiche nach, bevor du sie übernimmst. In einem Probelauf mit Claude zu Säuren und Basen stand, zwischen pH 3 und pH 5 liege eine Zehnerpotenz. Es sind zwei, also der Faktor 100.` },
     { p: 'Die zwei Abläufe sind fast gleich.', l: `Lass nur B neu schreiben: „In Stunde 1 von Ablauf B arbeitet jede:r 15 Minuten allein an der Schlussaufgabe. Erklärt wird erst ab Stunde 2.“` },
     { p: 'In der zweiten Spalte steht „hört zu“ oder „bespricht“.', l: `Frag nach: „Was steht nach dieser Stunde bei jeder und jedem auf dem Blatt?“ Kommt nichts Brauchbares, ersetz die Stunde.` },
     { p: 'Nach zwei Stunden passt der Plan nicht mehr.', l: `Schreib in denselben Chat, was bei der Frage am Ende herausgekommen ist, ohne Namen: „Etwa die Hälfte hat nur beschrieben.“ Lass dann nur die restlichen Stunden ändern. Die Pufferstunde ist dafür da.` },

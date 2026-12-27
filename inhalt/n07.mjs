@@ -4,7 +4,7 @@ export default {
   brauchst: 'Papier, Lose oder einen Zufallsgenerator, die {{Hausübung|Hausaufgabe}} von gestern, auf Wunsch einen Chatbot',
   einstieg: `Einer fehlerfreien {{Hausübung|Hausaufgabe}} siehst du nicht an, ob jemand den Stoff am nächsten Tag noch ohne Hilfe kann. Drei Fragen zeigen es dir, und die ganze Klasse wiederholt dabei, was sie geübt hat.
 
-Anlass ist ein Arbeitspapier über Schulen in China: Nachdem Jugendliche begonnen hatten, Chatbots zu verwenden, wurden ihre {{Hausübungen|Hausaufgaben}} besser benotet und ihre Prüfungen ohne Hilfsmittel schlechter. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
+Den Anstoß gab ein Arbeitspapier über Schulen in China. Mit Chatbots bekamen Jugendliche dort bessere Noten auf die {{Hausübung|Hausaufgabe}} und schnitten bei Prüfungen ohne Hilfsmittel schlechter ab. Die Autor:innen raten, auch auf die Arbeitszeit zu achten und den Stoff der {{Hausübung|Hausaufgabe}} oft und kurz zu prüfen.`,
 
   schritte: [
     { t: 'Eine Zeile für die Zeit', md: `Unter jeder {{Hausübung|Hausaufgabe}} steht: „Gebraucht habe ich ___ Minuten.“ Sag dazu, dass die Zahl nicht bewertet wird, dass langsam kein Makel ist und was du ungefähr erwartest („etwa 25 Minuten“). Die Zeile hilft dir beim Planen: Du siehst, ob die Aufgabe zu lang oder zu kurz war.` },
@@ -46,7 +46,7 @@ Die {{Hausübung|Hausaufgabe}} liegt dabei nicht {{am|auf dem}} Tisch. Alles Nö
 | Noten auf die Arbeit zu Hause | plus 18 Prozent |
 | monatliche Prüfungen ohne Hilfsmittel | innerhalb eines halben Jahres minus 20 Prozent des Ausgangswerts |
 
-Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer Chatbots verwendet und wer nicht, deshalb kann auch anderes mitgespielt haben. Ob das Ergebnis für Schulen in Österreich oder Deutschland gilt, ist offen.` },
+Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallend wenig Zeit brauchten und trotzdem sehr gute Noten bekamen. Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer Chatbots verwendet und wer nicht, deshalb kann auch anderes mitgespielt haben. Ob das Ergebnis für Schulen in Österreich oder Deutschland gilt, ist offen.` },
   ],
 
   beispielStandard: 'mathematik',
@@ -58,13 +58,13 @@ Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer 
     },
     englisch: {
       stufe: 8,
-      felder: { aufgabe: 'Write an email to your exchange partner (120 words): tell them about your school day and ask two questions.' },
-      md: `**E-Mail, {{8. Schulstufe|8. Klasse}}.** „Describe your first lesson today in one sentence.“ „You want to know when your partner’s school starts. Write the question and underline the helping verb.“ „How would you start the email if you were writing to a teacher?“`,
+      felder: { aufgabe: 'Write an email to your partner school: five sentences about your school day and two questions.' },
+      md: `**E-Mail an die Partnerschule, {{6. Schulstufe|6. Klasse}}.** 1: „You want to know when your partner’s lunch break starts. Write the question.“ 2: „Someone writes: When starts your lunch break? Which word is missing?“ 3: „Now ask the same question about yesterday.“ Eine gute Antwort auf 3: „When did your lunch break start yesterday?“ Aus does wird did, start bleibt.`,
     },
     geschichte: {
       stufe: 7, stufeDe: 8,
       felder: { aufgabe: 'Lies den Text über das Jahr 1789 (Generalstände, Nationalversammlung, Sturm auf die Bastille) und erkläre schriftlich, warum sich der dritte Stand zur Nationalversammlung erklärte.' },
-      md: `**Textarbeit, {{7. Schulstufe|8. Klasse}}.** Hier bringt die dritte Frage am meisten: „Angenommen, bei den Generalständen hätte jeder Abgeordnete eine Stimme gehabt und nicht jeder Stand: Wem hätte das genützt, und warum?“ Eine gute Antwort passt in einen Satz: dem dritten Stand, weil er etwa so viele Abgeordnete hatte wie die beiden anderen zusammen.`,
+      md: `**Textarbeit, {{7. Schulstufe|8. Klasse}}.** Hier bringt die dritte Frage am meisten: „1789 hatte in den Generalständen jeder Stand eine Stimme. Stell dir vor, jeder Abgeordnete hat eine Stimme. Wem hilft das, und warum?“ Eine gute Antwort passt in einen Satz: dem dritten Stand, weil er etwa so viele Abgeordnete hatte wie die beiden anderen zusammen.`,
     },
   },
 
@@ -76,7 +76,7 @@ Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer 
   ],
 
   weiter: [
-    { t: 'Die Zahlen mit der Klasse lesen', md: `Zeig der Klasse die Tabelle oben, ohne Kommentar, und frag: „Was ist hier passiert?“ Danach macht ihr aus, wofür {{Hausübungen|Hausaufgaben}} bei euch da sind und was das für den Umgang mit KI heißt.` },
+    { t: 'Die Zahlen mit der Klasse lesen', md: `Zeig der Klasse die Tabelle oben und stell drei Fragen: Wer hat was gezählt? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Danach macht ihr aus, wofür {{Hausübungen|Hausaufgaben}} bei euch da sind und was das für den Umgang mit KI heißt.` },
     { t: 'Die {{Hausübung|Hausaufgabe}} umbauen', md: `Zeigt der Check über Wochen, dass nach einer bestimmten Art von Aufgabe am nächsten Tag wenig sitzt, ändere die Aufgabe. Wie das geht, steht im [Keks „Fünf Spielarten der Provokation“](#k-fuenf-spielarten-der-provokation).` },
   ],
 
@@ -85,7 +85,7 @@ Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer 
   quellen: `David Strömberg, Victor Lei, Yanhui Wu: „The Generative AI Learning Penalty: Evidence from Chinese Secondary Education“, [CEPR Discussion Paper 21577](https://cepr.org/publications/dp21577), Juni 2026. Zusammenfassung der Autor:innen auf [VoxEU](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school). Die Form mit drei Fragen und fünf ausgelosten Zetteln ist hier ergänzt.`,
 
   kollegium: [
-    'Wofür geben wir {{Hausübungen|Hausaufgaben}}, und wie zählen sie bei der Beurteilung?',
+    'Wofür geben wir {{Hausübungen, und wie zählen sie bei der Beurteilung|Hausaufgaben, und dürfen sie in unserem Land überhaupt in die Note eingehen}}?',
     'Probieren zwei von uns den Check vier Wochen lang aus und berichten?',
   ],
 };

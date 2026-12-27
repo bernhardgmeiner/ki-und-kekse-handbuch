@@ -63,7 +63,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
         regler: 'Startkapital 100 bis 10.000 Euro; Zinssatz 0 bis 8 % pro Jahr; Laufzeit 1 bis 40 Jahre',
         achse: 'die Jahre',
       },
-      md: `**Exponentielles Wachstum, {{10. Schulstufe|10. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für drei Zinssätze und leiten daraus eine Faustregel ab (etwa 70 geteilt durch den Zinssatz).
+      md: `**Exponentielles Wachstum, {{10. Schulstufe|10. Klasse}}.** Vorhersage: „Nach wie vielen Jahren hat sich das Kapital bei 4 % verdoppelt?“ Danach suchen die Schüler:innen mit dem Regler die Verdopplungszeit für 2, 4 und 7 % (35, knapp 18 und gut 10 Jahre) und leiten daraus eine Faustregel ab: etwa 70 geteilt durch den Zinssatz. Für 1 % reicht der Regler nicht. Diese Zeit sagen sie mit der Regel vorher und rechnen nach.
 
 **Darauf achtest du:** Inflation und Steuern fehlen im Modell. Beides gehört in den Kasten unter dem Diagramm.`,
     },
@@ -88,6 +88,18 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
       md: `**Ökologie, {{9. Schulstufe|9. Klasse}}.** Vorhersage: „Die Füchse jagen doppelt so erfolgreich. Gibt es dann auf Dauer mehr Füchse?“ Naheliegend ist ja. Im Modell sind es im Schnitt etwa halb so viele, weil auch die Hasen weniger werden.
 
 **Darauf achtest du:** Stell 100 Hasen, 30 Füchse und Fangrate 0,02 ein. Beide Kurven müssen waagrecht bleiben: Pro Jahr kommen 0,6 · 100 = 60 Hasen dazu, und 0,02 · 100 · 30 = 60 werden gefangen. Daraus werden 15 junge Füchse, und 0,5 · 30 = 15 sterben. Mit anderen Startzahlen müssen die Kurven gleichmäßig schwingen, die Füchse leicht versetzt nach den Hasen. Werden die Ausschläge von Runde zu Runde größer oder rutscht eine Kurve unter null, rechnet der Code zu grob. Schreib dann: „Rechne mit kleineren Zeitschritten.“`,
+    },
+    geschichte: {
+      stufe: 8, stufeDe: 9,
+      felder: {
+        thema: 'Wie aus Stimmen Sitze werden',
+        formel: 'Partei B bekommt alle Stimmen, die A und C nicht haben. Liegt C unter {{4|5}} Prozent, bekommt C keinen Sitz. Sitze von A = {{183|630}} mal Stimmen von A, geteilt durch die Stimmen aller Parteien, die im Parlament sind, auf ganze Sitze gerundet',
+        regler: 'Stimmen von A 30 bis 60 %; Stimmen von C 0 bis 10 %, in Schritten von 0,1',
+        achse: 'die Stimmen von C, je eine Linie für die Sitze von A, B und C',
+      },
+      md: `**Von Stimmen zu Sitzen, {{8. Schulstufe|9. Klasse}}**, mit drei erfundenen Parteien und {{183 Sitzen wie im Nationalrat|630 Sitzen wie im Bundestag}}. Hier steckt statt einer Formel eine Regel im Modell, die {{Vier-Prozent-Hürde|Fünf-Prozent-Hürde}}. Vorhersage: „{{A hat 49 Prozent, C hat 4. Für die Mehrheit braucht A 92 Sitze. Was passiert mit A, wenn C auf 3,9 Prozent fällt?|A hat 48 Prozent, C hat 5. Für die Mehrheit braucht A 316 Sitze. Was passiert mit A, wenn C auf 4,9 Prozent fällt?}}“ Naheliegend ist: nichts. A springt aber von {{90 auf 93|302 auf 318}} Sitze und hat die Mehrheit, ohne eine Stimme dazugewonnen zu haben.
+
+**Darauf achtest du:** {{In Wirklichkeit werden die Sitze in drei Schritten verteilt, und wer in einem Regionalwahlkreis ein Grundmandat holt, kommt auch unter 4 Prozent in den Nationalrat.|In Wirklichkeit gibt es Ausnahmen von der Hürde, und es treten viel mehr Parteien an.}} Beides gehört in den Kasten unter dem Diagramm.`,
     },
   },
 

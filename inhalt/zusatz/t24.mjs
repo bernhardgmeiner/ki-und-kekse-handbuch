@@ -9,11 +9,12 @@ export default {
   ],
   weiter: [
     { t: 'Donnerstag: die Klasse prüft Regeln an Fällen', md: `Bevor die Klasse eigene Regeln schreibt, sortiert sie Situationen: in Ordnung, grenzwertig, über der Linie. Fertige Karten dafür hat Hauke Pölert im [Materialpaket „Sparring statt Ghostwriting“](https://unterrichten.digital/ki-facharbeit-schreiben-schreibprojekte/) veröffentlicht (10.12.2026, CC BY-SA 4.0): 18 Situationen im „Ampel-Check“ samt Lösungsblatt. Das Paket ist für Schreibprojekte der deutschen Oberstufe gedacht, für eine 9. {{Schulstufe|Klasse}} wählst du sechs Karten aus.` },
-    { t: 'Freitag: Wem gehört der Song?', md: `Dazu passt ein Urteil: Das Landgericht München I hat am 31.7.2026 über eine Klage der GEMA gegen Suno entschieden ([Pressemitteilung 16/2026](https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php)). Es ist nicht rechtskräftig. Dreierteams bekommen die Pressemitteilung auf eine Seite gekürzt, ohne den Ausgang. Eine Person spricht für die GEMA, eine für Suno, die dritte entscheidet und begründet in drei Sätzen. Danach lest ihr, wie das Gericht entschieden hat. Schreib das Datum dazu, das Verfahren kann weitergehen.` },
+    { t: 'Freitag, vor dem Song: Wem gehört er?', md: `Dazu passt ein Urteil: Das Landgericht München I hat am 31.7.2026 über eine Klage der GEMA gegen Suno entschieden ([Pressemitteilung 16/2026](https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php)). Es ist nicht rechtskräftig. Dreierteams bekommen die Pressemitteilung auf eine Seite gekürzt, ohne den Ausgang. Eine Person spricht für die GEMA, eine für Suno, die dritte entscheidet und begründet in drei Sätzen. Danach löst du auf: Die GEMA hat in den meisten Punkten gewonnen. Suno darf bestimmte Musikwerke nicht ohne Zustimmung vervielfältigen und nicht damit trainieren. Stimmt dann ab, ob ihr euren Text noch in dieses Tool gebt oder ihn lieber selbst singt.` },
   ],
   bleibt: `Jede Gruppe hat ein Projekt vorgestellt und ohne Unterlagen zwei Fragen dazu beantwortet. Welcher Teil davon von ihr stammt und welcher von der KI, steht auf ihrem Arbeitsblatt. Jede Person hat fünf eigene Sätze zu der Frage geschrieben, ob man mit einer KI befreundet sein kann. Such beim Lesen nach Argumenten aus der Diskussion.`,
   kollegium: [
     'Welche Woche im Schuljahr eignet sich, und welche drei Fächer geben ihre Stunden dafür her?',
+    'Welcher der sieben Kekse über KI kommt in welchem Fach und in welcher Schulstufe dran, damit keine Klasse dasselbe zweimal hört?',
     'Wer kennt jemanden, der als Gast kommen würde?',
   ],
   // Leeres Raster zum Ausfüllen; erscheint nur im Druck, auf einer eigenen Seite

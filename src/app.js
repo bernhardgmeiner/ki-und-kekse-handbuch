@@ -77,6 +77,7 @@ const getan = (id) => Z.getan.includes(id);
 const inDose = (id) => Z.dose.includes(id);
 function landAnwenden(w = document) {
   $$('.land-wort', w).forEach((e) => { e.textContent = e.dataset[Z.land]; });
+  $$('.nur-at, .nur-de', w).forEach((e) => { e.hidden = !e.classList.contains(`nur-${Z.land}`); });
 }
 let hinweisUhr = 0;
 function hinweis(html, bleibt = false) {
@@ -146,7 +147,7 @@ function start() {
   $('#ansicht').innerHTML = `
   <section class="auftakt pulli"><div class="auftakt-innen">
     <h1>${n} kurze Anleitungen für KI im Unterricht</h1>
-    <p class="unter">Sie heißen Kekse, weil einer für den Anfang reicht. Mit Prompts zum Kopieren und Beispielen nach Fach, gratis und ohne Anmeldung. Von Bernhard Gmeiner, Lehrer in Wien.</p>
+    <p class="unter">Such dir aus, was du morgen brauchst, und kopier den Prompt dazu. Mit Beispielen aus vielen Fächern, gratis und ohne Anmeldung. Von Bernhard Gmeiner, Lehrer in Wien.</p>
     <div class="buntes">${D.kapitel.slice(0, 8).map((k) => keksSvg(k.guss)).join('')}</div>
   </div></section>
   <div class="start-spalten">
@@ -277,7 +278,7 @@ function feldWert(k, p, f) {
   if (f.typ === 'stufe') return stufeText(Z.stufe);
   return f.vorgabe || '';
 }
-const landText = (t) => t.replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, (_, at, de) => (Z.land === 'at' ? at : de));
+const landText = (t) => t.replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, (_, at, de) => (Z.land === 'at' ? at : de));
 function promptText(k, p, alsHtml) {
   return landText(p.vorlage).split(/(⟦\w+⟧)/).map((stueck) => {
     const m = stueck.match(/^⟦(\w+)⟧$/);
@@ -354,7 +355,7 @@ function keksHtml(k, buch) {
     ${k.danachHtml ? `<dt class="lang">Danach hast du</dt><dd class="lang">${k.danachHtml}</dd>` : ''}
     <dt>Zeit</dt><dd>${esc(k.zeitText)}</dd>
     ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
-    ${k.stufe === 'ober' ? `<dt>Für</dt><dd><span class="land-wort" data-at="Oberstufe" data-de="ab Klasse 9">Oberstufe</span></dd>` : ''}
+    ${k.stufe === 'ober' ? `<dt>Für</dt><dd><span class="land-wort" data-at="Oberstufe" data-de="ab Klasse 9">Oberstufe</span>${k.jung ? "; " + esc(k.jung) : ""}</dd>` : ''}
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
     <dt class="nur-druck">Stand</dt><dd class="nur-druck">${esc(k.stand)}</dd>
   </dl>

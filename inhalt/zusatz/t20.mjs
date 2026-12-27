@@ -3,7 +3,7 @@ export default {
   promptFelder: { p0: { f2: { label: 'Fenster links oder rechts' }, f3: { label: 'Alle Kürzel, z. B. S1 bis S24' }, f4: { label: 'Auseinander: erstes Kürzel' }, f5: { label: 'Auseinander: zweites Kürzel' }, f6: { label: 'Reihe 1: erstes Kürzel' }, f7: { label: 'Reihe 1: zweites Kürzel' }, f8: { label: 'Braucht jemanden daneben' }, f9: { label: 'Daneben: entweder' }, f10: { label: 'Daneben: oder' } } },
   klapptNicht: [
     { p: 'Ein Kürzel kommt zweimal vor oder fehlt.', l: `Zähl nach, bevor du die Bedingungen prüfst. Schreib: „S11 steht zweimal im Plan, S16 fehlt. Korrigiere und prüf alle Bedingungen neu.“` },
-    { p: 'Die KI setzt ein Häkchen, obwohl die Bedingung nicht erfüllt ist.', l: `Das passiert. Geh die Prüfliste am Plan Zeile für Zeile durch. Verlässlicher wird es mit dem Zusatz aus „Für Profis“: Die KI schreibt Code und gibt nur einen Plan aus, den der Code bestätigt.` },
+    { p: 'Die KI setzt ein Häkchen, obwohl die Bedingung nicht erfüllt ist.', l: `Das passiert. Geh die Prüfliste am Plan Zeile für Zeile durch. Verlässlicher wird es, wenn die KI den Plan mit Code sucht; der Satz dazu steht unter „Für Profis“.` },
     { p: 'Die KI sagt, dass sich nicht alle Bedingungen zugleich erfüllen lassen.', l: `Frag nach: „Welche zwei Bedingungen widersprechen einander, und welche würdest du streichen?“ Oft hast du dasselbe zweimal geregelt, und zwar gegensätzlich.` },
     { p: 'Der Raum hat Einzeltische oder eine U-Form.', l: `Beschreib ihn als Liste von Plätzen: „Platz 1 bis 8 linke Seite von vorn nach hinten, …“ und definier „nebeneinander“ für diese Form neu.` },
   ],

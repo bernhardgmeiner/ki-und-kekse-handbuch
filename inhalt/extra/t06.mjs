@@ -2,8 +2,10 @@
 export default {
   danach: 'deine eigene Rolle, im Kollegium dazu ein Vorhaben mit Namen und Datum',
   probe: {
-    einTitel: 'Aus dem Gespräch',
-    ein: `„Schiedsrichter:in. Bei mir gibt es klare Regeln.“ […]
+    einTitel: 'Eine Lehrperson beim Selbstcheck',
+    ein: `*In welcher der acht Rollen siehst du dich selbst?* […]
+
+„Schiedsrichter:in. Bei mir gibt es klare Regeln.“ […]
 
 „Vorige Woche haben zwei beim Physikprotokoll ChatGPT am Handy offen gehabt.“ […]
 

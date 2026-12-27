@@ -93,6 +93,22 @@ Der Fehler steckt in Zeile 2, richtig sind 0,5 h und 0,05 kWh. Die Ausgangsaufga
 
 **Darauf achtest du:** Oft stimmen mehrere Antworten, hier zum Beispiel „we will stay“ und „we’ll stay“. Schau nach, ob das Lösungsblatt sie nennt.`,
     },
+    deutsch: {
+      stufe: 5,
+      felder: {
+        fehler: 'den falschen Fall nach dem Verb genommen; den Artikel nicht gewusst',
+        aufgabe: 'Setz die richtige Endung ein: Ich helfe mein… Bruder.',
+      },
+      md: `**Dritter oder vierter Fall, {{5. Schulstufe|5. Klasse}}.** Auch das geht in festen Schritten. So kann Blatt 1 zu „Ich helfe mein… Bruder“ aussehen, links der Schritt, rechts der Grund:
+
+> 1. Das Verb heißt helfen. *Ich suche zuerst das Verb, denn es bestimmt den Fall.*
+> 2. helfen + 3. Fall. *Ich schaue in der Verbliste nach.*
+> 3. der Bruder, also: meinem Bruder. *Ich brauche den Artikel, sonst weiß ich die Endung nicht.*
+
+Für die Fehlersuche: „Ich besuche meiner Oma.“ 1. Das Verb heißt besuchen. 2. besuchen + 3. Fall. 3. die Oma, also: meiner Oma. Der Fehler steckt in Zeile 2, besuchen verlangt den 4. Fall.
+
+**Darauf achtest du:** Die Frage „wem oder wen?“ hilft nur Kindern, die den Unterschied schon hören. Wer Deutsch als Zweitsprache lernt, braucht eine Liste, in der bei jedem Verb der Fall steht. Kopier sie auch in den Prompt.`,
+    },
   },
 
   klapptNicht: [

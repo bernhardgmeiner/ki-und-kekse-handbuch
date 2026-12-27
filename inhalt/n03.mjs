@@ -2,22 +2,22 @@
 export default {
   id: 'n03',
   brauchst: 'eine Aufgabe, die du schon stellst, und einen Chatbot',
-  einstieg: `Die Zusammenfassung von Kapitel 3, die Erörterung zum Wahlalter, die Auswertung des Versuchs: Ein Chatbot erledigt solche Aufgaben in zwanzig Sekunden. Der [Stresstest](#k-stresstest-fuer-die-hausuebung) macht dir schnelle Vorschläge für den Umbau. Hier legst du zuerst fest, was die Klasse selbst denken soll, und änderst nur diese Stelle. Joscha Falck nennt das Provokation und hat fünf Arten davon beschrieben.`,
+  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Was Lena aus ihrem Dorf wegzieht und was sie hält, muss die Klasse selbst abwägen. Dafür legst du zuerst fest, was selbst gedacht werden soll, und änderst nur diese Stelle. Joscha Falck nennt das Provokation und hat fünf Arten beschrieben. Schneller geht es mit dem [Stresstest](#k-stresstest-fuer-die-hausuebung).`,
 
   schritte: [
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },
     { t: 'Den Prompt abschicken', md: `Der Chatbot sucht aus den fünf Spielarten (Tabelle weiter unten) zwei aus, die zu deinem Denkkern passen, und schreibt beide Aufgaben samt Material aus.` },
-    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Für den Anfang eignen sich laut Falck Antizipation und Explizitierung, weil sie kaum Vorbereitung brauchen. Textstellen und Seitenzahlen setzt du selbst ein.` },
+    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Kaum Vorbereitung brauchen laut Falck zwei: zuerst festlegen, dann vergleichen (Antizipation) und Gründe aussprechen (Explizitierung). Textstellen und Seitenzahlen setzt du selbst ein.` },
   ],
 
   mehr: [
     { t: 'Die fünf Spielarten', md: `| Spielart | So sieht sie aus |
 | --- | --- |
-| Antizipation | Zuerst legt sich jede:r fest, dann kommt die KI dazu. Die Vermutung steht im Heft, bevor der Chatbot den Versuch erklärt. |
-| Rollenumkehr | Die Klasse prüft die KI. Ein generierter Text enthält vier Fehler, jede Korrektur braucht eine Buchseite als Beleg. |
-| Unabschließbarkeit | Niemand kann die Lösung nachschlagen: „Welche der drei Maßnahmen würdest du unserer Gemeinde empfehlen?“ |
-| Entzug | Der Schritt mit dem Denkkern passiert ohne Gerät. Die Gliederung entsteht in der Stunde auf Papier, der Text zu Hause. |
-| Explizitierung | Die Klasse spricht Kriterien und Gründe aus: Zwei Rechenwege stimmen. Welchen zeigst du jemandem, der krank war, und warum? |` },
+| Zuerst festlegen (Antizipation) | Die Vermutung steht im Heft, bevor der Chatbot den Versuch erklärt. |
+| Die KI prüfen (Rollenumkehr) | Ein generierter Text enthält vier Fehler, jede Korrektur braucht eine Buchseite als Beleg. |
+| Selbst entscheiden (Unabschließbarkeit) | „Welche der drei Maßnahmen würdest du unserer Gemeinde empfehlen?“ Nachschlagen kann das niemand. |
+| In der Stunde, ohne Gerät (Entzug) | Die Gliederung entsteht in der Stunde auf Papier, der Text zu Hause. |
+| Gründe aussprechen (Explizitierung) | Zwei Rechenwege stimmen. Welchen zeigst du jemandem, der krank war, und warum? |` },
   ],
 
   prompts: [
@@ -65,7 +65,7 @@ Denkkern:
         aufgabe: 'Erkläre, warum viele Menschen aus ländlichen Regionen in Städte ziehen.',
         denkkern: 'Push- und Pull-Faktoren unterscheiden und an einem Fall gewichten.',
       },
-      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau mit Antizipation siehst du oben. Ohne Beamer geht es mit Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar {{reiht sie für Lena|ordnet sie für Lena nach Wichtigkeit}} und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
+      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau oben nennt Falck Antizipation. Ohne Beamer nimmst du Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar {{reiht sie für Lena|ordnet sie für Lena nach Wichtigkeit}} und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
 
 Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Lena ohne Auto nicht zum Frühdienst kommt.“`,
     },
@@ -75,7 +75,9 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
         aufgabe: 'Verfasse eine Erörterung zum Thema „Soll das Wahlalter auf {{14|16}} gesenkt werden?“',
         denkkern: 'Ein Gegenargument ernst nehmen und entkräften.',
       },
-      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht mit jemandem, der dieselbe Meinung hat. Wer den Zettel bekommt, entkräftet das Argument mit der Hand, in fünf Sätzen. Der Absatz kommt in die eigene Erörterung, die zu Hause fertig wird.`,
+      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht mit jemandem, der dieselbe Meinung hat. Wer den Zettel bekommt, entkräftet das Argument mit der Hand, in fünf Sätzen. Der Absatz kommt in die eigene Erörterung, die zu Hause fertig wird.
+
+**Beschreibung einer Figur aus der Klassenlektüre, {{7. Schulstufe|7. Klasse}}.** Umbau mit Rollenumkehr: Am Beamer stehen sechs Sätze eines Chatbots über die Hauptfigur. Zu zweit suchen alle im Buch: Welcher Satz stimmt, und auf welcher Seite steht das? Welcher steht nirgends? Danach schreibt jede:r drei Sätze über eine Eigenschaft, die der Chatbot vergessen hat, und nennt die Stelle, an der man sie merkt.`,
     },
     mathematik: {
       stufe: 8,

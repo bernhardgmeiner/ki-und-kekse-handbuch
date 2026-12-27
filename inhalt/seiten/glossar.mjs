@@ -18,7 +18,7 @@ export default {
 | Denkmodus | Der Chatbot rechnet länger, bevor er antwortet. Das hilft bei Aufgaben mit mehreren Bedingungen, etwa in {{keks:t20}}. |
 | Projekt | Ein Ordner im Chatbot mit einer festen Anweisung und eigenen Dateien. Jeder Chat darin beginnt mit diesem Wissen. |
 | Sprachmodus | Du sprichst mit dem Chatbot, und er antwortet hörbar. |
-| Freigegebenes Tool, Schul-Tool | Ein KI-Werkzeug, das deine Schule oder dein Land für den Unterricht zugelassen hat. Nur dort arbeiten Schüler:innen selbst, und nur dorthin gehören ihre Texte. |
+| Freigegebenes Tool, Schul-Tool, Schul-Chatbot | Ein KI-Werkzeug, das deine Schule oder dein Land für den Unterricht zugelassen hat. Nur dort arbeiten Schüler:innen selbst, und nur dorthin gehören ihre Texte. |
 | HTML-Datei | Eine Datei, die sich im Browser öffnet wie eine Website. So speicherst du ein Werkzeug, das ein Chatbot für dich gebaut hat. |
 | KI-Detektor | Ein Programm, das schätzt, ob ein Text von einer KI stammt. Es liefert eine Wahrscheinlichkeit und keinen Beweis; siehe {{keks:t08}}. |
 | Wasserzeichen | Eine unsichtbare Markierung in einem KI-Bild oder KI-Text, die nur das passende Prüfwerkzeug erkennt. |

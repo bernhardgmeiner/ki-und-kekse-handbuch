@@ -65,7 +65,6 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
   quellen: `Ben Swift, ANU School of Cybernetics: [LLMs Unplugged](https://www.llmsunplugged.org), Stand Oktober 2026, CC BY-SA 4.0; dazu der Aufsatz „LLMs Unplugged: Teaching Resources for a ChatGPT World“ (Tagungsband der Australasian Computing Education Conference ACE 2026, Februar 2026). Die Kurzfassung hier vereinfacht die Einheit „My First Language Model“ (im Original mit zehnseitigem Würfel, 60 Minuten, ab Year 9), mit eigenem Beispiel.`,
 
   kollegium: [
-    'In welchem Fach und welcher Schulstufe machen alle Klassen diese Übung einmal?',
     'Wer zeigt die Übung in der nächsten Konferenz vor, mit fertiger Tabelle und einem Würfel?',
   ],
 };

@@ -12,9 +12,9 @@ export default {
 - Claude: [claude.ai](https://claude.ai)
 - Mistral Vibe: [chat.mistral.ai](https://chat.mistral.ai)
 
-Wenn deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} hat, nimm das. Wenn du es nicht weißt, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Daten aus der Schule. Für den Anfang passt jeder davon, du kannst also nichts falsch auswählen. Braucht ein Keks einen bestimmten, steht das dort bei „Du brauchst“.
+Wenn deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} hat, nimm das. Wenn du es nicht weißt, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Namen und Arbeiten von Schüler:innen. Für den Anfang passt jeder davon, du kannst also nichts falsch auswählen. Braucht ein Keks einen bestimmten, steht das dort bei „Du brauchst“.
 
-Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Die anderen fragen dich beim ersten Mal meist nach einem Konto. Zum Anlegen brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Wird dir ein Abo oder eine App angeboten, klick das weg.
+Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Die anderen fragen dich beim ersten Mal meist nach einem Konto. Zum Anlegen brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Schalt in den Einstellungen gleich aus, dass deine Chats zum Training verwendet werden. Wird dir ein Abo oder eine App angeboten, klick das weg.
 
 <p class="kein-druck">Bist du über Instagram hierhergekommen, öffne diese Seite zuerst im Browser deines Handys (über das Menü mit den drei Punkten). Innerhalb von Instagram kann die Anmeldung beim Chatbot scheitern.</p>
 
@@ -22,7 +22,7 @@ Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und me
 
 ## 2. Den ersten Auftrag abschicken
 
-Der Auftrag an einen Chatbot heißt Prompt. In diesem hier musst du nichts ausfüllen, weil der Chatbot dich fragt:
+Der Auftrag an einen Chatbot heißt Prompt. Kopier diesen hier, so wie er ist:
 
 <blockquote id="erster-prompt"><p>Hilf mir, meine nächste Unterrichtsstunde vorzubereiten. Frag mich zuerst nach Fach, {{Schulstufe|Klasse}}, Thema und der Zeit, die ich habe. Stell alle Fragen auf einmal und warte auf meine Antworten. Mach mir danach einen Vorschlag für die ersten zehn Minuten.</p></blockquote>
 
@@ -31,7 +31,7 @@ Der Auftrag an einen Chatbot heißt Prompt. In diesem hier musst du nichts ausf�
 1. Tipp auf „Prompt kopieren“. Dein Gerät merkt sich den Text.
 2. Wechsle zum Chatbot und tipp in das Feld zum Schreiben. Am Handy hältst du den Finger darauf, bis „Einfügen“ erscheint. Am Computer drückst du Strg + V, am Mac cmd + V.
 3. Schick den Text ab, mit dem Pfeil oder dem Papierflieger neben dem Feld.
-4. Der Chatbot stellt dir jetzt Fragen. Stichworte genügen, zum Beispiel: „Englisch, {{7. Schulstufe|7. Klasse}}, Past Simple wiederholen, {{50|45}} Minuten“. Namen von Schüler:innen schreibst du nie dazu.
+4. Der Chatbot stellt dir jetzt Fragen. Stichworte genügen, zum Beispiel: „Englisch, {{7. Schulstufe|7. Klasse}}, {{Past Simple|Simple Past}} wiederholen, {{50|45}} Minuten“. Namen von Schüler:innen schreibst du nie dazu.
 
 ## 3. Lesen und nachbessern
 

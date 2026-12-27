@@ -9,7 +9,7 @@ export default {
 
   schritte: [
     { t: 'Kerninhalte festlegen', md: `Schreib drei oder vier Sätze auf, die in jeder Fassung vorkommen müssen. Sonst kürzt die KI in der einfachen Fassung oft genau den Punkt weg, um den es in der Stunde geht.` },
-    { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. B1 verträgt Nebensätze, und wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
+    { t: 'Das Niveau von Fassung A einstellen', md: `Auf „Mach es leichter“ bekommst du irgendeinen gekürzten Text. Der Prompt verlangt kurze Sätze, kein Passiv und für jede Sache nur ein Wort. A2 heißt: kurze Texte aus Alltagswörtern. Bei B1 dürfen Nebensätze vorkommen. Wer erst seit ein paar Monaten Deutsch lernt, braucht A1.` },
     { t: 'Prompt mit Text abschicken', md: `Dein Text bleibt unverändert und ist Fassung B. Hast du keinen, den du verwenden darfst, schreib ins Textfeld: „Schreib zuerst einen Sachtext mit 100 Wörtern aus den Kerninhalten.“` },
     { t: 'Fassung A und die Vertiefung gegenlesen', md: `Beim Vereinfachen werden Aussagen leicht falsch: Aus „zähplastischem Gestein“ wird „flüssiges Gestein“, und der Winterschlaf wird zu „einem sehr tiefen Schlaf“, obwohl das Tier dabei stark auskühlt und nur noch selten atmet. Lies vor allem die Sätze, die einen Fachbegriff erklären. Ob ein Kerninhalt vollständig da ist, siehst du an den zitierten Sätzen in der Tabelle. Die Vertiefung in Fassung C stammt nicht aus deinem Text, also prüf jede Angabe darin.` },
     { t: 'Wortliste anhängen', md: `Für Schüler:innen mit Deutsch als Zweitsprache schickst du im selben Chat den zweiten Prompt nach.` },
@@ -44,8 +44,8 @@ Text:
     {
       id: 'wortliste',
       titel: 'Für die Wortliste, im selben Chat',
-      vorlage: `Erstelle zu Fassung A eine Wortliste mit den 10 schwierigsten Wörtern: Wort mit Artikel | kurze Erklärung in einfachen Wörtern | Übersetzung auf {sprache}. Erklär und übersetz jedes Wort so, wie es im Text gemeint ist. Bist du bei einer Übersetzung unsicher, setz (?) dazu.`,
-      felder: [{ k: 'sprache', label: 'Sprache der Übersetzung', typ: 'kurz', leer: 'Sprache' }],
+      vorlage: `Erstelle zu Fassung A eine Wortliste mit den 10 schwierigsten Wörtern: Wort (Nomen mit Artikel und Mehrzahl, Verben mit Er-Form und Perfekt) | kurze Erklärung in einfachen Wörtern | Übersetzung auf {sprache}, bei mehreren Sprachen eine Spalte pro Sprache. Erklär und übersetz jedes Wort so, wie es im Text gemeint ist. Bist du bei einer Übersetzung unsicher, setz (?) dazu.`,
+      felder: [{ k: 'sprache', label: 'Sprache der Übersetzung, auch mehrere', typ: 'kurz', leer: 'Sprache' }],
     },
   ],
 
@@ -67,9 +67,9 @@ Text:
 
 | Wort | Erklärung | Türkisch |
 | --- | --- | --- |
-| die Platte | ein großes, hartes Stück der Erdschale | levha |
-| das Erdbeben | der Boden wackelt stark | deprem |
-| der Vulkan | ein Berg, aus dem heißes Gestein kommt | yanardağ |
+| die Platte, die Platten | ein großes, hartes Stück der Erdschale | levha |
+| das Erdbeben, die Erdbeben | der Boden wackelt stark | deprem |
+| der Vulkan, die Vulkane | ein Berg, aus dem heißes Gestein kommt | yanardağ |
 
 **Darauf achtest du:** Magma ist flüssig, der Erdmantel nicht. Er ist fest und verformt sich nur sehr langsam. Steht in einer Fassung „flüssiger Erdmantel“, bessere es aus.`,
     },
@@ -162,7 +162,7 @@ Text:
 
 > **Fassung A, Schluss:** Der Text nennt die Regel ein „Wundermittel“. Das ist Spott. Spott heißt: Man macht sich über etwas lustig.
 
-**Darauf achtest du:** Ironie und Wertung gehen beim Vereinfachen als Erstes verloren. Hier blieb der Spott, weil er bei den Kerninhalten steht. Für Gedichte und Erzählungen taugt das Verfahren nicht, denn dort geht es um die Sprache selbst.`,
+**Darauf achtest du:** Ironie und Wertung gehen beim Vereinfachen als Erstes verloren. Hier blieb der Spott, weil er bei den Kerninhalten steht. Für Gedichte taugt das Verfahren nicht, denn dort geht es um die Sprache selbst. Bei einer Erzählung ersetzt Fassung A das Original nicht, hilft aber davor: Wer den Inhalt schon kennt, liest danach eine Seite aus dem Buch mit.`,
     },
   },
 
@@ -178,7 +178,7 @@ Text:
     { t: 'Die Klasse vereinfacht selbst', md: `Die Gruppe mit Fassung C erklärt zwei Fachbegriffe ohne KI so, dass ein Kind aus der {{3. Klasse Volksschule|3. Klasse Grundschule}} sie versteht. Danach legt ihr die Erklärungen neben Fassung A und entscheidet, welche besser ist.` },
   ],
 
-  bleibt: `Je zwei mit verschiedenen Fassungen beantworten die vier Fragen gemeinsam, ohne in den Text zu schauen. Dabei hörst du, ob beide denselben Inhalt kennen. Wer mit Fassung A begonnen hat, liest danach einen Absatz aus Fassung B. Lässt du das weg, lesen dieselben Kinder das ganze Jahr die leichte.`,
+  bleibt: `Je zwei mit verschiedenen Fassungen beantworten die vier Fragen gemeinsam, ohne in den Text zu schauen. Dabei hörst du, ob beide denselben Inhalt kennen. Wer mit Fassung A begonnen hat, liest danach einen Absatz aus Fassung B. Sonst lesen dieselben Kinder das ganze Jahr nur die leichte Fassung.`,
 
   werkzeug: `Wer lieber ein fertiges Werkzeug nimmt: [Diffit](https://web.diffit.me) erstellt aus einem Text oder Thema Lesefassungen auf mehreren Niveaus. Die Oberfläche ist englisch. Der Gratisplan exportiert als PDF, der Export nach Google Docs oder Word kostet.`,
 

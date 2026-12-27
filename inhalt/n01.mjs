@@ -2,11 +2,11 @@
 export default {
   id: 'n01',
   brauchst: 'eine Übungsaufgabe und einen Chatbot für den Entwurf; die Klasse braucht kein Gerät',
-  einstieg: `Bei einer Textaufgabe hängen oft mehrere an derselben Stelle, und du kannst nur bei einem Tisch stehen. Mit gestuften Karten holen sich die Schüler:innen so viel Hilfe, wie sie brauchen, und schreiben vorher auf, was sie danach allein machen.`,
+  einstieg: `Bei einer Textaufgabe hängen oft mehrere an derselben Stelle, und du kannst nur bei einem Tisch stehen. Mit gestuften Karten holen sich die Schüler:innen so viel Hilfe, wie sie brauchen. Bevor sie eine Karte nehmen, schreiben sie auf, wo sie hängen.`,
 
   schritte: [
     { t: 'Die Stelle finden, an der es hakt', md: `Lös die Aufgabe selbst und markiere den Schritt, an dem die meisten scheitern. Nur zu diesem Schritt gibt es Hilfen.` },
-    { t: 'Sechs Hilfen entwerfen lassen', md: `Von jeder Art zwei, die schwächste zuerst: Denkfragen, Hinweise, Teilschritte. Jede Karte hat hinten eine kurze Antwort, sonst rufen alle wieder dich.` },
+    { t: 'Sechs Hilfen entwerfen lassen', md: `Zuerst kommen zwei Denkfragen, dann zwei Hinweise und zuletzt zwei Teilschritte. Jede Karte hat hinten eine kurze Antwort, sonst rufen alle wieder dich.` },
     { t: 'Kürzen und prüfen', md: `Lies zuerst die Rückseiten, dort steht am ehesten zu viel. Streich jede Karte, die das Ergebnis oder den ganzen schwierigen Schritt verrät, und rechne den Rest nach.` },
     { t: 'Drucken, schneiden, falten', md: `Kopier die Tabelle in ein Dokument. Jede Zeile wird ein Streifen, den du in der Mitte faltest. Ein Satz Karten pro Tisch genügt. Wenn du sie lieber mit der Hand schreibst, nimm [Druckvorlage 3](#s-vorlagen); dort kommen die Antworten auf ein eigenes Blatt. Digital geht es mit der [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/) von Lucca Spohn (kostenlos, ohne Anmeldung, laut Seite geht kein Text an einen KI-Dienst).` },
     { t: 'Einen Satz vor jeder Karte verlangen', md: `Wer eine Karte nimmt, schreibt vorher ihre Nummer auf und dazu: „Ich hänge bei …, danach mache ich … selbst.“ Am Ende der Aufgabe steht noch ein Satz: Was hat die Hilfe für mich erledigt?` },
@@ -58,10 +58,10 @@ Der schwierige Schritt:
     englisch: {
       stufe: 6,
       felder: {
-        aufgabe: 'Write five sentences about what you did last weekend. Use the past simple.',
+        aufgabe: 'Write five sentences about what you did last weekend. Use the {{past simple|simple past}}.',
         schritt: 'Unregelmäßige Verben richtig bilden. Nenn nirgends eine Form, die in den fünf Sätzen gebraucht wird.',
       },
-      md: `**Past Simple, {{6. Schulstufe|6. Klasse}}.** Die Klasse schreibt fünf Sätze über das letzte Wochenende. Die Karten führen zur Liste der unregelmäßigen Verben im Buch: „Welche Verben sind regelmäßig: play, go, watch, see?“ und „Such go in der Liste und lies alle drei Formen laut. Welche brauchst du hier?“
+      md: `**{{Past Simple|Simple Past}}, {{6. Schulstufe|6. Klasse}}.** Die Klasse schreibt fünf Sätze über das letzte Wochenende. Die Karten führen zur Liste der unregelmäßigen Verben im Buch: „Welche Verben sind regelmäßig: play, go, watch, see?“ und „Such go in der Liste und lies alle drei Formen laut. Welche brauchst du hier?“
 
 **Darauf achtest du:** Teilschritte in Sprachen sind schnell die Lösung. Deshalb zeigen Karte 5 und 6 ein anderes Verb: „Aus eat wird ate. Such dein erstes Verb in derselben Liste.“`,
     },
@@ -75,6 +75,22 @@ Der schwierige Schritt:
 
 **Darauf achtest du:** Prüf Formeln und Zahlen auf den Rückseiten selbst und nimm die spezifische Wärmekapazität aus deinem Buch. Zur Kontrolle: Es müssen rund 335 Kilojoule und knapp 3 Minuten herauskommen.`,
     },
+    deutsch: {
+      stufe: 7,
+      felder: {
+        aufgabe: 'Schreib den Basissatz einer Inhaltsangabe zu unserer Kurzgeschichte: Titel, Autor:in, Textsorte und Thema in einem Satz.',
+        schritt: 'Das Thema nennen, statt den Anfang nachzuerzählen. Beispiele nur aus einem anderen Text, den alle kennen.',
+      },
+      md: `**Basissatz einer Inhaltsangabe, {{7. Schulstufe|7. Klasse}}.** Viele erzählen den Anfang nach und nennen das Thema nicht. So können drei der sechs Karten aussehen:
+
+> **1, vorne:** Um wen geht es, und was ist für diese Person schwierig? **Hinten:** Such die Stelle, an der sie sich entscheiden muss.
+>
+> **4, vorne:** Das Thema nennt ein Problem. Was passiert, kommt erst später. **Hinten:** Probe: Steht „dann“ in deinem Satz, erzählst du schon nach.
+>
+> **5, vorne:** Das Thema von „Rotkäppchen“ heißt: Ein Mädchen vertraut einem Fremden zu schnell. Was steht absichtlich nicht da? **Hinten:** der Korb, das Bett, der Jäger.
+
+**Darauf achtest du:** Steht auf einer Karte das Thema eurer Geschichte, streich es. Für Kinder, die noch nicht lange Deutsch lernen, schreibst du auf Karte 6 einen Satzanfang: „Die Geschichte handelt von einem …, der …“`,
+    },
   },
 
   klapptNicht: [
@@ -85,13 +101,13 @@ Der schwierige Schritt:
   ],
 
   weiter: [
-    { t: 'Die Klasse schreibt die Karten', md: `Wer fertig ist, schreibt zu einer neuen Aufgabe zwei Denkfragen samt Rückseite für die anderen.` },
+    { t: 'Welche Karte war überflüssig?', md: `Zähl nach der Stunde, welche Nummern auf den Blättern stehen. Eine Karte, die niemand gebraucht hat, lässt du beim nächsten Mal weg.` },
     { t: 'Dasselbe mit dem Schul-Chatbot', md: `Hat eure Schule einen Chatbot für die Klasse, übt dort die vier Schritte: Stelle zeigen, Hilfe wählen und begründen, Hilfe prüfen (war es nur ein Hinweis?), selbst weiterarbeiten und notieren, was die KI übernommen hat. Die ganze Erklärung bleibt erlaubt, aber wer sie will, muss sagen, warum.` },
   ],
 
   bleibt: `Auf jedem Blatt steht, welche Karten gebraucht wurden, und ein Satz dazu, was sie erledigt haben. Daran sehen die Schüler:innen und du, an welcher Stelle es hakt. Bei der nächsten Aufgabe dieser Art versuchen sie es mit einer Karte weniger.`,
 
-  quellen: `Die Selbstfrage vor der Hilfe und die Hilfetreppe stammen von Lucca Spohn: [Die Frage vor dem Lösungsknopf](https://luccaspohn.substack.com/p/die-frage-vor-dem-losungsknopf) (9.12.2026, kann hinter einer Bezahlschranke liegen) und [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/). Spohn stützt sich auf ein Experiment von Sebastian Maier, Kai Schwabe, Manuel Schneider und Stefan Feuerriegel („Designing Against Deskilling“, Vorabdruck, [arXiv 2609.20143](https://arxiv.org/abs/2609.20143), 17.9.2026): 704 Teilnehmende (laut Spohn Erwachsene) übten Bruchrechnen mit einem KI-Assistenten. Wer eine Rückmeldung zum eigenen Hilfeverhalten bekam, holte seltener die ganze Lösung und schnitt im Test ohne Hilfe besser ab. Es ist ein Vorabdruck und keine Schulstudie, und die Selbstfrage wurde darin nicht eigens getestet.`,
+  quellen: `Karten mit gestuften Hilfen kennt man vor allem aus den Naturwissenschaften, etwa aus dem Projekt „Aufgaben mit gestuften Lernhilfen“ der Universität Kassel (Rita Wodzinski, Lutz Stäudel und andere). Die Selbstfrage vor der Hilfe und die Hilfetreppe stammen von Lucca Spohn: [Die Frage vor dem Lösungsknopf](https://luccaspohn.substack.com/p/die-frage-vor-dem-losungsknopf) (9.12.2026, kann hinter einer Bezahlschranke liegen) und [Hilfetreppe](https://digitalespausenbrot.ch/hilfetreppe/). Spohn stützt sich auf ein Experiment von Sebastian Maier, Kai Schwabe, Manuel Schneider und Stefan Feuerriegel („Designing Against Deskilling“, Vorabdruck, [arXiv 2609.20143](https://arxiv.org/abs/2609.20143), 17.9.2026): 704 Teilnehmende (laut Spohn Erwachsene) übten Bruchrechnen mit einem KI-Assistenten. Wer eine Rückmeldung zum eigenen Hilfeverhalten bekam, holte seltener die ganze Lösung und schnitt im Test ohne Hilfe besser ab. Es ist ein Vorabdruck und keine Schulstudie, und die Selbstfrage wurde darin nicht eigens getestet.`,
 
   kollegium: [
     'Bei welchen Aufgaben lohnt es sich, dass wir die Karten gemeinsam schreiben und aufheben?',

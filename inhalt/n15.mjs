@@ -63,19 +63,19 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
     mathematik: {
       stufe: 8,
       felder: {
-        minuten: '45',
+        minuten: '{{50|45}}',
         stoff: 'lineare Funktionen {{y = k·x + d|y = m·x + b}}; Wertetabelle und Gerade zeichnen; {{k und d|m und b}} aus einem Graphen ablesen; Gleichung aus zwei Punkten; prüfen, ob ein Punkt auf der Geraden liegt; zwei Tarife vergleichen',
         formen: 'Wertetabelle ergänzen; Gerade zeichnen; Gleichung aufstellen; Textaufgabe mit Antwortsatz; Aussage beurteilen und begründen',
       },
       md: `**Lineare Funktionen, {{8. Schulstufe|8. Klasse}}.** Die Scooter-Aufgabe von oben gehört zu Gruppe B. Gruppe A vergleicht zwei Tarife einer Kletterhalle, 12 € im Monat und 4 € pro Besuch gegen 7 € pro Besuch: „Ab wie vielen Besuchen im Monat ist der Tarif ‚Mitglied‘ günstiger?“ Besuche kann man zählen, also gibt es nur eine Antwort (ab 5). Eine Fahrt kann auch zehneinhalb Minuten dauern, und dann ist „ab 11“ zu ungenau.
 
-**Darauf achtest du:** Eine andere Aufgabe verlangt die Gleichung einer Geraden durch zwei Punkte. Im ersten Anlauf kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5, also mit einem Minus. Die Tabelle vom Probelösen zeigte den Unterschied nicht, dort standen für beide Gruppen sechs Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
+**Darauf achtest du:** Eine andere Aufgabe verlangt die Gleichung einer Geraden durch zwei Punkte. Im ersten Anlauf mit Claude kam in Gruppe A y = 3x + 2 heraus, in Gruppe B y = 3x − 5, also mit einem Minus. Die Tabelle vom Probelösen zeigte den Unterschied nicht, dort standen für beide Gruppen sechs Schritte. Seither steht im Prompt, dass beide Gruppen dieselben Stolperstellen haben sollen. Kontrollier es trotzdem beim Durchrechnen.`,
     },
     englisch: {
       stufe: 7,
       felder: {
-        minuten: '45',
-        stoff: 'past simple und past progressive mit when und while; Steigerung der Adjektive; Wortschatz Reisen und Missgeschicke',
+        minuten: '{{50|45}}',
+        stoff: '{{past simple|simple past}} und past progressive mit when und while; Steigerung der Adjektive; Wortschatz Reisen und Missgeschicke',
         formen: 'Verb in Klammern einsetzen; Adjektiv in der richtigen Form einsetzen; Lesetext mit true/false und Beleg aus dem Text; Fragen in ganzen Sätzen beantworten',
       },
       md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my dad ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“. Das heißt dann: Zuerst komme ich heim, danach beginnt er zu kochen. Neu: „When I ___ (get) home, dinner wasn’t ready. My dad ___ still ___ (cook).“
@@ -89,7 +89,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'Präteritum und Perfekt; das und dass',
         formen: 'Sätze umformen; Wörter einsetzen; eine Entscheidung begründen',
       },
-      md: `**Zeitformen, {{7. Schulstufe|7. Klasse}}.** „Setz die Sätze in die Vergangenheit“ hat zwei richtige Lösungen: „Lena fand den Schlüssel“ und „Lena hat den Schlüssel gefunden“. Neu: „Setz die Sätze ins Präteritum.“
+      md: `**Zeitformen, {{7. Schulstufe|7. Klasse}}.** „Setz die Sätze in die Vergangenheit“ hat mehrere richtige Lösungen: „Lena fand den Schlüssel“, „Lena hat den Schlüssel gefunden“ und sogar „Lena hatte den Schlüssel gefunden“. Neu: „Setz die Sätze ins Präteritum{{ (Mitvergangenheit)|}}.“
 
 **Darauf achtest du:** Bei Schreibaufgaben gibt es keine Lösung zum Vergleichen. Lass dort nur prüfen, ob Textsorte, Länge und Adressat:in klar sind.`,
     },
@@ -100,7 +100,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: 'Bau des Herzens; Lungenkreislauf und Körperkreislauf; Aufgabe der roten Blutkörperchen',
         formen: 'Stationen der Reihe nach nennen; einen Zusammenhang in zwei bis drei Sätzen erklären',
       },
-      md: `**Blutkreislauf, {{8. Schulstufe|8. Klasse}}.** „Beschreib den Weg des Blutes durch das Herz“: Das Lösungsblatt hatte sechs Stationen. Wer Lungenarterie und Lungenvene mitzählt, kommt auf acht. Neu: „Nenn der Reihe nach die sechs Stationen zwischen dem rechten Vorhof und der Aorta. Blutgefäße zählen mit.“
+      md: `**Blutkreislauf, {{8. Schulstufe|8. Klasse}}.** „Beschreib den Weg des Blutes durch das Herz“: Das Lösungsblatt hatte sechs Stationen. Wer Lungenarterie und Lungenvene mitzählt, kommt auf acht. Neu: „Nenn der Reihe nach die sechs Stationen zwischen dem rechten Vorhof und der Aorta. Blutgefäße und die Lunge zählen mit, Herzklappen nicht.“
 
 **Darauf achtest du:** Steht in der {{Angabe|Aufgabenstellung}}, wie viele Punkte, Gründe oder Stationen du erwartest?`,
     },

@@ -2,13 +2,13 @@
 export default {
   id: 'n08',
   brauchst: 'einen Chatbot, den alle in der Klasse gleich nutzen können, und einen Drucker',
-  einstieg: `Wenn KI bei einer Arbeit erlaubt ist, stellt sich die Frage, was dann noch beurteilt wird. In Bayern können berufliche Schulen seit August 2026 in einem Schulversuch eine Antwort erproben: Alle arbeiten mit demselben Werkzeug, und beurteilt wird, wie die Schüler:innen damit umgehen und was sie aus dem Ergebnis machen. Das Muster lässt sich im Kleinen ausprobieren, als Übung und ohne Note, bevor du es in {{eine Leistungsfeststellung|einen Leistungsnachweis}} nimmst.`,
+  einstieg: `Einen Versuchsplan für den Wasserkocher schreibt ein Chatbot in Sekunden. Dass auf dem Typenschild eures Kochers etwas anderes steht, merkt nur, wer nachsieht. Beurteilt wird hier dieses Nachsehen und das, was jemand danach mit der Hand daraus macht. Berufliche Schulen in Bayern dürfen das seit August 2026 in einem Schulversuch erproben. Du probierst es zuerst als Übung, ohne Note.`,
 
   schritte: [
-    { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Ein Sachtext, ein Konzept oder ein Plan mit Bezug auf die Klasse, den Ort oder eigene Daten.` },
+    { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Das ist so, wenn etwas vorkommt, das nur ihr wissen könnt: was auf eurem Gerät steht oder wie viele Wohnungen in eurer Gemeinde leer sind.` },
     { t: 'Das Raster ankündigen', md: `Es hat drei Zeilen: Einsatz (Was hast du gefragt?), Prüfung (Was hast du nachgeschlagen, und wo?) und Weiterarbeit (Was hast du daraus gemacht?).` },
     { t: 'Erste Stunde, mit Gerät', md: `Alle lassen sich vom Chatbot der Schule einen Entwurf schreiben und schlagen drei Aussagen daraus nach. Eingaben, Entwurf und Notizen kommen in ein Dokument, das du bis zur zweiten Stunde ausdruckst.` },
-    { t: 'Zweite Stunde, ohne Gerät', md: `Die eigene Fassung entsteht mit der Hand, neben dem Ausdruck. Diesen Teil kann die KI nicht auch noch übernehmen.` },
+    { t: 'Zweite Stunde, ohne Gerät', md: `Die eigene Fassung entsteht mit der Hand, neben dem Ausdruck. Abschreiben lässt er sich trotzdem, deshalb zählt in der dritten Zeile des Rasters nur, was gegenüber dem Entwurf neu ist.` },
     { t: 'Zwischendurch fragen', md: `Während die anderen schreiben, gehst du zu acht oder zehn Tischen: „Zeig mir eine Stelle, die du geändert hast. Warum?“` },
   ],
 
@@ -50,8 +50,8 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
   beispiele: {
     geographie: {
       stufe: 10,
-      felder: { aufgabe: 'Erstelle ein Infoblatt (eine Seite) zur Frage, ob unsere Gemeinde eine Leerstandsabgabe einführen soll.' },
-      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{10. Schulstufe|10. Klasse}}.** Ein Infoblatt zur Frage, ob unsere Gemeinde eine Leerstandsabgabe einführen soll. Die KI liefert Argumente, die überall passen. Nachschlagen muss man, wie viele Wohnungen hier leer stehen und ob die Gemeinde die Abgabe selbst beschließen darf.`,
+      felder: { aufgabe: 'Erstelle ein Infoblatt (eine Seite) zur Frage, ob unsere Gemeinde eine {{Leerstandsabgabe|Verpackungssteuer auf Einwegbecher}} einführen soll.' },
+      md: `**{{Geographie und wirtschaftliche Bildung|Erdkunde}}, {{10. Schulstufe|10. Klasse}}.** Ein Infoblatt zur Frage, ob unsere Gemeinde eine {{Leerstandsabgabe|Verpackungssteuer auf Einwegbecher und Einweggeschirr}} einführen soll{{|, wie es sie in Tübingen gibt}}. Die KI liefert Argumente, die überall passen. Nachschlagen muss man, wie viele {{Wohnungen hier leer stehen und ob die Gemeinde die Abgabe selbst|Betriebe hier Essen zum Mitnehmen verkaufen und ob die Gemeinde die Steuer nach Landesrecht selbst}} beschließen darf.`,
     },
     deutsch: {
       stufe: 10,
@@ -61,7 +61,9 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
     physik: {
       stufe: 9,
       felder: { aufgabe: 'Plane einen Versuch, mit dem man den Wirkungsgrad eines Wasserkochers bestimmt.' },
-      md: `**Physik, {{9. Schulstufe|9. Klasse}}.** Ein Versuchsplan zum Wirkungsgrad eines Wasserkochers. Geprüft wird auch, ob der Plan mit unserem Material geht und welche Messung fehlt. Den Versuch nach dem eigenen Plan macht die Klasse in einer dritten Stunde.`,
+      md: `**Physik, {{9. Schulstufe|9. Klasse}}.** Ein Versuchsplan zum Wirkungsgrad eines Wasserkochers. Geprüft wird auch, ob der Plan mit unserem Material geht und welche Messung fehlt. Den Versuch nach dem eigenen Plan macht die Klasse in einer dritten Stunde.
+
+Zum Nachrechnen für dich: Ein Liter Wasser braucht von 20 auf 100 °C rund 335 Kilojoule, das sind 0,093 kWh. Zeigt euer Energiemessgerät nur zwei Nachkommastellen, steht dort 0,10 oder 0,11, und der Wirkungsgrad ist einmal 93 und einmal 85 Prozent. Genauer wird es, wenn ihr die Leistung in Watt ablest und die Zeit stoppt.`,
     },
   },
 
@@ -73,12 +75,17 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
   ],
 
   weiter: [
-    { t: 'Ein KI-Entwurf für alle', md: `Du lässt vorher einen einzigen Entwurf schreiben und teilst ihn aus. Dann fällt die Zeile „Einsatz“ weg, und die Klasse braucht kein Gerät. Das geht in einer Stunde und passt für den Einstieg und für die {{Unterstufe|Klassen 5 bis 8}}.` },
+    { t: 'Ein KI-Entwurf für alle', md: `Du lässt vorher einen einzigen Entwurf schreiben und teilst ihn aus. Die Klasse braucht kein Gerät, im Raster fällt die Zeile „Einsatz“ weg, und eine Stunde genügt. So geht es ab der {{7. Schulstufe|7. Klasse}}.
+
+Ein Beispiel für Deutsch: „So findest du dich an unserer Schule zurecht“, eine Anleitung für neue Kinder. Der Chatbot kennt eure Schule nicht und schreibt, was überall passt.
+
+- 15 Minuten zu zweit: drei Aussagen unterstreichen und prüfen. Daneben steht „stimmt“, „stimmt zum Teil“ oder „stimmt bei uns nicht“ und wo ihr nachgesehen habt, etwa in der Hausordnung oder am Gang.
+- 25 Minuten allein: die eigene Fassung mit der Hand. Darunter kommen zwei Sätze: „Ich habe … geändert, weil …“ und „Im Entwurf hat … gefehlt.“` },
   ],
 
   bleibt: `Alle haben drei Aussagen der KI selbst nachgeschlagen und eine eigene Fassung mit der Hand geschrieben. Ob jemand mitgedacht hat, siehst du an dem, was gegenüber dem Entwurf neu ist, und an der Antwort auf „Warum hast du das geändert?“`,
 
-  hinweis: `Das Muster folgt einem bayerischen Schulversuch für berufliche Schulen. Für andere Schularten und Länder folgt daraus nichts. An deiner Schule gelten die bisherigen Prüfungsregeln weiter.`,
+  hinweis: `Der Schulversuch gilt nur für berufliche Schulen in Bayern. Bei euch gelten die bisherigen Prüfungsregeln weiter.`,
 
   quellen: `Bekanntmachung des Bayerischen Staatsministeriums für Unterricht und Kultus vom 9. Juli 2026 über den Schulversuch „Einsatz von Künstlicher Intelligenz bei Leistungserhebungen an beruflichen Schulen …“, [BayMBl. 2026 Nr. 300](https://www.gesetze-bayern.de/Content/Document/BayVV_2236_1_K_15747/true), in Kraft vom 1.8.2026 bis 31.7.2029. Nr. 5.2 verlangt dasselbe KI-Modell für alle innerhalb einer Aufgabe; Nr. 5.3 nennt als beurteilbar die Anwendung, die kritische Reflexion und die Weiterentwicklung des Ergebnisses; Nr. 5.4 verlangt, dass die persönliche Auseinandersetzung sichtbar wird, etwa im Gespräch. Auftrag und Raster oben sind eine eigene Ausarbeitung.`,
 

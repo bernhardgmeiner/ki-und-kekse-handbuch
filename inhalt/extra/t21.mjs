@@ -1,4 +1,4 @@
-// „Quizturnier am Beamer“: Kopfzeile, Probe, Anschluss. Der Keks selbst (Idee: Alexander Starkl) bleibt unverändert.
+// „Quizturnier am Beamer“: Kopfzeile, Probe, Anschluss. Idee: Alexander Starkl.
 export default {
   danach: 'ein Turnier zu deinem Stoff und eine Liste der Fragen, die noch unsicher sind',
   probe: {

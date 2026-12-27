@@ -4,7 +4,7 @@ export default {
   probe: {
     einTitel: 'Die Aufgabe bisher',
     ein: `Erkläre, warum viele Menschen aus ländlichen Regionen in Städte ziehen.`,
-    ausTitel: 'Umgebaut mit Antizipation: zuerst festlegen, dann vergleichen',
+    ausTitel: 'Umgebaut: zuerst festlegen, dann vergleichen',
     aus: `Lena, 19, lebt in einem Dorf {{im Waldviertel|in der Uckermark}}. Sie will Krankenpflege lernen, hat kein Auto und spielt {{in der Musikkapelle|im Musikverein}}.
 
 1. Schreib ohne Unterlagen auf: Was zieht Lena am stärksten weg, was hält sie? (3 Minuten)
