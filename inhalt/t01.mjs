@@ -38,7 +38,7 @@ Bevor du anfängst: Stell mir zuerst die drei bis fünf wichtigsten Fragen, die 
 > 4. Soll es eher etwas zum Rätseln sein oder etwas, das betroffen macht?
 > 5. Was steht dir zur Verfügung: Beamer, Tafel, Ausdrucke?
 
-Du antwortest: „10 von {{50|45}} Minuten. Danach Kinderarbeit. Dampfmaschine kennen sie. Zum Rätseln. Beamer ist da.“ Daraus wird das Rätsel mit den vier Zahlen, das ganz oben steht. Nachschlagen kannst du sie in [Elizabeth Bentleys Aussage vor einem Ausschuss des britischen Parlaments, 1832](https://victorianweb.org/history/workers1.html).`,
+Du antwortest: „10 von {{50|45}} Minuten. Danach Kinderarbeit. Dampfmaschine kennen sie. Zum Rätseln. Beamer ist da.“ Daraus wird das Rätsel mit den vier Zahlen aus dem Beispiel oben. Nachschlagen kannst du sie in [Elizabeth Bentleys Aussage vor einem Ausschuss des britischen Parlaments, 1832](https://victorianweb.org/history/workers1.html).`,
     },
     mathematik: {
       stufe: 6,

@@ -9,7 +9,7 @@ Die 40 Einheiten heißen Kekse, denn entstanden ist das Ganze im Rahmen eines {{
 
 ## So ist jeder Keks gebaut
 
-Oben steht, was du danach hast, wie lange es dauert und wer ein Konto braucht. Der Kasten darunter zeigt ein Ergebnis. Dann kommen die Schritte und fast immer ein Prompt zum Kopieren, dessen Felder du gleich auf der Seite ausfüllst. Weiter unten findest du meist Beispiele aus mehreren Fächern und in jedem Keks Hilfe, wenn etwas nicht klappt. Gegen Ende steht immer dieselbe Frage: Was bleibt bei den Schüler:innen?
+Oben steht, was du danach hast, wie lange es dauert und wer ein Konto braucht. Nach der Einleitung folgt ein Beispiel. Dann kommen die Schritte und fast immer ein Prompt zum Kopieren, dessen Felder du gleich auf der Seite ausfüllst. Weiter unten findest du meist Beispiele aus mehreren Fächern und in jedem Keks Hilfe, wenn etwas nicht klappt. Gegen Ende steht immer dieselbe Frage: Was bleibt bei den Schüler:innen?
 
 Die Fachwörter erklärt das [Glossar](#s-glossar).
 

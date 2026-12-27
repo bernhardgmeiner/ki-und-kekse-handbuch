@@ -2,7 +2,7 @@
 export default {
   id: 'n16',
   brauchst: 'einen Chatbot und eine Idee, was am Ende jede:r allein können soll',
-  einstieg: `„Plan mir sechs Stunden zum Wintertourismus.“ Darauf bekommst du einen vollständigen Plan: Foto beschreiben, Diagramm auswerten, Gruppenarbeit, Plakat. Worauf die sechs Stunden hinauslaufen, steht nicht dabei. Im Kasten oben steht es zuerst: Jede:r schreibt am Ende allein eine Empfehlung, ob der Ort den alten Schlepplift erneuern soll. Von dort planst du zurück.`,
+  einstieg: `„Plan mir sechs Stunden zum Wintertourismus.“ Darauf bekommst du einen vollständigen Plan: Foto beschreiben, Diagramm auswerten, Gruppenarbeit, Plakat. Worauf die sechs Stunden hinauslaufen, steht nicht dabei. Leg deshalb zuerst fest, was am Ende alle allein können sollen, und plan von dort zurück.`,
 
   schritte: [
     { t: 'Die Schlussaufgabe festlegen', md: `„Kennt den Wintertourismus“ kannst du nicht überprüfen. Schreib auf, was jede:r am Ende allein macht, in welcher Zeit und mit welchem Material auf dem Tisch.` },

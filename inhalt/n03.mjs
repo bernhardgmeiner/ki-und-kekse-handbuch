@@ -65,7 +65,7 @@ Denkkern:
         aufgabe: 'Erkläre, warum viele Menschen aus ländlichen Regionen in Städte ziehen.',
         denkkern: 'Push- und Pull-Faktoren unterscheiden und an einem Fall gewichten.',
       },
-      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau oben nennt Falck Antizipation. Ohne Beamer nimmst du Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar {{reiht sie für Lena|ordnet sie für Lena nach Wichtigkeit}} und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
+      md: `**Landflucht, {{7. Schulstufe|7. Klasse}}.** Den Umbau aus dem Beispiel nennt Falck Antizipation. Ohne Beamer nimmst du Explizitierung: Die acht Gründe liegen auf Kärtchen, jedes Paar {{reiht sie für Lena|ordnet sie für Lena nach Wichtigkeit}} und erklärt einem anderen Paar, warum Platz 1 vor Platz 2 steht.
 
 Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Lena ohne Auto nicht zum Frühdienst kommt.“`,
     },

@@ -76,7 +76,7 @@ Hier kommt die erste Nachricht von dir. Im Entwurf hieß es: „Ich habe bereits
 
 ### Der Vorwurf, ein Kind werde ungerecht behandelt
 
-Der heikelste Satz steht oben im Kasten. Der zweite war: „In derselben Stunde mussten auch zwei andere den Platz wechseln.“ Das klingt nach Rechtfertigung, bevor jemand zugehört hat, und handelt von fremden Kindern. Er fällt weg. Bei so einem Vorwurf schreibst du am besten nur, wann du anrufst.` },
+Der heikelste Satz steht im Beispiel oben. Der zweite war: „In derselben Stunde mussten auch zwei andere den Platz wechseln.“ Das klingt nach Rechtfertigung, bevor jemand zugehört hat, und handelt von fremden Kindern. Er fällt weg. Bei so einem Vorwurf schreibst du am besten nur, wann du anrufst.` },
     { t: 'Eine Mitteilung in zwei Sprachen', md: `Für Ausflug oder Lesevormittag nimmst du den dritten Prompt. Die Übersetzung prüfst du in einem neuen Chat: „Übersetz das wörtlich ins Deutsche, ohne zu glätten.“ Vergleich dann Datum, Uhrzeit, Betrag und Frist mit deinem Original. Klingt ein Satz dabei streng oder schief, schreib ihn auf Deutsch kürzer und lass ihn neu übersetzen. Kürzel aus der Schule wie {{NABE|OGS}} schreibst du vorher aus. Schreib Uhrzeiten gleich in Ziffern, denn aus „halb zwei“ wird wörtlich „half two“, und das heißt in Großbritannien halb drei.
 
 Für eine heikle Nachricht reicht diese Kontrolle nicht. Lass sie von jemandem übersetzen, der beide Sprachen spricht, aber nie vom Kind selbst.` },

@@ -124,11 +124,13 @@
   .text th{background:var(--guss);border-bottom:0}
   .text tr{break-inside:avoid}.text thead{display:table-header-group}
   .herkunft{margin:calc(var(--ab)*3) 0 0;font-size:8.4pt}
-  /* „So sieht das aus“: Eingabe und Ergebnis nebeneinander über beide Spalten */
-  .probe{column-span:all;display:grid;grid-template-columns:1fr 1.25fr;margin:0 0 calc(var(--ab)*3.2);border:1pt solid var(--text);break-inside:avoid;font-size:var(--neben)}
-  .probe>div{padding:1.8mm 2.6mm}.probe .ein{border:0;background:#faf5ec}.probe .aus{border:0;border-left:2pt solid var(--guss)}.probe .aus:first-child{grid-column:1/-1}
-  .text .probe h2{margin:0 0 .8mm;padding:0;border:0;font-size:8.6pt;color:#7a4718}
-  .probe p,.probe ul,.probe ol{margin:0 0 1mm;font-size:inherit;line-height:inherit}.probe .von{grid-column:1/-1;margin:0;padding:.9mm 2.6mm;border:0;border-top:.5pt solid #cdbfa9;font-size:8pt}
+  /* „Ein Beispiel“: zwei Kästen nebeneinander über beide Spalten */
+  .bsp{column-span:all;display:grid;grid-template-columns:1fr 1.25fr;margin:calc(var(--ab)*1.6) 0 calc(var(--ab)*3.2);border:1pt solid var(--text);break-inside:avoid;font-size:var(--neben)}
+  .text .bsp h2{grid-column:1/-1;margin:0;padding:1.4mm 2.6mm 0;border:0;font-size:10.4pt}.bsp .auf{grid-column:1/-1;margin:0;padding:.4mm 2.6mm 1.4mm}
+  .bsp .k{padding:1.4mm 2.6mm;border:0;border-top:.5pt solid #cdbfa9;background:#faf5ec}.bsp .k.gut{margin:0;border:0;border-top:.5pt solid #cdbfa9;border-left:2pt solid var(--guss);background:#fff}
+  .text .bsp h3{margin:0 0 .6mm;font-size:8.8pt;color:#7a4718}
+  .bsp p,.bsp .k p,.bsp .k ul,.bsp .k ol{font-size:inherit;line-height:inherit}.bsp .k p,.bsp .k ul,.bsp .k ol{margin:0 0 .8mm}
+  .bsp .merk{grid-column:1/-1;margin:0;padding:1.2mm 2.6mm;border-top:.5pt solid #cdbfa9}.text .bsp .von{grid-column:1/-1;margin:0;padding:0 2.6mm 1.2mm;font-size:8pt}
   /* Pakete: Liste der Kekse */
   .paket{break-inside:avoid;margin:0 0 calc(var(--ab)*2)}.zeilen.rahmen{border:0;background:none}.text .zeilen li{margin:0;border:0!important}
   .zeile{display:flex;align-items:flex-start;gap:2mm;min-height:0;padding:.5mm 0;font-size:inherit}.zeile .keks{width:4.4mm;height:4.4mm;margin-top:.3mm}.zeile b{display:inline;font-size:inherit;font-weight:600}.zeile small{display:inline;margin-left:1.6mm;font-size:8pt}.zeile::after{display:none}

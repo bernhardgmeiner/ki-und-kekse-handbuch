@@ -133,14 +133,29 @@ for (const k of roh) {
     for (const f of ['klapptNicht', 'weiter', 'bleibt']) if (!d[f]) throw new Error(`Keks ${k.id}: ${f} fehlt`);
     such = such.concat(Object.keys(d.beispiele || {}).map((id) => { const f = FAECHER.find((x) => x.id === id); return f ? [f.name, f.at, f.de].filter(Boolean).join(' ') : ''; }), Object.values(d.beispiele || {}).map((b) => b.md + ' ' + Object.values(b.felder || {}).join(' ')), (d.mehr || []).map((x) => x.t + ' ' + x.md), d.klapptNicht.map((x) => x.p + ' ' + x.l), d.weiter.map((x) => x.t + ' ' + x.md), d.bleibt, d.werkzeug, d.probier, d.quellen, d.kollegium);
   }
-  // inhalt/extra/<id>.mjs: { danach, probe: { einTitel, ein, ausTitel, aus, von }, passt: [[id, grund], …] }
+  // inhalt/extra/<id>.mjs: { danach, passt: [[id, grund], …] }
   const extraDatei = `./inhalt/extra/${k.id}.mjs`;
   if (existsSync(extraDatei)) {
     const x = (await import(extraDatei)).default;
     if (x.danach) k.danachHtml = mdZeile(x.danach);
-    if (x.probe) k.probe = { einTitel: x.probe.einTitel && auto(x.probe.einTitel), ausTitel: x.probe.ausTitel && auto(x.probe.ausTitel), von: x.probe.von && auto(x.probe.von), einHtml: x.probe.ein ? mdT(x.probe.ein) : '', ausHtml: mdT(x.probe.aus) };
     if (x.passt) { for (const [id] of x.passt) if (!KEKSE.some((y) => y.id === id)) throw new Error(`Keks ${k.id}: „passt“ verweist auf unbekannten Keks ${id}`); k.passt = x.passt.map(([id, g]) => [id, auto(g)]); }
-    such = such.concat(x.danach, x.probe && [x.probe.ein, x.probe.aus]);
+    such = such.concat(x.danach);
+  }
+  // inhalt/beispiel/<id>.mjs: { auf, a: { t, md }, b: { t, md }, merk, von, vor } – steht nach der Einleitung, mit „vor“ vor der Überschrift dieses Namens
+  const bspDatei = `./inhalt/beispiel/${k.id}.mjs`;
+  if (existsSync(bspDatei)) {
+    const x = (await import(bspDatei)).default;
+    for (const f of ['auf', 'a', 'b', 'merk']) if (!x[f]) throw new Error(`Beispiel ${k.id}: ${f} fehlt`);
+    k.bsp = { aufHtml: mdZeile(auto(x.auf)), at: auto(x.a.t), aHtml: mdT(x.a.md), bt: auto(x.b.t), bHtml: mdT(x.b.md), merkHtml: mdZeile(auto(x.merk)), von: x.von && auto(x.von) };
+    if (k.teile) {
+      const re = x.vor ? new RegExp(`<h2[^>]*>${x.vor}</h2>`) : /<h2/;
+      const i = k.teile.findIndex((t) => t.art === 'html' && re.test(t.html));
+      const s = i < 0 ? -1 : k.teile[i].html.search(re);
+      if (!x.vor && (i !== 0)) k.teile.splice(1, 0, { art: 'beispiel' });
+      else if (i < 0) throw new Error(`Beispiel ${k.id}: Überschrift „${x.vor}“ nicht gefunden`);
+      else k.teile.splice(i, 1, { ...k.teile[i], html: k.teile[i].html.slice(0, s) }, { art: 'beispiel' }, { ...k.teile[i], html: k.teile[i].html.slice(s) });
+    }
+    such = such.concat(x.auf, x.a.t, x.a.md, x.b.t, x.b.md, x.merk);
   }
   if (k.prompts) { const h = k.prompts.find((p) => p.id === d?.hauptPrompt); if (d?.hauptPrompt && !h) throw new Error(`Keks ${k.id}: hauptPrompt ${d.hauptPrompt} gibt es nicht`); if (h) k.haupt = h.id; }
   if (k.demo) demoNamen.add(k.demo);

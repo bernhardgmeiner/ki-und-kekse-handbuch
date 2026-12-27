@@ -53,7 +53,7 @@ Aufgabe:
 >
 > **Blatt 3, Aufgabe B.** Ein Buch kostet 25 € und wird um 12 % billiger. […] 2. 12 % = 0,12. 3. \\_\\_\\_\\_ 4. \\_\\_\\_\\_
 
-**Darauf achtest du:** Rechne auch das falsche Blatt Zeile für Zeile durch. Beim Kopfhörer von oben steckt der Fehler in Zeile 2, richtig sind 57 €.`,
+**Darauf achtest du:** Rechne auch das falsche Blatt Zeile für Zeile durch.`,
     },
     chemie: {
       stufe: 8,

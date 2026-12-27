@@ -1,16 +1,5 @@
 // „Prompt-Baukasten für Lernspiele“: Kopfzeile, Probe, Anschluss. Volle Antwort: arbeit/proben/t19.md
 export default {
   danach: 'ein spielbares Lernspiel mit deinen eigenen Inhalten oder mit Vorschlägen, die du geprüft hast',
-  probe: {
-    einTitel: 'Deine Angaben',
-    ein: `Mathematik, 6. {{Schulstufe|Klasse}}, Handy, Test nächste Woche. 1/2 = 0,5; 3/6 = 0,5 und sechs weitere Brüche`,
-    ausTitel: 'Was der Chatbot vorschlägt, bevor er baut',
-    aus: `**A, Tippen:** Ein Bruch erscheint groß, darunter tippt man die Dezimalzahl ein. […]
-
-**B, Karten:** Man sagt die Dezimalzahl laut und deckt dann auf. […]
-
-Zwei Einträge haben dieselbe Lösung: 1/2 und 3/6 ergeben beide 0,5. […]`,
-    von: 'Antwort von Claude, Dezember 2026, gekürzt',
-  },
   passt: [['t12', 'das Spiel zur Klasse bringen'], ['n14', 'Zusammenhänge zeigen statt abfragen']],
 };

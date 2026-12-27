@@ -381,10 +381,9 @@ const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
-const probeHtml = (k) => (!k.probe ? '' : `<section class="probe" aria-label="So sieht das aus">
-    ${k.probe.einHtml ? `<div class="ein"><h2>${esc(landText(k.probe.einTitel || 'Vorher'))}</h2>${k.probe.einHtml}</div>` : ''}
-    <div class="aus"><h2>${esc(landText(k.probe.ausTitel || 'Nachher'))}</h2>${k.probe.ausHtml}</div>
-    ${k.probe.von ? `<p class="von">${esc(landText(k.probe.von))}</p>` : ''}</section>`);
+const beispielKasten = (k) => (!k.bsp ? '' : `<section class="bsp"><h2>Ein Beispiel</h2><p class="auf">${k.bsp.aufHtml}</p>
+    <div class="k"><h3>${esc(landText(k.bsp.at))}</h3>${k.bsp.aHtml}</div><div class="k gut"><h3>${esc(landText(k.bsp.bt))}</h3>${k.bsp.bHtml}</div>
+    <p class="merk">${k.bsp.merkHtml}</p>${k.bsp.von ? `<p class="von">${esc(landText(k.bsp.von))}</p>` : ''}</section>`);
 const hauptPrompt = (k) => k.prompts.find((p) => p.id === k.haupt) || k.prompts[0];
 function keksHtml(k, buch) {
   const kap = KAP[k.kapitel];
@@ -415,16 +414,16 @@ function keksHtml(k, buch) {
       <button class="knopf" data-tun="teilen" data-link="${adresse(k)}" data-titel="${esc(k.titel)}">Weiterschicken</button>
     </div>
   </div><nav class="sprung-zeile" aria-label="Abschnitte" id="sprung-zeile"></nav>`}
-  <div class="text">${probeHtml(k)}`;
+  <div class="text">`;
   if (!k.fertig) {
     h += `<p style="margin-top:24px"><span class="marke-klein">Text folgt</span></p>`;
     if (k.demo) h += demoHtml(k);
   } else {
     const schritteHtml = () => `<ol class="schritte">${k.schritte.map((s) => `<li><p>${s.t ? `<strong>${esc(landText(s.t))}${s.z || (/[?!]$/.test(s.t) || /^[,;:(]/.test(s.html.trim()) ? '' : '.')}</strong>${/^[,;:]/.test(s.html.trim()) ? '' : ' '}` : ''}${s.html}</p></li>`).join('')}</ol>`;
     if (k.teile) {
-      h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel) + demoDruck(k))).join('') + '</div>';
+      h += '<div style="margin-top:22px">' + k.teile.map((t) => (t.art === 'html' ? t.html : t.art === 'schritte' ? schritteHtml() : t.art === 'beispiel' ? beispielKasten(k) : t.art === 'prompt' ? promptHtml(k, k.prompts.find((p) => p.id === t.id)) : demoRahmen(t.name, t.titel || k.titel) + demoDruck(k))).join('') + '</div>';
     } else {
-      h += `<div style="margin-top:22px">${k.einstiegHtml}</div>
+      h += `<div style="margin-top:22px">${k.einstiegHtml}</div>${beispielKasten(k)}
       ${k.demo && k.demoOben ? `<h2>${esc(k.demoOben)}</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}` : ''}
       <h2>So geht’s</h2>${schritteHtml()}
       ${k.prompts.map((p, n) => promptHtml(k, p, n ? '' : '<h2>Zum Kopieren</h2>')).join('')}

@@ -54,7 +54,7 @@ Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallen
     mathematik: {
       stufe: 7,
       felder: { aufgabe: 'Löse und mach die Probe: a) 3(x − 2) = 12, b) 4(2x + 1) = 28, c) 5 − (x + 3) = 0.' },
-      md: `**Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die drei Fragen dazu stehen oben im Kasten. Schreib die Rechnungen in den Prompt, denn mit „Buch S. 84, Nr. 3 bis 6“ kann der Chatbot nichts anfangen.`,
+      md: `**Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die drei Fragen dazu stehen im Beispiel oben. Schreib die Rechnungen in den Prompt, denn mit „Buch S. 84, Nr. 3 bis 6“ kann der Chatbot nichts anfangen.`,
     },
     englisch: {
       stufe: 6,

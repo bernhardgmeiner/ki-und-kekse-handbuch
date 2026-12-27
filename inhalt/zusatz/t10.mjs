@@ -27,7 +27,7 @@ export default {
     geographie: {
       stufe: 7,
       felder: { f0: 'Inflation', f3: '{{das Schulbuffet|der Schulkiosk}}', f4: '„Inflation heißt, dass ein Produkt teurer wird“' },
-      md: `**Wirtschaft.** Das ist die Geschichte vom {{Schulbuffet|Schulkiosk}}, die oben steht.`,
+      md: `**Wirtschaft.** Das ist die Geschichte vom {{Schulbuffet|Schulkiosk}} aus dem Beispiel oben.`,
     },
     deutsch: { md: `**Deutsch.** Begriff: Erzählperspektive. Hier ist die Geschichte selbst das Beispiel: Lass den Chatbot dieselbe Geschichte zweimal erzählen, einmal in der Ich-Form und einmal auktorial (die Erzählstimme weiß alles). Die Klasse benennt den Unterschied. Für den Konjunktiv: einmal in direkter, einmal in indirekter Rede.` },
   },
