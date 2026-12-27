@@ -19,7 +19,7 @@ Mit dem Lernen ist es wie mit Muskeln: Was nicht beansprucht wird, baut ab. Wer 
 
 ## 4. Wissen zuerst
 
-„Kritisches Denken“ zu fordern reicht nicht; auf diesen Gedanken hat mich ein Preprint der Bildungsforscherin Gabi Reinmann gebracht. Ohne Fachwissen kann niemand prüfen, ob eine Antwort stimmt, einseitig ist oder etwas auslässt. Wenn wir den Aufbau von Wissen an die KI abgeben, sägen wir an dem Ast, auf dem das kritische Denken sitzt. Fachwissen wird in einer Welt mit KI wichtiger. Mehrere Kekse verlangen deshalb einen Beleg aus dem Buch oder aus der eigenen Messung, bevor eine Aussage der Maschine zählt.
+„Kritisches Denken“ zu fordern reicht nicht; auf diesen Gedanken hat mich ein Preprint der Bildungsforscherin Gabi Reinmann gebracht. Ohne Fachwissen kann niemand prüfen, ob eine Antwort stimmt, einseitig ist oder etwas auslässt. Wenn wir den Aufbau von Wissen an die KI abgeben, sägen wir an dem Ast, auf dem das kritische Denken sitzt. Fachwissen wird in einer Welt mit KI wichtiger. Mehrere Kekse verlangen deshalb einen Beleg aus dem Schulbuch oder aus der eigenen Messung, bevor eine Aussage der Maschine zählt.
 
 ## 5. Lehrer:innen sind keine Detektiv:innen
 

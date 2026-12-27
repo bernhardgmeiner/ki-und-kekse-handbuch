@@ -43,7 +43,7 @@ C ist die Falle, das Vorzeichen stimmt nur beim ersten Glied. D ist richtig, zei
     { t: 'Ohne Karten', md: `Alle zeigen mit den Fingern eins bis vier vor der Brust, gleichzeitig auf drei. Soll niemand sehen, wie die anderen stimmen, schließen alle vorher die Augen.` },
   ],
   bleibt: `Die Schüler:innen haben einen Fehler erklärt, den sie sonst selbst machen, und können sagen, was eine starke Antwort von einer dünnen unterscheidet. Selbst geschrieben haben sie dabei noch nichts. Plane deshalb eine Aufgabe ohne Vorlage ein und schau, ob der Fehler dort noch vorkommt.`,
-  werkzeug: `Für Englisch gibt es das schon fertig: Im [Writing Room](https://writing.bernhardgmeiner.com/) aus meinem Unterricht baut die Klasse einen Modelltext aus Bausteinen und lehnt die Fallen mit kurzer Begründung ab. Auf die Schreibaufgaben der {{Matura|österreichischen Matura, des Gegenstücks zum Abitur,}} bereitet mein Guide [Don’t Panic. It’s Just the Matura.](https://matura.bernhardgmeiner.com) vor.`,
+  werkzeug: `Für Englisch gibt es das schon fertig: Im [Writing Room](https://writing.bernhardgmeiner.com/) aus meinem Unterricht baut die Klasse einen Modelltext aus Bausteinen und lehnt die Fallen mit kurzer Begründung ab. Mein Guide [Don’t Panic. It’s Just the Matura.](https://matura.bernhardgmeiner.com) bereitet auf die Schreibaufgaben der {{Matura|österreichischen Matura (in Deutschland: Abitur)}} vor.`,
   kollegium: [
     'Welchen Fehler lesen wir in jeder {{Schularbeit|Klassenarbeit}} wieder, und zu welcher Aufgabe passt er als Falle?',
     'Wollen wir einen gemeinsamen Satz ABCD-Karten für die Fachgruppe drucken?',

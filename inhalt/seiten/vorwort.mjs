@@ -5,7 +5,7 @@ export default {
   nutzen: 'Was dieses Buch ist, wie es entstanden ist und was du damit machen darfst.',
   md: `Dieses Buch ist ein Nachschlagewerk. Fang dort an, wo du morgen etwas brauchst: bei einem Text auf drei Niveaus ({{keks:t03}}), bei einer Hausübung, für die man etwas aus der Stunde braucht ({{keks:t09}}), oder bei einem Einstieg ins Thema KI ganz ohne Geräte ({{keks:n09}}). Wer noch nie einen Chatbot benutzt hat, beginnt mit der Seite [„Noch nie einen Chatbot benutzt?“](#s-einstieg).
 
-Die 40 Einheiten heißen Kekse, denn entstanden sind sie im Rahmen eines {{Adventkalenders|Adventskalenders}}. Im Dezember 2026 kam auf [advent.bernhardgmeiner.com](https://advent.bernhardgmeiner.com/) jeden Tag einer dazu. Diese 24 habe ich für das Buch erweitert, 16 sind neu. Die meisten sind klein: Der kürzeste dauert fünf Minuten, nur der längste füllt eine Projektwoche.
+Die 40 Einheiten heißen Kekse, denn entstanden ist das Ganze im Rahmen eines {{Adventkalenders|Adventskalenders}}. Im Dezember 2026 kam auf [advent.bernhardgmeiner.com](https://advent.bernhardgmeiner.com/) jeden Tag einer dazu. Diese 24 habe ich für das Buch erweitert, 16 sind neu. Die meisten sind klein: Der kürzeste dauert fünf Minuten, nur der längste füllt eine Projektwoche.
 
 ## So ist jeder Keks gebaut
 
@@ -17,7 +17,7 @@ Im Web-Buch stellst du unter [„Extras“](#seiten) dein Fach und dein Land ein
 
 ## Wie das Buch entstanden ist
 
-Überlegt, ausgewählt und entworfen habe ich. Beim Schreiben, Umschreiben, Redigieren und Strukturieren war es eine Koproduktion mit Claude, einer KI von Anthropic, auch die Website ist so entstanden. Ich habe jeden Keks gelesen, geändert und verantworte jeden Satz. Wo eine Zahl aus zweiter Hand stammt, steht das dabei. Wo ich weiß, von wem eine Idee stammt, steht der Name beim Keks. Unter vielen Beispielen steht „von Claude“, weil ich dieses Werkzeug verwende. Eine Empfehlung für die Klasse ist das nicht, denn Claude ist erst ab 18 erlaubt; die meisten Prompts gehen mit jedem Chatbot.
+Überlegt, ausgewählt und entworfen habe ich die Kekse. Beim Schreiben, Umschreiben, Redigieren und Strukturieren war es eine Koproduktion mit Claude, einer KI von Anthropic, auch die Website ist so entstanden. Ich habe jeden Keks gelesen, geändert und verantworte jeden Satz. Wo eine Zahl aus zweiter Hand stammt, steht das dabei. Wo ich weiß, von wem eine Idee stammt, steht der Name beim Keks. Unter vielen Beispielen steht „von Claude“, weil ich dieses Werkzeug verwende. Eine Empfehlung für die Klasse ist das nicht, denn Claude ist erst ab 18 erlaubt; die meisten Prompts gehen mit jedem Chatbot.
 
 Sechs Kekse gehen auf meinen Kollegen Alexander Starkl zurück: {{keks:t07}}, {{keks:t09}}, {{keks:t13}}, {{keks:t17}}, {{keks:t20}} und {{keks:t21}}. Danke dafür! Folg ihm unbedingt auf Instagram: Unter [@starkler.unterricht](https://www.instagram.com/starkler.unterricht/) veröffentlicht er immer wieder extrem spannende Ideen für den Unterricht.
 

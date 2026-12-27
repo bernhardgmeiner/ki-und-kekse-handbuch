@@ -24,10 +24,12 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
 #inhalt{min-height:150px}
 /* Am Handy steht der Knopf immer unten; im Keks liegt der Baukasten in einem Fenster, das viereinhalb Bildschirme lang ist */
 @media (max-width:700px){body{padding-bottom:70px}#kopieren{position:fixed;left:14px;right:14px;bottom:10px;z-index:5}}
+.nv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
 <main class="huelle">
+<h1 class="nv">Prompt-Baukasten für Lernspiele</h1>
 <div class="abschnitt">
 <p style="margin:0 0 6px;font-weight:600;font-size:15px">Beispiele zum Antippen</p>
 <div class="chips" id="beispiele" role="group" aria-label="Beispiele nach Fach"></div>

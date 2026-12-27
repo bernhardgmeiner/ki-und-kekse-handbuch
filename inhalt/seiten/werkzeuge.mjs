@@ -5,7 +5,7 @@ export default {
   nutzen: 'Acht Antworten für den Alltag. Danach stehen 44 Werkzeuge zum Nachschlagen, mit Kosten und Mindestalter; für die Kekse genügt meist ein einziger Chatbot.',
   md: `| Du willst … | Dafür passt |
 | --- | --- |
-| deinen Unterricht vorbereiten | Der Chatbot, den deine Schule freigegeben hat. Gibt es noch keinen, kannst du ChatGPT, Gemini, Claude oder Mistral Vibe privat kennenlernen; alle vier haben einen Gratis-Tarif. Namen, Arbeiten und alles, was einzelne Schüler:innen betrifft, haben dort nichts verloren. Wie du anfängst, steht unter [„Noch nie einen Chatbot benutzt?“](#s-einstieg) |
+| deinen Unterricht vorbereiten | Der Chatbot, den deine Schule freigegeben hat. Gibt es noch keinen, kannst du ChatGPT, Gemini, Claude oder Mistral Vibe privat kennenlernen; alle vier haben einen Gratis-Tarif. Namen, Arbeiten und alles, was einzelne Schüler:innen betrifft, haben dort nichts verloren. Wie du anfängst, steht unter [„Noch nie einen Chatbot benutzt?“](#s-einstieg). |
 | dass die Klasse selbst mit einem Chatbot schreibt | {{fobizz oder schulKI|AIS.chat, fobizz oder schulKI}}, fürs Schreiben mit Rückmeldung FelloFish. Die Schüler:innen kommen per Link oder Code hinein und brauchen kein Konto. |
 | Rückmeldungen auf Texte der Klasse | FelloFish: Abgabe per Link und unter Pseudonym, 100 Rückmeldungen gratis. Mit dem Schul-Chatbot geht {{keks:t16}}. |
 | Antworten nur aus deinen eigenen Unterlagen | Gemini Notebook, siehe {{keks:t18}}. Die Klasse kann nur mit Schulkonten von Google hinein, sonst bleibt es am Beamer. |
@@ -14,7 +14,7 @@ export default {
 | ein Lernspiel oder eine Übung selbst bauen | Canva AI (in Gratis- und Pro-Konten jetzt „Cora“), Claude oder Gemini, mit {{keks:t19}}. Alle drei zeigen das fertige Spiel gleich an. |
 | etwas für die ganze Schule | Hat die Schule Konten von Microsoft oder Google, frag zuerst, ob Microsoft 365 Copilot Chat oder Gemini dort eingeschaltet ist. Frag auch, wie der Datenschutz geregelt ist: Die österreichische Datenschutzbehörde hat im Jänner 2026 entschieden, dass Microsoft bei einer Schülerin mit Microsoft 365 Education ohne Einwilligung Tracking-Cookies gesetzt hat ([ORF.at, 27.1.2026](https://orf.at/stories/3418362)). |
 
-**Bevor die Klasse ein Werkzeug verwendet, fragst du an der Schule nach.** Was zugelassen ist, entscheidet sie mit {{Schulerhalter|Schulträger}} und Schulaufsicht. Zum Datenschutz sagen die Tabellen nichts, auch „ohne Konto“ beantwortet diese Frage nicht. Ein Mindestalter von 18 heißt: nur für dich.
+**Bevor die Klasse ein Werkzeug verwendet, fragst du an der Schule nach.** Was zugelassen ist, entscheidet sie mit {{Schulerhalter|Schulträger}} und Schulaufsicht. Zum Datenschutz sagen die Tabellen unten fast nichts, auch „ohne Konto“ beantwortet diese Frage nicht. Ein Mindestalter von 18 heißt: nur für dich.
 
 ## Chatbots für alles
 

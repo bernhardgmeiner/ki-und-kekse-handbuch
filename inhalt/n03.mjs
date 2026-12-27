@@ -2,12 +2,12 @@
 export default {
   id: 'n03',
   brauchst: 'eine Aufgabe, die du schon stellst, und einen Chatbot',
-  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Was Lena aus ihrem Dorf wegzieht und was sie hält, muss die Klasse selbst abwägen. Dafür legst du zuerst fest, was selbst gedacht werden soll, und änderst nur diese Stelle. Joscha Falck nennt das Provokation und hat fünf Arten beschrieben. Schneller geht es mit dem [Stresstest](#k-stresstest-fuer-die-hausuebung).`,
+  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Was Lena aus ihrem Dorf wegzieht und was sie hält, muss die Klasse selbst abwägen. Dafür legst du zuerst fest, was die Schüler:innen selbst denken sollen, und änderst nur, was dafür nötig ist. Joscha Falck nennt das Provokation und hat fünf Arten beschrieben. Schneller geht es mit dem [Stresstest](#k-stresstest-fuer-die-hausuebung).`,
 
   schritte: [
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },
     { t: 'Den Prompt abschicken', md: `Der Chatbot sucht aus den fünf Spielarten (Tabelle weiter unten) zwei aus, die zu deinem Denkkern passen, und schreibt beide Aufgaben samt Material aus.` },
-    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Kaum Vorbereitung brauchen laut Falck zwei: zuerst festlegen, dann vergleichen (Antizipation) und Gründe aussprechen (Explizitierung). Textstellen und Seitenzahlen setzt du selbst ein.` },
+    { t: 'Eine Fassung nehmen und kürzen', md: `Nimm die, bei der die Klasse den Denkkern in der Stunde bearbeitet. Kaum Vorbereitung brauchen laut Falck zwei Spielarten: Antizipation (zuerst festlegen, dann vergleichen) und Explizitierung (Gründe aussprechen). Textstellen und Seitenzahlen setzt du selbst ein.` },
   ],
 
   mehr: [

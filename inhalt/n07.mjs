@@ -46,7 +46,7 @@ Die {{Hausübung|Hausaufgabe}} liegt dabei nicht {{am|auf dem}} Tisch. Alles Nö
 | Noten auf die Arbeit zu Hause | plus 18 Prozent |
 | monatliche Prüfungen ohne Hilfsmittel | innerhalb eines halben Jahres minus 20 Prozent des Ausgangswerts |
 
-Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallend wenig Zeit brauchten und trotzdem sehr gute Noten bekamen. Es ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer Chatbots verwendet und wer nicht, deshalb kann auch anderes mitgespielt haben. Ob das Ergebnis für Schulen in Österreich oder Deutschland gilt, ist offen.` },
+Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallend wenig Zeit brauchten und trotzdem sehr gute Noten bekamen. Die Studie ist ein Arbeitspapier und noch nicht begutachtet. Niemand hat ausgelost, wer Chatbots verwendet und wer nicht, deshalb kann auch anderes mitgespielt haben. Ob das Ergebnis für Schulen in Österreich oder Deutschland gilt, ist offen.` },
   ],
 
   beispielStandard: 'mathematik',
@@ -57,7 +57,7 @@ Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallen
       md: `**Gleichungen, {{7. Schulstufe|7. Klasse}}.** Die drei Fragen dazu stehen oben im Kasten. Schreib die Rechnungen in den Prompt, denn mit „Buch S. 84, Nr. 3 bis 6“ kann der Chatbot nichts anfangen.`,
     },
     englisch: {
-      stufe: 8,
+      stufe: 6,
       felder: { aufgabe: 'Write an email to your partner school: five sentences about your school day and two questions.' },
       md: `**E-Mail an die Partnerschule, {{6. Schulstufe|6. Klasse}}.** 1: „You want to know when your partner’s lunch break starts. Write the question.“ 2: „Someone writes: When starts your lunch break? What is wrong?“ 3: „Now ask the same question about yesterday.“ Eine gute Antwort auf 3: „When did your lunch break start yesterday?“ Aus does wird did, start bleibt.`,
     },

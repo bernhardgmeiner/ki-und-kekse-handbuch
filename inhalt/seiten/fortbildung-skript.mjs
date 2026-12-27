@@ -44,7 +44,7 @@ Hör dir zwei Antworten an.
 
 > „Jetzt seid ihr dran, zu zweit an einem Gerät. Ihr braucht den Prompt, das ist der fertige Auftrag an den Chatbot. Holt ihn mit dem Gerät, auf dem der Chatbot läuft: Am Handy scannt ihr den Code auf dem Tischschild, am Laptop tippt ihr die Adresse daneben ein und sucht ‚Stresstest‘. Tippt auf ‚Prompt kopieren‘, öffnet [Chatbot] und fügt ihn ein. Schickt noch nichts ab. Wer nicht weiterkommt, hebt die Hand, dann kommt [Name der Person an der Technik]. Wer auf Papier arbeitet, liest inzwischen die vier Umbauten auf der Rückseite.“
 
-Die Person an der Technik geht von Hand zu Hand, du gehst zu den Tischen mit Papier. Wer um 14:20 nicht im Chatbot ist, arbeitet auf Papier.
+Die Person an der Technik geht zu allen, die sich melden, du gehst zu den Tischen mit Papier. Wer um 14:20 nicht im Chatbot ist, arbeitet auf Papier.
 
 ### 14:20 · Folien 6 und 7 · Eigene Aufgabe, 25 Minuten
 

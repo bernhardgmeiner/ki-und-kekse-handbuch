@@ -101,7 +101,7 @@ Der schwierige Schritt:
   ],
 
   weiter: [
-    { t: 'Welche Karte war überflüssig?', md: `Zähl nach der Stunde, welche Nummern auf den Blättern stehen. Eine Karte, die niemand gebraucht hat, lässt du beim nächsten Mal weg.` },
+    { t: 'Welche Karte war überflüssig?', md: `Zähl nach der Stunde, wie oft jede Nummer auf den Blättern steht. Eine Karte, die niemand gebraucht hat, lässt du beim nächsten Mal weg.` },
     { t: 'Dasselbe mit dem Schul-Chatbot', md: `Hat eure Schule einen Chatbot für die Klasse, übt dort die vier Schritte: Stelle zeigen, Hilfe wählen und begründen, Hilfe prüfen (war es nur ein Hinweis?), selbst weiterarbeiten und notieren, was die KI übernommen hat. Die ganze Erklärung bleibt erlaubt, aber wer sie will, muss sagen, warum.` },
   ],
 

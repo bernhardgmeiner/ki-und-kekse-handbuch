@@ -8,14 +8,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const tabelle = (paare) => Object.assign(Object.create(null), Object.fromEntries(paare));
 const KAP = tabelle(D.kapitel.map((k) => [k.id, k]));
 const KEKS = tabelle(D.kekse.map((k) => [k.id, k]));
-const falten = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+const falten = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/ph/g, 'f');   // Photo und Foto, Geographie und Geografie
 const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { return true; } })();
 if (IM_RAHMEN) document.documentElement.classList.add('im-rahmen');   // dort lässt sich nicht drucken
 
 // Der Suchtext entsteht erst bei der ersten Suche aus den Daten; so bleibt die Seite beim Laden klein.
-const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard']);
+const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard', 'haupt', 'satz']);
 const texte = (x) => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(texte).join(' ') : x && typeof x === 'object' ? Object.entries(x).map(([s, w]) => (NICHT_SUCHEN.has(s) ? '' : texte(w))).join(' ') : '');
-[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...Object.keys(k.beispiele || {}).map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de, f.such].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
+[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...[...Object.keys(k.beispiele || {}), k.haupt].map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de, f.such].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
 
 // ---------- Zustand ----------
 const SCHLUESSEL = 'kk-handbuch-v1';
@@ -80,8 +80,10 @@ function landAnwenden(w = document) {
   $$('.nur-at, .nur-de', w).forEach((e) => { e.hidden = !e.classList.contains(`nur-${Z.land}`); });
 }
 let hinweisUhr = 0;
+let hinweisVon = null;   // dorthin geht der Fokus zurück, wenn der Hinweis zugeht
+function hinweisZu() { const h = $('#hinweis'); const drin = h.contains(document.activeElement); h.hidden = true; if (drin && hinweisVon?.isConnected) hinweisVon.focus({ preventScroll: true }); }
 function hinweis(html, bleibt = false) {
-  const h = $('#hinweis'); if (!h) return;
+  const h = $('#hinweis'); if (!h) return; if (!h.contains(document.activeElement)) hinweisVon = document.activeElement;
   h.innerHTML = html + (bleibt ? '<button data-tun="hinweis-zu">Schließen</button>' : ''); h.hidden = false; clearTimeout(hinweisUhr);
   const weg = () => { if (h.contains(document.activeElement)) hinweisUhr = setTimeout(weg, 3000); else h.hidden = true; };
   if (!bleibt) hinweisUhr = setTimeout(weg, 9000);
@@ -172,19 +174,53 @@ function start() {
 // (kommt es nirgends als ganzes Wort vor, zählt der Wortanfang: „Bio“, „Geo“)
 const kurzMuster = (x, ganz) => new RegExp(`(^|[^a-z0-9])${x.replace(/[^a-z0-9]/g, '\\$&')}${ganz ? '($|[^a-z0-9])' : ''}`);
 const MUSTER = new Map();
+// Mehrzahl und Beugung: „Schularbeiten“ findet auch „Schularbeit“
+const stamm = (x) => (x.length > 7 ? x.replace(/(en|er|es|e|n|s)$/, '') : x);
 function wortDrin(text, x) {
-  if (x.length > 3) return text.includes(x);
+  if (x.length > 3) return text.includes(stamm(x));
   if (!MUSTER.has(x)) { const g = kurzMuster(x, true); MUSTER.set(x, [...D.kekse, ...(D.seiten || [])].some((k) => g.test(k.such)) ? g : kurzMuster(x, false)); }
   return MUSTER.get(x).test(text);
 }
+// Tippfehler: Kommt ein Wort nirgends vor, sucht die Seite das ähnlichste, das vorkommt (ein Buchstabe falsch, bei langen Wörtern zwei)
+let WORTSCHATZ = null;
+function abstand(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let vor = Array.from({ length: b.length + 1 }, (_, i) => i); let vorvor = null;
+  for (let i = 1; i <= a.length; i++) {
+    const z = [i];
+    for (let j = 1; j <= b.length; j++) {
+      z[j] = Math.min(vor[j] + 1, z[j - 1] + 1, vor[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (vorvor && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) z[j] = Math.min(z[j], vorvor[j - 2] + 1);
+    }
+    if (Math.min(...z) > max) return max + 1;
+    vorvor = vor; vor = z;
+  }
+  return vor[b.length];
+}
+const KORREKTUR = new Map();
+function berichtigt(x) {
+  if (x.length < 6) return x;
+  if (!KORREKTUR.has(x)) {
+    const alle = [...D.kekse, ...(D.seiten || [])]; let bestes = x;
+    if (!alle.some((k) => wortDrin(k.such, x))) {
+      WORTSCHATZ ??= [...new Set(alle.flatMap((k) => k.such.match(/[a-z]{5,}/g) || []))];
+      let d = x.length > 8 ? 3 : 2;   // Allerweltswörter wie „werden“ sind nie gemeint
+      for (const w of WORTSCHATZ) { if (w[0] !== x[0]) continue; const a = abstand(x, w, d - 1); if (a < d && D.kekse.filter((k) => k.such.includes(w)).length <= 20) { d = a; bestes = w; } }
+    }
+    KORREKTUR.set(x, bestes);
+  }
+  return KORREKTUR.get(x);
+}
+const suchWorte = () => falten(F.q).split(/\s+/).filter(Boolean).map((x) => berichtigt(x === 'quizz' ? 'quiz' : x));
+const mitBeispiel = (k) => !!(k.beispiele?.[Z.fach] || k.haupt === Z.fach);
 function passt(k) {
   if (F.kapitel && !falten(F.q).trim() && k.kapitel !== F.kapitel) return false;   // gesucht wird immer in allen Themen
   if (F.zeit && k.zeit > F.zeit) return false;
   if (F.ohneGeraete && !k.ohneGeraete) return false;
   if (F.offen && getan(k.id)) return false;
-  if (F.fach && Z.fach && !(k.beispiele && k.beispiele[Z.fach])) return false;
-  if (F.q) { const w = falten(F.q).split(/\s+/).filter(Boolean); if (!w.every((x) => wortDrin(k.such, x))) return false; }
-  return true;
+  // Ein Fach blendet nichts aus, was in jedem Fach geht; gesucht wird in allen Fächern
+  if (F.fach && Z.fach && !falten(F.q).trim() && !mitBeispiel(k) && !k.jedesFach) return false;
+  return suchWorte().every((x) => wortDrin(k.such, x));
 }
 function karte(k) {
   const kap = KAP[k.kapitel];
@@ -198,16 +234,18 @@ function karte(k) {
 const filterZahl = () => [F.zeit, F.ohneGeraete, F.offen, F.fach && Z.fach].filter(Boolean).length;
 function listeZeichnen() {
   const treffer = D.kekse.filter(passt);
-  const nurFach = F.fach && Z.fach && !falten(F.q).trim() && filterZahl() === 1 && !F.kapitel;
   // Bei einer Suche stehen Treffer im Titel vor Treffern irgendwo im Text
-  const w = falten(F.q).split(/\s+/).filter(Boolean);
+  const w = suchWorte(); const getippt = falten(F.q).split(/\s+/).filter(Boolean);
+  const nurFach = F.fach && Z.fach && !w.length;
   let h = '';
   if (w.length) {
     const fach = D.faecher.find((f) => w.some((x) => x.length > 3 && [f.name, f.at, f.de].some((n) => n && falten(n).startsWith(x))));
-    const wert = (k) => (w.every((x) => falten(k.titel).includes(x)) ? 0 : (fach && k.beispiele?.[fach.id]) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + x)) ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(x)) ? 2 : 3);
-    const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || a[1].nr - b[1].nr).map((x) => x[1]);
+    const wert = (k) => (w.every((x) => falten(k.titel).includes(stamm(x))) ? 0 : (fach && (k.beispiele?.[fach.id] || k.haupt === fach.id)) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + stamm(x))) ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(stamm(x))) ? 2 : 3);
+    // Mit gewähltem Fach stehen bei gleich guten Treffern die mit eigenem Beispiel vorn
+    const eigen = (k) => (F.fach && Z.fach && !mitBeispiel(k) ? 1 : 0);
+    const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || eigen(a[1]) - eigen(b[1]) || a[1].nr - b[1].nr).map((x) => x[1]);
     const ss = (D.seiten || []).filter((s) => w.every((x) => wortDrin(s.such, x)));
-    const vorn = ss.filter((s) => w.every((x) => falten(`${s.titel} ${s.stich || ''}`).includes(x)));
+    const vorn = ss.filter((s) => w.every((x) => falten(`${s.titel} ${s.stich || ''}`).includes(stamm(x))));
     const seitenBlock = (l, t) => (l.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>${t}</h2><ul class="karten">${l.map(seitenKarte).join('')}</ul></section>` : '');
     const zuerst = vorn.length && !ks.some((k) => wert(k) < 2);
     if (zuerst) h += seitenBlock(vorn, 'Im Handbuch');
@@ -217,12 +255,13 @@ function listeZeichnen() {
     const ks = treffer.filter((k) => k.kapitel === kap.id);
     if (ks.length) h += `<section class="kapitel" style="--guss:${kap.guss}"><h2${F.kapitel ? ' class="nur-vorlesen"' : ''}>${esc(kap.titel)}</h2><ul class="karten">${ks.map(karte).join('')}</ul></section>`;
   });
-  if (nurFach) {
-    const jedes = D.kekse.filter((k) => k.jedesFach && !treffer.includes(k));
-    h = `<section class="kapitel" style="--guss:${GRAU}"><h2>Mit eigenem Beispiel</h2><ul class="karten">${treffer.map(karte).join('')}</ul></section>${jedes.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>Geht in jedem Fach</h2><ul class="karten">${jedes.map(karte).join('')}</ul></section>` : ''}`;
-  }
-  $('#liste').innerHTML = h || `<p class="leer">Dazu gibt es keinen eigenen Keks. <button class="textknopf" data-tun="filter-reset">Suche und Filter löschen</button></p>${w.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>Mit fast jedem Thema gehen</h2><ul class="karten">${['t03', 't22', 'n04'].map((id) => karte(KEKS[id])).join('')}</ul></section>` : ''}`;
-  $('#treffer').innerHTML = nurFach ? `${treffer.length} haben ein eigenes Beispiel für ${esc(fachKurz(Z.fach))}, ${D.kekse.filter((k) => k.jedesFach && !treffer.includes(k)).length} weitere gehen in jedem Fach. <button class="textknopf" data-tun="filter-reset">Alle ${D.kekse.length} zeigen</button>` : w.length || filterZahl() ? `${treffer.length} von ${D.kekse.length} Keksen${w.length && F.kapitel ? ', aus allen Themen' : ''}` : '';
+  const eigene = nurFach ? treffer.filter(mitBeispiel) : []; const jedes = nurFach ? treffer.filter((k) => !mitBeispiel(k)) : [];
+  if (nurFach) { const block = (titel, l) => (l.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>${titel}</h2><ul class="karten">${l.map(karte).join('')}</ul></section>` : ''); h = block('Mit eigenem Beispiel', eigene) + block('Geht in jedem Fach', jedes); }
+  const reset = (text) => ` <button class="textknopf" data-tun="filter-reset">${text}</button>`;
+  const ersetzt = w.filter((x, i) => x !== getippt[i]).length;
+  $('#liste').innerHTML = h || `<p class="leer">${w.length ? 'Dazu gibt es keinen eigenen Keks.' : 'Mit diesen Filtern bleibt nichts übrig.'}</p>${w.length ? `<section class="kapitel" style="--guss:${GRAU}"><h2>Mit fast jedem Thema gehen</h2><ul class="karten">${['t03', 't22', 'n04'].map((id) => karte(KEKS[id])).join('')}</ul></section>` : ''}`;
+  $('#treffer').innerHTML = nurFach ? `${eigene.length > 1 ? `${eigene.length} haben` : eigene.length ? '1 hat' : 'Keiner hat'} ein eigenes Beispiel für ${esc(fachKurz(Z.fach))}${jedes.length ? `, ${jedes.length > 1 ? `${jedes.length}${eigene.length ? ' weitere' : ''} gehen` : `1${eigene.length ? ' weiterer' : ''} geht`} in jedem Fach` : ''}.${reset(`Alle ${D.kekse.length} zeigen`)}`
+    : w.length || filterZahl() ? `${ersetzt && treffer.length ? `Genau so geschrieben kommt das nicht vor. Mit ähnlicher Schreibweise: ` : ''}${treffer.length} von ${D.kekse.length} Keksen${w.length && F.kapitel ? ', aus allen Themen' : w.length && F.fach && Z.fach ? ', aus allen Fächern' : ''}.${reset('Suche und Filter löschen')}` : '';
   landAnwenden($('#liste'));
   return treffer;
 }
@@ -267,7 +306,7 @@ function schalterHtml() {
     <label>${Z.land === 'at' ? 'Schulstufe' : 'Klasse'}<select data-schalter="stufe"><option value="">alle</option>${[5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => `<option value="${n}" ${String(Z.stufe) === String(n) ? 'selected' : ''}>${n}.</option>`).join('')}</select></label>
     <div class="land"><span id="land-label">Begriffe aus</span><span class="umschalter" role="group" aria-labelledby="land-label"><button data-land="at" aria-pressed="${Z.land === 'at'}">Österreich</button><button data-land="de" aria-pressed="${Z.land === 'de'}">Deutschland</button></span></div>
   </div>
-  <p class="klein-hinweis">Fach, Häkchen, Gemerktes und kurze Prompt-Felder liegen nur in diesem Browser. Eingefügte lange Texte werden nicht gespeichert. <button class="knopf klein" data-tun="alles-loeschen">Alles auf diesem Gerät löschen</button></p>`;
+  <p class="klein-hinweis">Fach, Häkchen, Gemerktes und kurze Prompt-Felder liegen nur in diesem Browser. Was du in die großen Felder schreibst, wird nicht gespeichert. <button class="knopf klein" data-tun="alles-loeschen">Alles auf diesem Gerät löschen</button></p>`;
 }
 
 // ---------- Keks-Seite ----------
@@ -302,13 +341,18 @@ function promptHtml(k, p, vor = '') {
       ? `<label class="lang" for="${id}">${esc(label)}<textarea id="${id}" data-feld="${f.k}" data-prompt="${p.id}" rows="3">${w}</textarea>${f.hilfe ? `<small>${esc(landText(f.hilfe))}</small>` : ''}</label>`
       : `<label for="${id}">${esc(label)}<input id="${id}" data-feld="${f.k}" data-prompt="${p.id}" value="${w}"></label>`;
   }).join('');
-  return `<div class="zusammen">${vor}${p.titel ? `<h3>${esc(p.titel)}</h3>` : ''}<div class="prompt" data-prompt-box="${p.id}">
+  return `<div class="zusammen">${vor}${p.titel ? `<h3>${esc(p.titel)}</h3>` : ''}<div class="prompt" data-prompt-box="${p.id}" tabindex="-1">
     ${felder ? `<div class="felder">${felder}</div>` : ''}
-    <pre>${promptAnzeige(k, p)}</pre>
-    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">${p.knopf || 'Prompt kopieren'}</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder zurücksetzen</button>` : ''}</div>
+    <pre tabindex="0" role="region" aria-label="${esc(p.titel ? 'Prompt: ' + ohneHtml(landText(p.titel)) : k.prompts.length > 1 ? 'Prompt ' + (k.prompts.indexOf(p) + 1) : 'Prompt')}">${promptAnzeige(k, p)}</pre>
+    <div class="unten"><button class="knopf voll" data-tun="prompt-kopieren" data-prompt="${p.id}">${p.knopf || 'Prompt kopieren'}</button>${felder ? `<button class="knopf klein" data-tun="prompt-leeren" data-prompt="${p.id}">Felder zurücksetzen</button>${rueckKnopf(k, p)}` : ''}</div>
   </div></div>`;
 }
 let beispielFach = '';
+// Was in den Feldern stand, lässt sich nach „Beispiel einsetzen“ und „Felder zurücksetzen“ einmal zurückholen
+const zumPrompt = (pid) => { const b = $(`[data-prompt-box="${pid}"]`); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'start' }); } };
+const rueckKnopf = (k, p) => `<button class="knopf klein" data-tun="felder-zurueck" data-rueck="${p.id}"${rueck?.id === k.id && rueck.pid === p.id ? '' : ' hidden'}>Meinen Text zurückholen</button>`;
+let rueck = null; const RUECK = '<button class="textknopf" data-tun="felder-zurueck">Meinen Text zurückholen</button>';
+const sichern = (k, pid) => { const f = Z.felder[k.id]; const da = Object.values(f?.[pid] || {}).some((w) => String(w).trim()); if (da) rueck = { id: k.id, pid, felder: JSON.parse(JSON.stringify(f)) }; if (da) $$('[data-rueck]').forEach((b) => { b.hidden = b.dataset.rueck !== pid; }); return da; };
 function beispielHtml(k) {
   const ids = Object.keys(k.beispiele);
   const wahl = ids.includes(beispielFach) ? beispielFach : ids.includes(Z.fach) ? Z.fach : k.beispielStandard;
@@ -332,7 +376,8 @@ function paketeFuellen(w) {
   });
 }
 const klartextVon = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.textContent; };
-const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(titel)}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}-${name}">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
+const ohneHtml = (t) => String(t).replace(/<span class="land-wort" data-at="([^"]*)" data-de="([^"]*)">[^<]*<\/span>/g, (_, at, de) => (Z.land === 'at' ? at : de)).replace(/<[^>]+>/g, '');
+const demoRahmen = (name, titel) => `<iframe class="demo" name="kk-${Z.land}" ${D.demos?.[name] ? `srcdoc="${esc(D.demos[name])}"` : `src="werkzeuge/${name}/index.html"`} title="${esc(ohneHtml(titel))}" loading="lazy" allow="fullscreen *"></iframe>${D.demos?.[name] ? '' : `<p class="kein-druck neben"><a href="werkzeuge/${name}/index.html" target="kk-${Z.land}-${name}">Für den Beamer in einem eigenen Fenster öffnen</a></p>`}`;
 const demoDruck = (k) => `<p class="nur-druck kasten">Hier steht im Web-Buch ein <a href="${esc(adresse(k))}">Werkzeug zum Ausprobieren</a>. Der QR-Code oben auf der Seite führt hin.</p>`;
 const demoHtml = (k) => `<h2>Zum Ausprobieren</h2>${demoRahmen(k.demo, k.titel)}${demoDruck(k)}`;
 // „So sieht das aus“: ein echtes Stück Eingabe und Ergebnis, direkt unter dem Kopf
@@ -345,13 +390,13 @@ function keksHtml(k, buch) {
   const kap = KAP[k.kapitel];
   const konto = { niemand: 'niemand braucht ein Konto', du: 'nur du brauchst ein Konto', klasse: 'die Klasse arbeitet selbst mit einem Tool, das deine Schule freigegeben hat' }[k.konto];
   let h = `${buch ? '' : `<a class="zurueck" href="#thema-${kap.id}">← ${esc(kap.titel)}</a>`}
-  <article id="${buch ? 'b-' + k.slug : 'keks'}" data-nr="${k.nr}" style="--guss:${kap.guss}">
+  <article id="${buch ? 'b-' + k.slug : 'keks'}"${!buch && k.satz ? ` class="satz-${k.satz[Z.land === 'de' ? 1 : 0]}"` : ''} data-nr="${k.nr}" style="--guss:${kap.guss}">
   <header class="keks-kopf">
     <div class="oben">${keksSvg(kap.guss, getan(k.id))}<span class="nur-druck">Keks <b>${k.nr}</b><span class="oben-kap"> · ${esc(kap.titel)}</span></span></div>
     <h1>${esc(k.titel)}</h1><p class="nutzen">${k.nutzenHtml}</p>
     ${kopfQr(k)}
   </header>
-  <dl class="daten"${datenSpalten([k.zeitText, k.brauchstHtml, k.stufe === 'ober' ? OBER(k) : '', k.kontoText || konto, k.stand])}>
+  <dl class="daten"${datenSpalten([k.zeitText, k.brauchstHtml, k.stufe === 'ober' ? OBER(k) + (k.jung ? '; ' + k.jung : '') : '', k.kontoText || konto, k.stand])}>
     ${k.danachHtml ? `<dt class="lang">Danach hast du</dt><dd class="lang">${k.danachHtml}</dd>` : ''}
     <dt>Zeit</dt><dd>${esc(k.zeitText)}</dd>
     ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
@@ -431,7 +476,7 @@ function doseSeite(ids) {
   $('#ansicht').innerHTML = `<section class="seiten-kopf"><h1>${fremd ? 'Eine Auswahl für dich' : 'Gemerkt'}</h1>
   <p class="unter">${liste.length ? (fremd ? `${liste.length} ${liste.length === 1 ? 'Keks' : 'Kekse'} aus „KI &amp; Kekse“, einer Sammlung von ${D.kekse.length} kurzen Anleitungen für KI im Unterricht. Gratis und ohne Anmeldung.` : 'Deine Auswahl bleibt in diesem Browser. Als Link kannst du sie an Kolleg:innen weitergeben.') : (ids ? 'Dieser Link enthält keine gültigen Kekse.' : 'Noch nichts gemerkt. Tippe bei einem Keks auf „Merken“, dann findest du ihn hier wieder. Die ganze Auswahl kannst du als einen Link weitergeben.')}</p></section>
   ${liste.length ? `<div class="leiste">${fremd ? `<button class="knopf voll" data-tun="dose-uebernehmen" data-ids="${liste.map((k) => k.id).join('-')}">Alle merken</button>` : ''}<button class="knopf${fremd ? '' : ' voll'}" data-tun="teilen" data-link="${esc(link)}" data-titel="Kekse aus dem Handbuch KI &amp; Kekse">Auswahl weiterschicken</button>${fremd ? '' : '<button class="knopf" data-tun="dose-leeren">Leeren</button>'}</div>` : '<p class="leiste"><a class="knopf voll" href="#alle">Kekse ansehen</a></p>'}
-  <ul class="karten" style="margin-top:18px">${liste.map(karte).join('')}</ul>`;
+  <h2 class="nur-vorlesen">Die Kekse</h2><ul class="karten" style="margin-top:18px">${liste.map(karte).join('')}</ul>`;
   landAnwenden($('#ansicht'));
 }
 
@@ -468,14 +513,14 @@ function uhrZeichnen() {
 }
 function beamerAuf(k) {
   $('#beamer .uhr').hidden = false; $('#b-notiz').hidden = true; B.notiz = false; $('[data-tun="b-notiz"]').setAttribute('aria-pressed', 'false'); $('[data-tun="b-notiz"]').hidden = !k.ablauf;
-  B.vorher = document.activeElement; $$('header.kopf, main, footer.fuss').forEach((e) => { e.inert = true; });
+  B.vorher = document.activeElement; $$('header.kopf, main, footer.fuss, .sprung, .unten-nav').forEach((e) => { e.inert = true; });
   if (B.k !== k) { B.k = k; B.i = 0; B.z = {}; }   // nach einem versehentlichen Esc geht es bei derselben Folie weiter
   beamerZeichnen(); uhrZeichnen(); clearInterval(B.takt); B.takt = setInterval(uhrZeichnen, 1000);
   $('#beamer').hidden = false; document.body.style.overflow = 'hidden';
   try { $('#beamer').requestFullscreen?.().catch(() => {}); } catch {}
   $('[data-tun="b-weiter"]').focus();
 }
-function beamerZu() { $$('header.kopf, main, footer.fuss').forEach((e) => { e.inert = false; }); clearInterval(B.takt); $('#beamer').hidden = true; document.body.style.overflow = ''; const hin = () => (B.vorher?.offsetParent ? B.vorher : $('[data-tun="mehr"]'))?.focus({ preventScroll: true }); try { if (document.fullscreenElement) document.exitFullscreen().then(hin, hin); else hin(); } catch { hin(); } }
+function beamerZu() { $$('header.kopf, main, footer.fuss, .sprung, .unten-nav').forEach((e) => { e.inert = false; }); clearInterval(B.takt); $('#beamer').hidden = true; document.body.style.overflow = ''; const hin = () => (B.vorher?.offsetParent ? B.vorher : $('[data-tun="mehr"]'))?.focus({ preventScroll: true }); try { if (document.fullscreenElement) document.exitFullscreen().then(hin, hin); else hin(); } catch { hin(); } }
 
 // ---------- Wege ----------
 let aktuell = null; let merkHinweis = false;
@@ -538,7 +583,7 @@ document.addEventListener('click', (e) => {
     listeZeichnen(); return;
   }
   const tun = t.dataset.tun; const k = aktuell;
-  if (!k && /^(prompt-|beispiel|beamer)/.test(tun)) return;
+  if (!k && /^(prompt-|beispiel|beamer|felder-)/.test(tun)) return;
   if (tun === 'dose') { const id = t.dataset.id; Z.dose = inDose(id) ? Z.dose.filter((x) => x !== id) : [...Z.dose, id]; merken(); kopfZeichnen(); t.setAttribute('aria-pressed', inDose(id)); t.textContent = inDose(id) ? 'Gemerkt' : 'Merken'; if (location.hash === '#dose') doseSeite(null); else if (!inDose(id)) $('#hinweis').hidden = true; else if (!merkHinweis) { merkHinweis = true; hinweis(`<b>Gemerkt</b>, aber nur in diesem Browser. ${IN_APP ? 'Du bist gerade in einer App: Öffne die Seite über das Menü (⋯) im Browser.' : 'Für ein anderes Gerät:'} <a href="#dose">Auswahl weiterschicken</a>`); } }
   else if (tun === 'getan') { const id = t.dataset.id; Z.getan = getan(id) ? Z.getan.filter((x) => x !== id) : [...Z.getan, id]; merken(); $$(`[data-tun="getan"][data-id="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', getan(id)); b.textContent = getan(id) ? 'Probiert ✓' : 'Als probiert abhaken'; }); const bild = $('.keks-kopf .keks'); if (bild) bild.outerHTML = keksSvg(KAP[KEKS[id].kapitel].guss, getan(id)); }
   else if (tun === 'filter-reset') { filterLeeren(); if (location.hash === '#alle') alle(''); else location.hash = 'alle'; }
@@ -549,21 +594,22 @@ document.addEventListener('click', (e) => {
   else if (tun === 'teilen') weiterschicken(t.dataset.link, t.dataset.titel, t);
   else if (tun === 'mail-kopieren') kopieren(t.dataset.mail, t);
   else if (tun === 'block-kopieren') kopieren($('#' + t.dataset.block).innerText.trim(), t);
-  else if (tun === 'hinweis-zu') { $('#hinweis').hidden = true; }
+  else if (tun === 'hinweis-zu') hinweisZu();
   else if (/^(drucken|blatt)$/.test(tun) && (IN_APP || typeof window.print !== 'function')) { mehrZu(); hinweis('Diese App kann nicht drucken. Öffne die Seite über das Menü (⋯) im Browser und druck sie dort.', true); }
   else if (tun === 'blatt') { $$('.gewaehlt').forEach((x) => x.classList.remove('gewaehlt')); const v = $('#' + t.dataset.blatt); v.classList.add('gewaehlt'); document.body.classList.add('ein-blatt'); addEventListener('afterprint', () => { v.classList.remove('gewaehlt'); document.body.classList.remove('ein-blatt'); }, { once: true }); try { window.print(); } catch {} }
   else if (tun === 'drucken') { $$('details.hilfe').forEach((d) => { d.open = true; }); try { window.print(); } catch {} }
   else if (tun === 'prompt-kopieren') { const p = k.prompts.find((x) => x.id === t.dataset.prompt); const offen = offeneFelder(k, p); (p.tabelle ? kopierenTabelle : kopieren)(promptText(k, p, false) + nachfrage(k, p), t, p.tabelle ? '<b>Kopiert.</b> In Word oder Google Docs eingefügt, wird daraus eine Tabelle.' : p.knopf ? '<b>Kopiert.</b>' : `<b>Kopiert.</b> Füg den Prompt jetzt in deinen Chatbot ein.${offen.length ? ` Er fragt dich zuerst nach: ${esc(offen.slice(0, 3).join(offen.some((x) => x.includes(',')) ? '; ' : ', '))}${offen.length > 3 ? ' und mehr' : ''}.` : ''} <a href="#s-einstieg">Noch keinen Chatbot?</a>`); }
-  else if (tun === 'prompt-leeren') { if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); const p = k.prompts.find((x) => x.id === t.dataset.prompt); p.felder.forEach((f) => { const e = document.getElementById(`f-${k.id}-${p.id}-${f.k}`); if (e) e.value = landText(String(feldWert(k, p, f))); }); promptNeu(k, p.id); }
+  else if (tun === 'felder-zurueck') { const r = rueck; rueck = null; $('#hinweis').hidden = true; if (r && r.id === k.id) { Z.felder[k.id] = r.felder; merken(); keksSeite(k); zumPrompt(r.pid); } }
+  else if (tun === 'prompt-leeren') { const da = sichern(k, t.dataset.prompt); if (da) hinweis(`<b>Felder zurückgesetzt.</b> ${RUECK}`); if (Z.felder[k.id]) delete Z.felder[k.id][t.dataset.prompt]; merken(); const p = k.prompts.find((x) => x.id === t.dataset.prompt); p.felder.forEach((f) => { const e = document.getElementById(`f-${k.id}-${p.id}-${f.k}`); if (e) e.value = landText(String(feldWert(k, p, f))); }); promptNeu(k, p.id); }
   else if (tun === 'beispiel') { beispielFach = t.dataset.fach; $('#beispiel-block').innerHTML = beispielHtml(k); landAnwenden($('#beispiel-block')); fokusAuf(`[data-tun="beispiel"][data-fach="${beispielFach}"]`); }
   else if (tun === 'beispiel-einsetzen') {
     const b = k.beispiele[t.dataset.fach]; const p = k.prompts[0]; if (!p) return;
     // Fach und Stufe des Beispiels stehen nur in den Feldern dieses Kekses, in beiden Länderfassungen; das eigene Fach in den Einstellungen bleibt
     const f0 = D.faecher.find((x) => x.id === t.dataset.fach) || {}; const angaben = { fach: `{{${f0.at || f0.name}|${f0.de || f0.name}}}`, stufe: b.stufe ? `{{${b.stufe}. Schulstufe|${b.stufeDe || b.stufe}. Klasse}}` : '' };
-    const zu = Z.felder[k.id] ??= {};
+    const eigenes = sichern(k, p.id); const zu = Z.felder[k.id] ??= {};
     k.prompts.forEach((q) => q.felder.forEach((f) => { if (angaben[f.typ] && (q === p || zu[q.id]?.[f.k] === undefined)) (zu[q.id] ??= {})[f.k] = angaben[f.typ]; }));
     zu[p.id] = { ...(zu[p.id] || {}), ...b.felder }; beispielFach = t.dataset.fach;
-    merken(); keksSeite(k); $(`[data-prompt-box="${p.id}"]`).scrollIntoView({ block: 'start' }); hinweis('<b>Beispiel eingesetzt.</b> Probier den Prompt so aus oder tausch in den Feldern deine Angaben ein.');
+    merken(); keksSeite(k); zumPrompt(p.id); hinweis('<b>Beispiel eingesetzt.</b> Probier den Prompt so aus oder tausch in den Feldern deine Angaben ein.' + (eigenes ? ' ' + RUECK : ''));
   }
   else if (tun === 'dose-leeren') { Z.dose = []; merken(); kopfZeichnen(); doseSeite(null); }
   else if (tun === 'paket-merken') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); t.textContent = 'Gemerkt ✓'; }
@@ -592,10 +638,10 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   const f = e.target.dataset.feld; if (!f || !aktuell) return;
-  const pid = e.target.dataset.prompt; Z.felder[aktuell.id] ??= {}; Z.felder[aktuell.id][pid] ??= {}; Z.felder[aktuell.id][pid][f] = e.target.value; merken(); promptNeu(aktuell, pid);
+  const pid = e.target.dataset.prompt; Z.felder[aktuell.id] ??= {}; Z.felder[aktuell.id][pid] ??= {}; Z.felder[aktuell.id][pid][f] = e.target.value; merken(); promptNeu(aktuell, pid); $('#hinweis').hidden = true;
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') mehrZu(true);
+  if (e.key === 'Escape') { mehrZu(true); if (!$('#hinweis').hidden) hinweisZu(); }
   if ($('#beamer').hidden) return;
   if (e.key === ' ' && /^(BUTTON|SELECT|A)$/.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); $('[data-tun="b-weiter"]').click(); }
@@ -605,7 +651,7 @@ document.addEventListener('keydown', (e) => {
 });
 addEventListener('beforeprint', () => tabellenMessen($('#ansicht')));   // breite Tabellen im Druck über beide Spalten (src/druck.js)
 addEventListener('beforeprint', () => $$('details.hilfe').forEach((d) => { d.open = true; }));
-$('#einstellungen').addEventListener('close', () => { $('#einstellungen-innen').innerHTML = ''; });
+$('#einstellungen').addEventListener('close', () => { $('#einstellungen-innen').innerHTML = ''; const b = $$('[data-tun="einstellungen"]').find((x) => x.offsetParent); if (b) b.focus({ preventScroll: true }); });
 function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalterHtml(); }
 
 const FERTIG = !!document.documentElement.dataset.hash;   // Inhalt steht schon da: nicht an den Anfang springen

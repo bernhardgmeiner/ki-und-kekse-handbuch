@@ -34,7 +34,7 @@ Wollt ihr mit einem Chatbot arbeiten, sprich mit Schulerhalter und Schulaufsicht
 
 ### Wenn noch kein Chatbot freigegeben ist
 
-Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen, der Pilot läuft im Sommersemester 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag erst fest, wenn ihr den Zugang habt.|An deutschen Schulen gibt es [AIS.chat](https://ais-chat.schule/), in 13 Bundesländern und für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Freigeschaltet wird es meist über die Schulplattform des Landes. Frag die Person, die sie bei euch verwaltet.}}
+Dann ist Papier der normale Weg, mit demselben Ablauf und denselben Folien. {{In Österreich ist der Marktplatz KI-Tools des [Bildungsministeriums](https://www.bmb.gv.at/Themen/schule/zrp/ki.html) noch nicht offen, der Pilot läuft im Sommersemester 2027. Für Lehrpersonen der Sek I und II ist er gratis, das Ministerium zahlt die Lizenzen der Pilotphase. Die Nutzung durch Schüler:innen ist nicht erwähnt (gelesen am 21. Dezember 2026). Wollt ihr ein Werkzeug von dort verwenden, legt den Nachmittag erst fest, wenn ihr den Zugang habt.|In 13 deutschen Bundesländern gibt es [AIS.chat](https://ais-chat.schule/), für Lehrkräfte gratis (laut Anbieter, Dezember 2026). Freigeschaltet wird es meist über die Schulplattform des Landes. Frag die Person, die sie bei euch verwaltet.}}
 
 *Das Handbuch ist von Bernhard Gmeiner, Lehrer in Wien, erarbeitet mit Claude von Anthropic ([Vorwort](#s-vorwort)).*
 
@@ -64,7 +64,7 @@ Gab es keinen ersten Nachmittag, beginnt ihr anders: Jede:r sucht auf der Rollen
 
 ### Welches Werkzeug verwendet die Schule?
 
-Solange jede Lehrperson ein anderes privates Konto nutzt, gibt es keine gemeinsame Praxis. Welches Werkzeug für Lehrpersonen und welches für Schüler:innen zulässig ist, klärst du mit dem Schulerhalter und der Schulaufsicht. Dort sitzt auch, wer Datenschutzfragen beantwortet. Eine Übersicht mit Angaben der Anbieter steht unter [Werkzeuge](#s-werkzeuge), zum Datenschutz sagt sie nichts. Gibt es für Schüler:innen kein freigegebenes Werkzeug, fällt „KI verlangt“ vorerst weg. Es bleiben Aufgaben ohne Gerät oder gemeinsam am Beamer. Sechs Kekse dafür stehen im Paket „Ohne Gerät für die Klasse“.
+Solange jede Lehrperson ein anderes privates Konto nutzt, gibt es keine gemeinsame Praxis. Welches Werkzeug für Lehrpersonen und welches für Schüler:innen zulässig ist, klärst du mit dem Schulerhalter und der Schulaufsicht. Dort sitzt auch, wer Datenschutzfragen beantwortet. Eine Übersicht mit Angaben der Anbieter steht unter [Werkzeuge](#s-werkzeuge), zum Datenschutz sagt sie fast nichts. Gibt es für Schüler:innen kein freigegebenes Werkzeug, fällt „KI verlangt“ vorerst weg. Es bleiben Aufgaben ohne Gerät oder gemeinsam am Beamer. Sechs Kekse dafür stehen im Paket „Ohne Gerät für die Klasse“.
 
 ### Wann arbeiten die Fachgruppen daran?
 

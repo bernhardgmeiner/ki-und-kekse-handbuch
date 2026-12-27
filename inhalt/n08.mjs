@@ -71,7 +71,7 @@ Zum Nachrechnen für dich: Ein Liter Wasser braucht von 20 auf 100 °C rund 335 
     { p: 'Die Notizen kommen auch von der KI.', l: `Frag am Tisch nach: „Woher weißt du, dass das falsch ist?“ Als Antwort zählt eine Quelle außerhalb des Chats, etwa das Buch oder die eigene Messung.` },
     { p: 'Der Schul-Chatbot ist schwächer als das, was manche zu Hause haben.', l: `Bleib trotzdem dabei. An einem mittelmäßigen Entwurf gibt es mehr zu prüfen.` },
     { p: 'Die Fassungen gleichen sich.', l: `Nimm eine Aufgabe, bei der jede:r etwas Eigenes ergänzen muss: eine Beobachtung, eine Messung, den eigenen Wohnort.` },
-    { p: 'Ich weiß nicht, ob ich das benoten darf.', l: `Probier das Muster als Übung aus. Was als {{Leistungsfeststellung|Leistungsnachweis}} zählt, {{regelt die Leistungsbeurteilungsverordnung (LBVO)|regeln deine Schulart und dein Land}}. Für eine Note klärst du die Form vorher mit der Schulleitung.` },
+    { p: 'Ich weiß nicht, ob ich das benoten darf.', l: `Probier das Muster als Übung aus. Was als {{Leistungsfeststellung|Leistungsnachweis}} zählt, {{regelt die Leistungsbeurteilungsverordnung (LBVO)|regelt dein Land je nach Schulart}}. Für eine Note klärst du die Form vorher mit der Schulleitung.` },
   ],
 
   weiter: [

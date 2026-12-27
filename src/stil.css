@@ -79,7 +79,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .schalter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0;padding:14px;background:var(--papier);border:2px solid var(--linie)}
 .schalter label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;min-width:0}
 .schalter select{min-height:44px;padding:6px 8px;border:2px solid var(--text);border-radius:0;background:#fff;width:100%}
-.schalter .land{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.schalter .land{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;font-weight:700}
 .umschalter{display:inline-flex;border:2px solid var(--text)}
 .umschalter button{min-height:40px;padding:4px 14px;border:0;border-radius:0;background:#fff;font-weight:700}
 .umschalter button[aria-pressed="true"]{background:var(--text);color:var(--creme)}
@@ -94,7 +94,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .knopf.klein{min-height:40px;padding:4px 10px;font-size:15px;box-shadow:0 2px 0 var(--text)}
 .knopf[aria-pressed="true"]{background:var(--teig)}
 
-.filter{display:flex;gap:8px;margin:12px -14px 0;padding:2px 14px 6px;overflow-x:auto;scrollbar-width:none}
+.filter{display:flex;gap:8px;margin:8px -14px 0;padding:6px 14px 8px;overflow-x:auto;scrollbar-width:none}
 .filter::-webkit-scrollbar{display:none}
 @media (min-width:720px){.filter{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
 .faecher{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.faecher .chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
@@ -270,7 +270,7 @@ table.raster td{width:10%;height:34px}
 .mehr-menue{position:absolute;right:0;top:calc(100% + 6px);z-index:15;display:grid;gap:6px;padding:10px;background:var(--papier);border:2px solid var(--text);box-shadow:0 4px 0 var(--text);min-width:220px}
 .mehr-menue[hidden],.im-rahmen .blatt-leiste{display:none}
 .mehr-menue .knopf{box-shadow:none;justify-content:flex-start}
-.kopf-innen{height:64px}.oben-nav a{padding:6px 12px}
+.kopf-innen{min-height:64px}.oben-nav a{padding:6px 12px}
 .sprung-zeile{position:sticky;top:64px;z-index:10;display:flex;gap:6px;margin:14px -14px 0;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--grund);border-bottom:2px solid var(--linie)}
 .sprung-zeile::-webkit-scrollbar{display:none}
 .sprung-zeile .chip{min-height:36px;font-size:14px}
@@ -318,7 +318,7 @@ dialog:not([open]){display:none}
 .text a{overflow-wrap:anywhere}
 /* Rand für Kerbe und Home-Balken; wirkt erst mit viewport-fit=cover */
 .kopf-innen,main,.fuss .innen{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
-.text h2:focus{outline:none}
+.text h2:focus,.prompt:focus{outline:none}
 
 /* Starke Vergrößerung am Handy: nichts läuft über den Rand */
 .karte h3,.zeile b,.text h2,.kapitel h2,h1{overflow-wrap:anywhere}

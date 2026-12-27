@@ -56,6 +56,8 @@ export default {
   nutzen: 'Zehn Blätter in A4 für Klasse, Fortbildung und Eltern, einzeln zu drucken.',
   md: `Jedes Blatt füllt eine A4-Seite, nur Blatt 9 hat zwei. Die Hinweise über den Blättern werden nicht mitgedruckt. Du darfst alles verändern und weitergeben (CC BY-SA 4.0).
 
+<h2 class="nur-vorlesen kein-druck">Die Blätter</h2>
+
 <div class="blatt-leiste kein-druck"><button class="knopf klein" data-tun="blatt" data-blatt="blatt-1">Blatt 1 drucken</button></div>
 
 <div class="kein-druck">

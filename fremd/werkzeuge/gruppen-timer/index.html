@@ -17,6 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--text);outline-offset:2px;box-shadow:0 0 0 6px var(--gelb)!important}
 .reiter{display:flex;gap:6px;padding:10px 10px 0;background:var(--gruen)}
+.paar{flex:1;display:flex;gap:6px}
 .reiter button{flex:1;min-height:48px;border:0;border-radius:0;background:var(--dunkel);color:var(--creme);font-family:var(--pixel);font-weight:600;font-size:19px}
 .reiter button[aria-selected="true"]{background:var(--creme);color:var(--gruen)}
 .reiter .voll{flex:none;width:48px;padding:0;display:flex;align-items:center;justify-content:center}
@@ -54,15 +55,19 @@ textarea{min-height:150px;resize:vertical}
 .nummern{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .nummern button{min-width:46px;height:44px;padding:0;border:2px solid var(--gruen);border-radius:0;background:var(--papier);font-weight:700}
 .nummern button[aria-pressed="true"]{opacity:.45;text-decoration:line-through}
+.nv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="reiter" role="tablist">
+<div class="reiter">
+<div class="paar" role="tablist" aria-label="Werkzeug">
 <button type="button" role="tab" id="r-gruppen" aria-controls="gruppen" aria-selected="true">Gruppen</button>
-<button type="button" role="tab" id="r-timer" aria-controls="timer" aria-selected="false">Timer</button>
+<button type="button" role="tab" id="r-timer" aria-controls="timer" aria-selected="false" tabindex="-1">Timer</button>
+</div>
 <button type="button" class="voll" id="voll" aria-label="Vollbild ein oder aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 </div>
 <main>
+<h1 class="nv">Gruppen-Zufall und Timer</h1>
 <section id="gruppen" role="tabpanel" aria-labelledby="r-gruppen">
 <div class="eingabe" id="g-eingabe">
 <label for="namen">Anzahl (24 heißt: Nummern 1 bis 24) oder Namen, einer pro Zeile</label>
@@ -115,12 +120,16 @@ textarea{min-height:150px;resize:vertical}
   var reiter = { gruppen: $('r-gruppen'), timer: $('r-timer') };
   function zeig(name) {
     Object.keys(reiter).forEach(function (k) {
-      reiter[k].setAttribute('aria-selected', k === name ? 'true' : 'false');
+      reiter[k].setAttribute('aria-selected', k === name ? 'true' : 'false'); reiter[k].tabIndex = k === name ? 0 : -1;
       $(k).hidden = k !== name;
     });
   }
   reiter.gruppen.onclick = function () { zeig('gruppen'); passeKarten(); };
   reiter.timer.onclick = function () { zeig('timer'); passeTimer(); };
+  document.querySelector('.paar').addEventListener('keydown', function (e) {
+    if (!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) return;
+    e.preventDefault(); var z = e.target === reiter.gruppen ? reiter.timer : reiter.gruppen; z.click(); z.focus();
+  });
   $('voll').onclick = function () {
     try {
       if (document.fullscreenElement) document.exitFullscreen();

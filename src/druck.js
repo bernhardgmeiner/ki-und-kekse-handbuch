@@ -69,7 +69,7 @@ function textTabellen(w) {
     const zeilen = pre.textContent.split('\n'); const ist = (z) => (z.match(/\|/g) || []).length >= 3 && /^\s*\||\|\s*$|\S \| \S/.test(z);
     if (zeilen.filter(ist).length < 2 || !zeilen.some((z, i) => ist(z) && ist(zeilen[i + 1] || ''))) return;
     const teile = []; let block = [];
-    const fertig = () => { if (block.length > 1) { const zellen = block.filter((z) => !/^[\s|:-]+$/.test(z) || !z.includes('-')).map((z) => z.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())); teile.push(`<div class="tabelle eng text-tab"><table>${zellen.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${esc(c) || '&nbsp;'}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</table></div>`); } else if (block.length) teile.push(esc(block[0]) + '\n'); block = []; };
+    const fertig = () => { if (block.length > 1) { const zellen = block.filter((z) => !/^[\s|:-]+$/.test(z) || !z.includes('-')).map((z) => z.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())); teile.push(`<div class="tabelle eng text-tab" tabindex="0" role="region" aria-label="Tabelle im Prompt"><table>${zellen.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${esc(c) || '&nbsp;'}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</table></div>`); } else if (block.length) teile.push(esc(block[0]) + '\n'); block = []; };
     zeilen.forEach((z) => { if (ist(z)) block.push(z); else { fertig(); if (z.trim()) teile.push(`<span class="absatz">${esc(z)}</span>`); } }); fertig();
     pre.innerHTML = teile.join(''); pre.classList.add('mit-tabelle');
   });
@@ -121,7 +121,7 @@ function deckblatt(titel, unter, klasse = '') {
 
 function rueckseite(text, was, herkunft = '') {
   return `<section class="deckblatt rueckseite">${strickBild(60, 85, [], '#27405e', 'strick')}<div class="rs-kasten">
-    <a class="rs-qr" href="${esc(D.basis)}">${D.qr}</a><h2>${esc(D.basis.replace(/^https?:\/\/|\/$/g, ''))}</h2>
+    <a class="rs-qr" href="${esc(D.basis)}" aria-label="Zum Web-Buch">${D.qr}</a><h2>${esc(D.basis.replace(/^https?:\/\/|\/$/g, '')).replace('.', '.<wbr>')}</h2>
     <p>${text}</p>${herkunft ? `<p>${herkunft}</p>` : ''}
     <p>Du darfst ${was} kopieren, verändern und weitergeben: Lizenz CC BY-SA 4.0, Bernhard Gmeiner, bernhardgmeiner.com.</p>
     <p class="klein">Stand: ${esc(D.stand)} · Instagram: @bernhard_gmeiner</p></div></section>`;

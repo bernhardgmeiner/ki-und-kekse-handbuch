@@ -103,7 +103,7 @@ Gebaut ist der Ablauf für 12 bis 35 Personen pro Raum. Braucht ihr mehrere Räu
 
 ## Schick das
 
-**Wenn es schon in ein, zwei Wochen ist:** Arbeitet auf Papier, außer deine Schule hat schon einen Chatbot freigegeben. Schick der Schulleitung heute die erste Mail, die Erinnerung lässt du weg. Bevor du das Kollegium einlädst, brauchst du zwei Antworten: ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Findest du für den Probelauf keine vier Leute, spiel mit der Person an der Technik wenigstens 14:20 bis 14:33 und 14:45 bis 14:54 durch. Den Satz mit dem Probelauf in der Mail änderst du dann.
+**Wenn es schon in ein, zwei Wochen ist:** Arbeitet auf Papier, außer deine Schule hat schon einen Chatbot freigegeben. Schick der Schulleitung heute die erste Mail, die Erinnerung lässt du weg. Bevor du das Kollegium einlädst, brauchst du zwei Antworten: ob das Kommen Pflicht ist und ob es als Fortbildung zählt. Findest du für den Probelauf keine vier Leute, spiel mit der Person an der Technik wenigstens die erste eigene Aufgabe und die erste Runde der Klassenprobe durch (im [Skript](#s-fortbildung-skript) 14:20 bis 14:33 und 14:45 bis 14:54). Den Satz mit dem Probelauf in der Mail änderst du dann.
 
 ### Sechs bis acht Wochen vorher an die Schulleitung
 

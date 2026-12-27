@@ -56,12 +56,14 @@ html.vollbild .quelle{font-size:max(14px,.62em)}
 html.vollbild .nachweis{color:var(--creme)}
 html.vollbild .hinweis{display:none}
 @media (max-width:420px){.leiste .knopf{font-size:16px}}
+.nv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="huelle">
+<main class="huelle">
 
 <section id="einzeln" aria-label="Bilder einzeln zeigen">
+  <h1 class="nv">Echt oder KI?</h1>
   <div class="kopf">
     <div class="zaehler" aria-live="polite">Bild <span id="nr">1</span> von <span>12</span></div>
     <div class="reihe">
@@ -96,7 +98,7 @@ html.vollbild .hinweis{display:none}
   <ul class="nachweis" id="nachweis" aria-label="Urheber:innen der sechs Fotos" hidden></ul>
 </section>
 
-</div>
+</main>
 <script>
 (function () {
   'use strict';

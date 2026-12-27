@@ -43,7 +43,7 @@ export const KEKSE = [
   tuer(23, 'klasse', 50),
   tuer(18, 'klasse', 15),
   tuer(14, 'klasse', 25, { konto: 'klasse' }),
-  tuer(24, 'klasse', 300, { stufe: 'ober', jung: 'für jüngere Klassen gibt es einen Vormittag' }),
+  tuer(24, 'klasse', 300, { stufe: 'ober', jung: 'unten auch ein Vormittag für jüngere Klassen' }),
   // Rückmelden und korrigieren
   tuer(13, 'rueckmelden', 20),
   tuer(16, 'rueckmelden', 50, { konto: 'klasse' }),
@@ -51,7 +51,7 @@ export const KEKSE = [
   neu('n15', 'pruefen', 'Schularbeit entwerfen und probelösen', 'Du bekommst {{zwei Gruppen|zwei Gruppen einer Klassenarbeit (in Österreich: Schularbeit)}} mit Lösungen und findest unklare {{Angaben|Aufgabenstellungen}}, bevor die Klasse sie findet.', 75, '60 bis 90 Minuten, das eigene Durchrechnen eingeschlossen'),
   tuer(15, 'pruefen', 15, { konto: 'niemand' }),
   neu('n07', 'pruefen', 'Drei-Fragen-Check mit Zufallsfünf', 'Am Tag nach der Hausübung beantworten alle drei Fragen ohne KI, und du liest fünf ausgeloste Zettel.', 10, '10 Minuten im Unterricht, 5 Minuten Vorbereitung', { konto: 'niemand' }),
-  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, wie sie es einsetzen, das Ergebnis prüfen und damit weiterarbeiten.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober', jung: 'mit einem KI-Entwurf für alle auch früher' }),
+  neu('n08', 'pruefen', 'KI erlaubt, bewertet wird die Weiterarbeit', 'Alle dürfen dasselbe Werkzeug verwenden. Beurteilt wird, wie sie es einsetzen, das Ergebnis prüfen und damit weiterarbeiten.', 100, 'zwei Unterrichtsstunden, 20 Minuten Vorbereitung', { konto: 'klasse', stufe: 'ober', jung: 'als Variante mit einem Entwurf für alle auch früher' }),
   // KI verstehen und kritisch prüfen
   tuer(4, 'verstehen', 50),
   tuer(8, 'verstehen', 15),
@@ -122,6 +122,8 @@ export const ZEIT_KARTE = {
 export const OHNE_GERAETE = ['t22', 'n01', 'n02', 'n04', 'n05', 't11', 't23', 't15', 'n07', 't04', 'n09', 'n10', 'n11', 'n12', 'n13', 't21'];
 // Kekse, die ohne eigenes Beispiel in jedem Fach gehen
 export const JEDES_FACH = ['t01', 'n16', 't02', 't22', 't07', 't03', 'n01', 't09', 'n03', 'n04', 'n05', 't16', 'n15', 't15', 'n07', 't18', 't19', 't21'];
+// Fach des Hauptbeispiels, wenn es unter den Fach-Beispielen nicht noch einmal vorkommt
+export const HAUPTBEISPIEL = { t13: 'deutsch', t16: 'deutsch', t09: 'deutsch', t07: 'physik', t22: 'geographie', t14: 'mathematik', t12: 'englisch' };
 // Beamer-Modus nur, wo die Schritte Arbeitsaufträge für die Klasse sind
 export const AM_BEAMER = ['n09', 'n13'];
 // Wörter, mit denen Lehrer:innen suchen und die im Text nicht vorkommen
@@ -129,8 +131,8 @@ export const STICHWORTE = {
   t01: 'bessere Prompts Einstieg Anfang', n16: 'Jahresplanung Stundenplanung Unterrichtsplanung Sequenz Stundenentwurf', t02: 'YouTube Lernvideo Film', t22: 'Quiz Abstimmung Kahoot ohne Handy',
   t07: 'Foto Heft Mitschrift abwesend krank', t03: 'Differenzierung differenzieren leichte Sprache Inklusion DaZ DaF Deutsch als Zweitsprache Leseverständnis Leseverstehen Sprachförderung', t10: 'Bilderbuch erklären', n01: 'Differenzierung differenzieren Hilfekarten Inklusion Förderung', n02: 'Differenzierung Übungsblatt Fehler finden Arbeitsblatt',
   t09: 'Hausaufgabe ChatGPT schummeln Plagiat klingt nach KI', n03: 'schummeln Plagiat ChatGPT-sicher', n04: 'Textverständnis Leseverständnis Zusammenfassung lesen Erster Weltkrieg', n05: 'Regeln erlaubt verboten ChatGPT Schulordnung KI-Regeln schummeln',
-  t14: 'Nachhilfe Lernhilfe abfragen', t13: 'Korrektur korrigieren Aufsatz Schularbeiten Klassenarbeiten', t16: 'Rückmeldung Aufsatz', n15: 'Test Prüfung Klausur Aufgaben erstellen Schularbeit Klassenarbeit', t15: 'schummeln Plagiat ChatGPT klingt nach KI Detektor Referat Facharbeit VWA ABA abschließende Arbeit',
-  n07: 'schummeln Hausaufgabe Hausübung kontrollieren ohne Geräte Supplierstunde Vertretungsstunde', n08: 'Projektarbeit schummeln', t04: 'Bilder Fake Fotos Medienkompetenz Supplierstunde Vertretungsstunde', t08: 'klingt nach KI eigene Texte Stil', n09: 'offline ohne Geräte Supplierstunde Vertretungsstunde Wahrscheinlichkeit',
-  n10: 'KI-Freund Beziehung Snapchat Character.AI Gefühle Einsamkeit', n11: 'Film Serie Ethik Philosophie Religion', n12: 'Google Recherche Quellen prüfen AI Overview Internet', n13: 'Berufsorientierung Arbeitsmarkt Zukunft', t05: 'Gruppen einteilen Zufallsgenerator auslosen Uhr Stoppuhr',
-  t12: 'Lernapp Übungen HTML', t19: 'Spiel programmieren HTML Canva', t21: 'Kahoot Wettbewerb Spiel letzte Stunde', n14: 'PhET GeoGebra Experiment programmieren', n17: 'Elternbrief Elternmail Mail E-Mail Beschwerde Mutter Vater Übersetzung', t17: 'Konferenz Mitschrift Besprechung', t20: 'Sitzordnung Plätze', t06: 'Kollegium Haltung Konferenz SCHILF Fortbildung',
+  t14: 'Nachhilfe Lernhilfe abfragen Fremdsprache Französisch Italienisch Spanisch', t13: 'Korrektur korrigieren Aufsatz Schularbeiten Klassenarbeiten Fremdsprache Französisch Italienisch Spanisch', t16: 'Rückmeldung Aufsatz', n15: 'Test Prüfung Klausur Aufgaben erstellen Schularbeit Klassenarbeit', t15: 'schummeln Plagiat ChatGPT klingt nach KI Detektor Referat Facharbeit VWA ABA abschließende Arbeit',
+  n07: 'schummeln Hausaufgabe Hausübung kontrollieren ohne Geräte Supplierstunde Vertretungsstunde', n08: 'Projektarbeit schummeln Notengebung Benotung benoten Beurteilung', t04: 'Bilder Fake Fotos Medienkompetenz Supplierstunde Vertretungsstunde', t08: 'klingt nach KI eigene Texte Stil', n09: 'offline ohne Geräte Supplierstunde Vertretungsstunde Wahrscheinlichkeit',
+  n10: 'KI-Freund Beziehung Snapchat Character.AI Gefühle Einsamkeit', n11: 'Film Serie Ethik Philosophie Religion', n12: 'Google Recherche Quellen prüfen AI Overview Internet', n13: 'Berufsorientierung Arbeitsmarkt Zukunft', t05: 'Gruppen einteilen Zufallsgenerator auslosen Uhr Stoppuhr Turnen Sport',
+  t12: 'Lernapp Übungen HTML Fremdsprache Französisch Italienisch Spanisch', t19: 'Spiel programmieren HTML Canva', t21: 'Kahoot Wettbewerb Spiel letzte Stunde', n14: 'PhET GeoGebra Experiment programmieren', n17: 'Elternbrief Elternmail Mail E-Mail Beschwerde Mutter Vater Übersetzung', t17: 'Konferenz Mitschrift Besprechung', t20: 'Sitzordnung Plätze', t06: 'Kollegium Haltung Konferenz SCHILF Fortbildung',
 };

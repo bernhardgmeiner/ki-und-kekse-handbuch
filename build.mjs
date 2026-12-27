@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSyn
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
-import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER, ZIELE, KONTOTEXT, ZEIT_KARTE, OHNE_GERAETE, JEDES_FACH, AM_BEAMER, STICHWORTE } from './inhalt/kekse.mjs';
+import { KAPITEL, KEKSE, FAECHER, BASIS, STAND, SEITEN, ZAEHLER, ZIELE, KONTOTEXT, ZEIT_KARTE, OHNE_GERAETE, JEDES_FACH, HAUPTBEISPIEL, AM_BEAMER, STICHWORTE } from './inhalt/kekse.mjs';
 import { RASTER, svg } from './fremd/pixel.mjs';
 import { tuerchenLesen } from './tuerchen.mjs';
 import { KURZ_SCHRITTE } from './inhalt/kurz.mjs';
@@ -36,7 +36,7 @@ const GESCHUETZT = /(\{\{[^}]*\}\}|\]\([^)]*\)|https?:\/\/[^\s)]+|<[^>]+>|⟦\w+
 const auto = (s) => AUTO.reduce((x, [a, b]) => x.split(GESCHUETZT).map((t, i) => (i % 2 ? t : t.replace(a, b))).join(''), String(s));
 const balken = (s) => auto(s).replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
 const land = (html) => html.replace(/<(p|li)>\{\{nur (at|de)\}\}\s*/g, '<$1 class="nur-$2">').replace(/\{\{([^|¦}]*)[|¦]([^}]*)\}\}/g, (_, at, de) => (/</.test(at + de) ? `<span class="nur-at">${at}</span><span class="nur-de" hidden>${de}</span>` : `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`));
-const apo = (s) => s.replace(/(geht|Probier|gibt|wär|hab|klappt)'s\b/g, '$1’s');
+const apo = (s) => s.replace(/(geht|Probier|gibt|wär|hab|klappt)'s\b/g, '$1’s').replace(/(\d) (?=(?:Ω|V|A|W|kWh|kg|g|m|km|cm|mm|€|\$|°C|%)(?![\wäöüß]))/g, '$1\u00a0');   // Zahl und Einheit bleiben in einer Zeile
 const md = (s) => land(marked.parse(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
 const mdZeile = (s) => land(marked.parseInline(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
 const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{nur (at|de)\}\}/g, ' ').replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
@@ -55,17 +55,19 @@ const spalten = (h) => h.replace(/<table>[\s\S]*?<\/table>/g, (t) => {
   if (k.length < 4 || k.length > 6 || k.some((x) => !x)) return t;   // sehr breite Tabellen bleiben Tabellen und werden gewischt
   return t.replace('<table>', '<table class="stapel">').replace(/<tr>|<td>/g, (x) => { if (x === '<tr>') { i = 0; return x; } return `<td data-k="${esc(k[i++])}">`; });
 });
-const tabellen = (h) => spalten(h).replace(/<th>/g, '<th scope="col">').replace(/<table([^>]*)>/g, '<div class="tabelle" tabindex="0" role="region" aria-label="Tabelle"><table$1>').replace(/<\/table>/g, '</table></div>');
+const tabellen = (h) => spalten(h).replace(/<th>/g, '<th scope="col">').replace(/<table([^>]*)>([\s\S]*?)<\/tr>/g, (ganz, art, kopf) => { const n = [...kopf.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean); return `<div class="tabelle" tabindex="0" role="region" aria-label="Tabelle${n.length ? ': ' + n.slice(0, 3).join(', ').replace(/"/g, '&quot;') : ''}"><table${art}>${kopf}</tr>`; }).replace(/<\/table>/g, '</table></div>');
 const mdT = (s) => tabellen(md(s));
 const feldTausch = (v) => v.replace(/\{(\w+)\}/g, '⟦$1⟧');
 
+// Wie eng ein einzeln gedruckter Keks gesetzt wird (einzeldruck.mjs misst das)
+const SATZ = existsSync('inhalt/satz.json') ? JSON.parse(readFileSync('inhalt/satz.json', 'utf8')) : {};
 // Erster Durchgang: Nummern, Titel und Adressen (für Verweise zwischen Keksen)
 const roh = KEKSE.map((r, i) => {
   const k = { konto: 'du', stufe: 'alle', stand: STAND, ...r, nr: i + 1 };
   if (ZIELE[k.id]) k.ziel = ZIELE[k.id]; if (KONTOTEXT[k.id]) k.kontoText = KONTOTEXT[k.id];
   if (k.t) { const f = kopf(k.t); k.titel ??= f.titel; k.nutzen ??= f.nutzen; k.zeitText ??= f.zeit; }
   k.slug = slug(k.titel);
-  if (ZEIT_KARTE[k.id]) k.karte = ZEIT_KARTE[k.id]; if (OHNE_GERAETE.includes(k.id)) k.ohneGeraete = true; if (JEDES_FACH.includes(k.id)) k.jedesFach = true; if (AM_BEAMER.includes(k.id)) k.amBeamer = true; if (STICHWORTE[k.id]) k.stich = STICHWORTE[k.id];
+  if (ZEIT_KARTE[k.id]) k.karte = ZEIT_KARTE[k.id]; if (OHNE_GERAETE.includes(k.id)) k.ohneGeraete = true; if (JEDES_FACH.includes(k.id)) k.jedesFach = true; if (SATZ.at?.[k.id]) k.satz = [SATZ.at[k.id], SATZ.de?.[k.id] || 'normal']; if (HAUPTBEISPIEL[k.id]) k.haupt = HAUPTBEISPIEL[k.id]; if (AM_BEAMER.includes(k.id)) k.amBeamer = true; if (STICHWORTE[k.id]) k.stich = STICHWORTE[k.id];
   return k;
 });
 // Titel bleiben auch in der deutschen Fassung österreichisch, daher in Verweisen vor der Wortliste geschützt
@@ -216,7 +218,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
 <main id="ansicht" tabindex="-1">${ort.inhalt ? `<noscript><p class="ankunft">Dein Browser führt kein JavaScript aus. Lesen kannst du diese Seite trotzdem; Suche, Knöpfe und die Links zu anderen Keksen funktionieren nicht.</p></noscript>${ort.inhalt}` : '<noscript><p>Das Handbuch braucht JavaScript.</p></noscript>'}</main>${ort.inhalt && !ort.wurzel ? `<script>if(location.hash&&location.hash!=='#start')document.getElementById('ansicht').innerHTML=''</script>` : ''}
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a>, <a href="#s-vorwort">wie es entstanden ist</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
-  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und deine Prompt-Felder bleiben in deinem Browser.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
+  <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und die kurzen Prompt-Felder merkt sich nur dein Browser; die großen Felder sind nach dem Schließen leer.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
   <p><a href="https://bernhardgmeiner.com/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://bernhardgmeiner.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></p>
   ${einzeln ? '' : '<p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>'}
 </div></footer>
