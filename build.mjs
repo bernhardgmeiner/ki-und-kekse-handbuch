@@ -163,6 +163,7 @@ for (const k of roh) {
       else if (i < 0) throw new Error(`Beispiel ${k.id}: Überschrift „${x.vor}“ nicht gefunden`);
       else k.teile.splice(i, 1, { ...k.teile[i], html: k.teile[i].html.slice(0, s) }, { art: 'beispiel' }, { ...k.teile[i], html: k.teile[i].html.slice(s) });
     }
+    if (k.teile) { const nach = k.teile[k.teile.findIndex((t) => t.art === 'beispiel') + 1]; if (nach?.art !== 'html' || !/^\s*<h2/.test(nach.html)) throw new Error(`Beispiel ${k.id}: Danach muss eine Überschrift kommen, sonst gehört der nächste Teil zum Beispiel`); }
     such = such.concat(x.auf, x.a.t, x.a.md, x.b.t, x.b.md, x.merk);
   }
   if (k.prompts) { const h = k.prompts.find((p) => p.id === d?.hauptPrompt); if (d?.hauptPrompt && !h) throw new Error(`Keks ${k.id}: hauptPrompt ${d.hauptPrompt} gibt es nicht`); if (h) k.haupt = h.id; }
