@@ -2,7 +2,7 @@
 export default {
   id: 'n11',
   brauchst: 'die Folge auf einem Weg, den deine Schule erlaubt (siehe „Wenn es nicht klappt“), und einen Beamer; die Klasse braucht kein Gerät',
-  einstieg: `Über „Chancen und Risiken von KI“ zu diskutieren ist zäh, solange niemand ein Bild im Kopf hat. Die Serie Black Mirror liefert solche Bilder: Jede Folge erzählt eine abgeschlossene Geschichte über eine erfundene Technik, die an unsere erinnert, und über Menschen, die mit ihr leben müssen. Damit hat die Klasse einen gemeinsamen Fall, über den sie streiten kann. Die Auswahl unten folgt meiner Kolumne [Black Mirror im Klassenzimmer](https://www.derstandard.at/story/3000000267408/black-mirror-im-klassenzimmer) vom April 2025, ergänzt um eine sechste Folge aus Staffel 7.`,
+  einstieg: `Über „Chancen und Risiken von KI“ zu diskutieren ist zäh, solange niemand ein Bild im Kopf hat. In der Serie Black Mirror erzählt jede Folge eine abgeschlossene Geschichte über eine erfundene Technik, die an unsere erinnert. Damit hat die Klasse einen gemeinsamen Fall, über den sie streiten kann. Die Auswahl unten folgt meiner Kolumne [Black Mirror im Klassenzimmer](https://www.derstandard.at/story/3000000267408/black-mirror-im-klassenzimmer) vom April 2025, ergänzt um eine sechste Folge aus Staffel 7.`,
 
   schritte: [
     { t: 'Eine Folge wählen und ganz ansehen', md: `Sechs Vorschläge stehen unten. Schau die Folge vorher {{zur Gänze|ganz an}}, in fast jeder sind Szenen, die nicht in jede Klasse passen. Die Altersfreigabe steht bei der Folge auf Netflix und unterscheidet sich je nach Land. Sag der Klasse vorher, worum es geht: „Be Right Back“ und „Common People“ handeln von Tod und schwerer Krankheit. In „Common People“ erstickt ein Mann seine Frau, weil sie es so will, danach ist sein Suizid angedeutet. Auch „Metalhead“ endet mit angedeutetem Suizid. In „San Junipero“ kommt Sterbehilfe vor. In „White Christmas“ vergiftet eine Frau einen Mann und sich selbst, ein Mann wird erschlagen und ein Kind erfriert. Wer nicht mitschauen will, bekommt ohne Nachfrage eine andere Aufgabe. An der Tafel steht {{die Nummer von Rat auf Draht, Telefon 147|die Nummer gegen Kummer, Telefon 116 111}}.` },
@@ -16,7 +16,7 @@ export default {
   prompts: [],
 
   mehr: [
-    { t: 'Sechs Folgen, die sich eignen', md: `Mit englischen Untertiteln geht es ab B1+, ohne Untertitel verlangen die Folgen ein sicheres B2. Um KI geht es am ehesten in „Be Right Back“ und „Metalhead“; hast du nur für eine Folge Zeit und willst ein KI-Thema, nimm „Be Right Back“. Die anderen vier zeigen digitale Kopien von Menschen, Bewertungssysteme und Geschäftsmodelle.
+    { t: 'Sechs Folgen, die sich eignen', md: `Mit englischen Untertiteln geht es ab B1+, ohne Untertitel verlangen die Folgen ein sicheres B2. Um KI geht es am ehesten in „Be Right Back“ und „Metalhead“; hast du nur für eine Folge Zeit und willst ein KI-Thema, nimm „Be Right Back“.
 
 | Folge | Worum es geht | Im Unterricht | Streitfrage |
 | --- | --- | --- | --- |
@@ -30,11 +30,8 @@ export default {
 Gedacht ist die Auswahl ab der {{10. Schulstufe|10. Klasse}}, für den Einstieg eignet sich „Nosedive“. „White Christmas“ ist sprachlich und inhaltlich die schwierigste Folge und passt am besten in die {{12. Schulstufe|Abschlussklasse}}. Klär vor „Be Right Back“, ob jemand in der Klasse gerade einen Todesfall erlebt hat. „San Junipero“ ist für mich die beste Folge der Serie.` },
     { t: 'Was es davon schon gibt', md: `Für den Abgleich mit heute, wenn der Klasse nichts einfällt:
 
-- „Nosedive“: Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Das KI-Gesetz der EU (AI Act) verbietet bestimmte Formen von Social Scoring, also der Bewertung von Menschen nach ihrem Verhalten (Stand Dezember 2026).
-- „Be Right Back“: KI-Avatare von Verstorbenen kann man heute kaufen.
-- „White Christmas“: Ein Team um Joon Sung Park (Stanford) hat 2024 gut tausend Menschen zwei Stunden lang befragen lassen und jeden als KI-Agenten nachgebaut ([„Generative Agent Simulations of 1,000 People“](https://arxiv.org/abs/2411.10109)).
-- „Common People“: Abos mit Werbung und laufend höheren Preisen kennt jede:r vom Streaming.
-- „San Junipero“: Sein Bewusstsein hochladen kann niemand.` },
+- „Nosedive“: Sterne bei Uber, Airbnb und Google entscheiden über Aufträge und Umsatz. Das KI-Gesetz der EU (AI Act) verbietet bestimmte Formen von Social Scoring (Stand Dezember 2026).
+- „White Christmas“: Ein Team um Joon Sung Park (Stanford) hat 2024 gut tausend Menschen zwei Stunden lang befragen lassen und jeden als KI-Agenten nachgebaut ([„Generative Agent Simulations of 1,000 People“](https://arxiv.org/abs/2411.10109)).` },
   ],
 
   beispielStandard: 'englisch',
@@ -58,19 +55,15 @@ Gedacht ist die Auswahl ab der {{10. Schulstufe|10. Klasse}}, für den Einstieg 
   },
 
   klapptNicht: [
-    { p: 'Die Folge ist zu lang für eine Stunde.', l: `Plan eine Doppelstunde ein, die Folgen dauern zwischen etwa 40 und 75 Minuten. Oder zeig die erste Hälfte, lass die Klasse das Ende vermuten und zeig den Schluss in der nächsten Stunde.` },
-    { p: 'Nach dem Abspann will niemand reden.', l: `Lass zuerst fünf Minuten still schreiben, mit dem Satzanfang aus Schritt 4. Das bringt mehr als die Frage „Wie hat es euch gefallen?“.` },
-    { p: 'Die Diskussion bleibt bei „Die Technik ist schuld“.', l: `Lass die Gruppe mit dem Auftrag „Wer verdient daran?“ als erste reden.` },
-    { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `{{Schulen dürfen Filme vorführen, wenn sie zum Unterricht gehören (§ 56c Urheberrechtsgesetz). Offen ist, woher die Folge kommt, denn Streaming-Abos sind meist nur für den privaten Gebrauch gedacht. Klär das mit deiner Schulleitung.|Klär mit deiner Schulleitung, ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen. Das hängt vom Land und vom Abo ab, und Streaming-Abos sind meist nur für den privaten Gebrauch gedacht.}} Frag auch nach den Bildungsmedien, die dein Land für Schulen lizenziert. Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
+    { p: 'Die Folge ist zu lang für eine Stunde.', l: `Plan eine Doppelstunde ein, die Folgen dauern zwischen etwa 40 und 75 Minuten. Oder die Klasse vermutet nach der ersten Hälfte, wie es ausgeht, und sieht den Schluss in der nächsten Stunde.` },
+    { p: 'Ich bin unsicher, ob ich die Folge zeigen darf.', l: `{{Schulen dürfen Filme vorführen, wenn sie zum Unterricht gehören (§ 56c Urheberrechtsgesetz). Offen ist, woher die Folge kommt, denn Streaming-Abos sind meist nur für den privaten Gebrauch gedacht. Klär das mit deiner Schulleitung.|Klär mit deiner Schulleitung, ob und wie Streaming-Inhalte im Unterricht gezeigt werden dürfen. Das hängt vom Land und vom Abo ab, und Streaming-Abos sind meist nur für den privaten Gebrauch gedacht.}} Der Unterricht funktioniert auch mit dem offiziellen Trailer und einer Inhaltsangabe.` },
   ],
 
   weiter: [
-    { t: 'Die Klasse schreibt eine eigene Folge', md: `In Gruppen entsteht eine halbe Seite Exposé: eine Technik, die es fast schon gibt, eine Hauptfigur und der Moment, an dem es kippt. Die Gruppen stellen einander die Ideen vor und wählen die Folge, die sie am ehesten für möglich halten.` },
-    { t: 'Kurzgeschichte statt Serie', md: `Wer nicht streamen will oder kann, nimmt eine Kurzgeschichte. Der Ablauf bleibt gleich, und in beiden Geschichten geht es um KI.
+    { t: 'Die Klasse schreibt eine eigene Folge', md: `Jede Gruppe schreibt eine halbe Seite: eine Technik, die es fast schon gibt, eine Hauptfigur und der Moment, an dem es kippt. Welche Folge hält die Klasse am ehesten für möglich?` },
+    { t: 'Eine Kurzgeschichte über KI statt der Serie', md: `**„The Fun They Had“** von Isaac Asimov (auf Deutsch „Die Schule“) hat etwa drei Seiten und geht schon ab der {{7. Schulstufe|7. Klasse}}, auf Englisch ein bis zwei Jahre später. Margie lernt im Jahr 2157 allein zu Hause bei einem mechanischen Lehrer. Dann liest sie in einem Buch aus Papier von Schulen. Streitfrage: Soll jedes Kind einen eigenen Lernroboter bekommen und dafür nicht mehr in die Klasse gehen?
 
-**„The Fun They Had“** von Isaac Asimov (auf Deutsch „Die Schule“, geschrieben Anfang der 50er) ist etwa drei Seiten lang und geht schon ab der {{7. Schulstufe|7. Klasse}}, auf Englisch ein bis zwei Jahre später. Margie, elf Jahre alt, lernt im Jahr 2157 allein zu Hause bei einem mechanischen Lehrer. Dann findet Tommy ein Buch aus Papier, in dem von Schulen die Rede ist. Streitfrage: Soll jedes Kind einen eigenen Lernroboter bekommen und dafür nicht mehr in die Klasse gehen?
-
-**„The Perfect Match“** von Ken Liu (2012, auf Englisch frei zu lesen beim [Lightspeed Magazine](https://www.lightspeedmagazine.com/fiction/the-perfect-match/)) ist länger und passt in die Oberstufe. Die Assistentin Tilly sucht für Sai Musik, Essen und Verabredungen aus, seine Nachbarin Jenny will damit nichts zu tun haben. Streitfrage: Tilly trifft fast immer Sais Geschmack. Entscheidet er noch selbst?` },
+**„The Perfect Match“** von Ken Liu (2012, auf Englisch frei zu lesen beim [Lightspeed Magazine](https://www.lightspeedmagazine.com/fiction/the-perfect-match/)) ist länger und passt in die Oberstufe. Die Assistentin Tilly sucht für Sai Musik, Essen und Verabredungen aus. Streitfrage: Tilly trifft fast immer Sais Geschmack. Entscheidet er noch selbst?` },
   ],
 
   bleibt: `Die Schüler:innen haben ihre Position zur Folge aufgeschrieben und sich im Raum dazu aufgestellt. Wer die Ecke gewechselt hat, kann sagen, warum.`,

@@ -164,7 +164,7 @@ function heftKeks(k) {
     <div class="hk-text"><h3>${esc(k.titel)}</h3><p class="hk-nutzen">${k.nutzenHtml}</p>
       <ol>${k.kurzHtml.map((x) => `<li>${x}</li>`).join('')}</ol>
     </div>
-    <p class="hk-klein"><b>Zeit</b> ${esc(k.zeitText)}${k.brauchstHtml ? `<br><b>Du brauchst</b> ${k.brauchstHtml.replace(/ unten\b/g, ' im Web-Buch')}` : ''}<br><b>Konto</b> ${esc(k.kontoText || konto)}${k.stufe === 'ober' ? ` · <b>nur ${OBER()}</b>` : ''}${idee ? `<br>${idee}` : ''}</p>
+    <p class="hk-klein"><b>Zeit</b> ${esc(k.zeitText)}${k.brauchstHtml ? `<br><b>Du brauchst</b> ${k.brauchstHtml.replace(/ unten\b/g, ' im Web-Buch')}` : ''}<br><b>Konto</b> ${esc(k.kontoText || konto)}${k.stufe === 'ober' ? ` · <b>nur ${OBER(k)}</b>` : ''}${idee ? `<br>${idee}` : ''}</p>
     <a class="hk-qr" href="${esc(adresse(k))}">${k.qr}<span>${k.prompts && k.prompts.length && !NUR_VORLAGE.has(k.id) ? 'Zum Prompt' : 'Zum Keks'}</span></a></article>`;
 }
 function heftAnfang() {
@@ -173,7 +173,7 @@ function heftAnfang() {
   const liste = (ks) => ks.map((k) => `<span class="ha-keks" style="--guss:${KAP[k.kapitel].guss}"><b>${k.nr}</b> ${esc(k.titel)}</span>`).join('');
   return `<section class="heft-seite heft-anfang"><h1>So fängst du an</h1>
     <ol class="ha-schritte">
-      <li><b>Öffne einen Chatbot.</b> Nimm das KI-Werkzeug, das deine Schule für ${landText('{{Lehrpersonen|Lehrkräfte}}')} freigegeben hat. Gibt es keines, probierst du privat ChatGPT, Claude, Gemini oder Mistral Vibe aus. Für den Anfang genügt der Gratis-Tarif.</li>
+      <li><b>Öffne einen Chatbot.</b> Nimm das KI-Werkzeug, das deine Schule für ${landText('{{Lehrpersonen|Lehrkräfte}}')} freigegeben hat. Gibt es keines, probierst du privat ChatGPT, Claude, Gemini oder Mistral Vibe aus, gratis genügt.</li>
       <li><b>Such dir einen Keks.</b> So heißen die ${D.kekse.length} Einheiten in diesem Heft. Bei jedem steht, was er bringt, wie lange er dauert und was du tust.</li>
       <li><b>Scann den QR-Code.</b> Er öffnet den Keks im Web-Buch, gratis und ohne Anmeldung. Dort füllst du die Felder aus und kopierst den fertigen Prompt in deinen Chatbot.</li>
       <li><b>Lies das Ergebnis wie einen ersten Entwurf.</b> Rechne nach, lies gegen und streich, was nicht stimmt.</li>

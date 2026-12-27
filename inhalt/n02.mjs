@@ -20,7 +20,7 @@ export default {
 
 Blatt 1, Lösungsbeispiel: eine Tabelle mit zwei Spalten. Links steht der Schritt, rechts in einem Satz, warum man ihn macht („Ich prüfe zuerst …“).
 Blatt 2, Fehlersuche: {anzahl} neue Aufgaben, vollständig gelöst. In jeder steckt genau ein Fehler aus meiner Liste, und danach geht es mit dem falschen Wert folgerichtig weiter. Auftrag an die Klasse: Finde den Fehler, erkläre ihn in einem Satz, mach ab dort richtig weiter.
-Blatt 3, drei Lückenaufgaben: In A ist die letzte Zeile ganz leer, in B sind es die letzten zwei, in C steht nur die {{Angabe|Aufgabenstellung}}.
+Blatt 3, drei Lückenaufgaben: In A ist der letzte Schritt ganz leer, in B sind es die letzten zwei (der Antwortsatz zählt nicht als Schritt), in C steht nur die {{Angabe|Aufgabenstellung}}.
 
 Danach ein Lösungsblatt für mich, bei Blatt 3 mit jedem fehlenden Schritt. Bei Blatt 2 steht dort, in welcher Zeile der Fehler steckt. Gibt es mehrere richtige Lösungen, nenn alle.
 

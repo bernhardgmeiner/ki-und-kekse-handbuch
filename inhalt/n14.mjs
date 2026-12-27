@@ -25,11 +25,11 @@ Thema: {thema}
 Formel oder Regel, nach der gerechnet wird: {formel}
 Schieberegler: {regler}
 
-Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle; zu jeder Zeile bleiben im Diagramm eine blasse Kurve und ein blasser Punkt stehen. Alle Kurven haben dieselbe Skala. Sie endet knapp über der höchsten Kurve, die gerade zu sehen ist.
+Anzeige: das Ergebnis groß als Zahl mit Einheit. Dazu ein Liniendiagramm, waagrecht {achse}, senkrecht das Ergebnis, Achsen mit Einheiten; ein Punkt zeigt die eingestellten Werte. Zahl und Diagramm sind anfangs verdeckt. Der Knopf „Zeigen“ deckt sie auf und wieder zu. „Merken“ schreibt Werte und Ergebnis in eine Tabelle; zu jeder Zeile bleiben im Diagramm eine blasse Kurve und ein blasser Punkt stehen. Alle Kurven haben dieselbe Skala. Sie endet höchstens ein Zehntel über der höchsten Kurve, die gerade zu sehen ist.
 
 Darunter ein zugeklappter Kasten „Formel, und was dieses Modell weglässt“: in einem Satz, wonach gerechnet wird, und zwei Punkte, die im Modell fehlen. Verrate außerhalb des Kastens nichts davon.
 Regeln: Am Beamer passen Regler, Zahl und Diagramm zusammen auf einen Bildschirm, am Handy ragt nichts über den Rand. Große Schrift, auch an den Achsen, ruhige Farben, deutsche Beschriftung, Dezimalkomma. Nichts speichern, verschicken oder nachladen.
-Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für einen Teil des Wertebereichs nicht, sag es mir, statt etwas anzunehmen. Rechne mir im Chat zwei Einstellungen Schritt für Schritt vor, damit ich die Simulation damit prüfen kann.`,
+Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für einen Teil des Wertebereichs nicht, sag es mir, statt etwas anzunehmen. Rechne mir im Chat zwei Einstellungen Schritt für Schritt vor und runde erst das Endergebnis, damit ich die Simulation damit prüfen kann.`,
       felder: [
         { k: 'fach', label: 'Fach', typ: 'fach' },
         { k: 'stufe', label: '{{Schulstufe|Klasse}}', typ: 'stufe' },
@@ -47,7 +47,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
       stufe: 9,
       felder: {
         thema: 'Anhalteweg eines Autos',
-        formel: 'Reaktionsweg = Geschwindigkeit (in m/s) mal Reaktionszeit. Bremsweg = Geschwindigkeit (in m/s) zum Quadrat, geteilt durch (2 mal Bremsverzögerung). Anhalteweg = Reaktionsweg + Bremsweg. Zeig alle drei an.',
+        formel: 'Reaktionsweg = Geschwindigkeit (in m/s) mal Reaktionszeit. Bremsweg = Geschwindigkeit (in m/s) zum Quadrat, geteilt durch (2 mal Bremsverzögerung). Anhalteweg = Reaktionsweg + Bremsweg. Zeig alle drei an, auch in der Tabelle.',
         regler: 'Geschwindigkeit 10 bis 130 km/h; Reaktionszeit 0,5 bis 2,5 s; Bremsverzögerung 2 bis 9 m/s² (Schnee etwa 2 bis 3, nass etwa 5, trocken etwa 8)',
         achse: 'die Geschwindigkeit, je eine Linie für Reaktionsweg, Bremsweg und Anhalteweg',
       },

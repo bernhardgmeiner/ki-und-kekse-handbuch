@@ -147,7 +147,7 @@ fieldset:disabled .wahl label{opacity:.45;cursor:default}
     if (art === 'karten') ablauf += ' Am Schluss eine Übersicht: beim ersten Mal gewusst, erst nach Wiederholung gewusst.';
     else if (art === 'memory') ablauf += ' Am Schluss eine Übersicht mit der Zahl der Züge.';
     else if (radio('rueck') === 'am Ende') ablauf += ' Rückmeldung erst am Ende; pro Aufgabe ein Versuch. Am Schluss eine Übersicht mit jeder Aufgabe, der gegebenen Antwort und der richtigen Lösung.';
-    else ablauf += ' Rückmeldung sofort nach jeder Aufgabe. Pro Aufgabe zwei Versuche; die Lösung erscheint erst danach. Am Schluss eine Übersicht: richtig beim ersten Versuch, richtig beim zweiten, noch offen.';
+    else ablauf += ' Rückmeldung sofort nach jeder Aufgabe. Pro Aufgabe zwei Versuche; die Lösung erscheint erst danach. Am Schluss eine Übersicht, in der jeder Eintrag steht: richtig beim ersten Versuch, richtig beim zweiten oder noch offen.';
     p.push(ablauf);
     if (f.erzeugt) {
       p.push('Inhalte: Das Spiel erzeugt die Aufgaben selbst nach Zufall' + (inhalt ? ', nach diesen Vorgaben:\n' + inhalt + '\n' : '. ') + 'Zeig mir zuerst fünf Beispielaufgaben mit Rechenweg, bevor du baust. Ich prüfe sie.');

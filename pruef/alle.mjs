@@ -16,6 +16,12 @@ for (const [id, slug] of slugs) {
     if (land === 'at') { n += r.w; console.log(id, r.w); }
   }
 }
+// Buch und Heft in beiden Ländern: kommt die Druckansicht überhaupt zustande?
+for (const land of ['at', 'de']) for (const x of ['buch', 'heft']) {
+  await p.evaluate((l) => localStorage.setItem('kk-handbuch-v1', JSON.stringify({ land: l })), land);
+  await p.goto(`http://localhost:${process.env.PORT || 8770}/#` + x); await p.reload();
+  if (!(await p.waitForSelector('.' + x, { timeout: 8000 }).catch(() => null))) console.log('DRUCKANSICHT FEHLT', x, land);
+}
 console.log('Wörter gesamt (AT):', n, '· externe Links:', ext.size, '· Konsolenfehler:', fehler.length, fehler.slice(0, 3));
 import('fs').then((f) => f.writeFileSync('/tmp/links.txt', [...ext].sort().join('\n')));
 await b.close();
