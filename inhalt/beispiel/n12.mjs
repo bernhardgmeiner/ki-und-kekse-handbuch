@@ -6,5 +6,5 @@ export default {
 
 Von den unter 15-Jährigen verlässt sich knapp ein Drittel nur auf die KI-Antwort, also mehr als im Schnitt. Der zweite Satz bekommt Rot.` },
   merk: `Gelb oder Rot vergibt die Klasse erst, wenn sie in der Studie nachgelesen hat. Dem Absatz allein sieht man beides nicht an.`,
-  von: `Die Übersicht ist für dieses Beispiel erfunden. Die Zahlen stehen in der JIM-Studie 2026, einer Befragung von Jugendlichen in Deutschland.`,
+  von: `Die Übersicht ist erfunden, die Zahlen stammen aus der JIM-Studie 2026 (Deutschland).`,
 };

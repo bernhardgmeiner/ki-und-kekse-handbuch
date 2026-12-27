@@ -4,5 +4,5 @@ export default {
   a: { t: `Das liegt nahe`, md: `Doppelt so schnell, also doppelt so lang: 27,6 Meter.` },
   b: { t: `Das zeigt die Simulation`, md: `Du schiebst den Regler auf 100 km/h und deckst auf. Beim Bremsweg steht „55,1 m“, er ist also viermal so lang.` },
   merk: `Zuerst legt sich die Klasse fest, dann schiebst du den Regler. Warum es das Vierfache ist, klärt ihr danach an der Formel.`,
-  von: `Gerundete Werte aus der Simulation zu diesem Keks (Bremsverzögerung 7 m/s²), gebaut vom Chatbot Claude, Dezember 2026, nachgerechnet`,
+  von: `Gerundete Werte aus der Simulation zu diesem Keks (7 m/s²), gebaut vom Chatbot Claude, Dezember 2026`,
 };
