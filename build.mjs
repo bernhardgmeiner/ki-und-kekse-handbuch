@@ -67,7 +67,7 @@ const roh = KEKSE.map((r, i) => {
   if (ZIELE[k.id]) k.ziel = ZIELE[k.id]; if (KONTOTEXT[k.id]) k.kontoText = KONTOTEXT[k.id];
   if (k.t) { const f = kopf(k.t); k.titel ??= f.titel; k.nutzen ??= f.nutzen; k.zeitText ??= f.zeit; }
   k.slug = slug(k.titel);
-  if (ZEIT_KARTE[k.id]) k.karte = ZEIT_KARTE[k.id]; if (OHNE_GERAETE.includes(k.id)) k.ohneGeraete = true; if (JEDES_FACH.includes(k.id)) k.jedesFach = true; if (SATZ.at?.[k.id]) k.satz = [SATZ.at[k.id], SATZ.de?.[k.id] || 'normal']; if (HAUPTBEISPIEL[k.id]) k.haupt = HAUPTBEISPIEL[k.id]; if (AM_BEAMER.includes(k.id)) k.amBeamer = true; if (STICHWORTE[k.id]) k.stich = STICHWORTE[k.id];
+  if (ZEIT_KARTE[k.id]) k.karte = ZEIT_KARTE[k.id]; if (OHNE_GERAETE.includes(k.id)) k.ohneGeraete = true; if (JEDES_FACH.includes(k.id)) k.jedesFach = true; if (SATZ.at?.[k.id]) k.satz = [SATZ.at[k.id], SATZ.de?.[k.id] || 'normal']; if (HAUPTBEISPIEL[k.id]) k.hauptFach = HAUPTBEISPIEL[k.id]; if (AM_BEAMER.includes(k.id)) k.amBeamer = true; if (STICHWORTE[k.id]) k.stich = STICHWORTE[k.id];
   return k;
 });
 // Titel bleiben auch in der deutschen Fassung österreichisch, daher in Verweisen vor der Wortliste geschützt

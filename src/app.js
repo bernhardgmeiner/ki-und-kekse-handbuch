@@ -13,9 +13,9 @@ const IM_RAHMEN = (() => { try { return window.self !== window.top; } catch { re
 if (IM_RAHMEN) document.documentElement.classList.add('im-rahmen');   // dort lässt sich nicht drucken
 
 // Der Suchtext entsteht erst bei der ersten Suche aus den Daten; so bleibt die Seite beim Laden klein.
-const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard', 'haupt', 'satz']);
+const NICHT_SUCHEN = new Set(['id', 'slug', 'qr', 'kapitel', 'konto', 'stufe', 'art', 'ort', 'demo', 'name', 'k', 'typ', 'passt', 'beispielStandard', 'haupt', 'hauptFach', 'satz']);
 const texte = (x) => (typeof x === 'string' ? x : Array.isArray(x) ? x.map(texte).join(' ') : x && typeof x === 'object' ? Object.entries(x).map(([s, w]) => (NICHT_SUCHEN.has(s) ? '' : texte(w))).join(' ') : '');
-[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...[...Object.keys(k.beispiele || {}), k.haupt].map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de, f.such].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
+[...D.kekse, ...(D.seiten || [])].forEach((k) => { let s; Object.defineProperty(k, 'such', { get: () => (s ??= falten([texte(k), KAP[k.kapitel]?.titel || '', k.ohneGeraete ? 'ohne Geräte ohne Handy' : '', ...[...Object.keys(k.beispiele || {}), k.hauptFach].map((id) => { const f = D.faecher.find((x) => x.id === id); return f ? [f.name, f.at, f.de, f.such].filter(Boolean).join(' ') : ''; })].join(' ').replace(/data-at="([^"]*)" data-de="([^"]*)"/g, '> $1 $2 <').replace(/<[^>]*>/g, ' ').replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, '$1 $2').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/⟦\w+⟧/g, ' ').replace(/\s+/g, ' '))) }); });
 
 // ---------- Zustand ----------
 const SCHLUESSEL = 'kk-handbuch-v1';
@@ -212,7 +212,7 @@ function berichtigt(x) {
   return KORREKTUR.get(x);
 }
 const suchWorte = () => falten(F.q).split(/\s+/).filter(Boolean).map((x) => berichtigt(x === 'quizz' ? 'quiz' : x));
-const mitBeispiel = (k) => !!(k.beispiele?.[Z.fach] || k.haupt === Z.fach);
+const mitBeispiel = (k) => !!(k.beispiele?.[Z.fach] || k.hauptFach === Z.fach);
 function passt(k) {
   if (F.kapitel && !falten(F.q).trim() && k.kapitel !== F.kapitel) return false;   // gesucht wird immer in allen Themen
   if (F.zeit && k.zeit > F.zeit) return false;
@@ -240,7 +240,7 @@ function listeZeichnen() {
   let h = '';
   if (w.length) {
     const fach = D.faecher.find((f) => w.some((x) => x.length > 3 && [f.name, f.at, f.de].some((n) => n && falten(n).startsWith(x))));
-    const wert = (k) => (w.every((x) => falten(k.titel).includes(stamm(x))) ? 0 : (fach && (k.beispiele?.[fach.id] || k.haupt === fach.id)) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + stamm(x))) ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(stamm(x))) ? 2 : 3);
+    const wert = (k) => (w.every((x) => falten(k.titel).includes(stamm(x))) ? 0 : (fach && (k.beispiele?.[fach.id] || k.hauptFach === fach.id)) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + stamm(x))) ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(stamm(x))) ? 2 : 3);
     // Mit gewähltem Fach stehen bei gleich guten Treffern die mit eigenem Beispiel vorn
     const eigen = (k) => (F.fach && Z.fach && !mitBeispiel(k) ? 1 : 0);
     const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || eigen(a[1]) - eigen(b[1]) || a[1].nr - b[1].nr).map((x) => x[1]);

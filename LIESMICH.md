@@ -1,10 +1,10 @@
 # KI & Kekse – das Handbuch
 
-Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA 4.0. Die Seite ist noch nicht veröffentlicht (Stand 22.12.2026).
+Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA 4.0. Die Seite ist noch nicht veröffentlicht (Stand 27.12.2026).
 
 ## Wo was liegt
 
-- `inhalt/kekse.mjs`: Kapitel, Reihenfolge und Titel aller Kekse, dazu Zeiten auf den Karten (`ZEIT_KARTE`), „ohne Geräte“ (`OHNE_GERAETE`), „geht in jedem Fach“ (`JEDES_FACH`), Suchwörter (`STICHWORTE`).
+- `inhalt/kekse.mjs`: Kapitel, Reihenfolge und Titel aller Kekse, dazu Zeiten auf den Karten (`ZEIT_KARTE`), „ohne Geräte“ (`OHNE_GERAETE`), „geht in jedem Fach“ (`JEDES_FACH`), Fach des Hauptbeispiels (`HAUPTBEISPIEL`), Suchwörter (`STICHWORTE`).
 - `inhalt/<id>.mjs`: ein Keks (t01 bis t03, n01 bis n17). Die übrigen, t04 bis t24, bestehen aus `inhalt/text/<nr>.md` und den Ergänzungen in `inhalt/zusatz/t<nr>.mjs`. Bei allen steht in `inhalt/extra/<id>.mjs` das Beispiel „Was hineingeht, was herauskommt“ samt Fazit.
 - `inhalt/seiten/*.mjs`: Vorwort, Einstieg, Pakete, Haltung, Fortbildung (Ablauf, Skript, Schulleitung), Werkzeuge, Forschung, Glossar, Druckvorlagen. `{{keks:t03}}` wird zum Link mit Nummer und Titel.
 - `inhalt/kurz.mjs`: Kurztexte für das Heft.
@@ -27,7 +27,7 @@ node pruef/klickwege.mjs       # Klickwege in ungewohnter Reihenfolge; BR=webkit
 
 ## PDFs
 
-Nach jeder Textänderung neu erzeugen: `node build.mjs`, Server auf Port 8770, `node buchpdf.mjs alles at`, `node buchpdf.mjs alles de`, noch einmal `node build.mjs`. Die vier PDFs und `seiten.json` liegen in `statisch/pdf/` und werden eingecheckt. Unter „Extras“ erscheinen die Links, je nach Länderwahl die österreichische oder die deutsche Fassung.
+Nach jeder Textänderung neu erzeugen: `node build.mjs`, Server auf Port 8770, `node buchpdf.mjs alles at`, `node buchpdf.mjs alles de`, noch einmal `node build.mjs`. Damit ein einzeln gedruckter Keks auf ein Blatt passt, davor auch `node einzeldruck.mjs` laufen lassen (misst die Satzdichte je Keks und schreibt `inhalt/satz.json`, dauert zwei Minuten). Die vier PDFs und `seiten.json` liegen in `statisch/pdf/` und werden eingecheckt. Unter „Extras“ erscheinen die Links, je nach Länderwahl die österreichische oder die deutsche Fassung.
 
 `buchpdf.mjs` setzt jeden Keks so locker, dass er auf ein Blatt passt, und meldet, wenn einer länger ist (`Länger als ein Blatt`; die Projektwoche ist es mit Absicht), gerade noch passt (`Am Anschlag`) oder eine Heftseite überläuft (`Achtung, zu voll`).
 
