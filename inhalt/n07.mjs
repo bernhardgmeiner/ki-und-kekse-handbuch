@@ -25,7 +25,7 @@ Den Anstoß gab ein Arbeitspapier über Schulen in China. Mit Chatbots bekamen J
 2. eine Frage zum Weg, etwa „Woran merkst du, dass …?“, die auch beantworten kann, wer keinen Fehler gemacht hat,
 3. eine Frage, die eine {{Angabe|Aufgabenstellung}} leicht verändert und wissen will, was dadurch anders wird.
 
-Die {{Hausübung|Hausaufgabe}} liegt dabei nicht {{am|auf dem}} Tisch. Alles Nötige steht in der Frage, und keine Frage übernimmt eine Aufgabe unverändert. Jede Antwort braucht höchstens zwei Zeilen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
+Die {{Hausübung|Hausaufgabe}} liegt dabei nicht {{am|auf dem}} Tisch. Alles Nötige steht in der Frage, und keine Frage übernimmt eine Aufgabe unverändert. Jede Frage verlangt nur eine Sache, und die Antwort passt in zwei Zeilen. Gib mir zu jeder Frage in Stichworten an, woran ich eine gute Antwort erkenne. Fehlt dir etwas für eine Frage, sag mir, was, und erfinde nichts.
 
 {{Hausübung|Hausaufgabe}}:
 {aufgabe}`,
@@ -59,7 +59,7 @@ Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallen
     englisch: {
       stufe: 8,
       felder: { aufgabe: 'Write an email to your partner school: five sentences about your school day and two questions.' },
-      md: `**E-Mail an die Partnerschule, {{6. Schulstufe|6. Klasse}}.** 1: „You want to know when your partner’s lunch break starts. Write the question.“ 2: „Someone writes: When starts your lunch break? Which word is missing?“ 3: „Now ask the same question about yesterday.“ Eine gute Antwort auf 3: „When did your lunch break start yesterday?“ Aus does wird did, start bleibt.`,
+      md: `**E-Mail an die Partnerschule, {{6. Schulstufe|6. Klasse}}.** 1: „You want to know when your partner’s lunch break starts. Write the question.“ 2: „Someone writes: When starts your lunch break? What is wrong?“ 3: „Now ask the same question about yesterday.“ Eine gute Antwort auf 3: „When did your lunch break start yesterday?“ Aus does wird did, start bleibt.`,
     },
     geschichte: {
       stufe: 7, stufeDe: 8,
@@ -70,7 +70,7 @@ Verloren haben vor allem jene rund vier von fünf KI-Nutzer:innen, die auffallen
 
   klapptNicht: [
     { p: 'Bei der Zeit steht überall „20 Minuten“.', l: `Frag gelegentlich die Klasse: „Wer hat länger als 30 Minuten gebraucht? Woran lag es?“ Die Zahl ist eine Selbstauskunft und bleibt ungenau, für deine Planung reicht sie.` },
-    { p: 'Die Ausgelosten fühlen sich vorgeführt.', l: `Lies keinen Zettel vor. Gib den fünf ihren in der nächsten Stunde mit einem Satz von dir zurück.` },
+    { p: 'Die Ausgelosten fühlen sich vorgeführt.', l: `Lies keinen Zettel vor. Gib die fünf Zettel in der nächsten Stunde mit einem Satz von dir zurück.` },
     { p: 'Jemand kann keine der drei Fragen beantworten.', l: `Frag unter vier Augen nach: „Wie bist du an die Aufgabe herangegangen?“ Steht auf mehreren Zetteln nichts, wiederholst du den Schritt mit allen.` },
     { p: 'Das frisst jede Stunde zehn Minuten.', l: `Mach es einmal pro Woche, an wechselnden Tagen.` },
   ],

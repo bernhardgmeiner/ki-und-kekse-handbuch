@@ -3,7 +3,7 @@ export default {
   id: 'n14',
   demo: 'anhalteweg', demoOben: 'Zum Ausprobieren: das Ergebnis für Physik',
   brauchst: 'einen Chatbot, der Webseiten bauen und anzeigen kann (Claude oder Gemini mit Canvas), einen Taschenrechner und einen Beamer',
-  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie wirkt der Zinssatz auf ein Sparguthaben nach dreißig Jahren? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit ein paar Schiebereglern.
+  einstieg: `Manche Zusammenhänge versteht man erst, wenn man die Werte selbst verändert: Was passiert mit dem Bremsweg, wenn sich die Geschwindigkeit verdoppelt? Wie viel macht der Zinssatz bei einem Sparguthaben nach dreißig Jahren aus? Du beschreibst das Modell in ein paar Sätzen, und ein Chatbot baut es dir mit Schiebereglern.
 
 Für viele klassische Themen gibt es fertige Simulationen, etwa bei PhET oder GeoGebra. Such zuerst dort. Selbst bauen lohnt sich, wenn du Formel, Werte und Beschriftung bestimmen willst.`,
 
@@ -75,7 +75,7 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
         regler: 'Bevölkerung am Anfang 1 bis 350 Millionen; Geburtenrate 4 bis 45 pro 1.000; Sterberate 1 bis 20 pro 1.000; Wanderungssaldo −10 bis +10 pro 1.000; Zeitraum 10 bis 80 Jahre',
         achse: 'die Jahre',
       },
-      md: `**Bevölkerung, {{8. Schulstufe|8. Klasse}}.** Die Klasse stellt die Werte eines Landes aus dem Atlas ein und sagt voraus, ob dort in 80 Jahren mehr oder weniger Menschen leben. Dann klickt sie auf „Zeigen“ und „Merken“ und macht dasselbe mit einem zweiten Land. Frage danach: Warum bleiben die Raten in Wirklichkeit nicht 80 Jahre gleich?`,
+      md: `**Bevölkerung, {{8. Schulstufe|8. Klasse}}.** Die Klasse stellt die Werte eines Landes aus dem Atlas ein und sagt voraus, ob dort in 80 Jahren mehr oder weniger Menschen leben. Dann klickt sie auf „Zeigen“ und „Merken“, verdeckt das Ergebnis wieder und macht dasselbe mit einem zweiten Land. Frage danach: Warum bleiben die Raten in Wirklichkeit nicht 80 Jahre gleich?`,
     },
     biologie: {
       stufe: 9,
@@ -93,19 +93,19 @@ Rechne nur nach der angegebenen Formel. Fehlt dir ein Wert oder gilt sie für ei
       stufe: 8, stufeDe: 9,
       felder: {
         thema: 'Wie aus Stimmen Sitze werden',
-        formel: 'Partei B bekommt alle Stimmen, die A und C nicht haben. Liegt C unter {{4|5}} Prozent, bekommt C keinen Sitz. Sitze von A = {{183|630}} mal Stimmen von A, geteilt durch die Stimmen aller Parteien, die im Parlament sind, auf ganze Sitze gerundet',
+        formel: 'Partei B bekommt alle Stimmen, die A und C nicht haben. Liegt C unter {{4|5}} Prozent, bekommt C keinen Sitz. Sitze einer Partei = {{183|630}} mal ihre Stimmen, geteilt durch die Stimmen aller Parteien, die im Parlament sind, auf ganze Sitze gerundet',
         regler: 'Stimmen von A 30 bis 60 %; Stimmen von C 0 bis 10 %, in Schritten von 0,1',
         achse: 'die Stimmen von C, je eine Linie für die Sitze von A, B und C',
       },
       md: `**Von Stimmen zu Sitzen, {{8. Schulstufe|9. Klasse}}**, mit drei erfundenen Parteien und {{183 Sitzen wie im Nationalrat|630 Sitzen wie im Bundestag}}. Hier steckt statt einer Formel eine Regel im Modell, die {{Vier-Prozent-Hürde|Fünf-Prozent-Hürde}}. Vorhersage: „{{A hat 49 Prozent, C hat 4. Für die Mehrheit braucht A 92 Sitze. Was passiert mit A, wenn C auf 3,9 Prozent fällt?|A hat 48 Prozent, C hat 5. Für die Mehrheit braucht A 316 Sitze. Was passiert mit A, wenn C auf 4,9 Prozent fällt?}}“ Naheliegend ist: nichts. A springt aber von {{90 auf 93|302 auf 318}} Sitze und hat die Mehrheit, ohne eine Stimme dazugewonnen zu haben.
 
-**Darauf achtest du:** {{In Wirklichkeit werden die Sitze in drei Schritten verteilt, und wer in einem Regionalwahlkreis ein Grundmandat holt, kommt auch unter 4 Prozent in den Nationalrat.|In Wirklichkeit gibt es Ausnahmen von der Hürde, und es treten viel mehr Parteien an.}} Beides gehört in den Kasten unter dem Diagramm.`,
+**Darauf achtest du:** {{In Wirklichkeit werden die Sitze in drei Schritten verteilt, und wer in einem Regionalwahlkreis ein Grundmandat holt, kommt auch unter 4 Prozent in den Nationalrat.|In Wirklichkeit gibt es Ausnahmen von der Hürde, und es treten viel mehr Parteien an.}} Beides gehört in den Kasten unter dem Diagramm. Weil jede Partei für sich gerundet wird, ergibt die Summe manchmal einen Sitz zu viel oder zu wenig.`,
     },
   },
 
   klapptNicht: [
     { p: 'Es erscheint nur Code, keine Simulation.', l: `Schreib: „Zeig das als Vorschau.“ Nicht jeder Chatbot kann das in jedem Tarif. Sonst: „Gib mir das als HTML-Datei zum Herunterladen.“ Ein Doppelklick öffnet sie im Browser.` },
-    { p: 'Die Zahlen stimmen nicht mit meiner Rechnung überein.', l: `Nenn dem Chatbot ein konkretes Wertepaar und das richtige Ergebnis: „Bei 50 km/h und 7 m/s² muss der Bremsweg rund 13,8 m sein, du zeigst 179.“ Meist ist es eine Einheit.` },
+    { p: 'Die Zahlen stimmen nicht mit meiner Rechnung überein.', l: `Nenn dem Chatbot ein konkretes Wertepaar und das richtige Ergebnis: „Bei 50 km/h und 7 m/s² muss der Bremsweg rund 13,8 m sein, du zeigst 179.“ Meist ist eine Einheit falsch umgerechnet.` },
     { p: 'Das Diagramm ist am Beamer oder am Handy nicht lesbar.', l: `Schreib: „Schrift im Diagramm mindestens 20 Pixel, Linien 4 Pixel dick, heller Hintergrund.“ Prüf es danach im Klassenraum aus der letzten Reihe.` },
     { p: 'Die Klasse will die Regler selbst bewegen.', l: `Lad die Datei herunter. Wie sie auf die Geräte der Klasse kommt, steht im [Keks „Übungs-App nach der {{Schularbeit|Schularbeit}}“](#k-uebungs-app-nach-der-schularbeit) unter „Von der Datei zur Klasse“.` },
   ],

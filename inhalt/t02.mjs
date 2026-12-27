@@ -117,7 +117,7 @@ Gemini liest den YouTube-Link direkt, wenn du angemeldet bist und „Aktivitäte
 
   klapptNicht: [
     { p: 'Das Video hat kein Transkript.', l: `Nimm ein anderes Video, oder gib Gemini den Link und prüf jede Zeitmarke und jede Lücke am Video nach.` },
-    { p: 'Die Zeitmarken im Blatt stimmen nicht.', l: `Blend die Zeitangaben im Transkript ein und kopier noch einmal. Beim ersten Mal waren sie vermutlich ausgeblendet.` },
+    { p: 'Die Zeitmarken in den Lösungen stimmen nicht.', l: `Blend die Zeitangaben im Transkript ein und kopier noch einmal. Beim ersten Mal waren sie vermutlich ausgeblendet.` },
     { p: 'Im Lückentext stehen Wörter, die im Video nicht fallen.', l: `Schreib: „Nenn zu jeder Lücke die Zeitmarke, an der das Wort gesprochen wird.“ Was keine bekommt, streichst du.` },
     { p: 'Das Transkript ist zu lang für eine Nachricht.', l: `Speichere es als Textdatei und häng die Datei an.` },
   ],

@@ -8,7 +8,7 @@ export default {
     { p: 'Das Protokoll ist viel zu lang.', l: `Schreib eine Obergrenze dazu: „Höchstens eine halbe Seite.“ Die Tabelle am Ende bleibt.` },
   ],
   weiter: [
-    { t: 'Die Tabelle als Tagesordnung', md: `Zu Beginn der nächsten Sitzung liegt die Tabelle „Was, wer, bis wann“ am Beamer. Offene Zeilen sind die ersten Punkte.` },
+    { t: 'Die Tabelle als Tagesordnung', md: `Zu Beginn der nächsten Sitzung zeigst du die Tabelle „Was, wer, bis wann“ am Beamer. Offene Zeilen sind die ersten Punkte.` },
     { t: 'Fristen gleich in der Sitzung', md: `Lies am Ende jeder Sitzung die Aufgaben laut vor und frag bei jeder nach Person und Datum. Dann bleibt in der Tabelle kaum ein Fragezeichen übrig.` },
   ],
   bleibt: `Dieser Keks betrifft die Arbeit im Kollegium. Für die Klasse ändert sich nichts.`,

@@ -75,7 +75,7 @@ Eigenes Denken erkennst du an Sätzen wie: „Der Verkehr kommt zuerst, weil Len
         aufgabe: 'Verfasse eine Erörterung zum Thema „Soll das Wahlalter auf {{14|16}} gesenkt werden?“',
         denkkern: 'Ein Gegenargument ernst nehmen und entkräften.',
       },
-      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht mit jemandem, der dieselbe Meinung hat. Wer den Zettel bekommt, entkräftet das Argument mit der Hand, in fünf Sätzen. Der Absatz kommt in die eigene Erörterung, die zu Hause fertig wird.
+      md: `**Erörterung, {{9. Schulstufe|9. Klasse}}.** Umbau mit Entzug: In der Stunde schreibt jede:r das stärkste Argument der Gegenseite auf einen Zettel und tauscht mit jemandem, der dieselbe Meinung hat. Wer den Zettel bekommt, schreibt mit der Hand in fünf Sätzen, was gegen das Argument spricht. Der Absatz kommt in die eigene Erörterung, die zu Hause fertig wird.
 
 **Beschreibung einer Figur aus der Klassenlektüre, {{7. Schulstufe|7. Klasse}}.** Umbau mit Rollenumkehr: Am Beamer stehen sechs Sätze eines Chatbots über die Hauptfigur. Zu zweit suchen alle im Buch: Welcher Satz stimmt, und auf welcher Seite steht das? Welcher steht nirgends? Danach schreibt jede:r drei Sätze über eine Eigenschaft, die der Chatbot vergessen hat, und nennt die Stelle, an der man sie merkt.`,
     },

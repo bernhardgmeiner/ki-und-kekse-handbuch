@@ -1,7 +1,7 @@
 export default {
   titel: 'Glossar und neue Namen',
   kurz: 'Glossar',
-  nutzen: 'Fachwörter in ein oder zwei Sätzen, dazu Werkzeuge, die seit 2025 anders heißen oder eingestellt wurden.',
+  nutzen: 'Fachwörter kurz erklärt, dazu Werkzeuge, die seit 2025 anders heißen oder eingestellt wurden.',
   md: `## Fachwörter
 
 | Wort | Was gemeint ist |
@@ -38,7 +38,7 @@ Für alle, die eine Anleitung aus dem Jahr 2025 vor sich haben und einen Knopf s
 | Quizizz | **Wayground** | Juni 2025 |
 | fiete.ai | **FelloFish**; die alte Adresse führt inzwischen auf eine fremde Seite. Alte Links entfernen | 17.1.2025 |
 | telli | **AIS.chat**, der Schul-Chatbot an deutschen Schulen; dasselbe Produkt unter neuem Namen. Die richtige Adresse ist ais-chat.schule | 19.5.2026 |
-| Canva for Education | heißt auf der Seite **Canva Education** | 2026 |
+| Canva for Education | **Canva Education**, so nennt es jetzt die Website von Canva | 2026 |
 | Canva Code | **Canva Code 2.0**, laut Fachpresse und [Canva-Newsroom](https://www.canva.com/newsroom/news/canva-code/) (ohne Datum, gelesen am 20.12.2026) in allen Tarifen samt Education | Juli 2026 |
 | Canva AI | **Cora**, der neue KI-Assistent von Canva in Gratis- und Pro-Konten. In Canva Education war er Mitte Dezember noch nicht da, dort bleibt vorerst Canva AI | 8.12.2026 |
 | Google Opal | abgeschaltet; Google verweist auf Skills und AI Studio | 17.11.2026 |

@@ -10,7 +10,7 @@ Was ihm fehlt, musst du nicht selbst herausfinden. Bitte ihn am Ende deines Prom
     { t: 'Prompt kopieren', md: `Er steht gleich hier unten. Trag dein Anliegen ein, so knapp, wie es dir gerade einfällt. Lässt du das Feld leer, fragt dich die KI zuerst danach.` },
     { t: 'Fragen beantworten', md: `Stichworte genügen. Sag auch, wie viele Minuten du hast und worauf die Stunde hinausläuft, selbst wenn die KI nicht danach fragt.` },
     { t: 'Im selben Chat nachbessern', md: `Passt etwas noch nicht, schreib, was fehlt. In einem neuen Chat fängst du wieder von vorn an.` },
-    { t: 'Zahlen und Namen nachschlagen', md: `Die KI schreibt Falsches genauso überzeugt hin wie Richtiges. Prüf beides, bevor die Klasse es sieht. Ob eine Übung im {{Turnsaal|Sportunterricht}} oder ein Versuch sicher ist, entscheidest du selbst.` },
+    { t: 'Zahlen und Namen nachschlagen', md: `Die KI schreibt Falsches genauso überzeugt hin wie Richtiges. Prüf jede Zahl und jeden Namen, bevor die Klasse etwas davon sieht. Ob eine Übung im {{Turnsaal|Sportunterricht}} oder ein Versuch sicher ist, entscheidest du selbst.` },
   ],
 
   prompts: [{

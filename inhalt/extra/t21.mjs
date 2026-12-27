@@ -1,6 +1,6 @@
 // „Quizturnier am Beamer“: Kopfzeile, Probe, Anschluss. Idee: Alexander Starkl.
 export default {
-  danach: 'ein Turnier zu deinem Stoff und eine Liste der Fragen, die noch unsicher sind',
+  danach: 'ein Turnier zu deinem Stoff und eine Liste der Fragen, die noch nicht sitzen',
   probe: {
     einTitel: 'Viertelfinale, Blau gegen Violett',
     ein: `Bis zu wie vielen Punkten geht ein normaler Satz im Volleyball?

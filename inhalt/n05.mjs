@@ -6,8 +6,8 @@ export default {
 
   schritte: [
     { t: 'Das Signal bestimmen', md: `Schreib in einem Satz auf, was man bei der Aufgabe selbst üben soll. Würde die KI genau das erledigen, gilt „ohne KI“. Bei Nebenarbeit wie der Rechtschreibung passt „KI erlaubt“, und du schreibst dazu, wofür. „KI verlangt“ nimmst du, wenn die Arbeit mit der KI zur Aufgabe gehört und deine Schule ein Werkzeug freigegeben hat. Für alles, wo du sicher sein willst, wer es geschrieben hat, gibt es „ohne KI, in der Stunde“.` },
-    { t: 'Die Zeile auf die nächsten drei {{Angaben|Aufgabenblätter}} setzen', md: `Immer an dieselbe Stelle, gleich unter den Titel. Kommt die {{Hausübung|Hausaufgabe}} aus dem Buch, schreibst du das Signal zu den Nummern: „S. 84, Nr. 3 bis 6. Ohne KI. Du übst dabei: Klammern auflösen.“ Die Textbausteine stehen unten, zum Ausdrucken auf der Seite [Druckvorlagen](#s-vorlagen).` },
-    { t: 'Die Klasse zuordnen lassen', md: `Zeig drei alte Aufgaben ohne Zeile. Zu zweit entscheiden die Schüler:innen, welches Signal passt, und begründen es. Dann zeigst du deines. Wo ihr verschieden entscheidet, klärt ihr, was die Aufgabe üben soll.` },
+    { t: 'Die Zeile auf die nächsten drei {{Angaben|Aufgabenblätter}} setzen', md: `Immer an dieselbe Stelle, gleich unter den Titel. Kommt die {{Hausübung|Hausaufgabe}} aus dem Buch, schreibst du das Signal zu den Nummern: „S. 84, Nr. 3 bis 6. Ohne KI. Du übst dabei: Klammern auflösen.“ Die Textbausteine stehen unten. [Druckvorlage 1](#blatt-1) ist ein Aushang für die Klasse, [Druckvorlage 2](#blatt-2) die Tabelle zum Ausfüllen.` },
+    { t: 'Die Klasse zuordnen lassen', md: `Zeig drei alte Aufgaben ohne Zeile. Zu zweit entscheiden die Schüler:innen, welches Signal passt, und begründen es. Dann zeigst du deines. Wo ihr verschieden entscheidet, klärt ihr, was man bei der Aufgabe üben soll.` },
     { t: 'Die Auskunft über den Einsatz dazunehmen', md: `Bei „erlaubt“ und „verlangt“ reicht unter kurzen Aufgaben ein Satz. Bei längeren Arbeiten füllen die Schüler:innen die Tabelle unten aus.` },
   ],
 
@@ -16,7 +16,7 @@ export default {
       id: 'signale',
       fragt: false, knopf: 'Zeilen kopieren',
       titel: 'Textbausteine für die Kopfzeile',
-      vorlage: `KI verlangt: Bei dieser Aufgabe arbeitest du mit {werkzeug}. Gib an, wofür du es verwendet hast.
+      vorlage: `KI verlangt: Bei dieser Aufgabe arbeitest du mit {werkzeug}. Gib an, wofür du KI verwendet hast.
 
 KI erlaubt für: {zweck}. Alles andere machst du selbst. Gib an, wofür du KI verwendet hast.
 

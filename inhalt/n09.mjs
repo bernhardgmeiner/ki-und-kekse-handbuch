@@ -7,7 +7,7 @@ export default {
 
   schritte: [
     { t: 'Drei Sätze an die Tafel', md: `„berlin ist hauptstadt . wien ist in österreich . köln ist in deutschland .“ Alles klein geschrieben, der Punkt zählt als Wort.` },
-    { t: 'Tabelle anlegen', md: `Jedes verschiedene Wort bekommt eine Zeile und eine Spalte, hier neun mit dem Punkt. Die Zeile ist das Wort, das dasteht. Die Spalte ist das Wort, das darauf folgt.` },
+    { t: 'Tabelle anlegen', md: `Jedes Wort bekommt genau eine Zeile und eine Spalte, auch wenn es mehrmals vorkommt. Hier sind es neun Wörter, der Punkt zählt mit. Die Zeile ist das Wort, das dasteht. Die Spalte ist das Wort, das darauf folgt.` },
     { t: 'Zählen', md: `Zu zweit den Text durchgehen: Auf „berlin“ folgt „ist“, also ein Strich in Zeile „berlin“, Spalte „ist“. Nach dem letzten Punkt geht es vorne weiter, auf ihn folgt „berlin“. Am Ende stehen 14 Striche da. Das war das Training, das Modell besteht nur aus diesen Strichen.` },
     { t: 'Würfeln', md: `Beginnt in der Zeile des Punkts. Stehen in einer Zeile alle Striche bei einem Wort, nehmt ihr es ohne Wurf. Bei zwei Strichen gilt 1 bis 3 für den ersten und 4 bis 6 für den zweiten, bei dreien hat jeder zwei Zahlen. Schreibt das Wort auf und macht in seiner Zeile weiter, bis ein Punkt kommt. Jedes Paar würfelt vier Sätze.` },
     { t: 'Sätze in drei Spalten sortieren', md: `An der Tafel: stand im Text, neu und wahr, neu und falsch. Dann die Frage: Was hat das Modell bei „wien ist in deutschland“ anders gemacht als bei „wien ist in österreich“? Ein Paar zeigt es an der Tabelle.` },
@@ -57,7 +57,7 @@ Neun Sätze sind möglich, jeder mit Wahrscheinlichkeit 1/9: die drei aus dem Te
   weiter: [
     { t: 'Einen Satz doppelt schreiben', md: `Schreibt „wien ist in österreich .“ ein zweites Mal dazu und zählt neu. Bei vier Strichen in einer Zeile gehört zu jedem Strich eine Zahl, bei 5 und 6 würfelt ihr noch einmal. Jetzt entsteht „köln ist in österreich“ doppelt so oft wie „köln ist in deutschland“, weil „österreich“ im Text öfter steht.` },
     { t: 'Zwei Wörter zurückschauen', md: `Eine Gruppe baut die Tabelle mit zwei Wörtern pro Zeile („wien ist“, „. wien“ …). Drei Zeilen beginnen mit dem Punkt, der Würfel entscheidet, mit welcher es losgeht. „köln ist hauptstadt“ kommt dann nicht mehr vor, „wien ist in deutschland“ schon. Mit drei Wörtern pro Zeile bleiben nur die drei Sätze aus dem Text übrig.` },
-    { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, zur Hauptstunde mit Folien und Druckvorlagen. Die kürzeste dauert 10 bis 30 Minuten (ab {{5. Schulstufe|Klasse 5}}).` },
+    { t: 'Das Originalmaterial', md: `Auf [llmsunplugged.org](https://www.llmsunplugged.org) gibt es sechs Einheiten auf Englisch, zu „My First Language Model“ auch Folien und Druckvorlagen. Die kürzeste dauert 10 bis 30 Minuten (ab {{5. Schulstufe|Klasse 5}}).` },
   ],
 
   bleibt: `Die Schüler:innen haben ein Sprachmodell mit der Hand trainiert und können an der Tabelle zeigen, wie ein falscher Satz entsteht. Sie können auch erklären, warum das Modell dabei keinen Fehler gemacht hat.`,

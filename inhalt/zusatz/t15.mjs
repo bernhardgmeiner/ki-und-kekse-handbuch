@@ -10,7 +10,7 @@ export default {
     },
   },
   klapptNicht: [
-    { p: 'Jemand kann die eigene Arbeit nicht erklären.', l: `Beurteile, was im Gespräch gezeigt wird, denn so war es angekündigt. Einen Verdacht musst du nicht aussprechen. Biete eine zweite Chance mit denselben Kriterien an, etwa schriftlich.` },
+    { p: 'Jemand kann die eigene Arbeit nicht erklären.', l: `Beurteile, was im Gespräch gezeigt wird, denn so war es angekündigt. Einen Verdacht musst du nicht aussprechen. Biete ein zweites Gespräch mit denselben Kriterien an.` },
     { p: 'Die Fragen der KI passen auf jede Arbeit.', l: `Beschreib den Aufbau genauer: welche Beispiele, welche Quellen, welche Reihenfolge.` },
     { p: 'Die Stichworte zur guten Antwort stimmen nicht.', l: `Lies sie vor dem Gespräch gegen die Arbeit. Streich alles, was nie Stoff war.` },
     { p: 'Die Klasse ist während der Gespräche unruhig.', l: `Gib den anderen einen schriftlichen Auftrag, den sie am Ende der Stunde abgeben.` },

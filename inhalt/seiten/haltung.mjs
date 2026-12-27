@@ -29,7 +29,7 @@ Bleibt die {{Leistungsbeurteilung|Leistungsbewertung}}: Was beurteilen wir, wenn
 
 ## 6. Transparenz gilt für alle
 
-Wer von Schüler:innen verlangt, den Einsatz von KI offenzulegen, legt ihn selbst offen. Das gilt für ein Arbeitsblatt genauso wie für dieses Buch. Unter einem Blatt genügt eine Zeile: „Entworfen mit KI, geprüft von [Name].“ Wie das Buch entstanden ist, steht im [Vorwort](#s-vorwort). Darüber verhandle ich nicht. Erst wenn alle das tun, können wir in der Klasse ehrlich darüber reden, wer was wofür verwendet.
+Wer von Schüler:innen verlangt, den Einsatz von KI offenzulegen, legt ihn selbst offen. Das gilt für ein Arbeitsblatt genauso wie für dieses Buch. Darüber verhandle ich nicht. Unter einem Blatt genügt eine Zeile: „Entworfen mit KI, geprüft von [Name].“ Wie das Buch entstanden ist, steht im [Vorwort](#s-vorwort). Erst wenn alle so offen sind, können wir in der Klasse ehrlich darüber reden, wer was wofür verwendet.
 
 ## 7. Haltung kommt vor dem Tool
 

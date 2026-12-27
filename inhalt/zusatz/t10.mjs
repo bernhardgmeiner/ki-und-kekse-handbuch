@@ -29,7 +29,7 @@ export default {
       felder: { f0: 'Inflation', f3: '{{das Schulbuffet|der Schulkiosk}}', f4: '„Inflation heißt, dass ein Produkt teurer wird“' },
       md: `**Wirtschaft.** Das ist die Geschichte vom {{Schulbuffet|Schulkiosk}}, die oben steht.`,
     },
-    deutsch: { md: `**Deutsch.** Begriff: Erzählperspektive. Hier ist die Geschichte selbst das Beispiel: Lass sie zweimal schreiben, einmal in der Ich-Form und einmal auktorial (die Erzählstimme weiß alles), und die Klasse benennt den Unterschied. Für den Konjunktiv: einmal in direkter, einmal in indirekter Rede.` },
+    deutsch: { md: `**Deutsch.** Begriff: Erzählperspektive. Hier ist die Geschichte selbst das Beispiel: Lass den Chatbot dieselbe Geschichte zweimal erzählen, einmal in der Ich-Form und einmal auktorial (die Erzählstimme weiß alles). Die Klasse benennt den Unterschied. Für den Konjunktiv: einmal in direkter, einmal in indirekter Rede.` },
   },
   klapptNicht: [
     { p: 'In der Geschichte steht doch ein Fachwort.', l: `Schreib: „Streich das Wort Inflation aus der Geschichte. Es steht nur in der Zuordnung.“ Die Klasse soll den Begriff ja selbst finden.` },

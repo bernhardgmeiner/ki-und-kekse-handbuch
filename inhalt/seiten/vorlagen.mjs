@@ -106,7 +106,7 @@ Zum Keks {{keks:n01}}. Sechs Hilfen von wenig zu viel: ausfüllen, kopieren, aus
 
 <div class="kartenbogen sechs"><div><strong>Hilfe 1</strong><br><small>Denkfrage</small><span class="linie"></span><span class="linie"></span><span class="linie"></span><span class="linie"></span></div><div><strong>Hilfe 2</strong><br><small>Denkfrage</small><span class="linie"></span><span class="linie"></span><span class="linie"></span><span class="linie"></span></div><div><strong>Hilfe 3</strong><br><small>Hinweis</small><span class="linie"></span><span class="linie"></span><span class="linie"></span><span class="linie"></span></div><div><strong>Hilfe 4</strong><br><small>Hinweis</small><span class="linie"></span><span class="linie"></span><span class="linie"></span><span class="linie"></span></div><div><strong>Hilfe 5</strong><br><small>Teilschritt</small><span class="linie"></span><span class="linie"></span><span class="linie"></span><span class="linie"></span></div><div><strong>Hilfe 6</strong><br><small>Teilschritt</small><span class="linie"></span><span class="linie"></span><span class="linie"></span><span class="linie"></span></div></div>
 
-**Bevor du eine Karte umdrehst:** Hier hänge ich: ______________________ Ich brauche einen Hinweis. Danach mache ich ______________________ selbst.
+**Bevor du eine Karte umdrehst:** Karte Nummer ______ Hier hänge ich: ______________________ Ich brauche einen Hinweis. Danach mache ich ______________________ selbst.
 
 **Am Ende:** Was hat die Hilfe für mich erledigt? ______________________
 

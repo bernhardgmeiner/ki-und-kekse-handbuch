@@ -22,12 +22,12 @@ export default {
       vorlage: `Unten steht ein Text für {fach}, {stufe}. Er ist Fassung B und bleibt, wie er ist. Schreib dazu zwei Fassungen in derselben Sprache:
 
 Fassung A, leichter: Sprachniveau {niveau}, höchstens 12 Wörter und ein Gedanke pro Satz, kein Passiv, für dieselbe Sache immer dasselbe Wort. Fachbegriffe bleiben, und zu jedem erklärt ein eigener Satz, was er laut Text bedeutet. Kürz nur, was nicht zu den Kerninhalten gehört.
-Fassung C, anspruchsvoller: Fachsprache, Sätze bis 25 Wörter, am Ende ein Absatz zur Vertiefung. Sein Thema: {aspekt}.
+Fassung C, anspruchsvoller: jeder Satz neu geschrieben, mit mehr Fachsprache als in B und höchstens 25 Wörtern, am Ende ein Absatz zur Vertiefung. Sein Thema: {aspekt}.
 
 Diese Kerninhalte stehen in jeder Fassung: {kerninhalte}
 Nur der Vertiefungsabsatz darf über den Text hinausgehen.
 
-Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, so einfach formuliert wie Fassung A. Gib zu jeder einen Satzanfang für die Antwort an. Die Lösungen stehen getrennt darunter, nur für mich, auch die zu einer Frage im Vertiefungsabsatz.
+Schreib danach 4 Fragen zu den Kerninhalten, die man mit jeder Fassung beantworten kann, so einfach formuliert wie Fassung A. Gib zu jeder einen Satzanfang für die Antwort an. Die Lösungen stehen getrennt darunter, nur für mich. Enthält der Vertiefungsabsatz eine Frage, gehört ihre Lösung dazu.
 Zitier zum Schluss in einer Tabelle zu jedem Kerninhalt die Sätze aus A und aus C, in denen er steht. Fehlt etwas davon, schreib „fehlt“.
 
 Text:
@@ -59,17 +59,17 @@ Text:
         kerninhalte: 'Die äußere Gesteinshülle der Erde besteht aus Platten. Sie bewegen sich wenige Zentimeter pro Jahr. An den Grenzen der Platten gibt es oft Erdbeben und Vulkane. Island liegt auf so einer Grenze.',
         text: 'Die äußere Gesteinshülle der Erde besteht aus großen Platten, die sich langsam bewegen. Auf dem zähplastischen Gestein des oberen Erdmantels kommen sie pro Jahr nur wenige Zentimeter voran. An manchen Grenzen werden zwei Platten auseinandergezogen, an anderen stoßen sie zusammen oder gleiten aneinander vorbei. Dabei bauen sich im Gestein Spannungen auf, die sich ruckartig lösen können, und die Erde bebt. Wo Platten auseinanderdriften oder eine unter die andere abtaucht, kann Magma aufsteigen, und es entstehen Vulkane. Island liegt auf der Grenze zwischen der Nordamerikanischen und der Eurasischen Platte. Deshalb werden dort häufig Erdbeben gemessen, und immer wieder brechen Vulkane aus.',
       },
-      md: `**Plattentektonik, {{5. Schulstufe|7. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 127, denn kurze Sätze brauchen mehr Platz.
+      md: `**Plattentektonik, {{5. Schulstufe|7. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 189, denn kurze Sätze und erklärte Fachwörter brauchen Platz.
 
-> **Letzte Frage für alle:** Warum gibt es in Island viele Erdbeben und Vulkane?
+> **Letzte Frage für alle:** Wo liegt Island? Denk an die Platten.
 >
-> **Satzanfang für Fassung A:** In Island gibt es viele Erdbeben und Vulkane, weil Island …
+> **Satzanfang für die Antwort:** Island liegt auf …
 
 | Wort | Erklärung | Türkisch |
 | --- | --- | --- |
-| die Platte, die Platten | ein großes, hartes Stück der Erdschale | levha |
-| das Erdbeben, die Erdbeben | der Boden wackelt stark | deprem |
-| der Vulkan, die Vulkane | ein Berg, aus dem heißes Gestein kommt | yanardağ |
+| die Platte, die Platten | ein sehr großes Stück der Gesteinshülle; ganze Länder liegen darauf | levha |
+| zähplastisch | nicht flüssig, aber ein bisschen weich; es verformt sich sehr langsam | yarı akışkan (?) |
+| ausbrechen, er bricht aus, er ist ausgebrochen | hier: Aus dem Vulkan kommen heißes Gestein, Asche und Gas heraus | püskürmek |
 
 **Darauf achtest du:** Magma ist flüssig, der Erdmantel nicht. Er ist fest und verformt sich nur sehr langsam. Steht in einer Fassung „flüssiger Erdmantel“, bessere es aus.`,
     },
@@ -144,10 +144,10 @@ Text:
       felder: {
         niveau: 'A1 bis A2',
         aspekt: 'was gegen einen späteren Schulbeginn spricht',
-        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt im Present Simple, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
+        kerninhalte: 'Many teenagers go to bed late. They are tired in class. Some schools start later for this reason. Alles bleibt im {{Present Simple|Simple Present}}, C auf B1. Diese Wörter kommen in jeder Fassung vor: habit, tired, instead of.',
         text: 'Many teenagers have a bad habit: they go to bed far too late, even on school nights. Some of them chat with friends, while others cannot fall asleep before midnight because their body clock changes during puberty. The next morning they are tired, and it is harder for them to concentrate in class. For this reason, some schools now start later. Their students can sleep longer instead of arriving half asleep.',
       },
-      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Fassungen und Fragen bleiben englisch. Zeitform und Niveau von Fassung C schreibst du zu den Kerninhalten dazu, im Beispiel ist das schon eingetragen. Die Wortliste lässt du Englisch und Deutsch gegenüberstellen.
+      md: `**Sachtext auf Englisch, {{8. Schulstufe|8. Klasse}}.** Fassungen und Fragen bleiben englisch. Zeitform und Niveau von Fassung C schreibst du zu den Kerninhalten dazu, im Beispiel ist das schon eingetragen. Für die Wortliste trägst du als Sprache der Übersetzung „Deutsch“ ein.
 
 **Darauf achtest du:** Beim Vereinfachen verschwinden Vokabeln, die deine Klasse lernen soll. Im Beispieltext wurde bei Claude aus „concentrate“ das Wort „listen“, während „habit“ blieb, weil es im Prompt stand. Nenn deshalb alle Zielvokabeln.`,
     },

@@ -4,11 +4,11 @@ export default {
   kurz: 'Skript zum Ablesen',
   stichworte: 'SCHILF SchiLF schulinterne Fortbildung pädagogischer Nachmittag pädagogischer Tag Konferenz Moderation Probelauf Einwände Schulleitung',
   nutzen: 'Für die zwei Personen, die den Nachmittag halten: was ihr sagt, was ihr tut und was ihr weglasst, wenn es spät wird.',
-  md: `Was im Kasten steht, liest du vor. Die Uhrzeiten gelten für einen Beginn um 14 Uhr. In den eckigen Klammern setzt du vorher ein, was für eure Schule gilt.
+  md: `Was im Kasten steht, liest du vor. Die Uhrzeiten gelten für einen Beginn um 14 Uhr. In die eckigen Klammern setzt du vorher ein, was für eure Schule gilt.
 
 **Eine Woche vorher** probt ihr zu viert an einem Tisch: du, die Person an der Technik und zwei Kolleg:innen, im richtigen Raum und mit den Blättern. Spielt mit der Uhr durch, was zwischen 14:15 und 15:05 passiert, das sind 50 Minuten. Wo ihr länger braucht, änderst du die Zeit im Skript.
 
-**Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch die Offline-Datei des Buchs, sie liegt unter „Extras“. Dann laufen die Folien ohne Internet. Die Taste N blendet die Sprechnotiz ein, und zwar am Beamer, wo alle sie lesen. Mit N verschwindet sie wieder. Auf den Folien mit Uhr ist die Zeit schon eingestellt, du drückst auf „Start“. Einen Ton hat die Uhr nicht, am Ende steht „Zeit ist um“ auf der Folie.
+**Am Tag davor** startest du auf dem Rechner am Beamer die Folien (Seite „Fortbildung“, „Am Beamer starten“) und öffnest dort einmal den Chatbot. Speichere auch das Buch als Datei: unter „Extras“, „Zum Herunterladen“, „Alles als eine Datei, läuft ohne Internet“. Fällt das Internet aus, öffnest du diese Datei und startest die Folien von dort. Die Taste N blendet die Sprechnotiz ein, und zwar am Beamer, wo alle sie lesen. Mit N verschwindet sie wieder. Auf den Folien mit Uhr ist die Zeit schon eingestellt, du drückst auf „Start“. Einen Ton hat die Uhr nicht, am Ende steht „Zeit ist um“ auf der Folie.
 
 **Eine halbe Stunde vorher** stellt ihr Tische für je vier Personen auf. Auf jeden Tisch kommen ein Tischschild, auf das ihr Namen und Adresse eures Chatbots schreibt, ein Blatt mit vier Karten, eine Schere, Stifte und ein paar Blätter Schmierpapier, auf jeden Platz ein Arbeitsblatt.
 
@@ -32,7 +32,7 @@ Zwei Paare sitzen an einem Tisch. Wer keine Aufgabe {{mithat|dabeihat}}, nimmt e
 
 > „Eine Hausübung aus Musik, {{sechste Schulstufe|sechste Klasse}}: ‚Schreib eine Biografie von Ludwig van Beethoven, eine Seite.‘ Wie gut löst das ein Chatbot? Zeigt es mit den Fingern, null bis fünf.“
 
-Nenn die Zahl, die du am öftesten siehst. Dann Folie 4.
+Nenn die Zahl, die du am häufigsten siehst. Dann Folie 4.
 
 > „Dreht das Blatt um, dort steht, was herausgekommen ist. Lest es und überlegt zu zweit: Welchen Teil der Aufgabe hat die KI ganz übernommen? Ihr habt drei Minuten.“
 
@@ -44,7 +44,7 @@ Hör dir zwei Antworten an.
 
 > „Jetzt seid ihr dran, zu zweit an einem Gerät. Ihr braucht den Prompt, das ist der fertige Auftrag an den Chatbot. Holt ihn mit dem Gerät, auf dem der Chatbot läuft: Am Handy scannt ihr den Code auf dem Tischschild, am Laptop tippt ihr die Adresse daneben ein und sucht ‚Stresstest‘. Tippt auf ‚Prompt kopieren‘, öffnet [Chatbot] und fügt ihn ein. Schickt noch nichts ab. Wer nicht weiterkommt, hebt die Hand, dann kommt [Name der Person an der Technik]. Wer auf Papier arbeitet, liest inzwischen die vier Umbauten auf der Rückseite.“
 
-Die Person an der Technik geht von Hand zu Hand, du gehst zu den Tischen mit Papier. Welches Paar um 14:20 nicht im Chatbot ist, arbeitet auf Papier.
+Die Person an der Technik geht von Hand zu Hand, du gehst zu den Tischen mit Papier. Wer um 14:20 nicht im Chatbot ist, arbeitet auf Papier.
 
 ### 14:20 · Folien 6 und 7 · Eigene Aufgabe, 25 Minuten
 
@@ -120,7 +120,7 @@ Bist du um 14:30 noch nicht auf Folie 6, nimmt jedes Paar nur eine Aufgabe. Die 
 | --- | --- |
 | Jemand will kein Gerät. | „Passt. Der Weg auf Papier steht bei Nummer 2.“ Bei der Klassenprobe ist diese Person beide Male Person 2. |
 | Der Chatbot meldet ein Limit oder lässt jemanden nicht hinein. | Das Paar macht auf Papier weiter, bei der Nummer, bei der es gerade ist. |
-| Die Zahl der Personen geht nicht auf. | Wer zu dritt arbeitet, nimmt acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Bei der Klassenprobe bleibt eines der drei Blätter in der Gruppe: Jemand, von dem es nicht ist, nimmt es als Person 2. Bleibt ein Paar allein, setzt es sich zu zwei anderen, und die Blätter wandern im Kreis. |
+| Die Zahl der Personen geht nicht auf. | Wer zu dritt arbeitet, nimmt acht Minuten pro Aufgabe und schaut auf die eigene Uhr. Bei der Klassenprobe behält die Gruppe eines ihrer drei Blätter. Damit arbeitet als Person 2 jemand, der diese Aufgabe nicht mitgebracht hat. Bleibt ein Paar allein, setzt es sich zu zwei anderen, und die Blätter wandern im Kreis. |
 | Eine Person tippt, die andere schaut zu. | „Bei der zweiten Aufgabe tauscht ihr die Plätze.“ |
 | Jemand kennt sich sehr gut aus. | Vor Beginn: „Hilfst du denen, die zum ersten Mal drin sind? Du zeigst, sie tippen.“ |
 | Jemand beginnt eine Grundsatzdebatte. | „Das geht alle an, und dafür reicht die Zeit heute nicht. Schreibst du es auf die Karte? Dann kommt es weiter.“ |
@@ -130,7 +130,7 @@ Bist du um 14:30 noch nicht auf Folie 6, nimmt jedes Paar nur eine Aufgabe. Die 
 
 ## Dreizehn Einwände
 
-Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es auf die Karte.“
+Für alles, was hier fehlt, genügt: „Das weiß ich nicht. Schreib es auf die Karte.“
 
 **„Ist das jetzt Pflicht?“** „KI verwenden musst du nicht, auch heute geht alles auf Papier. Beschlossen wird heute nichts. Was einmal für alle gelten soll, kommt in die Konferenz.“
 
@@ -146,7 +146,7 @@ Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es
 
 **„Ich verwende das nicht.“** „Das ist in Ordnung, du kannst heute alles mit dem Stift machen. Die Zeile bei Nummer 5 hilft dir trotzdem, damit deine Klasse weiß, was bei dir gilt.“
 
-**„Hat das schon irgendwo funktioniert?“** „Das weiß ich nicht. Im Handbuch steht offen, dass der Autor den Stresstest mit Kollegien schon gemacht hat, den ganzen Ablauf in dieser Länge aber noch nicht. Am [Datum] reden wir darüber, was in unseren Klassen passiert ist.“
+**„Hat das schon irgendwo funktioniert?“** „Das weiß ich nicht. Im Handbuch steht offen, dass die Zeiten geplant sind und den ganzen Ablauf noch niemand mitgestoppt hat. Am [Datum] reden wir darüber, was in unseren Klassen passiert ist.“
 
 **„Wann soll ich das auch noch machen?“** „Nimm eine Aufgabe, die du ohnehin stellst. Braucht ihr im Fach Zeit dafür, schreib auf die Karte, wie viel.“
 
@@ -154,7 +154,7 @@ Für alles, was hier fehlt, genügt ein Satz: „Das weiß ich nicht. Schreib es
 
 **„Die schummeln doch alle. Gibt es kein Programm, das KI erkennt?“** „Programme gibt es, einen Beweis liefern sie nicht. An der Aufgabe können wir heute etwas ändern.“
 
-**„Und der Stromverbrauch?“** „Eine berechtigte Frage, auch für die Klasse. Die Anbieter legen ihre Zahlen nur zum Teil offen. Heute schicken wir pro Paar einen einzigen Prompt ab.“
+**„Und der Stromverbrauch?“** „Eine berechtigte Frage, auch für die Klasse. Die Anbieter legen ihre Zahlen nur zum Teil offen. Heute schickt jedes Paar ungefähr fünf Nachrichten ab.“
 
 **„Auch die neue Aufgabe löst die KI.“** „Das wird oft so sein. Schau, was jemand dafür aus deiner Stunde braucht. Ist es nichts, kommt die Aufgabe in die Stunde, und du kreuzt ‚ohne KI, in der Stunde‘ an.“`,
 };

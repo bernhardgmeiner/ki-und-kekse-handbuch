@@ -4,7 +4,7 @@ export default {
   promptFelder: { p0: { f2: { label: 'Aufgaben pro Bereich' } } },
   beispiele: {
     mathematik: { md: `**Mathematik.** Getippt wird nur, wo eine Zahl herauskommt: bei Gleichungen, Textaufgaben und Flächen. Schreib dazu: „Brüche gibt man mit Schrägstrich ein. 3/4, 6/8 und 0,75 gelten gleich, außer die Aufgabe verlangt den gekürzten Bruch.“ Bei Termen wird geklickt, denn 2x + 6 und 2(x + 3) sind beide richtig. Als falsche Antworten gibst du die Fehler aus den Heften vor, bei 5 − (x + 3) etwa 8 − x und 2 + x. Jede Aufgabe rechnest du selbst nach.` },
-    deutsch: { md: `**Deutsch.** Für Rechtschreibung und Grammatik geht die App gut, mit Lücken und Auswahl. Den Aufsatz kann sie nicht prüfen. Dafür lässt du den Knopf „Weiterlernen“ einen Prompt erzeugen, der drei Fragen zum eigenen Text stellt.` },
+    deutsch: { md: `**Deutsch.** Für Rechtschreibung und Grammatik eignet sich die App gut, mit Lücken und Auswahl. Streich im Prompt aber das Wort „Großschreibung“ bei den getippten Antworten, sonst gilt auch „beim lesen“ als richtig. Den Aufsatz kann sie nicht prüfen. Dafür lässt du den Knopf „Weiterlernen“ einen Prompt erzeugen, mit dem der Chatbot drei Fragen zum eigenen Text stellt.` },
     geographie: { md: `**{{Geographie|Erdkunde}}.** Nach einem Test: Bereiche nach Themen (Klimazonen, Wirtschaftssektoren, Kartenarbeit). Karten und Diagramme aus dem Schulbuch lädst du nicht hoch. Beschreib die Aufgabe in Worten und gib die Zahlen selbst vor.` },
   },
   klapptNicht: [

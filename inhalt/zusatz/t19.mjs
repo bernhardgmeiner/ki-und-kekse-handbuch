@@ -18,6 +18,6 @@ export default {
   bleibt: `Nach dem Spiel sieht jede:r in der Übersicht, was beim ersten Versuch richtig war und was noch offen ist. Die offenen Einträge schreiben die Schüler:innen ohne Gerät noch einmal aus dem Kopf auf. Kommen sie beim Zuordnen auf alles und beim Aufschreiben auf nichts, haben sie nur wiedererkannt. Dann ist es Zeit für „Lückentext“ oder „Lernkarten“.`,
   kollegium: [
     'Für welche Inhalte lohnt ein Spiel, und wofür reicht ein Arbeitsblatt?',
-    'Bei welchem Stoff haben die Kinder das Spiel gewonnen und den Test verhaut?',
+    'Bei welchem Stoff haben die Kinder das Spiel gewonnen und den Test verhauen?',
   ],
 };

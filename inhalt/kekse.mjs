@@ -57,7 +57,7 @@ export const KEKSE = [
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '30 Minuten, mit der Vertiefung eine ganze Stunde', { konto: 'niemand' }),
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichts\u00ADstunde', { konto: 'du' }),
-  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober' }),
+  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober', abKlasse: 'ab Klasse 10' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Google antwortet oft gleich selbst. Die Klasse öffnet die Quellen dieser Antwort und schaut nach, ob es dort wirklich so steht.', 50, 'eine Unterrichtsstunde; gemeinsam am Beamer 30 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Meldungen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
@@ -89,12 +89,12 @@ export const SEITEN = ['vorwort', 'einstieg', 'lesepfade', 'haltung', 'fortbildu
 // Lernziel im Kopf, wo der Keks sonst nur eine Tätigkeit beschreibt
 export const ZIELE = {
   t24: 'Die Klasse prüft KI-Ergebnisse an Quellen und begründet eine eigene Position zu einer Streitfrage.',
-  t23: 'Die Klasse beschreibt einen Auftrag so genau, dass jemand anderer dasselbe darunter versteht.',
+  t23: 'Die Klasse beschreibt einen Auftrag so genau, dass eine andere Person dasselbe darunter versteht.',
   t04: 'Die Klasse weiß, warum man besser nachschaut, woher ein Bild kommt, als im Bild nach Fehlern zu suchen.',
   n11: 'Die Klasse befragt eine technische Entwicklung danach, wem sie nützt, wer sie kontrolliert und ob man aussteigen kann.',
   t12: 'Jede:r übt gezielt den Bereich, in dem die meisten Punkte gefehlt haben.',
   t19: 'Du legst vor dem Bauen fest, was das Spiel üben soll: wiedererkennen, anwenden oder erklären.',
-  t21: 'Die Klasse wiederholt den Stoff einer Einheit, und du siehst, welche Fragen noch unsicher sind.',
+  t21: 'Die Klasse wiederholt den Stoff einer Einheit, und du siehst, welche Fragen noch nicht sitzen.',
 };
 // Konto-Zeile, wo die drei Standardfälle zu grob sind
 export const KONTOTEXT = {
@@ -114,7 +114,7 @@ export const ZAEHLER = 'kiundkekse';
 
 // Zeit auf den Karten, wo die Minuten in der Klasse zählen (sonst: Minuten für die Lehrperson)
 export const ZEIT_KARTE = {
-  t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: 'eine Stunde', t14: '20 Min. in der Klasse',
+  t22: '15 Min. in der Klasse', n04: '25 Min. in der Klasse', n07: '10 Min. in der Klasse', n09: '30 Min. in der Klasse', n12: 'eine Unterrichts\u00ADstunde', n02: '15 bis 25 Min.', t14: '20 Min. in der Klasse',
   t11: 'eine Unterrichts\u00ADstunde', t23: 'eine Unterrichts\u00ADstunde', t16: 'eine Unterrichts\u00ADstunde', t04: 'eine Unterrichts\u00ADstunde', n10: 'eine Unterrichts\u00ADstunde', n13: 'eine Unterrichts\u00ADstunde', t21: 'eine Unterrichts\u00ADstunde',
   n08: 'zwei Unterrichts\u00ADstunden', n11: 'eine Doppelstunde', t24: 'eine Projektwoche', t15: '15 Min. pro Arbeit', t05: 'sofort', n15: '60 bis 90 Min.', t12: 'eine Stunde',
 };

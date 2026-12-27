@@ -12,7 +12,7 @@ export default {
 - Claude: [claude.ai](https://claude.ai)
 - Mistral Vibe: [chat.mistral.ai](https://chat.mistral.ai)
 
-Wenn deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} hat, nimm das. Wenn du es nicht weißt, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Namen und Arbeiten von Schüler:innen. Für den Anfang passt jeder davon, du kannst also nichts falsch auswählen. Braucht ein Keks einen bestimmten, steht das dort bei „Du brauchst“.
+Wenn deine Schule ein KI-Werkzeug für {{Lehrpersonen|Lehrkräfte}} hat, nimm das. Wenn du es nicht weißt, frag bei Gelegenheit nach und lern inzwischen privat einen dieser vier Chatbots kennen, ohne Namen und Arbeiten von Schüler:innen. Für den Anfang passt jeder davon, du kannst also keinen falschen erwischen. Braucht ein Keks einen bestimmten, steht das dort bei „Du brauchst“.
 
 Hast du schon ein Google-Konto, etwa von einem Android-Handy, nimm Gemini und melde dich damit an. Die anderen fragen dich beim ersten Mal meist nach einem Konto. Zum Anlegen brauchst du eine E-Mail-Adresse und ein paar Minuten. Der Gratis-Tarif genügt. Schalt in den Einstellungen gleich aus, dass deine Chats zum Training verwendet werden. Wird dir ein Abo oder eine App angeboten, klick das weg.
 

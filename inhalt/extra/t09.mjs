@@ -9,7 +9,7 @@ export default {
 
 *Fertig in Sekunden, alles erfunden.*`,
     ausTitel: 'Der umgebaute Auftrag',
-    aus: `**In der Stunde:** Erzähl zu zweit von einem Schreck, über den du heute lachen kannst. Schreib drei Fragen auf, die du dazu bekommst.
+    aus: `**In der Stunde:** Erzähl jemandem aus der Klasse von einem Schreck, über den du heute lachen kannst. Schreib drei Fragen auf, die du dazu bekommst.
 
 **Zu Hause:** Schreib die Erzählung so, dass alle drei Fragen beantwortet sind.
 

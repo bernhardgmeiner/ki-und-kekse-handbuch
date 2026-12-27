@@ -2,7 +2,7 @@ export default {
   danach: 'vier geprüfte Meldungen und pro Person eine Schlagzeile, die stimmt',
   probe: {
     einTitel: 'Auf Kärtchen 2',
-    ein: `Vollzeitstellen von 20- bis 24-Jährigen in stark betroffenen Berufen in Deutschland, Mitte 2022 bis Anfang 2026: minus 14 Prozent.`,
+    ein: `Vollzeitstellen von 20- bis 24-Jährigen in stark von KI betroffenen Berufen in Deutschland, Mitte 2022 bis Anfang 2026: minus 14 Prozent.`,
     ausTitel: 'Zwei Schlagzeilen dazu',
     aus: `„KI kostet junge Leute die Jobs“ geht weiter als die Zahl.
 

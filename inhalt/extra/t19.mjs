@@ -3,7 +3,7 @@ export default {
   danach: 'ein spielbares Lernspiel mit deinen eigenen Inhalten oder mit Vorschlägen, die du geprüft hast',
   probe: {
     einTitel: 'Deine Angaben',
-    ein: `Mathematik, 6. {{Schulstufe|Klasse}}, Handy, Test nächste Woche. 1/2 = 0,5 · 3/6 = 0,5 und sechs weitere Brüche`,
+    ein: `Mathematik, 6. {{Schulstufe|Klasse}}, Handy, Test nächste Woche. 1/2 = 0,5; 3/6 = 0,5 und sechs weitere Brüche`,
     ausTitel: 'Was der Chatbot vorschlägt, bevor er baut',
     aus: `**A, Tippen:** Ein Bruch erscheint groß, darunter tippt man die Dezimalzahl ein. […]
 

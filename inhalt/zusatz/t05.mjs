@@ -12,7 +12,7 @@ export default {
     { t: 'Regeln für die Gruppen', md: `Ergänz im Prompt: „Ich kann Paare von Nummern angeben, die nicht in dieselbe Gruppe kommen. Beim Auslosen sind sie nicht zu sehen.“ Welche Paare das sind, trägst du erst im fertigen Werkzeug ein, bevor der Beamer läuft. Für einen ganzen Sitzplan mit Bedingungen gibt es einen eigenen [Keks](#k-sitzplan-mit-bedingungen).` },
     { t: 'Erst den Weg zur Klasse testen, dann bauen', md: `Soll die Klasse später etwas selbst öffnen, lass dir zuerst eine HTML-Datei mit einem einzigen Knopf geben, der beim Antippen „Hallo“ zeigt. Probier sie an einem Gerät der Klasse aus. Klappt das nicht, brauchst du einen Link, und den richtest du besser vor dem Bauen ein.` },
   ],
-  bleibt: `Wer mit wem arbeitet, was zu tun ist und wie lange noch, steht für alle sichtbar vorn. Mehr als ein praktisches Werkzeug ist das für die Klasse nicht. Du selbst übst beim Bauen, genau zu beschreiben, zu testen und immer nur eine Sache zu ändern.`,
+  bleibt: `Zuerst steht für alle sichtbar vorn, wer mit wem arbeitet, dann der Auftrag mit der Restzeit. Mehr als ein praktisches Werkzeug ist das für die Klasse nicht. Du selbst übst beim Bauen, genau zu beschreiben, zu testen und immer nur eine Sache zu ändern.`,
   kollegium: [
     'Welches kleine Werkzeug fehlt uns im Alltag am meisten?',
     'Wann soll der Zufall Gruppen bilden, und wann wir?',

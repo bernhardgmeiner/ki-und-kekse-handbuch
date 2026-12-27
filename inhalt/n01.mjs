@@ -23,7 +23,7 @@ Schreib sechs gestufte Hilfen zu diesem Schritt, in Du-Form. Mach daraus eine Ta
 3 und 4: Hinweise auf eine Regel, eine Skizze oder ein Zwischenziel. Auch hinten steht hier noch kein Teil der Lösung.
 5 und 6: je ein Teilschritt. Steht damit der schwierige Schritt fertig da, zeig ihn an einem anderen Beispiel.
 
-Das Ergebnis der Aufgabe steht nirgends, auch hinten nicht. Nach Karte 6 bleibt vom schwierigen Schritt selbst noch mehr zu tun, als eine Zahl einzusetzen. Schreib danach in einer Zeile, was das ist.
+Weder das Ergebnis noch der fertige schwierige Schritt steht auf einer Karte, auch hinten nicht. Nach Karte 6 bleibt vom schwierigen Schritt selbst noch mehr zu tun, als eine Zahl einzusetzen. Schreib danach in einer Zeile, was das ist.
 
 Aufgabe:
 {aufgabe}
@@ -89,15 +89,15 @@ Der schwierige Schritt:
 >
 > **5, vorne:** Das Thema von „Rotkäppchen“ heißt: Ein Mädchen vertraut einem Fremden zu schnell. Was steht absichtlich nicht da? **Hinten:** der Korb, das Bett, der Jäger.
 
-**Darauf achtest du:** Steht auf einer Karte das Thema eurer Geschichte, streich es. Für Kinder, die noch nicht lange Deutsch lernen, schreibst du auf Karte 6 einen Satzanfang: „Die Geschichte handelt von einem …, der …“`,
+**Darauf achtest du:** Steht auf einer Karte das Thema eurer Geschichte, streich es. Für Kinder, die noch nicht lange Deutsch lernen, schreibst du auf Karte 6 einen Satzanfang: „Die Geschichte handelt davon, dass …“`,
     },
   },
 
   klapptNicht: [
     { p: 'Alle drehen sofort Karte 6 um.', l: `Leg die Karten einzeln aus, sodass man sie der Reihe nach holen muss. Sag dazu, dass die Zahl der Karten nicht in die Note eingeht.` },
-    { p: 'Die Hilfen des Chatbots sind alle gleich stark.', l: `Schreib: „Hilfe 1 darf nichts enthalten, was nicht in der {{Angabe|Aufgabenstellung}} steht. Ordne sie neu, die schwächste zuerst.“` },
+    { p: 'Die Hilfen des Chatbots sind alle gleich stark.', l: `Schreib: „Hilfe 1 darf nichts enthalten, was nicht in der {{Angabe|Aufgabenstellung}} steht. Ordne alle sechs Hilfen neu, die schwächste zuerst.“` },
     { p: 'Niemand nimmt eine Karte, obwohl viele hängen.', l: `Nach fünf Minuten lesen alle Karte 1, auch wer schon weiter ist. Dann muss niemand zugeben, dass er oder sie hängt.` },
-    { p: 'Die Klasse übt zu Hause mit einem Chatbot und holt die Lösung.', l: `Gib den Satz mit, den sie dort als Erstes schreiben: „Gib mir nur einen Hinweis zum nächsten Schritt und frag mich dann, wie ich weitermache.“ Kontrollieren kannst du das nicht, aber du kannst es in der Stunde einmal vorzeigen.` },
+    { p: 'Die Klasse übt zu Hause mit einem Chatbot und holt die Lösung.', l: `Gib den Satz mit, den alle dort als Erstes schreiben: „Gib mir nur einen Hinweis zum nächsten Schritt und frag mich dann, wie ich weitermache.“ Kontrollieren kannst du das nicht, aber du kannst es in der Stunde einmal vorzeigen.` },
   ],
 
   weiter: [

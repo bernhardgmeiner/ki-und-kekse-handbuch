@@ -72,7 +72,7 @@ Gleich nach der Einladung in die Sprechstunde stand im Entwurf: „Dass sich die
 
 ### Wiederholt fehlende Hausübungen
 
-Hier schreibst du zuerst. Im Entwurf hieß es: „Ich habe bereits zweimal mit Ihrem Kind darüber gesprochen, leider ohne Erfolg.“ Eltern hören: „Ich habe alles getan, jetzt sind Sie dran.“ Danach heißt der Satz: „Ich habe zweimal mit Ihrem Kind darüber gesprochen und weiß noch nicht, woran es liegt.“
+Hier kommt die erste Nachricht von dir. Im Entwurf hieß es: „Ich habe bereits zweimal mit Ihrem Kind darüber gesprochen, leider ohne Erfolg.“ Eltern hören: „Ich habe alles getan, jetzt sind Sie dran.“ Danach heißt der Satz: „Ich habe zweimal mit Ihrem Kind darüber gesprochen und weiß noch nicht, woran es liegt.“
 
 ### Der Vorwurf, ein Kind werde ungerecht behandelt
 

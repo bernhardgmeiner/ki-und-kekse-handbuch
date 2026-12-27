@@ -1,12 +1,12 @@
 // Keks „Nimmt KI jungen Leuten die Jobs?“ (neu)
 export default {
   id: 'n13',
-  brauchst: 'die vier Kärtchen unten, ausgedruckt; kein Gerät',
+  brauchst: 'die vier Kärtchen unten und Druckvorlage 6, beides ausgedruckt; kein Gerät',
   einstieg: `„Vielleicht gibt es meinen Traumberuf Grafikerin in zehn Jahren gar nicht mehr“, sagt eine Schülerin in meiner Kolumne [Eine Woche KI im Klassenzimmer](https://www.derstandard.at/story/3000000256565/eine-woche-ki-im-klassenzimmer-lernen-experimentieren-diskutieren). Im Herbst 2026 erschienen zwei Auswertungen deutscher Forschungsinstitute zu dieser Frage. Die eine meldet bei jungen Beschäftigten minus 3,8 Prozent, die andere minus 14, und beide stützen sich auf Daten der Bundesagentur für Arbeit. Wie das zusammenpasst, klärt die Klasse mit vier Kärtchen. Sie fragt jedes Mal: Wer hat was gezählt, und was beweist die Zahl nicht?`,
 
   schritte: [
     { t: 'Kärtchen austeilen', md: `Jedes Zweierteam bekommt Kärtchen 1 und 2 und dazu entweder 3 oder 4. Den Text findest du unten.` },
-    { t: 'Drei Zeilen pro Kärtchen', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Zahl nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen), eines pro Kärtchen. Danach berichtet je ein Team kurz zu Kärtchen 3 und 4.` },
+    { t: 'Drei Zeilen pro Kärtchen', md: `Wer hat gezählt, und was genau? Ist das Messung oder Erwartung? Was beweist die Meldung nicht? Fünf Minuten pro Kärtchen, das Blatt dazu ist [Druckvorlage 6](#s-vorlagen), eines pro Kärtchen. Danach berichtet je ein Team kurz zu Kärtchen 3 und 4.` },
     { t: 'Zwei Institute nebeneinander', md: `Was wurde auf Kärtchen 1 und 2 anders gezählt, und womit wird verglichen? Was ist im Berufsleben mit 22 anders als mit 28? Danach schreibt jedes Team einen Satz, was es aus beiden Zahlen schließen würde. Erst dann liest du aus der Tabelle „Für dich“ vor, was die Institute schließen.` },
     { t: 'Zwei Schlagzeilen prüfen', md: `Schreib an die Tafel: „KI kostet junge Leute die Jobs“ und „KI: Entwarnung für den Berufseinstieg“. Welche Zahl stützt welche? Welche Schlagzeile geht weiter, als die Zahl erlaubt?` },
     { t: 'Eine eigene Schlagzeile schreiben', md: `Jede:r schreibt eine Schlagzeile mit höchstens zwölf Wörtern, die stimmt. Die Klasse wählt die genaueste.` },
@@ -24,7 +24,7 @@ Vollzeitbeschäftigte von 20 bis 29 Jahren in Deutschland, 2022 bis 2025: in sta
 
 KÄRTCHEN 2
 ifo Institut, 9.11.2026
-Vollzeitstellen von 20- bis 24-Jährigen in stark betroffenen Berufen in Deutschland, Mitte 2022 bis Anfang 2026: von rund 279.000 auf 239.000, also minus 14 Prozent. Alle Beschäftigten, drittes Quartal 2022 bis erstes Quartal 2026: in diesen Berufen plus 1,8 Prozent, in den am wenigsten betroffenen minus 6,4 Prozent.
+Vollzeitstellen von 20- bis 24-Jährigen in stark von KI betroffenen Berufen in Deutschland, Mitte 2022 bis Anfang 2026: von rund 279.000 auf 239.000, also minus 14 Prozent. Alle Beschäftigten, drittes Quartal 2022 bis erstes Quartal 2026: in diesen Berufen plus 1,8 Prozent, in den am wenigsten betroffenen minus 6,4 Prozent.
 
 KÄRTCHEN 3
 OECD, 7.7. und 15.8.2026
@@ -67,7 +67,7 @@ Ab der {{11. Schulstufe|11. Klasse}} rechnet ihr „signifikant“ mit der Binom
   },
 
   klapptNicht: [
-    { p: '„Nicht signifikant“ versteht niemand.', l: `Wirf eine Münze zehnmal. Sechsmal Kopf beweist nicht, dass sie gezinkt ist, so ein Unterschied entsteht auch durch Zufall. „Nicht signifikant“ heißt: Gemessen an den Schwankungen in den Daten ist der Unterschied so klein, dass Zufall als Erklärung nicht auszuschließen ist. Dass es keinen Unterschied gibt, ist damit nicht bewiesen.` },
+    { p: '„Statistisch nicht gesichert“ versteht niemand.', l: `Wirf eine Münze zehnmal. Sechsmal Kopf beweist nicht, dass sie gezinkt ist, so ein Unterschied entsteht auch durch Zufall. „Statistisch nicht gesichert“ heißt: Gemessen an den Schwankungen in den Daten ist der Unterschied so klein, dass Zufall als Erklärung nicht auszuschließen ist. Dass es keinen Unterschied gibt, ist damit nicht bewiesen.` },
     { p: 'Die Klasse will wissen, was denn nun stimmt.', l: `Nenn beide Hälften: Das IAB gibt insgesamt Entwarnung und sieht bei den 20- bis 29-Jährigen einen wachsenden, statistisch noch nicht gesicherten Rückstand. Das ifo sieht bei den 20- bis 24-Jährigen einen deutlichen Rückgang und macht dafür auch KI verantwortlich. Dass KI der einzige Grund ist, sagt keines der beiden.` },
     { p: 'Jemand ist beunruhigt, weil der Wunschberuf „betroffen“ ist.', l: `Erklär, was „betroffen“ hier heißt: KI könnte Teile der Tätigkeit übernehmen. In den stark betroffenen Berufen ist die Beschäftigung insgesamt gestiegen. Für die konkrete Berufswahl ist die Berufsberatung die richtige Stelle ({{AMS|Agentur für Arbeit}}).` },
     { p: 'Die Zahlen sind beim Lesen schon alt.', l: `Such für die nächste Klasse zwei neue Schlagzeilen. Die drei Fragen passen zu jeder Zahl.` },

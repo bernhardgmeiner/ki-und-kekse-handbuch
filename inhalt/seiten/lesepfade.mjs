@@ -37,7 +37,7 @@ In dieser Reihenfolge: sehen, was ein Chatbot aus deiner Aufgabe macht, die Aufg
 
 ## KI zum Thema machen
 
-Sechs Einheiten darüber, wie die Technik arbeitet und was sie mit Menschen macht. Die kürzesten dauern 30 Minuten, die letzten beiden sind für die Oberstufe. Für eine ganze Woche gibt es {{keks:t24}}.
+Sechs Einheiten darüber, wie die Technik arbeitet und was sie mit Menschen macht. Die kürzeste dauert 30 Minuten, die letzten beiden sind für die Oberstufe. Für eine ganze Woche gibt es {{keks:t24}}.
 
 {{paket:n09,t04,n12,n10,n13,n11}}
 

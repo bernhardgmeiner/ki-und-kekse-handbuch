@@ -7,13 +7,13 @@ export default {
   },
   klapptNicht: [
     { p: 'Die Hälfte fehlt, obwohl das Foto scharf ist.', l: `Spiegelungen und bunte Kreide auf grüner Tafel liest die KI schlecht. Mach zwei Fotos, linke und rechte Tafelhälfte, und lad beide in denselben Chat.` },
-    { p: 'Die KI hat das Tafelbild „verbessert“.', l: `Vergleich Überschriften und Merksätze Wort für Wort. Steht etwas da, das nicht an der Tafel war, schreib: „Streich alles, was nicht auf dem Foto steht.“ Der Satz „Erfinde nichts dazu“ im Prompt verhindert das meistens, aber nicht immer.` },
+    { p: 'Die KI hat das Tafelbild „verbessert“.', l: `Vergleich Überschriften und Merksätze Wort für Wort. Steht etwas da, das nicht an der Tafel war, schreib: „Streich alles, was nicht auf dem Foto steht.“ Der Satz „Erfinde beim Hefteintrag nichts dazu und verbessere nichts“ im Prompt verhindert das meistens, aber nicht immer.` },
     { p: 'Auf dem Foto sind doch Kinder oder Namen zu sehen.', l: `Schneid das Bild vor dem Hochladen am Handy zu. Ein Foto mit Gesichtern oder Namen gehört in keinen frei verfügbaren Chatbot.` },
   ],
   weiter: [
     { t: 'Der Eintrag als Lernkarten', md: `Im selben Chat: „Mach aus dem Eintrag acht Lernkarten, Frage vorne, Antwort hinten, als Tabelle.“ Die Tabelle kopierst du in ein Dokument oder in eine Karteikarten-App deiner Schule.` },
   ],
-  bleibt: `Wer in der Stunde war, hat das Tafelbild selbst zusammengefasst; der getippte Eintrag hilft beim Vergleichen und denen, die gefehlt haben. Gib ihn deshalb erst nach der Stunde aus. Wer weiß, dass ohnehin alles auf der Lernplattform landet, schreibt bald nicht mehr mit.`,
+  bleibt: `Wer in der Stunde war, hat das Tafelbild selbst zusammengefasst und sieht am getippten Eintrag, was im eigenen Text fehlt. Wer gefehlt hat, liest den Stoff dort nach.`,
   kollegium: [
     'In welchen Klassen fehlen regelmäßig so viele, dass sich ein Tafelfoto pro Stunde lohnt?',
     'Wo legen wir die Einträge ab, und wer darf sie sehen?',

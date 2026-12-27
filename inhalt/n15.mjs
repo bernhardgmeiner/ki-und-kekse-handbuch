@@ -25,7 +25,7 @@ Geh in drei Runden vor und warte nach jeder auf meine Antwort.
 
 Runde 1: nur ein Bauplan als Tabelle: Aufgabe | was sie prüft | wiedergeben, anwenden oder begründen | Punkte | Minuten. Die Punkte schlägst du vor. Alles aus meiner Stoffliste kommt dran, und mindestens eine Aufgabe verlangt eine Begründung. Lass etwa ein Zehntel der Arbeitszeit zum Durchlesen frei.
 
-Runde 2: Gruppe A und Gruppe B, ohne Lösungen, mit Punkten bei jeder Teilaufgabe. Jede Aufgabe verlangt genau das, was sie laut Bauplan prüft. Beide Gruppen haben dieselben Formen und gleich viele Teilaufgaben, Lücken und Schritte, aber andere Zahlen oder Beispiele. Wo eine Gruppe ein Minus, einen Bruch oder eine Ausnahme hat, hat die andere das auch. Verwende nur Stoff aus meiner Liste, auch in den Lesetexten. Die schreibst du neu. Wo eine Abbildung nötig ist, beschreib sie in eckigen Klammern.
+Runde 2: Gruppe A und Gruppe B, ohne Lösungen, mit Punkten bei jeder Teilaufgabe. Jede Aufgabe verlangt genau das, was sie laut Bauplan prüft. Beide Gruppen haben dieselben Formen und gleich viele Teilaufgaben, Lücken und Schritte, aber andere Zahlen oder Beispiele. Schreib zuerst Gruppe A und tausch für Gruppe B nur Zahlen oder Beispiele aus: Jedes Minus, jeder Bruch und jede Ausnahme bleibt an derselben Stelle. Verwende nur Stoff aus meiner Liste, auch in den Lesetexten. Die schreibst du neu. Wo eine Abbildung nötig ist, beschreib sie in eckigen Klammern.
 
 Runde 3: nur für mich die Lösungen mit allen Schritten, die Punkte pro Teilschritt und weitere Antworten, die auch gelten. Schlag keinen Notenschlüssel vor.`,
       felder: [
@@ -78,7 +78,7 @@ Am Ende eine Tabelle: Aufgabe | Ergebnis Gruppe A | Ergebnis Gruppe B | Zahl der
         stoff: '{{past simple|simple past}} und past progressive mit when und while; Steigerung der Adjektive; Wortschatz Reisen und Missgeschicke',
         formen: 'Verb in Klammern einsetzen; Adjektiv in der richtigen Form einsetzen; Lesetext mit true/false und Beleg aus dem Text; Fragen in ganzen Sätzen beantworten',
       },
-      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my dad ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen gilt auch „cooked“. Das heißt dann: Zuerst komme ich heim, danach beginnt er zu kochen. Neu: „When I ___ (get) home, dinner wasn’t ready. My dad ___ still ___ (cook).“
+      md: `**Grammatik und Lesen, {{7. Schulstufe|7. Klasse}}.** In Gruppe A stand: „When I ___ (get) home, my dad ___ (cook) dinner.“ Das Lösungsblatt verlangt „was cooking“. Beim Probelösen zeigte sich, dass auch „cooked“ richtig ist. Das heißt dann: Zuerst komme ich heim, danach beginnt er zu kochen. Neu: „When I ___ (get) home, dinner wasn’t ready. My dad ___ still ___ (cook).“
 
 **Darauf achtest du:** Beim Lesetext war die Reihenfolge von true und false in beiden Gruppen gleich. Stell in Gruppe B zwei Sätze um.`,
     },

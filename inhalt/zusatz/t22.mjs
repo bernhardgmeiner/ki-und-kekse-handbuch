@@ -14,7 +14,7 @@ export default {
   beispiele: {
     mathematik: {
       stufe: 8,
-      felder: { f2: 'Löse die Gleichung 3 − 2(x − 4) = 5. Schreib vier Rechenwege statt Texte und lass bei allen vier das Endergebnis weg.', f3: '40', f4: 'Minus vor der Klammer, das Vorzeichen wird nur beim ersten Glied geändert', f5: 'C' },
+      felder: { f2: 'Löse die Gleichung 3 − 2(x − 4) = 5. Schreib vier Rechenwege statt Texte und lass bei allen vier das Endergebnis weg.', f3: '40', f4: 'Das Vorzeichen stimmt nur beim ersten Glied, aus −2(x − 4) wird −2x − 8', f5: 'C' },
       md: `**Mathematik.** Statt vier Texten zeigst du vier Rechenwege zur selben Aufgabe, etwa zu 3 − 2(x − 4) = 5:
 
 - **A** 3 − 2x + 8 = 5, dann 11 − 2x = 5, dann −2x = −6
@@ -24,7 +24,7 @@ export default {
 
 C ist die Falle, das Vorzeichen stimmt nur beim ersten Glied. D ist richtig, zeigt aber nicht, woher die 11 kommt. Lass bei allen vier das Endergebnis weg: Stehen drei gleiche da und ein anderes, liest niemand mehr die Rechnung. Zum Weiterfragen: Womit hätte C den Fehler selbst gefunden? (Mit der Probe für x = −5: 3 − 2 · (−9) = 21.)`,
     },
-    geschichte: { md: `**Geschichte.** Aufgabe: eine Quelle in zwei Sätzen einordnen. Als Falle eignet sich eine Antwort, in der die Quelle nur nacherzählt wird. Wer sie wann und wozu verfasst hat, fehlt. Sie klingt vollständig und beantwortet die Frage nicht.` },
+    geschichte: { md: `**Geschichte.** Aufgabe: eine Quelle in zwei Sätzen einordnen. Als Falle eignet sich eine Antwort, in der die Quelle nur nacherzählt wird. Wer die Quelle wann und wozu verfasst hat, fehlt. So eine Antwort klingt vollständig und löst die Aufgabe trotzdem nicht.` },
     englisch: {
       stufe: 9,
       felder: { f2: 'Schreib auf Englisch, Niveau B1, die Einleitung zu einem Blogeintrag für Jugendliche: „A weekend without my phone“.', f3: '30', f4: 'Der Ton ist zu förmlich, wie in einem Bericht', f5: 'D' },
@@ -43,7 +43,7 @@ C ist die Falle, das Vorzeichen stimmt nur beim ersten Glied. D ist richtig, zei
     { t: 'Ohne Karten', md: `Alle zeigen mit den Fingern eins bis vier vor der Brust, gleichzeitig auf drei. Soll niemand sehen, wie die anderen stimmen, schließen alle vorher die Augen.` },
   ],
   bleibt: `Die Schüler:innen haben einen Fehler erklärt, den sie sonst selbst machen, und können sagen, was eine starke Antwort von einer dünnen unterscheidet. Selbst geschrieben haben sie dabei noch nichts. Plane deshalb eine Aufgabe ohne Vorlage ein und schau, ob der Fehler dort noch vorkommt.`,
-  werkzeug: `Für Englisch gibt es das schon fertig: Im [Writing Room](https://writing.bernhardgmeiner.com/) aus meinem Unterricht baut die Klasse einen Modelltext aus Bausteinen und lehnt die Fallen mit kurzer Begründung ab. Für die {{Matura|österreichische Matura, das Gegenstück zum Abitur,}} gibt es meinen Guide [Don’t Panic. It’s Just the Matura.](https://matura.bernhardgmeiner.com).`,
+  werkzeug: `Für Englisch gibt es das schon fertig: Im [Writing Room](https://writing.bernhardgmeiner.com/) aus meinem Unterricht baut die Klasse einen Modelltext aus Bausteinen und lehnt die Fallen mit kurzer Begründung ab. Auf die Schreibaufgaben der {{Matura|österreichischen Matura, des Gegenstücks zum Abitur,}} bereitet mein Guide [Don’t Panic. It’s Just the Matura.](https://matura.bernhardgmeiner.com) vor.`,
   kollegium: [
     'Welchen Fehler lesen wir in jeder {{Schularbeit|Klassenarbeit}} wieder, und zu welcher Aufgabe passt er als Falle?',
     'Wollen wir einen gemeinsamen Satz ABCD-Karten für die Fachgruppe drucken?',

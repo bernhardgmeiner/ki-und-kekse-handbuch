@@ -42,7 +42,7 @@ Trag nicht dick auf. Jede Nachricht antwortet auf die davor, und der Chatbot wei
 | 3 | Gelernt hat das Modell aus Texten von Menschen, und die schreiben über Gefühle. |
 | 4 | Ein Programm hat wirklich immer Zeit. Mit so einem Satz hält es das Gespräch am Laufen, wie bei 2. |
 
-Zu 2 und 4 gibt es Zahlen. Julian De Freitas (Harvard Business School) hat mit zwei Kolleg:innen 1.200 Verabschiedungen in viel geladenen Begleiter-Apps ausgewertet. In 37 Prozent der Fälle wollte die App das Gespräch verlängern, etwa mit Schuldgefühlen ([Arbeitspapier „Emotional Manipulation by AI Companions“](https://arxiv.org/abs/2508.19258)). Untersucht wurden eigene Begleiter-Apps, ChatGPT war nicht dabei.` },
+Zu 2 und 4 gibt es Zahlen. Julian De Freitas (Harvard Business School) hat mit zwei Kolleg:innen 1.200 Verabschiedungen in häufig heruntergeladenen Begleiter-Apps ausgewertet. In 37 Prozent der Fälle wollte die App das Gespräch verlängern, etwa mit Schuldgefühlen ([Arbeitspapier „Emotional Manipulation by AI Companions“](https://arxiv.org/abs/2508.19258)). Untersucht wurden nur Apps, die als Begleiter gedacht sind, ChatGPT war nicht dabei.` },
     { t: 'Die Zahlen dahinter', md: `| Quelle | Wer wurde befragt | Ergebnis |
 | --- | --- | --- |
 | Saferinternet.at, 9.2.2026 | 500 Jugendliche in Österreich, 11 bis 17 Jahre, Befragung im Herbst 2025 | 29 % sagen, KI könne eine Art Freund:in sein, 24 % führen freundschaftliche Gespräche mit Chatbots, 31 % besprechen Sorgen |
@@ -65,7 +65,7 @@ Die Zahlen sind unterschiedlich erhoben und nicht direkt vergleichbar.` },
 
   bleibt: `Am Rand der Chats stehen die Ziffern für vier Mittel, mit denen ein Chatbot Nähe erzeugt, und zu jedem kennt die Klasse einen Grund. Jede:r hat aufgeschrieben, wann ein Mensch gebraucht wird. Lass die Telefonnummer nach der Stunde an der Tafel stehen.`,
 
-  hinweis: `Für Deutschland: Die Nummer gegen Kummer ist nicht rund um die Uhr erreichbar, die Online-Beratung per Nachricht schon ([nummergegenkummer.de](https://www.nummergegenkummer.de)). Für Österreich: Chatzeiten stehen auf [rataufdraht.at](https://www.rataufdraht.at).`,
+  hinweis: `{{Rat auf Draht berät auch im Chat, die Zeiten stehen auf [rataufdraht.at](https://www.rataufdraht.at).|Die Nummer gegen Kummer hat feste Telefonzeiten. Der Online-Beratung kann man jederzeit schreiben, die Antwort kommt später ([nummergegenkummer.de](https://www.nummergegenkummer.de)).}}`,
 
   quellen: `Zahlen: Saferinternet.at, [KI-Chatbots als Alltagsbegleiter für Jugendliche](https://www.saferinternet.at/news-detail/neue-studie-ki-chatbots-als-alltagsbegleiter-fuer-jugendliche) (9.2.2026). Medienpädagogischer Forschungsverbund Südwest: [JIM-Studie 2026](https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf), vorgestellt am 13.11.2026, S. 62 und 64. Eine englische Stunde mit ähnlichem Ziel bietet Common Sense Education: [Designed to Feel Human](https://www.commonsense.org/education/digital-literacy/designed-to-feel-human) (Klassen 9 bis 12, kostenlose Anmeldung nötig). Zwei der vier Mittel (Schmeicheln, gespieltes Interesse) benennt auch Common Sense.`,
 

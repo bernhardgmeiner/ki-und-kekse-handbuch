@@ -5,7 +5,7 @@ export default {
   einstieg: `Einen Versuchsplan für den Wasserkocher schreibt ein Chatbot in Sekunden. Dass auf dem Typenschild eures Kochers etwas anderes steht, merkt nur, wer nachsieht. Beurteilt wird hier dieses Nachsehen und das, was jemand danach mit der Hand daraus macht. Berufliche Schulen in Bayern dürfen das seit August 2026 in einem Schulversuch erproben. Du probierst es zuerst als Übung, ohne Note.`,
 
   schritte: [
-    { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Das ist so, wenn etwas vorkommt, das nur ihr wissen könnt: was auf eurem Gerät steht oder wie viele Wohnungen in eurer Gemeinde leer sind.` },
+    { t: 'Eine Aufgabe wählen, bei der nach dem KI-Entwurf noch Arbeit bleibt', md: `Das ist so, wenn etwas vorkommt, das nur ihr wissen könnt: was auf eurem Gerät steht oder wie viele Wohnungen in eurer Gemeinde leer stehen.` },
     { t: 'Das Raster ankündigen', md: `Es hat drei Zeilen: Einsatz (Was hast du gefragt?), Prüfung (Was hast du nachgeschlagen, und wo?) und Weiterarbeit (Was hast du daraus gemacht?).` },
     { t: 'Erste Stunde, mit Gerät', md: `Alle lassen sich vom Chatbot der Schule einen Entwurf schreiben und schlagen drei Aussagen daraus nach. Eingaben, Entwurf und Notizen kommen in ein Dokument, das du bis zur zweiten Stunde ausdruckst.` },
     { t: 'Zweite Stunde, ohne Gerät', md: `Die eigene Fassung entsteht mit der Hand, neben dem Ausdruck. Abschreiben lässt er sich trotzdem, deshalb zählt in der dritten Zeile des Rasters nur, was gegenüber dem Entwurf neu ist.` },
@@ -38,7 +38,7 @@ Zweite Stunde, ohne Gerät, mit dem Ausdruck:
       fragt: false,
       tabelle: true,
       knopf: 'Raster kopieren',
-      vorlage: `Was zählt | noch nicht | erreicht | mehr als erreicht
+      vorlage: `Was zählt | noch nicht | zum Teil | erreicht
 Einsatz | Eingabe ungenau, Lücken nicht bemerkt | Eingabe klar, nachgefragt, wo etwas fehlte | Eingabe enthält auch, was die KI nicht wissen kann
 Prüfung | Urteil ohne Quelle oder nur sprachliche Notizen | drei Aussagen nachgeschlagen, jede mit Quelle | dazu benannt, was im Entwurf fehlt
 Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt | eigene Fassung mit neuen Inhalten, Änderungen begründet`,
@@ -63,7 +63,7 @@ Weiterarbeit | Entwurf fast unverändert | eigene Fassung, Änderungen genannt |
       felder: { aufgabe: 'Plane einen Versuch, mit dem man den Wirkungsgrad eines Wasserkochers bestimmt.' },
       md: `**Physik, {{9. Schulstufe|9. Klasse}}.** Ein Versuchsplan zum Wirkungsgrad eines Wasserkochers. Geprüft wird auch, ob der Plan mit unserem Material geht und welche Messung fehlt. Den Versuch nach dem eigenen Plan macht die Klasse in einer dritten Stunde.
 
-Zum Nachrechnen für dich: Ein Liter Wasser braucht von 20 auf 100 °C rund 335 Kilojoule, das sind 0,093 kWh. Zeigt euer Energiemessgerät nur zwei Nachkommastellen, steht dort 0,10 oder 0,11, und der Wirkungsgrad ist einmal 93 und einmal 85 Prozent. Genauer wird es, wenn ihr die Leistung in Watt ablest und die Zeit stoppt.`,
+Zum Nachrechnen für dich: Ein Liter Wasser braucht von 20 auf 100 °C rund 335 Kilojoule, das sind 0,093 kWh. Zeigt euer Energiemessgerät nur zwei Nachkommastellen, steht dort 0,10 oder 0,11, und der Wirkungsgrad ist einmal 93 und einmal 85 Prozent. Genauer wird es, wenn ihr am Messgerät die Leistung in Watt ablest und die Zeit stoppt.`,
     },
   },
 
@@ -71,7 +71,7 @@ Zum Nachrechnen für dich: Ein Liter Wasser braucht von 20 auf 100 °C rund 335 
     { p: 'Die Notizen kommen auch von der KI.', l: `Frag am Tisch nach: „Woher weißt du, dass das falsch ist?“ Als Antwort zählt eine Quelle außerhalb des Chats, etwa das Buch oder die eigene Messung.` },
     { p: 'Der Schul-Chatbot ist schwächer als das, was manche zu Hause haben.', l: `Bleib trotzdem dabei. An einem mittelmäßigen Entwurf gibt es mehr zu prüfen.` },
     { p: 'Die Fassungen gleichen sich.', l: `Nimm eine Aufgabe, bei der jede:r etwas Eigenes ergänzen muss: eine Beobachtung, eine Messung, den eigenen Wohnort.` },
-    { p: 'Ich weiß nicht, ob ich das benoten darf.', l: `Probier das Muster als Übung aus. Was als {{Leistungsfeststellung|Leistungsnachweis}} zählt, regeln deine Schulart und dein Land. Für eine Note klärst du die Form vorher mit der Schulleitung.` },
+    { p: 'Ich weiß nicht, ob ich das benoten darf.', l: `Probier das Muster als Übung aus. Was als {{Leistungsfeststellung|Leistungsnachweis}} zählt, {{regelt die Leistungsbeurteilungsverordnung (LBVO)|regeln deine Schulart und dein Land}}. Für eine Note klärst du die Form vorher mit der Schulleitung.` },
   ],
 
   weiter: [
@@ -85,7 +85,7 @@ Ein Beispiel für Deutsch: „So findest du dich an unserer Schule zurecht“, e
 
   bleibt: `Alle haben drei Aussagen der KI selbst nachgeschlagen und eine eigene Fassung mit der Hand geschrieben. Ob jemand mitgedacht hat, siehst du an dem, was gegenüber dem Entwurf neu ist, und an der Antwort auf „Warum hast du das geändert?“`,
 
-  hinweis: `Der Schulversuch gilt nur für berufliche Schulen in Bayern. Bei euch gelten die bisherigen Prüfungsregeln weiter.`,
+  hinweis: `Der Schulversuch gilt nur für berufliche Schulen in Bayern. An allen anderen Schulen gelten die bisherigen Prüfungsregeln weiter.`,
 
   quellen: `Bekanntmachung des Bayerischen Staatsministeriums für Unterricht und Kultus vom 9. Juli 2026 über den Schulversuch „Einsatz von Künstlicher Intelligenz bei Leistungserhebungen an beruflichen Schulen …“, [BayMBl. 2026 Nr. 300](https://www.gesetze-bayern.de/Content/Document/BayVV_2236_1_K_15747/true), in Kraft vom 1.8.2026 bis 31.7.2029. Nr. 5.2 verlangt dasselbe KI-Modell für alle innerhalb einer Aufgabe; Nr. 5.3 nennt als beurteilbar die Anwendung, die kritische Reflexion und die Weiterentwicklung des Ergebnisses; Nr. 5.4 verlangt, dass die persönliche Auseinandersetzung sichtbar wird, etwa im Gespräch. Auftrag und Raster oben sind eine eigene Ausarbeitung.`,
 

@@ -66,7 +66,7 @@ const PAKETE = [
 ];
 const DANACH = `Liebe Kolleg:innen,
 
-danke fürs Mitmachen. Das steht auf euren Zetteln: Zeit [Zahl]-mal, ein Werkzeug [Zahl]-mal, eine Auskunft [Zahl]-mal. Am öftesten genannt: [zwei oder drei Punkte]. [Name der Schulleitung] bekommt diese Zusammenfassung auch.
+danke fürs Mitmachen. Das steht auf euren Zetteln: Zeit [Zahl]-mal, ein Werkzeug [Zahl]-mal, eine Auskunft [Zahl]-mal. Am häufigsten genannt: [zwei oder drei Punkte]. [Name der Schulleitung] bekommt diese Zusammenfassung auch.
 
 Der Prompt für den Stresstest: ${BUCH}k/stresstest-fuer-die-hausuebung/
 
@@ -85,7 +85,7 @@ export default {
   nutzen: 'Alle bauen eine eigene Aufgabe um. Mails, Druckvorlagen, Folien und ein Skript zum Ablesen sind fertig.',
   md: `Für die Entscheidung genügt eine A4-Seite: [Vor der Zusage, für die Schulleitung](#s-fortbildung-leitung).
 
-In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse mehr selbst denkt, auch wenn KI im Spiel ist, und sucht die Stunde aus, in der sie drankommt. Was dabei entsteht, sind Entwürfe. Den Stresstest habe ich mit Kollegien schon gemacht, den ganzen Ablauf in dieser Länge noch nicht. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
+In 90 Minuten baut jede Person eine eigene Aufgabe so um, dass die Klasse mehr selbst denkt, auch wenn KI im Spiel ist, und legt fest, in welcher Stunde die neue Aufgabe drankommt. Was dabei entsteht, sind Entwürfe. Die Zeiten sind geplant, mitgestoppt hat den ganzen Ablauf noch niemand. Fang deshalb mit 20 bis 30 Freiwilligen an und mach es erst danach mit allen.
 
 Du hältst keinen Vortrag; was du sagst, steht im Skript. Du brauchst eine zweite Person, die sich nur um Beamer, WLAN und Anmeldung kümmert, und du solltest den Chatbot vorher selbst ein paarmal verwendet haben ([Anleitung für den Anfang](#s-einstieg)). Ist keiner freigegeben, arbeitet ihr auf Papier, mit denselben Folien, Blättern und Zeiten.
 
@@ -134,7 +134,7 @@ Dazu kommen Stifte, Schmierpapier, eine Schere pro Tisch und Tische für je vier
 
 ## Sag das
 
-Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf zwölf Einwände und ein Vorschlag für den Probelauf zu viert. Die Folien zeigen allen den Auftrag und die Uhr.
+Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf dreizehn Einwände und ein Vorschlag für den Probelauf zu viert. Die Folien zeigen allen den Auftrag und die Uhr.
 
 <div class="ablauf">
 
@@ -147,7 +147,7 @@ Im Skript steht zu jeder Uhrzeit, was du vorliest, dazu Antworten auf zwölf Ein
 | 45 bis 65 | Klassenprobe. Zwei Paare tauschen ihre Aufgaben, sieben Minuten für jede. Person 1 sucht den bequemsten Weg. Person 2 fängt mit der Aufgabe an und überlegt, woran jemand aus der Klasse hängen bliebe. |
 | 65 bis 75 | Alle ändern eine Stelle und kreuzen an, was bei KI gilt, mit den vier Signalen aus {{keks:n05}}. |
 | 75 bis 85 | Alle suchen im Stundenplan die passende Stunde aus und schreiben ohne Namen auf, was sie von der Schule brauchen. |
-| 85 bis 90 | Reserve |
+| 85 bis 90 | Schluss und Reserve |
 
 </div>
 
@@ -169,7 +169,7 @@ Etwa sechs Wochen später nehmt ihr euch zehn Minuten in der Konferenz. Alle set
 
 ## Wenn du weniger oder mehr Zeit hast
 
-**45 Minuten:** Jedes Paar nimmt nur eine Aufgabe, die Folien 7 und 9 überspringst du. Ankommen 4, Beispiel 5, Start am Gerät 5, eigene Aufgabe 13, Klassenprobe 10, ändern 4, Karte 4. Es bleibt keine Reserve. Die Uhr stellst du auf Folie 8 auf 5 Minuten, auf Folie 10 auf 2, auf den Folien 11 und 12 auf 3.
+**45 Minuten:** Jedes Paar nimmt nur eine Aufgabe, die Folien 7 und 9 überspringst du. Was du dazu sagst, steht im Skript unter „Wenn du zu spät dran bist“; bei der Begrüßung wird aus „In neunzig Minuten“ „In 45 Minuten“. Ankommen 4, Beispiel 5, Start am Gerät 5, eigene Aufgabe 13, Klassenprobe 10, ändern 4, Karte 4. Es bleibt keine Reserve. Die Uhr stellst du auf Folie 8 auf 5 Minuten, auf Folie 10 auf 2, auf den Folien 11 und 12 auf 3.
 
 **Zwei Stunden:** Beginnt mit {{keks:n09}} (30 Minuten, ohne Gerät). Dabei sieht man, warum ein Chatbot überzeugend klingt und trotzdem Falsches schreibt. Pro Paar kommen [Blatt 4](#blatt-4) und ein Würfel dazu, danach läuft alles wie oben.
 

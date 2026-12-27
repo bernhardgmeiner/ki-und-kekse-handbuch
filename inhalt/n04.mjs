@@ -22,7 +22,7 @@ Fassung A lässt einen zentralen Punkt weg, sodass man etwas Falsches glaubt.
 Fassung B übertreibt eine Aussage oder macht eine Nebensache zur Hauptsache.
 Fassung C vertauscht Ursache und Folge oder schreibt eine Aussage der falschen Person zu.
 
-In B und C steckt die Schieflage in einem einzigen Satz, alles andere stimmt. Finden soll sie nur, wer den Text gelesen hat. Erfinde keine Namen, Zahlen oder Ereignisse dazu. Als Überschrift steht nur A, B oder C.
+In A stimmt jeder Satz für sich, in B und C steckt die Schieflage in einem einzigen, alles andere stimmt. Finden soll sie nur, wer den Text gelesen hat. Erfinde keine Namen, Zahlen oder Ereignisse dazu. Als Überschrift steht nur A, B oder C.
 
 Gib danach getrennt eine Lösung für mich aus: pro Fassung die Schieflage in einem Satz und die Stelle im Text, die sie widerlegt, wörtlich zitiert.
 

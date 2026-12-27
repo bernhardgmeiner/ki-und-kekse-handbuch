@@ -9,7 +9,7 @@ export default {
   klapptNicht: [
     { p: 'Die Verweise zeigen auf die falsche Stelle.', l: `Tipp den Text der wichtigsten Seite ab oder exportier das Arbeitsblatt als PDF mit echtem Text. Bei Fotos und Tabellen verrutschen die Verweise am ehesten.` },
     { p: 'Die Audio-Zusammenfassung ist auf Englisch.', l: `Stell vor dem Erzeugen die Ausgabesprache in den Einstellungen des Notebooks auf Deutsch.` },
-    { p: 'Das Notebook beantwortet eine Frage, die nicht in den Quellen steht.', l: `Stell in der ersten Stunde absichtlich so eine Frage. Meist heißt es dann, dazu stehe nichts in den Quellen, aber verlassen kann man sich darauf nicht. Das soll die Klasse einmal gesehen haben.` },
+    { p: 'Das Notebook beantwortet eine Frage, zu der nichts in den Quellen steht.', l: `Stell in der ersten Stunde absichtlich so eine Frage. Meist heißt es dann, dazu stehe nichts in den Quellen, aber verlassen kann man sich darauf nicht. Das soll die Klasse einmal gesehen haben.` },
     { p: 'Die Klasse kann das Notebook nicht öffnen.', l: `Bleib am Beamer, wenn ihr keine Schulkonten von Google habt. Beim Abfragen schreiben trotzdem alle mit.` },
   ],
   weiter: [

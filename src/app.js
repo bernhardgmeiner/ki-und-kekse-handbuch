@@ -71,7 +71,7 @@ function keksSvg(guss, angebissen) {
 const fachName = (id) => { const f = D.faecher.find((x) => x.id === id); return f ? (f[Z.land] || f.name) : ''; };
 const stufeText = (n) => (n ? `${n}. ${Z.land === 'at' ? 'Schulstufe' : 'Klasse'}` : '');
 const fachKurz = (id) => { const f = D.faecher.find((x) => x.id === id); return f ? (Z.land === 'de' && f.de ? f.de : f.name) : ''; };
-const OBER = () => (Z.land === 'at' ? 'Oberstufe' : 'ab Klasse 9');   // in Deutschland meint „Oberstufe“ erst ab Klasse 11
+const OBER = (k) => (Z.land === 'at' ? 'Oberstufe' : k.abKlasse || 'ab Klasse 9');   // in Deutschland meint „Oberstufe“ erst ab Klasse 11
 const zeitKurz = (k) => (k.karte ? k.karte.replace(/(\d) Min/, '$1\u00A0Min') : k.zeit >= 300 ? 'Projekt' : k.zeit >= 45 ? 'eine Stunde' : `${k.zeit}\u00A0Min.`);
 const getan = (id) => Z.getan.includes(id);
 const inDose = (id) => Z.dose.includes(id);
@@ -192,7 +192,7 @@ function karte(k) {
     ${keksSvg(kap.guss, getan(k.id))}
     <div><h3><a href="#k-${k.slug}">${esc(k.titel)}</a></h3>
     <p class="nutzen">${k.nutzenHtml}</p>
-    <p class="zeit">${zeitKurz(k)}${k.stufe === 'ober' ? ' · ' + OBER() : ''}${k.konto === 'niemand' ? ' · ohne Konto' : ''}</p></div>
+    <p class="zeit">${zeitKurz(k)}${k.stufe === 'ober' ? ' · ' + OBER(k) : ''}${k.konto === 'niemand' ? ' · ohne Konto' : ''}</p></div>
     <button class="merken" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}" aria-label="${esc(k.titel)} merken">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button></li>`;
 }
 const filterZahl = () => [F.zeit, F.ohneGeraete, F.offen, F.fach && Z.fach].filter(Boolean).length;
@@ -351,11 +351,11 @@ function keksHtml(k, buch) {
     <h1>${esc(k.titel)}</h1><p class="nutzen">${k.nutzenHtml}</p>
     ${kopfQr(k)}
   </header>
-  <dl class="daten"${datenSpalten([k.zeitText, k.brauchstHtml, k.stufe === 'ober' ? OBER() : '', k.kontoText || konto, k.stand])}>
+  <dl class="daten"${datenSpalten([k.zeitText, k.brauchstHtml, k.stufe === 'ober' ? OBER(k) : '', k.kontoText || konto, k.stand])}>
     ${k.danachHtml ? `<dt class="lang">Danach hast du</dt><dd class="lang">${k.danachHtml}</dd>` : ''}
     <dt>Zeit</dt><dd>${esc(k.zeitText)}</dd>
     ${k.brauchstHtml ? `<dt>Du brauchst</dt><dd>${k.brauchstHtml}</dd>` : ''}
-    ${k.stufe === 'ober' ? `<dt>Für</dt><dd><span class="land-wort" data-at="Oberstufe" data-de="ab Klasse 9">Oberstufe</span>${k.jung ? "; " + esc(k.jung) : ""}</dd>` : ''}
+    ${k.stufe === 'ober' ? `<dt>Für</dt><dd><span class="land-wort" data-at="Oberstufe" data-de="${k.abKlasse || 'ab Klasse 9'}">Oberstufe</span>${k.jung ? "; " + esc(k.jung) : ""}</dd>` : ''}
     <dt>Konto</dt><dd>${esc(k.kontoText || konto)}</dd>
     <dt class="nur-druck">Stand</dt><dd class="nur-druck">${esc(k.stand)}</dd>
   </dl>

@@ -9,7 +9,7 @@ export default {
 
 In der [Fortbildung in 90 Minuten](#s-fortbildung) sehen alle nach, wie viel von einer eigenen Aufgabe ein Chatbot übernimmt, bauen sie um und lassen sie von einem anderen Paar ausprobieren. Einen Vortrag gibt es nicht. Danach hat jede Person einen Entwurf und eine Stunde, in der er drankommt, und du hast eine Liste, was dein Kollegium braucht. Beschlossen wird nichts, auch an der Benotung ändert sich nichts.
 
-Den Stresstest habe ich mit Kollegien schon gemacht, den ganzen Ablauf in dieser Länge noch nicht. Fangt deshalb mit 20 bis 30 Freiwilligen an. Wer dabei war, kann danach die Räume für das ganze Kollegium übernehmen.
+Die Zeiten sind geplant, mitgestoppt hat den ganzen Ablauf noch niemand. Fangt deshalb mit 20 bis 30 Freiwilligen an. Wer dabei war, kann danach die Räume für das ganze Kollegium übernehmen.
 
 ### Was es kostet
 
@@ -64,7 +64,7 @@ Gab es keinen ersten Nachmittag, beginnt ihr anders: Jede:r sucht auf der Rollen
 
 ### Welches Werkzeug verwendet die Schule?
 
-Solange jede Lehrperson ein anderes privates Konto nutzt, gibt es keine gemeinsame Praxis. Welches Werkzeug für Lehrpersonen und welches für Schüler:innen zulässig ist, klärst du mit dem Schulerhalter und der Schulaufsicht. Dort sitzt auch, wer Datenschutzfragen beantwortet. Eine Übersicht mit Angaben der Anbieter steht unter [Werkzeuge](#s-werkzeuge), zum Datenschutz sagt sie nichts. Gibt es für Schüler:innen kein freigegebenes Werkzeug, fällt „KI verlangt“ vorerst weg. Es bleiben die Varianten ohne Gerät und am Beamer, die fast jeder Keks nennt.
+Solange jede Lehrperson ein anderes privates Konto nutzt, gibt es keine gemeinsame Praxis. Welches Werkzeug für Lehrpersonen und welches für Schüler:innen zulässig ist, klärst du mit dem Schulerhalter und der Schulaufsicht. Dort sitzt auch, wer Datenschutzfragen beantwortet. Eine Übersicht mit Angaben der Anbieter steht unter [Werkzeuge](#s-werkzeuge), zum Datenschutz sagt sie nichts. Gibt es für Schüler:innen kein freigegebenes Werkzeug, fällt „KI verlangt“ vorerst weg. Es bleiben Aufgaben ohne Gerät oder gemeinsam am Beamer. Sechs Kekse dafür stehen im Paket „Ohne Gerät für die Klasse“.
 
 ### Wann arbeiten die Fachgruppen daran?
 
