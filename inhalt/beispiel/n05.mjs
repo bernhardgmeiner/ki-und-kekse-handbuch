@@ -8,6 +8,6 @@ Vokabeln wiederholen<br>„**KI verlangt.** Lass dich vom Schul-Chatbot abfragen
 
 Erörterung, die für die Note zählt<br>„**Ohne KI, in der Stunde.** Deine Stoffsammlung darf {{am|auf dem}} Tisch liegen.“` },
   gleich: true,
-  merk: `In jeder Zeile steht auch, was die Schüler:innen selbst machen oder üben. Was für die Note zählt, entsteht in der Stunde.`,
+  merk: `Nach dem Signal sagt ein Satz, was das bei dieser Aufgabe heißt. Was für die Note zählt, entsteht in der Stunde.`,
   von: `Die vier Aufgaben sind erfunden.`,
 };

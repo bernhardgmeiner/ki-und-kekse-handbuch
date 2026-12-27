@@ -10,5 +10,5 @@ export default {
 
 Für Stunde 3 hatte er auch ein Plakat und eine Dorfversammlung vorgeschlagen. Beides hast du gestrichen.` },
   merk: `Jede Stunde übt etwas, das die Klasse für die Empfehlung am Ende braucht. Ein Plakat macht dort niemand, deshalb fällt es weg.`,
-  von: `Ablauf B vom Chatbot Claude, Dezember 2026, gekürzt und hier nacherzählt`,
+  von: `Einer von zwei Abläufen (B) vom Chatbot Claude, Dezember 2026, hier nacherzählt`,
 };

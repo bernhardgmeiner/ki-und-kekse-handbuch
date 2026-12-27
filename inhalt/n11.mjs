@@ -9,7 +9,7 @@ export default {
     { t: 'Vor dem Schauen: eine Abstimmung', md: `Zum Beispiel: „Würdet ihr eine App nutzen, mit der man jede Begegnung mit Sternen bewertet?“ Handzeichen, Zahl an die Tafel, kein Gespräch.` },
     { t: 'Beim Schauen: ein Beobachtungsauftrag', md: `Teil die Klasse in drei Gruppen, jede achtet auf etwas anderes: Was kann die Technik? Wer verdient daran? An welcher Stelle hätte die Hauptfigur aussteigen können?` },
     { t: 'Nach dem Schauen: erst schreiben, dann reden', md: `Fünf Minuten still: „Der Moment, an dem es kippt, ist für mich …“ Danach Austausch in den Beobachtungsgruppen, dann im Plenum.` },
-    { t: 'Die Streitfrage', md: `Sie steht unten bei jeder Folge. Eine Ecke im Raum ist Ja, eine Nein. Jede bringt zwei Begründungen mit einer Szene als Beleg, danach darf man wechseln. Bei „Nosedive“ nennt niemand Namen von Lehrer:innen. Wer wechselt, nennt das Argument, das den Ausschlag gegeben hat. Dann die Abstimmung vom Anfang noch einmal: Hat sich die Zahl geändert? Zum Schluss: Welche Regel hätte die Geschichte verhindert, und wer müsste sie durchsetzen?` },
+    { t: 'Die Streitfrage', md: `Sie steht unten bei jeder Folge. Eine Ecke im Raum ist Ja, eine Nein. Jede bringt zwei Begründungen mit einer Szene als Beleg, danach darf man wechseln. Wer wechselt, nennt das Argument, das den Ausschlag gegeben hat. Bei „Nosedive“ nennt niemand Namen von Lehrer:innen. Dann die Abstimmung vom Anfang noch einmal: Hat sich die Zahl geändert? Zum Schluss: Welche Regel hätte die Geschichte verhindert, und wer müsste sie durchsetzen?` },
     { t: 'Der Abgleich mit heute', md: `Als {{Hausübung|Hausaufgabe}} oder in der nächsten Stunde: „Was davon gibt es schon? Bring einen Beleg mit.“` },
   ],
 

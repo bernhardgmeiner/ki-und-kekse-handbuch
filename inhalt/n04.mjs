@@ -45,7 +45,7 @@ Text:
         woerter: '40',
         text: 'Am 28. Juni 1914 erschoss Gavrilo Princip in Sarajevo den Thronfolger Franz Ferdinand und dessen Frau Sophie. Die Regierung in Wien gab Serbien eine Mitschuld. Sie fragte zuerst in Berlin nach, und das Deutsche Reich sagte Anfang Juli seine volle Unterstützung zu. Am 23. Juli stellte Österreich-Ungarn Serbien ein Ultimatum mit zehn Forderungen und einer Frist von 48 Stunden. Serbien nahm die meisten Forderungen an, einige mit Vorbehalt. Eine lehnte es ab: Beamte aus Österreich-Ungarn sollten nicht an der gerichtlichen Untersuchung in Serbien mitwirken. Am 28. Juli erklärte Österreich-Ungarn Serbien den Krieg.',
       },
-      md: `**Julikrise 1914, {{8. Schulstufe|8. Klasse}}.** Im Web-Buch setzt du dazu mit einem Klick einen kurzen Text ein und probierst den Prompt ohne eigenes Material aus. Am meisten bringt hier Fassung C: Dort holt sich Wien die Unterstützung aus Berlin erst nach dem Ultimatum. Im Text hatte es sie schon vorher.
+      md: `**Julikrise 1914, {{8. Schulstufe|8. Klasse}}.** Im Web-Buch setzt du dazu mit einem Klick einen kurzen Text ein und probierst den Prompt ohne eigenes Material aus. Am meisten bringt hier Fassung C: Im Probelauf holte sich Wien dort die Unterstützung aus Berlin erst nach dem Ultimatum. Im Text hatte es sie schon vorher.
 
 **Darauf achtest du:** Vergleich jedes Datum mit dem Original, bevor du druckst.`,
     },

@@ -5,6 +5,6 @@ export default {
   b: { t: `Die drei Fragen vom Chatbot`, md: `1. „Lös 2(x\u00a0−\u00a05)\u00a0=\u00a08.“
 2. „Woran merkst du bei der Probe, dass ein Ergebnis falsch ist?“
 3. „Was ändert sich, wenn die Gleichung 10\u00a0−\u00a02(x\u00a0−\u00a05)\u00a0=\u00a08 heißt?“` },
-  merk: `Du lost fünf Zettel aus und liest nur diese. An Frage 3 siehst du, wer auf das Minus vor der Klammer achtet: x ist dann 6 statt 9.`,
+  merk: `Du lost fünf Zettel aus und liest nur diese. An Frage 3 siehst du, wer auf das Minus vor der Klammer achtet: Richtig ist dort 6, bei Frage 1 war es 9.`,
   von: `Fragen vom Chatbot Claude, Dezember 2026, gekürzt`,
 };

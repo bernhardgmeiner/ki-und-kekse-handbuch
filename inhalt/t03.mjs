@@ -59,7 +59,7 @@ Text:
         kerninhalte: 'Die äußere Gesteinshülle der Erde besteht aus Platten. Sie bewegen sich wenige Zentimeter pro Jahr. An den Grenzen der Platten gibt es oft Erdbeben und Vulkane. Island liegt auf so einer Grenze.',
         text: 'Die äußere Gesteinshülle der Erde besteht aus großen Platten, die sich langsam bewegen. Auf dem zähplastischen Gestein des oberen Erdmantels kommen sie pro Jahr nur wenige Zentimeter voran. An manchen Grenzen werden zwei Platten auseinandergezogen, an anderen stoßen sie zusammen oder gleiten aneinander vorbei. Dabei bauen sich im Gestein Spannungen auf, die sich ruckartig lösen können, und die Erde bebt. Wo Platten auseinanderdriften oder eine unter die andere abtaucht, kann Magma aufsteigen, und es entstehen Vulkane. Island liegt auf der Grenze zwischen der Nordamerikanischen und der Eurasischen Platte. Deshalb werden dort häufig Erdbeben gemessen, und immer wieder brechen Vulkane aus.',
       },
-      md: `**Plattentektonik, {{5. Schulstufe|7. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A hat 189, denn kurze Sätze und erklärte Fachwörter brauchen Platz.
+      md: `**Plattentektonik, {{5. Schulstufe|7. Klasse}}**, mit einem selbst geschriebenen Text. Er hat 100 Wörter, Fassung A 189, denn kurze Sätze und erklärte Fachwörter brauchen Platz. Aus der Wortliste:
 
 | Wort | Erklärung | Türkisch |
 | --- | --- | --- |

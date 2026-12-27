@@ -1,6 +1,6 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
-  auf: `Angenommen, du suchst bei Google, wie Jugendliche mit KI-Antworten umgehen. Über den Ergebnissen steht ein Absatz, den eine KI geschrieben hat, daneben der Link zu einer Studie. Die Klasse öffnet sie und gibt jedem Satz eine Ampelfarbe.`,
+  auf: `Angenommen, du suchst bei Google, wie Jugendliche mit KI-Antworten umgehen. Über den Ergebnissen steht die KI-Übersicht, daneben der Link zu einer Studie. Die Klasse öffnet die Studie und gibt jedem Satz der Übersicht eine Ampelfarbe.`,
   a: { t: `In der KI-Übersicht steht`, md: `„Ein Viertel aller Jugendlichen verlässt sich nur auf die KI-Antwort.“ „Jüngere sind vorsichtiger.“` },
   b: { t: `In der verlinkten Studie steht`, md: `Das Viertel steht so in der Studie, befragt wurden aber nur Jugendliche in Deutschland. Der erste Satz bekommt Gelb.
 

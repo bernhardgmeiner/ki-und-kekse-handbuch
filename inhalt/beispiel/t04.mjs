@@ -5,5 +5,5 @@ export default {
   b: { t: `Das blaue Tier mit den gefiederten Armen`, bild: 'meeresschnecke', alt: 'Ein blau-silbernes Tier mit gefiederten Armen vor weißem Hintergrund.', md: `Es wirkt wie erfunden und ist echt: eine Meeresschnecke, wenige Zentimeter groß, fotografiert von Taro Taylor.` },
   gleich: true,
   merk: `Am Aussehen erkennst du beides nicht sicher. Deshalb schaut die Klasse am Ende nach, wer das Bild gemacht hat und wo.`,
-  von: `Fuchs: Gemini, November 2026. Meeresschnecke: Taro Taylor, CC BY 2.0, Wikimedia Commons`,
+  von: `Fuchs: Gemini, November 2026. Meeresschnecke: Taro Taylor, CC BY 2.0, Wikimedia Commons (Ausschnitt)`,
 };

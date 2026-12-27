@@ -1,7 +1,7 @@
 // Beispiel nach der Einleitung: Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft
 export default {
   auf: `Du brauchst einen Einstieg zur Industrialisierung und fragst den Chatbot zweimal.`,
-  a: { t: `Du schreibst nur den Auftrag`, md: `„Mach mir einen Einstieg zur Industrialisierung.“ Der Chatbot schlägt zwei Bilder am Beamer vor: eine Weberin am Webstuhl um 1750, daneben eine Fabrikhalle um 1850.` },
+  a: { t: `Du schreibst nur den Auftrag`, md: `„Ich brauche einen Einstieg für eine {{Geschichtestunde|Geschichtsstunde}} zur Industrialisierung, {{7. Schulstufe|8. Klasse}}.“ Der Chatbot schlägt zwei Bilder am Beamer vor: eine Weberin am Webstuhl um 1750, daneben eine Fabrikhalle um 1850.` },
   b: { t: `Du bittest ihn, zuerst nachzufragen`, md: `Der Chatbot stellt fünf Fragen, zum Beispiel, was nach dem Einstieg drankommt und ob die Klasse rätseln soll. Du antwortest in Stichworten: Danach geht es um Kinderarbeit, ein Rätsel passt. Jetzt schlägt er vier Zahlen am Beamer vor:
 
 **6&nbsp;&nbsp;&nbsp; 5&nbsp;&nbsp;&nbsp; 21&nbsp;&nbsp;&nbsp; 40**

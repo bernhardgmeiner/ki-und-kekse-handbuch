@@ -47,7 +47,7 @@ Aufgabe:
         fehler: 'den Rabatt als neuen Preis angegeben; 5 % als 0,5 gerechnet',
         aufgabe: 'Eine Jacke kostet 80 Euro. Im {{Abverkauf|Schlussverkauf}} wird sie um 15 % billiger. Wie viel kostet sie jetzt?',
       },
-      md: `**Prozentrechnung, {{6. Schulstufe|7. Klasse}}.** Deine Aufgabe: Eine Jacke um 80 Euro wird um 15 % billiger. Aus den Blättern 1 und 3:
+      md: `**Prozentrechnung, {{6. Schulstufe|7. Klasse}}.** Deine Aufgabe: Eine Jacke kostet 80 Euro und wird um 15 % billiger. Aus den Blättern 1 und 3:
 
 > **Blatt 1, Zeile 1.** Links: Alter Preis: 80 €. Rabatt: 15 %. Gesucht: der neue Preis. Rechts: Ich prüfe zuerst, wonach gefragt ist, damit ich am Ende nicht beim Rabatt stehen bleibe.
 >

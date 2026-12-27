@@ -450,7 +450,7 @@ function keksHtml(k, buch) {
   ${buch ? '' : passtDazu(k)}`;
   return h;
 }
-const KURZ_H2 = [[/^Ein Beispiel$/, 'Beispiel'], [/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Kopieren'], [/^Der Prompt/, 'Prompt'], [/^Der Baukasten/, 'Baukasten'], [/F[aä]ch/, 'Fächer'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
+const KURZ_H2 = [[/^Ein Beispiel$/, 'Beispiel'], [/^So geht/, 'So geht’s'], [/^Zum Kopieren/, 'Kopieren'], [/^Der Prompt/, 'Prompt'], [/^Der Baukasten/, 'Baukasten'], [/^Für dein Fach/, 'Dein Fach'], [/F[aä]ch/, 'Fächer'], [/nicht klappt/, 'Hilfe'], [/weitergehen/, 'Vertiefen'], [/^Quellen/, 'Quellen'], [/Ausprobieren|Werkzeug/, 'Werkzeug']];
 function keksSeite(k) {
   $('#ansicht').innerHTML = keksHtml(k, false); landAnwenden($('#ansicht'));
   const z = $('#sprung-zeile'); if (z) z.innerHTML = $$('#ansicht .text h2').map((h, i) => { const m = KURZ_H2.find(([re]) => re.test(h.textContent)); return m ? `<button class="chip" data-tun="sprung" data-ziel="${i}">${m[1]}</button>` : ''; }).join('');

@@ -2,7 +2,7 @@
 export default {
   auf: `So klingt ein Elternbrief zum Lesevormittag oft, wenn ihn ein Chatbot entwirft. Der zweite Prompt aus diesem Keks lässt den Chatbot darin die Floskeln suchen und fragen, was an der Stelle fehlt.`,
   a: { t: `Aus dem Entwurf`, md: `„In der heutigen Zeit spielt die Lesekompetenz eine entscheidende Rolle. Unser Lesevormittag ist nicht nur ein Angebot, sondern eine Einladung, gemeinsam in die Welt der Bücher einzutauchen: spannend, lehrreich und verbindend.“` },
-  b: { t: `Das findet der Chatbot darin`, md: `Den ersten Satz: „streichen“
+  b: { t: `Das findet der Chatbot darin`, md: `Zum ersten Satz: „streichen“
 
 „nicht nur ein Angebot, sondern eine Einladung“: „Fakt fehlt: Wer ist eingeladen, nur die Kinder oder auch die Eltern?“
 
