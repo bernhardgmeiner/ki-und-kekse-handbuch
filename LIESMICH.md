@@ -17,7 +17,7 @@ Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA
 npm install
 node build.mjs                 # Ergebnis in dist/
 cd dist && python3 -m http.server 8770
-node pruefen.mjs               # Bedienung (49 Prüfungen)
+node pruefen.mjs               # Bedienung (51 Prüfungen)
 node pruef/alle.mjs            # alle Kekse in beiden Länderfassungen
 node pruef/seiten.mjs          # Buchseiten
 node pruef/klickwege.mjs       # Klickwege in ungewohnter Reihenfolge; BR=webkit prüft in Safaris Technik, BR=firefox in Firefox

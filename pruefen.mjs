@@ -74,9 +74,9 @@ await p.locator('#beispiel-block').scrollIntoViewIfNeeded(); await p.screenshot(
 await p.locator('.kasten').scrollIntoViewIfNeeded(); await p.screenshot({ path: 'bilder/06-keks-unten.png' });
 
 // Abhaken
-await p.click('[data-tun="mehr"]'); await p.click('[data-tun="getan"]'); pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Abhaken');
+await p.click('[data-tun="mehr"]'); await p.click('[data-tun="getan"]'); pruef((await p.locator('[data-tun="getan"]').first().getAttribute('aria-pressed')) === 'true', 'Abhaken');
 await p.reload(); await p.waitForSelector('.keks-kopf');
-pruef((await p.locator('[data-tun="getan"]').getAttribute('aria-pressed')) === 'true', 'Häkchen übersteht das Neuladen');
+pruef((await p.locator('[data-tun="getan"]').first().getAttribute('aria-pressed')) === 'true', 'Häkchen übersteht das Neuladen');
 pruef((await p.locator('#f-t03-fassungen-text').inputValue()) === '', 'Lange Felder (eingefügte Texte) werden nicht gespeichert');
 
 // Beamer (nur bei Keksen, deren Schritte an die Klasse gehen)
@@ -100,8 +100,15 @@ await p.screenshot({ path: 'bilder/09-dose.png' });
 await p.click('[data-tun="dose-uebernehmen"]'); await p.waitForTimeout(200);
 pruef((await p.locator('.unten-nav .zahl-dose').textContent()) === '4', 'Übernehmen ergänzt die eigene Merkliste');
 
+// Zurück führt an dieselbe Stelle der Liste, ein neuer Keks beginnt oben
+await p.goto(U + '#alle'); await p.waitForSelector('#liste .karte'); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 4000)); await p.waitForTimeout(150);
+await p.evaluate(() => $$('.karte h3 a').find((a) => a.getBoundingClientRect().top > 200).click()); await p.waitForSelector('.keks-kopf'); await p.waitForTimeout(400);
+pruef(await p.evaluate(() => scrollY) === 0, 'ein geöffneter Keks beginnt oben');
+await p.goBack(); await p.waitForSelector('#liste .karte'); await p.waitForTimeout(400);
+pruef(Math.abs(await p.evaluate(() => scrollY) - 4000) < 5, 'Zurück führt an dieselbe Stelle der Liste');
+
 // Zufall, Demo-Werkzeug, Stub
-await p.goto(U + '#start'); await p.waitForSelector('.themen'); await p.click('[data-tun="zufall"]'); await p.waitForSelector('.keks-kopf');
+await p.goto(U + '#start'); await p.waitForSelector('.themen'); await p.click('[data-tun="zufall"]:visible'); await p.waitForSelector('.keks-kopf');
 pruef(p.url().includes('#k-'), 'Zufallskeks führt zu einem Keks');
 await p.goto(U + '#k-gruppen-zufall-und-timer'); await p.waitForSelector('iframe.demo');
 const rahmen = p.frameLocator('iframe.demo'); pruef((await rahmen.locator('body').textContent()).length > 50, 'Demo-Werkzeug lädt im Rahmen');

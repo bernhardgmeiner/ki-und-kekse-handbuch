@@ -56,7 +56,7 @@ Bilder gibt es zwei Arten: den Pixel-Keks (SVG, harte Kanten, `image-rendering: 
 - **Knopf** (`.knopf`): mindestens 44 px hoch, Papier mit dunklem Rahmen. Variante `.voll` (dunkel) gibt es pro Ansicht genau einmal; das ist die Hauptaktion.
 - **Zeile** (`.zeilen.rahmen .zeile`): Keks links, fett das Anliegen oder der Titel, darunter klein Titel und Zeit. Für die Startseite, Pakete und „Passt dazu“.
 - **Themenzeile** (`.themen a`): Kapitel mit 10 px Guss am linken Rand und Anzahl rechts.
-- **Karte** (`.karte`): Keks, Titel, ein Satz Nutzen, Zeit, rechts oben „Merken“. Nur in der Liste.
+- **Karte** (`.karte`): Keks, Titel, ein Satz Nutzen, Zeit, rechts unten „Merken“. Nur in der Liste.
 - **Keks-Kopf** (`.keks-kopf`): Gussfläche mit Strick, Titel und Nutzen. Darunter die Daten: Danach hast du, Zeit, Du brauchst, Konto.
 - **Beispiel** (`.bsp`): Abschnitt „Ein Beispiel“ nach der Einleitung. Ein, zwei Sätze Ausgangslage, zwei Kästen mit kurzer Überschrift und ganzen Sätzen (der zweite, `.k.gut`, ist hervorgehoben und trägt das Ergebnis; mit `.gleich` sind beide gleichrangig), ein fetter Satz, klein die Herkunft.
 - **Prompt-Kasten**: Felder oben, fertiger Prompt darunter, ein Knopf „Prompt kopieren“. Sind Felder leer, hängt der Prompt eine Bitte um Nachfrage an.
@@ -68,7 +68,7 @@ Vier Orte, immer erreichbar: Kekse, Pakete, Extras, Gemerkt. Am Handy liegen sie
 
 Die Startseite sagt in einer Zeile, was das ist. Darunter steht „Ich brauche …“ mit neun Anliegen in Alltagsworten, dann alle Kekse nach Thema. Suche und Filter liegen auf einer eigenen Seite (`#alle`, pro Kapitel `#thema-<id>`).
 
-Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Merken“), daneben „Merken“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt. Am Ende stehen zwei Kekse, die dazu passen, mit einem Grund.
+Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Merken“), daneben „Merken“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt; die Marke des Abschnitts, in dem man liest, ist hervorgehoben. Ab 1000 px stehen Eckdaten, Knöpfe und Sprungmarken in einem Rand rechts vom Text (`.rand`), der mitläuft. „Als probiert abhaken“ steht unter „Mehr“ und dort, wo der erste Versuch fertig ist. Zurück führt an dieselbe Stelle der Liste. Am Ende stehen zwei Kekse, die dazu passen, mit einem Grund.
 
 Jeder Keks hat eine eigene Adresse (`k/<slug>/`) mit eigenem Vorschaubild (`teilbilder.mjs`); sie führt ins Buch.
 
@@ -78,7 +78,7 @@ Grundsätze, die für alles Neue gelten:
 2. Eine Hauptaktion pro Ansicht. Alles andere ist leiser oder liegt unter „Mehr“.
 3. Tippflächen mindestens 44 px. Nichts darf am Handy seitlich über den Rand ragen.
 4. Mit der Tastatur bedienbar, Fokus sichtbar (3 px Rahmen), Kontrast mindestens 4,5 : 1.
-5. Wer Bewegung reduziert hat, bekommt keine Animation.
+5. Bewegung ist kurz (höchstens eine halbe Sekunde) und hängt am Keks: Er wandert von der Liste in den Titel, fliegt beim Merken zu „Gemerkt“ und wird beim Abhaken angebissen. Kein Einblenden beim Scrollen, kein Parallax, keine Bibliothek. Wer Bewegung reduziert hat, bekommt keine Animation.
 6. Keine Konten, keine Cookies, keine fremden Skripte oder Schriften. Was jemand eintippt, bleibt im Browser. Gezählt wird nur mit GoatCounter.
 7. Jede Seite muss sich auf A4 drucken lassen. Ein Keks passt auf ein Blatt, beidseitig bedruckt.
 
