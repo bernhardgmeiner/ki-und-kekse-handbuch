@@ -144,6 +144,8 @@ const BRAUCHE = [
   ['n17', 'eine Antwort auf eine heikle Elternmail'],
 ];
 const GRAU = '#e6ddcf';
+// Kleine Kamera in Pixeln für den Knopf zu Instagram
+const KAMERA = '<svg class="px" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a211b" fill-rule="evenodd" d="M2 0h4v1h6v9H0V1h2zM9 2h2v1H9zM4 3h4v1h1v4H8v1H4V8H3V4h1zM5 5h2v2H5z"/></svg>';
 const BLATT = '<svg class="px keks" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a211b" d="M2 0h6v1h1v1h1v10H2z"/><path fill="#fffaf2" d="M3 1h4v3h2v7H3z"/><path fill="#a8692f" d="M4 5h4v1H4zM4 7h4v1H4zM4 9h3v1H4z"/></svg>';
 function start() {
   const n = D.kekse.length;
@@ -152,6 +154,7 @@ function start() {
   <section class="auftakt pulli"><div class="auftakt-innen">
     <h1>${n} kurze Anleitungen für KI im Unterricht</h1>
     <p class="unter">Such dir aus, was du morgen brauchst, und kopier den Prompt dazu. Mit Beispielen aus vielen Fächern, gratis und ohne Anmeldung. Von Bernhard Gmeiner, Lehrer in Wien.</p>
+    <a class="folgen" href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener"><i>${KAMERA}</i><span><b>@bernhard_gmeiner</b> <small>auf Instagram folgen</small></span></a>
     <div class="buntes" aria-hidden="true">${D.kapitel.slice(0, 8).map((k) => keksSvg(k.guss)).join('')}</div>
     <button class="grosser-keks" data-tun="zufall">${keksSvg(D.kapitel[1].guss)}<span>Zufällig einen öffnen</span></button>
   </div></section>

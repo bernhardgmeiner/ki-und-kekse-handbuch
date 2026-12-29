@@ -20,6 +20,7 @@ pruef((await p.textContent('h1')).startsWith(`${ZAHL} kurze Anleitungen`), 'Star
 pruef(await p.locator('.start-spalten section:first-child .zeile').count() === 9, 'Startseite: neun Zeilen „Ich brauche …“');
 pruef(await p.locator('.themen a').count() === 9, 'Startseite: neun Themen');
 pruef((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Startseite ragt am Handy nicht über den Rand');
+pruef(await p.locator('.auftakt .folgen').isVisible() && (await p.getAttribute('.auftakt .folgen', 'href')) === 'https://www.instagram.com/bernhard_gmeiner/', 'Startseite: Knopf zu Instagram');
 await p.screenshot({ path: 'bilder/01-start.png' });
 await p.click('.themen a:nth-child(1)'); await p.waitForSelector('#liste .karte'); pruef(p.url().includes('#thema-'), 'Thema hat eine eigene Adresse');
 await p.goBack(); await p.waitForSelector('.themen'); pruef(true, 'Zurück führt zur Startseite');
