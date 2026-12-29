@@ -41,7 +41,7 @@ Regeln: Text steht immer in `--text` auf hellem Grund oder in `--creme` auf Pull
 
 ## 3. Schrift
 
-Figtree (300 bis 900) für alles Lesbare, Pixelify Sans nur für ganz kurze Etiketten (Unterzeile der Marke, Beamer, Demo-Werkzeuge). Ziffern der Pixelschrift sind nicht zu lesen (5 wie S, 2 wie 8); `unicode-range` nimmt sie deshalb aus Figtree. Beide Schriften liegen lokal in `schrift/`; es wird nichts von fremden Servern geladen.
+Figtree (300 bis 900) für alles Lesbare, Pixelify Sans nur für ganz kurze Etiketten (Unterzeile der Marke, Beamer, Demo-Werkzeuge). Ziffern der Pixelschrift sind nicht zu lesen (5 wie S, 2 wie 8); `unicode-range` nimmt sie deshalb aus Figtree. Zen Kaku Gothic New (500) steht nur auf dem Umschlag. Alle Schriften liegen lokal in `schrift/`; es wird nichts von fremden Servern geladen.
 
 Fließtext 17 px, Zeilenhöhe 1,58. Seitentitel `clamp(28px, 7vw, 44px)` in 800. Überschrift im Text 24 px in 800 mit einem 56 × 6 px breiten Gussbalken darunter. Kartentitel 18 px in 800. Pixelschrift nie kleiner als 13 px und nie für ganze Sätze.
 
@@ -49,7 +49,7 @@ Fließtext 17 px, Zeilenhöhe 1,58. Seitentitel `clamp(28px, 7vw, 44px)` in 800.
 
 Alles ist eckig: `border-radius: 0`, überall. Rahmen sind 2 px stark. Knöpfe haben einen harten Schatten nach unten (`0 3px 0`), der beim Drücken auf 1 px zusammensackt; weiche Schatten gibt es nicht. Das Strickraster misst 8 px. Der Inhalt ist höchstens 980 px breit, am Rand bleiben 14 px.
 
-Bilder gibt es zwei Arten: den Pixel-Keks (SVG, harte Kanten, `image-rendering: pixelated`, Guss in Kapitelfarbe) und gestrickte Flächen. Keine Stockfotos, keine KI-Illustrationen, keine Emojis als Symbole.
+Bilder gibt es im Web-Buch zwei Arten: den Pixel-Keks (SVG, harte Kanten, `image-rendering: pixelated`, Guss in Kapitelfarbe) und gestrickte Flächen. Keine Stockfotos, keine KI-Illustrationen, keine Emojis als Symbole. Ausnahme ist der Umschlag von Buch und Heft (siehe Abschnitt Druck).
 
 ## 5. Bausteine
 
@@ -84,7 +84,9 @@ Grundsätze, die für alles Neue gelten:
 
 ## 6a. Druck
 
-Satzspiegel A4, zwei Spalten, Figtree 9,3 bis 10 pt, Nebentexte ab 8 pt. Guss als Fläche im Kopf, als Linie über jeder Überschrift und als Griffregister am Außenrand. Prompts stehen in einem Kasten mit dunklem Rahmen und werden nie umbrochen. Links behalten ihren Text; die Adresse steht nicht dabei, der QR-Code im Kopf führt zum Keks. Gestricktes ist im Druck gezeichnet (eine Masche ist ein V), nie ein Rasterbild.
+Satzspiegel A4, zwei Spalten, Figtree 9,3 bis 10 pt, Nebentexte ab 8 pt. Guss als Fläche im Kopf, als Linie über jeder Überschrift und als Griffregister am Außenrand. Prompts stehen in einem Kasten mit dunklem Rahmen und werden nie umbrochen. Links behalten ihren Text; die Adresse steht nicht dabei, der QR-Code im Kopf führt zum Keks. Gestricktes kommt im Druck nicht vor.
+
+Der Umschlag sieht aus wie der Instagram-Beitrag zum Start: Papier `#f6f6f4`, Schrift `#2e2823` in Zen Kaku Gothic New 500, Text linksbündig unten. Der Keks erzählt mit: ganz am Buch, angebissen am Heft, hinten liegen nur noch Brösel. Die Bilder stehen in `statisch/umschlag/` (in `klein/` für die Offline-Datei).
 
 ## 7. Sprache der Oberfläche
 

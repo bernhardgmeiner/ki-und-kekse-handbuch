@@ -24,7 +24,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bi
 const p = await b.newPage();
 // Feste Schnitte statt der variablen Schrift: Nur so landen echte Schriften im PDF (kleiner, schärfer, besser durchsuchbar).
 const schnitt = (name, datei, dicke) => `@font-face{font-family:"${name}";src:url("data:font/woff2;base64,${readFileSync(`fremd/schrift/druck/${datei}`).toString('base64')}") format("woff2");font-weight:${dicke}}`;
-const SCHRIFT = [400, 600, 700, 800].map((w) => schnitt('Figtree', `figtree-${w}.woff2`, w)).join('') + schnitt('Pixelify Sans', 'pixelify-400.woff2', 400);
+const SCHRIFT = [400, 600, 700, 800].map((w) => schnitt('Figtree', `figtree-${w}.woff2`, w)).join('') + schnitt('Pixelify Sans', 'pixelify-400.woff2', 400) + schnitt('Zen Kaku', '../zen-kaku.woff2', 500);
 
 async function ansicht(name) {
   await p.goto(ADRESSE + '#start');
@@ -34,7 +34,7 @@ async function ansicht(name) {
     for (const s of [...document.styleSheets]) { try { for (let i = s.cssRules.length - 1; i >= 0; i--) if (s.cssRules[i] instanceof CSSFontFaceRule) s.deleteRule(i); } catch {} }
     const e = document.createElement('style'); e.textContent = css; document.head.appendChild(e);
   }, SCHRIFT);
-  await p.evaluate(async () => { await Promise.all([400, 600, 700, 800].map((w) => document.fonts.load(`${w} 12px Figtree`)).concat(document.fonts.load('400 12px "Pixelify Sans"'))); await document.fonts.ready; });
+  await p.evaluate(async () => { await Promise.all([400, 600, 700, 800].map((w) => document.fonts.load(`${w} 12px Figtree`)).concat(document.fonts.load('400 12px "Pixelify Sans"'), document.fonts.load('500 12px "Zen Kaku"'))); await document.fonts.ready; await Promise.all([...document.querySelectorAll('.deck-bild')].map((b) => b.decode().catch(() => {}))); });
 }
 // Auf einem ausgelasteten Rechner bricht Chrome das Drucken manchmal ab; dann noch einmal
 async function drucken() {

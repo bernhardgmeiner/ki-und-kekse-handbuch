@@ -5,10 +5,18 @@
    für jeden Keks die lockerste Stufe, mit der er auf ein Blatt (zwei Seiten) passt. */
 
 /* Am Bildschirm (Ansichten #buch und #heft) */
-.deckblatt{position:relative;overflow:hidden;margin:24px 0;aspect-ratio:210/297;max-width:560px;background:#1f3550;color:#fff;text-align:center}
-.deckblatt .strick{position:absolute;inset:0;width:100%;height:100%}
-.deckblatt .deck-text{position:absolute;left:0;right:0;top:65%}
-.deckblatt h1{display:inline-block;font-size:44px;font-weight:800;margin:0}.deckblatt p{margin:4px 0}.deckblatt .autor{font-weight:700}.deckblatt .klein{font-size:12px}
+/* Umschlag im Look des Instagram-Beitrags. Alle Maße hängen an der Breite (1u = 1/1080), Bildschirm und Druck sind gleich. */
+@font-face{font-family:"Zen Kaku";src:url("schrift/zen-kaku.woff2") format("woff2");font-weight:500;font-display:swap}
+.deckblatt{--u:calc(100cqw/1080);position:relative;overflow:hidden;container-type:inline-size;margin:24px 0;aspect-ratio:210/297;max-width:560px;background:#f6f6f4;color:#2e2823;font-family:"Zen Kaku","Figtree",sans-serif;font-weight:500;text-align:left}
+.deck-bild{position:absolute;left:0;top:0;width:100%;height:auto}
+.deck-text{--u:calc(100cqw/1080);position:absolute;left:calc(88*var(--u));right:calc(88*var(--u));bottom:calc(80*var(--u));font-size:calc(46*var(--u));line-height:1.3}
+.deck-text h1{margin:0 0 0 calc(-7*var(--u));font-size:calc(124*var(--u));line-height:1.032;letter-spacing:-.022em;font-weight:500;hyphens:none}.deck-text p{margin:0}
+.rueckseite .deck-bild{transform:translateY(-6.5%)}
+.deck-fuss{white-space:nowrap;display:flex;justify-content:space-between;align-items:last baseline;margin-top:calc(34*var(--u))}
+.deck-text .klein{margin-top:calc(56*var(--u));font-size:max(11px,calc(22*var(--u)));color:#5f564f}
+.rueckseite .deck-text h2{margin:0;font-size:calc(58*var(--u));line-height:1.15;letter-spacing:-.012em;font-weight:500}
+.rs-zeile{display:flex;gap:calc(44*var(--u));margin-top:calc(44*var(--u));font-size:max(14px,calc(25*var(--u)));line-height:1.5}.rs-zeile p+p{margin-top:.6em}.rs-qr{flex:none}.rs-qr svg{display:block;width:calc(232*var(--u));height:auto}
+@media screen and (max-width:640px){.rueckseite{aspect-ratio:auto;padding:68% 24px 24px}.rueckseite .deck-text{position:relative;left:auto;right:auto;bottom:auto}.rueckseite .deck-text h2{font-size:22px;overflow-wrap:anywhere}.rs-zeile{flex-direction:column;gap:18px;margin-top:18px;font-size:16px}.rs-qr svg{width:150px}.rueckseite .deck-text .klein{margin-top:20px;font-size:13px}}
 .buch-inhalt h2{font-size:18px;margin:16px 0 4px;border-left:8px solid var(--guss);padding-left:8px}
 .buch-inhalt ul{list-style:none;margin:0;padding:0}.buch-inhalt li a{display:flex;gap:8px;text-decoration:none}.buch-inhalt li b{min-width:1.6em;text-align:right}.buch-inhalt li em{font-style:normal;color:var(--leise);margin-left:auto}.buch-inhalt .sz{font-style:normal}
 .kap-streifen{display:flex;align-items:center;gap:12px;margin:40px 0 0;padding:10px 14px;background:var(--pulli);color:var(--creme)}
@@ -20,9 +28,10 @@
 .hk-rand{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:var(--guss)}.hk-rand .keks{width:36px;height:36px}.hk-rand b{font-size:26px;line-height:1}.hk-rand span{font-size:13px}
 .hk-text{padding:12px}.hk-text ol{padding-left:1.3em;margin:8px 0}.hk-nutzen{margin:4px 0;font-weight:600}.hk-klein{grid-column:2/4;grid-row:2;margin:0;padding:0 12px 12px;font-size:14px;color:var(--leise)}
 .hk-qr{grid-column:3;grid-row:1;width:112px;padding:12px;text-align:center;font-size:12px}.hk-qr svg{display:block;width:100%;height:auto}
+@media screen and (max-width:640px){.heft-keks{grid-template-columns:auto minmax(0,1fr)}.hk-rand{grid-row:1/4}.hk-text,.hk-klein{overflow-wrap:anywhere;hyphens:auto}.hk-klein{grid-column:2}.hk-qr{grid-column:2;grid-row:3;width:auto;padding:0 12px 14px;text-align:left;font-size:16px}.hk-qr svg{display:none}}
+@media screen and (max-width:360px){.kartenbogen.zwei{grid-template-columns:minmax(0,1fr)}}
 .heft-mehr>div{display:grid;gap:12px}.heft-mehr a{display:flex;gap:12px;text-decoration:none}.heft-mehr svg{width:64px;height:64px;flex:none}.heft-mehr b{display:block}
 .ha-keks{display:inline-block;margin:0 12px 4px 0;padding-left:6px;border-left:6px solid var(--guss)}.ha-kasten{padding:12px;background:var(--gelb)}.ha-kasten.hell{background:#e6ddcf}.ha-prompt{padding:10px;background:#fff;border:2px solid var(--text)}
-.rueckseite{aspect-ratio:auto;padding:12%}.rueckseite .rs-kasten{position:relative;padding:24px;background:var(--grund);color:var(--text)}.rs-kasten h2{overflow-wrap:anywhere}.rs-qr svg{display:block;width:50%;height:auto;margin:0 auto 14px}
 
 @page{
   size:A4;margin:15mm 14mm 14mm;
@@ -184,7 +193,6 @@
   /* Ganzes Buch */
   .buch .druckfuss,.buch .oben-kap{display:none}
   .deckblatt{page:titel;width:210.2mm;height:297mm;break-inside:avoid;max-width:none;margin:0}
-  .deckblatt h1{font-size:44pt}.deckblatt .deck-unter{font-size:16pt}.deckblatt .autor{margin-top:16mm;font-size:14pt}.deckblatt .klein{font-size:9pt}
   .buch-inhalt{page:seiten;break-before:page}
   .buch-inhalt h1{font-size:26pt;font-weight:800;margin:0 0 4mm}
   .buch-inhalt .spalten{columns:2;column-gap:9mm}
@@ -226,7 +234,6 @@
   .ha-zeit{display:grid;grid-template-columns:34mm 1fr;gap:1.6mm 4mm;margin:0;padding-top:1.6mm;border-top:.8pt solid var(--text)}.ha-zeit dt{font-weight:800}.ha-zeit dd{margin:0;font-size:8.7pt;line-height:1.3}
   .ha-keks{margin:0 3.4mm .6mm 0;padding-left:1.6mm;border-left:2mm solid var(--guss)}
   .deckblatt.rueckseite{break-before:page}
-  .rueckseite .rs-kasten{position:absolute;left:30mm;right:30mm;top:62mm;padding:14mm 12mm 10mm;font-size:11pt}.rs-qr svg{width:62mm;margin-bottom:8mm}.rs-kasten h2{font-size:17pt;font-weight:800;margin:0 0 6mm;white-space:nowrap}.rs-kasten p{margin:0 0 4mm}.rs-kasten .klein{margin:0}
   /* Einleitung über beide Spalten, in einem Zug lesbar */
   .text>div[style]:has(+.bsp),.text>div>:is(p,blockquote):has(~.bsp):not(h2~*){column-span:all}
   /* Überschriften links und rechts unter dem Kasten auf gleicher Höhe */

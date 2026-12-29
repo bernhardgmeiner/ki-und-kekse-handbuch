@@ -268,7 +268,8 @@ let css = readFileSync('src/stil.css', 'utf8') + '\n' + readFileSync('src/druck.
 const js = readFileSync('src/druck.js', 'utf8') + readFileSync('src/app.js', 'utf8');
 writeFileSync(`${ZIEL}/stil.css`, css);
 writeFileSync(`${ZIEL}/app.js`, js);
-for (const f of ['figtree.woff2', 'pixelify.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt']) copyFileSync(`${KAL}schrift/${f}`, `${ZIEL}/schrift/${f}`);
+mkdirSync(`${ZIEL}/umschlag`); for (const n of ['keks-ganz', 'keks-biss', 'broesel']) copyFileSync(`statisch/umschlag/${n}.jpg`, `${ZIEL}/umschlag/${n}.jpg`);   // klein/ steckt nur in der Offline-Datei
+for (const f of ['figtree.woff2', 'pixelify.woff2', 'zen-kaku.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt', 'OFL-zen-kaku.txt']) copyFileSync(`${KAL}schrift/${f}`, `${ZIEL}/schrift/${f}`);
 writeFileSync(`${ZIEL}/icon.svg`, icon);
 
 // Demo-Werkzeuge aus dem Kalender (ganze Ordner; Schriftpfade anpassen)
@@ -349,10 +350,10 @@ self.addEventListener('fetch', (e) => {
 
 // Eine Datei für offline: Schriften, Stil, Skript und Demo-Werkzeuge eingebettet
 const b64 = (p) => readFileSync(p).toString('base64');
-const schriftEin = (s, pfad) => s.replace(new RegExp(`url\\("${pfad}figtree\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/figtree.woff2`)}")`).replace(new RegExp(`url\\("${pfad}pixelify\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/pixelify.woff2`)}")`);
+const schriftEin = (s, pfad) => s.replace(`url("${pfad}zen-kaku.woff2")`, () => `url("data:font/woff2;base64,${b64(`${KAL}schrift/zen-kaku.woff2`)}")`).replace(new RegExp(`url\\("${pfad}figtree\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/figtree.woff2`)}")`).replace(new RegExp(`url\\("${pfad}pixelify\\.woff2"\\)`, 'g'), `url("data:font/woff2;base64,${b64(`${KAL}schrift/pixelify.woff2`)}")`);
 const gemeinsamCss = existsSync(`${KAL}werkzeuge/gemeinsam.css`) ? schriftEin(readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8'), '\\.\\./\\.\\./statisch/schrift/') : '';
 const demoEin = (n, h) => schriftEin(h, '\\.\\./\\.\\./schrift/').replace(/<link rel="stylesheet" href="\.\.\/gemeinsam\.css">/, () => `<style>${gemeinsamCss}</style>`).replace("b.src = 'bilder/bild-' + (i < 9 ? '0' : '') + (i + 1) + '.jpg';", () => `b.src = ${JSON.stringify(Array.from({ length: 12 }, (_, i) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/bild-${String(i + 1).padStart(2, '0')}.jpg`)}`))}[i];`).replace(/bilder\/(bild-\d+\.jpg)/g, (_, b) => `data:image/jpeg;base64,${b64(`${KAL}werkzeuge/${n}/bilder/${b}`)}`);
 const datenEinzeln = { ...daten, downloads: [], demos: Object.fromEntries(Object.entries(demos).map(([n, h]) => [n, demoEin(n, h)])) };
-writeFileSync(`${ZIEL}/ki-und-kekse-handbuch.html`, seite({ css: schriftEin(css, 'schrift/'), js: js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
+writeFileSync(`${ZIEL}/ki-und-kekse-handbuch.html`, seite({ css: schriftEin(css, 'schrift/'), js: js.replace('src="umschlag/${name}.jpg"', () => 'src="${UMSCHLAG[name]}"').replace(/^/, () => `const UMSCHLAG = ${JSON.stringify(Object.fromEntries(['keks-ganz', 'keks-biss', 'broesel'].map((n) => [n, `data:image/jpeg;base64,${b64(`statisch/umschlag/klein/${n}.jpg`)}`])))};\n`).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'), datenJson: JSON.stringify(datenEinzeln).replace(/grafiken\/dateien\/([a-z0-9-]+\.png)/g, (_, n) => `data:image/png;base64,${b64(`${KAL}grafiken/dateien/${n}`)}`), einzeln: true }));
 
 console.log(`Gebaut: ${kekse.length} Kekse, davon ${kekse.filter((k) => k.fertig).length} mit Text. Kapitel: ${KAPITEL.map((k) => `${KURZ[k.id]} ${kekse.filter((x) => x.kapitel === k.id).length}`).join(', ')}`);

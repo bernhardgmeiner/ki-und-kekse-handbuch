@@ -97,33 +97,20 @@ function tabellenMessen(w) {
   });
 }
 
-// ---------- Gestricktes als Vektor ----------
-// Eine Masche ist ein V aus zwei schrägen Blättern in einem Feld von 1 × 1. So bleibt das PDF klein und druckt scharf.
-const masche = (x, y) => `M${x + 0.03} ${y - 0.18}L${x + 0.49} ${y + 0.3}V${y + 0.98}L${x + 0.03} ${y + 0.5}ZM${x + 0.97} ${y - 0.18}L${x + 0.51} ${y + 0.3}V${y + 0.98}L${x + 0.97} ${y + 0.5}Z`.replace(/\d+\.\d+/g, (z) => String(Math.round(z * 100) / 100));
-function strickBild(breite, hoehe, motive, grund, klasse) {
-  const farbe = {};
-  motive.forEach((m) => m.raster.trim().split('\n').forEach((zeile, y) => [...zeile].forEach((c, x) => { const f = m.farben(c, x, y); if (f) farbe[(m.x + x) + ',' + (m.y + y)] = f; })));
-  const wege = {};
-  for (let y = 0; y <= hoehe; y++) for (let x = 0; x < breite; x++) { const f = farbe[x + ',' + y] || grund; (wege[f] ??= []).push(masche(x, y)); }
-  return `<svg class="${klasse}" viewBox="0 0 ${breite} ${hoehe}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${Object.entries(wege).map(([f, d]) => `<path fill="${f}" d="${d.join('')}"/>`).join('')}</svg>`;
-}
-const keksFarben = (guss) => (c, x, y) => (c === '.' ? '' : c === 'e' ? '#a8692f' : c === 'k' ? '#4a2a18' : guss && y < 6 + (x % 3 === 1 ? 1 : 0) ? guss : '#dfa65f');
-
-function deckblatt(titel, unter, klasse = '') {
-  // 60 Maschen breit; Keks und Schriftzug sind eingestrickt
-  const motive = [
-    { raster: D.raster.keks12.trim().split('\n').flatMap((z) => { const w = [...z].map((c) => c + c).join(''); return [w, w]; }).join('\n'), x: 18, y: 14, farben: (c, x, y) => keksFarben('#f2c14e')(c, Math.floor(x / 2), Math.floor(y / 2)) },
-    { raster: D.raster.schriftzug, x: 4, y: 45, farben: (c) => (c === 'w' ? '#f6efe3' : '') },
-  ];
-  return `<section class="deckblatt ${klasse}">${strickBild(60, 85, motive, '#27405e', 'strick')}
-    <div class="deck-text"><h1>${titel}</h1><p class="deck-unter">${unter}</p><p class="autor">Bernhard Gmeiner</p><p class="klein">Stand: ${esc(D.stand)} · CC BY-SA 4.0 · ${esc(D.basis.replace(/^https?:\/\/|\/$/g, ''))}</p></div></section>`;
+// ---------- Umschlag ----------
+// Papier, Keks und Schrift wie im Instagram-Beitrag zum Start. Buch: ganzer Keks, Heft: angebissen, Rückseite: Brösel.
+const umschlagBild = (name) => `<img class="deck-bild" src="umschlag/${name}.jpg" alt="" width="2160" height="3056">`;
+const webAdresse = () => esc(D.basis.replace(/^https?:\/\/|\/$/g, ''));
+function deckblatt(titel, unter, bild) {
+  return `<section class="deckblatt">${umschlagBild(bild)}
+    <div class="deck-text"><h1>KI &amp; Kekse<br>${titel}</h1><div class="deck-fuss"><p>${unter}</p><p>Bernhard Gmeiner</p></div><p class="klein">Stand: ${esc(D.stand)} · CC BY-SA 4.0 · ${webAdresse()}</p></div></section>`;
 }
 
 function rueckseite(text, was, herkunft = '') {
-  return `<section class="deckblatt rueckseite">${strickBild(60, 85, [], '#27405e', 'strick')}<div class="rs-kasten">
-    <a class="rs-qr" href="${esc(D.basis)}" aria-label="Zum Web-Buch">${D.qr}</a><h2>${esc(D.basis.replace(/^https?:\/\/|\/$/g, '')).replace('.', '.<wbr>')}</h2>
-    <p>${text}</p>${herkunft ? `<p>${herkunft}</p>` : ''}
-    <p>Du darfst ${was} kopieren, verändern und weitergeben: Lizenz CC BY-SA 4.0, Bernhard Gmeiner, bernhardgmeiner.com.</p>
+  return `<section class="deckblatt rueckseite">${umschlagBild('broesel')}<div class="deck-text">
+    <h2>${webAdresse().replace('.', '.<wbr>')}</h2>
+    <div class="rs-zeile"><a class="rs-qr" href="${esc(D.basis)}" aria-label="Zum Web-Buch">${D.qr}</a><div><p>${text}</p>${herkunft ? `<p>${herkunft}</p>` : ''}
+    <p>Du darfst ${was} kopieren, verändern und weitergeben: Lizenz CC BY-SA 4.0, Bernhard Gmeiner, bernhardgmeiner.com.</p></div></div>
     <p class="klein">Stand: ${esc(D.stand)} · Instagram: @bernhard_gmeiner</p></div></section>`;
 }
 
@@ -143,7 +130,7 @@ function buchAnsicht() {
   $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#start">← Zur Übersicht</a> Das ganze Buch in einer Ansicht, zum Drucken oder als PDF speichern. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
   <style>${seitenRegeln()}</style>
   <div class="buch">
-  ${deckblatt('Das Handbuch', `${D.kekse.length} Kekse KI für die Schule`)}
+  ${deckblatt('Das Handbuch', `${D.kekse.length} kurze Anleitungen<br>für KI im Unterricht`, 'keks-ganz')}
   ${inhalt}
   <div class="buch-teil vorn">${vorn.map((s) => seiteHtml(s, true)).join('')}</div>
   ${D.kapitel.map(kapitel).join('')}
@@ -198,7 +185,7 @@ function heftAnsicht() {
     seiten += seite(ks, i, mehr); i += menge;
   }
   $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#seiten">← Extras</a> Die Kurzfassung zum Ausdrucken und Weitergeben. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
-  <div class="heft">${deckblatt('Das Heft', `${D.kekse.length} Kekse KI für die Schule, kurz gefasst`)}
+  <div class="heft">${deckblatt('Das Heft', `${D.kekse.length} ganz kurze Anleitungen<br>für KI im Unterricht`, 'keks-biss')}
   ${heftAnfang()}${seiten}
   ${rueckseite('Dort findest du alle Prompts zum Kopieren und Beispiele für dein Fach, dazu eine fertige Fortbildung in 90 Minuten, Druckvorlagen und eine Übersicht über Werkzeuge. Gratis und ohne Anmeldung.', 'dieses Heft', 'Recherchiert, entworfen und gebaut hat es Bernhard Gmeiner gemeinsam mit einer KI, Claude von Anthropic. Mehr dazu steht im Vorwort des Web-Buchs.')}</div>`;
   landAnwenden($('#ansicht')); druckWorte($('.heft'), [['(siehe „Wenn es nicht klappt“)', '(klär das vorher mit der Schulleitung)']]);
