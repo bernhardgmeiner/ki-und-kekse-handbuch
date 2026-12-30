@@ -187,7 +187,7 @@ function heftAnsicht() {
   $('#ansicht').innerHTML = `<p class="kein-druck" style="margin:16px 0"><a class="zurueck" href="#seiten">← Extras</a> Die Kurzfassung zum Ausdrucken und Weitergeben. ${IM_RAHMEN ? '' : '<button class="knopf" data-tun="drucken">Drucken</button>'}</p>
   <div class="heft">${deckblatt('Das Heft', `${D.kekse.length} ganz kurze Anleitungen<br>für KI im Unterricht`, 'keks-biss')}
   ${heftAnfang()}${seiten}
-  ${rueckseite('Dort findest du alle Prompts zum Kopieren und Beispiele für dein Fach, dazu eine fertige Fortbildung in 90 Minuten, Druckvorlagen und eine Übersicht über Werkzeuge. Gratis und ohne Anmeldung.', 'dieses Heft', 'Recherchiert, entworfen und gebaut hat es Bernhard Gmeiner gemeinsam mit einer KI, Claude von Anthropic. Mehr dazu steht im Vorwort des Web-Buchs.')}</div>`;
+  ${rueckseite('Dort findest du alle Prompts zum Kopieren und Beispiele für dein Fach, dazu eine fertige Fortbildung in 90 Minuten, Druckvorlagen und eine Übersicht über Werkzeuge. Gratis und ohne Anmeldung.', 'dieses Heft', 'Überlegt, ausgewählt und entworfen hat die Kekse Bernhard Gmeiner. Geschrieben, redigiert und gebaut ist das Handbuch in Koproduktion mit Claude, einer KI von Anthropic. Mehr dazu steht im Vorwort des Web-Buchs.')}</div>`;
   landAnwenden($('#ansicht')); druckWorte($('.heft'), [['(siehe „Wenn es nicht klappt“)', '(klär das vorher mit der Schulleitung)']]);
 }
 

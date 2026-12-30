@@ -1,5 +1,5 @@
 {
- "at": {
+ "de": {
   "t01": "weit",
   "n16": "dicht",
   "t02": "normal",
@@ -12,7 +12,7 @@
   "t09": "knapp",
   "n03": "eng",
   "n04": "weit",
-  "n05": "normal",
+  "n05": "weit",
   "t11": "eng",
   "t23": "eng",
   "t18": "eng",
@@ -41,7 +41,7 @@
   "t20": "knapp",
   "t06": "knapp"
  },
- "de": {
+ "at": {
   "t01": "weit",
   "n16": "dicht",
   "t02": "normal",
@@ -54,7 +54,7 @@
   "t09": "knapp",
   "n03": "eng",
   "n04": "weit",
-  "n05": "weit",
+  "n05": "normal",
   "t11": "eng",
   "t23": "eng",
   "t18": "eng",
