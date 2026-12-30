@@ -5,7 +5,7 @@ export default {
   nutzen: 'Was dieses Buch ist, wie es entstanden ist und was du damit machen darfst.',
   md: `Dieses Buch ist ein Nachschlagewerk. Fang dort an, wo du morgen etwas brauchst: bei einem Text auf drei Niveaus ({{keks:t03}}), bei einer Hausübung, für die man etwas aus der Stunde braucht ({{keks:t09}}), oder bei einem Einstieg ins Thema KI ganz ohne Geräte ({{keks:n09}}). Wer noch nie einen Chatbot benutzt hat, beginnt mit der Seite [„Noch nie einen Chatbot benutzt?“](#s-einstieg).
 
-Die 40 Einheiten heißen Kekse, denn entstanden ist das Ganze im Rahmen eines {{Adventkalenders|Adventskalenders}}. Im Dezember 2026 kam auf [advent.bernhardgmeiner.com](https://advent.bernhardgmeiner.com/) jeden Tag einer dazu. Diese 24 habe ich für das Buch erweitert, 16 sind neu. Die meisten sind klein: Der kürzeste dauert fünf Minuten, nur der längste füllt eine Projektwoche.
+Die 40 Einheiten heißen Kekse, denn entstanden ist das Ganze im Rahmen eines {{Adventkalenders|Adventskalenders}}. Im Dezember 2026 kam auf [advent.bernhardgmeiner.com](https://advent.bernhardgmeiner.com/) jeden Tag einer dazu. Diese 24 habe ich für das Buch erweitert, 16 sind neu. Die meisten sind klein: Die kürzesten dauern höchstens fünf Minuten, nur der längste füllt eine Projektwoche.
 
 ## So ist jeder Keks gebaut
 

@@ -91,7 +91,7 @@ Hier braucht die Klasse Konten, oder die Seite des Anbieters sagt nichts dazu.
 
 {{Das|Das österreichische}} Bildungsministerium plant außerdem eine KI-Sandbox: einen geschützten Raum, den Lehrpersonen für ihre Klasse freischalten können. Der Pilot ist für das erste Quartal 2027 vorgesehen (laut Roadmap der KI-Strategie; Neues dazu steht auf der [KI-Seite des Ministeriums](https://www.bmb.gv.at/ki)). Ich sitze im KI-Beirat des Ministeriums, mehr dazu steht im [Vorwort](#s-vorwort).
 
-Dominik Freinhofer ist KI-Trainer, Autor und Lehrbeauftragter. Sein Newsletter [„KI verstehen – nicht nur benutzen“](https://freinhofer.substack.com/) erklärt Werkzeuge und Prompts für die Schule; 2026 sind von ihm „KI in Lehre, Weiterbildung und Training“ (Rheinwerk) und „Generative KI für den Englischunterricht“ (Persen) erschienen. Kurse und Fortbildungen für Schulen stehen auf [dominikfreinhofer.com](https://www.dominikfreinhofer.com/); den Lehrgang gibt es bei [lörn](https://loern.at/ki-lehrgang).
+Dominik Freinhofer ist KI-Trainer, Autor und Lehrbeauftragter. Sein Newsletter [„KI verstehen – nicht nur benutzen“](https://freinhofer.substack.com/) erklärt Werkzeuge und Prompts für die Schule; 2026 sind von ihm „KI in Lehre, Weiterbildung und Training“ (Rheinwerk) und „Generative KI für den Englischunterricht“ (Persen) erschienen.
 
 ## Woher die Angaben stammen
 

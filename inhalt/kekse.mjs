@@ -57,7 +57,7 @@ export const KEKSE = [
   tuer(8, 'verstehen', 15),
   neu('n09', 'verstehen', 'Sprachmodell auf Karopapier', 'Mit Würfel und Karopapier trainiert die Klasse ein winziges Sprachmodell, ganz ohne Gerät.', 30, '30 Minuten, mit der Vertiefung eine ganze Stunde', { konto: 'niemand' }),
   neu('n10', 'verstehen', 'Warum fühlt sich der Chatbot wie ein Mensch an?', 'Eine Stunde ohne Geräte darüber, wie Chatbots Nähe erzeugen und warum sie es tun.', 45, 'eine Unterrichts\u00ADstunde', { konto: 'du' }),
-  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober', abKlasse: 'ab Klasse 10' }),
+  neu('n11', 'verstehen', 'Black Mirror als Ethik-Einstieg', 'Sechs Folgen über Technik und Zusammenleben, jede mit einer Unterrichtsidee und einer Streitfrage.', 100, 'eine Doppelstunde pro Folge, bei den langen Folgen mehr', { konto: 'niemand', stufe: 'ober', abKlasse: 'ab Klasse 10', abStufe: 'ab der 10. Schulstufe' }),
   neu('n12', 'verstehen', 'Die erste Antwort ist nicht die Antwort', 'Google antwortet oft gleich selbst. Die Klasse öffnet die Quellen dieser Antwort und schaut nach, ob es dort wirklich so steht.', 50, 'eine Unterrichtsstunde; gemeinsam am Beamer 30 Minuten', { konto: 'niemand' }),
   neu('n13', 'verstehen', 'Nimmt KI jungen Leuten die Jobs?', 'Die Klasse klärt bei vier aktuellen Meldungen, was gemessen und was nur erwartet ist.', 50, 'eine Unterrichts\u00ADstunde', { konto: 'niemand', stufe: 'ober' }),
   // Selbst bauen
