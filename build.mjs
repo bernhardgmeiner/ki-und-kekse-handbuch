@@ -1,6 +1,6 @@
 // Baut das Handbuch nach dist/ (mehrere Dateien, installierbar) und dist/ki-und-kekse-handbuch.html (eine Datei, offline).
 // Aufruf: node build.mjs   (Pixelraster, Schriften und Demo-Werkzeuge aus dem Kalender liegen in fremd/)
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync, rmSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import QRCode from 'qrcode';
@@ -196,11 +196,12 @@ for (const id of SEITEN) {
 let ablauf = null;
 if (existsSync('./inhalt/ablauf.mjs')) { const a = (await import('./inhalt/ablauf.mjs')).default; ablauf = { ablauf: true, titel: a.titel, schritte: a.schritte.map((s) => ({ t: auto(s.t), html: md(s.md || ''), min: s.min, notizHtml: s.notiz ? mdZeile(s.notiz) : '' })) }; }
 // Dateien zum Herunterladen (statisch/pdf/, erzeugt mit buchpdf.mjs)
-const PDFS = [['KI-und-Kekse_Das-Handbuch.pdf', 'Das ganze Handbuch als PDF'], ['KI-und-Kekse_Das-Heft.pdf', 'Das Heft: alle Kekse auf wenigen Seiten']];
+const PDFS = [['KI-und-Kekse_Das-Handbuch.pdf', 'Das ganze Handbuch als PDF', 'handbuch'], ['KI-und-Kekse_Das-Heft.pdf', 'Das Heft: alle Kekse auf wenigen Seiten', 'heft']];
 // Gibt es eine Fassung für Deutschland (…_DE.pdf), zeigt die Seite je nach Länder-Schalter die eine oder die andere.
 const deName = (d) => d.replace('.pdf', '_DE.pdf'); const pdfDa = (d) => existsSync(`statisch/pdf/${d}`);
-const eintrag = (d, titel, fuer) => ({ datei: `pdf/${d}`, titel, text: `PDF, A4${SEITENZAHL[d] ? `, ${SEITENZAHL[d]} Seiten` : ''}`, ...(fuer ? { land: fuer } : {}) });
-const downloads = PDFS.filter(([d]) => pdfDa(d)).flatMap(([d, titel]) => (pdfDa(deName(d)) ? [eintrag(d, titel, 'at'), eintrag(deName(d), titel, 'de')] : [eintrag(d, titel)]));
+const megabyte = (d) => (statSync(`statisch/pdf/${d}`).size / 1e6).toFixed(1).replace('.', ',');
+const eintrag = (d, titel, name, fuer) => ({ datei: `pdf/${d}`, name, titel, text: `PDF, A4${SEITENZAHL[d] ? `, ${SEITENZAHL[d]} Seiten` : ''}, ${megabyte(d)} MB`, ...(fuer ? { land: fuer } : {}) });
+const downloads = PDFS.filter(([d]) => pdfDa(d)).flatMap(([d, titel, name]) => (pdfDa(deName(d)) ? [eintrag(d, titel, name, 'at'), eintrag(deName(d), titel, name, 'de')] : [eintrag(d, titel, name)]));
 downloads.push({ datei: 'ki-und-kekse-handbuch.html', titel: 'Alles als eine Datei, läuft ohne Internet', text: 'HTML, öffnet sich im Browser' });
 const qrBuch = (await QRCode.toString(BASIS, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })).replace(/<\?xml[^>]*\?>/, '');
 const daten = { basis: BASIS, qr: qrBuch, ablauf, downloads, stand: STAND, zaehler: VORSCHAU ? '' : ZAEHLER, seiten, kapitel: KAPITEL.map((k) => ({ ...k, kurz: KURZ[k.id] })), faecher: FAECHER, kekse, raster: { keks12: RASTER.keks12, schriftzug: RASTER.schriftzug } };
@@ -244,7 +245,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a>, <a href="#s-vorwort">wie es entstanden ist</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
   <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und die kurzen Prompt-Felder merkt sich nur dein Browser; die großen Felder sind nach dem Schließen leer.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
   <p><a href="https://bernhardgmeiner.com/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://bernhardgmeiner.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></p>
-  ${einzeln ? '' : '<p class="nur-echt" hidden><a href="ki-und-kekse-handbuch.html" download>Das ganze Handbuch als eine Datei für offline</a></p>'}
+  ${einzeln ? '' : `<p>${['handbuch', 'heft'].map((n) => daten.downloads.find((d) => d.name === n)).filter(Boolean).map((d) => `<a href="${d.datei}" data-pdf="${d.name}" download>${d.name === 'heft' ? 'Das Heft' : 'Das Handbuch'} als PDF</a> · `).join('')}<a href="ki-und-kekse-handbuch.html" download>Alles als eine Datei für offline</a></p>`}
 </div></footer>
 <p id="meldung" class="nur-vorlesen" role="status" aria-live="polite"></p>
 <nav class="unten-nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start"><b>Kekse</b></a><a href="#s-lesepfade" data-nav="wege"><b>Pakete</b></a><a href="#seiten" data-nav="seiten"><b>Extras</b></a><a href="#dose" data-nav="dose"><b>Gemerkt</b> <i class="zahl-dose"></i></a></nav>
@@ -268,7 +269,7 @@ let css = readFileSync('src/stil.css', 'utf8') + '\n' + readFileSync('src/druck.
 const js = readFileSync('src/druck.js', 'utf8') + readFileSync('src/app.js', 'utf8');
 writeFileSync(`${ZIEL}/stil.css`, css);
 writeFileSync(`${ZIEL}/app.js`, js);
-mkdirSync(`${ZIEL}/umschlag`); for (const n of ['keks-ganz', 'keks-biss', 'broesel']) copyFileSync(`statisch/umschlag/${n}.jpg`, `${ZIEL}/umschlag/${n}.jpg`);   // klein/ steckt nur in der Offline-Datei
+mkdirSync(`${ZIEL}/umschlag`); for (const n of ['keks-ganz', 'keks-biss', 'broesel', 'vorschau-handbuch', 'vorschau-heft']) copyFileSync(`statisch/umschlag/${n}.jpg`, `${ZIEL}/umschlag/${n}.jpg`);   // klein/ steckt nur in der Offline-Datei
 for (const f of ['figtree.woff2', 'pixelify.woff2', 'zen-kaku.woff2', 'OFL-figtree.txt', 'OFL-pixelify.txt', 'OFL-zen-kaku.txt']) copyFileSync(`${KAL}schrift/${f}`, `${ZIEL}/schrift/${f}`);
 writeFileSync(`${ZIEL}/icon.svg`, icon);
 

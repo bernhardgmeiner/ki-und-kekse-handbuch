@@ -336,6 +336,16 @@ dialog:not([open]){display:none}
 
 /* ---------- Umbau vom 29.12.: gilt nur am Bildschirm, der Druck bleibt gleich ---------- */
 .rand{display:contents}
+/* Handbuch und Heft auf der Startseite: am Handy nach „Ich brauche …“, am Computer unter beiden Spalten */
+.ausdrucken ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ausdrucken a{display:flex;flex-direction:column;height:100%;border:2px solid var(--text);background:var(--papier);text-decoration:none}
+.ausdrucken img{display:block;width:100%;height:auto;border-bottom:2px solid var(--text);background:#f6f6f4}
+.ausdrucken a>span{display:flex;flex-direction:column;flex:1;gap:4px;padding:10px 12px 12px;line-height:1.35}
+.ausdrucken b{font-size:18px;font-weight:800;line-height:1.2}.ausdrucken small{margin-top:auto;padding-top:4px;font-size:14.5px;color:var(--leise)}
+.ausdrucken a:hover{color:var(--text)}
+@media (hover:hover){.ausdrucken a:hover{background:var(--gelb)}.ausdrucken a:hover small{color:var(--text)}}
+@media (max-width:859px){.start-spalten{display:flex;flex-direction:column}.start-spalten>section:nth-child(2){order:1}.ausdrucken{margin-top:10px}}
+@media (min-width:860px){.start-spalten{row-gap:0}.ausdrucken{grid-column:1/-1;margin-top:14px}.ausdrucken ul{gap:44px;grid-template-columns:1.1fr 1fr}.ausdrucken a{flex-direction:row}.ausdrucken img{width:190px;flex:none;border-bottom:0;border-right:2px solid var(--text)}.ausdrucken a>span{padding:18px 20px;font-size:17px}.ausdrucken b{font-size:24px}}
 /* Instagram-Knopf im Auftakt (Bernhards Wahl vom 29.12., Entwurf 2) */
 .folgen{display:flex;max-width:420px;min-height:60px;margin:16px 0 0;border:2px solid var(--text);background:var(--papier);box-shadow:0 4px 0 #14233a;color:var(--text);text-decoration:none}
 .folgen i{flex:none;display:grid;place-items:center;width:62px;background:var(--gelb);border-right:2px solid var(--text)}.folgen svg{width:36px;height:30px}

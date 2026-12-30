@@ -17,7 +17,7 @@ Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA
 npm install
 node build.mjs                 # Ergebnis in dist/
 cd dist && python3 -m http.server 8770
-node pruefen.mjs               # Bedienung (52 Prüfungen)
+node pruefen.mjs               # Bedienung (57 Prüfungen)
 node pruef/alle.mjs            # alle Kekse in beiden Länderfassungen
 node pruef/seiten.mjs          # Buchseiten
 node pruef/klickwege.mjs       # Klickwege in ungewohnter Reihenfolge; BR=webkit prüft in Safaris Technik, BR=firefox in Firefox
@@ -28,6 +28,8 @@ node pruef/klickwege.mjs       # Klickwege in ungewohnter Reihenfolge; BR=webkit
 ## PDFs
 
 Nach jeder Textänderung neu erzeugen: `node build.mjs`, Server auf Port 8770, `node buchpdf.mjs alles at`, `node buchpdf.mjs alles de`, noch einmal `node build.mjs`. Damit ein einzeln gedruckter Keks auf ein Blatt passt, davor auch `node einzeldruck.mjs` laufen lassen (misst die Satzdichte je Keks und schreibt `inhalt/satz.json`, dauert zwei Minuten). Die vier PDFs und `seiten.json` liegen in `statisch/pdf/` und werden eingecheckt. Unter „Extras“ erscheinen die Links, je nach Länderwahl die österreichische oder die deutsche Fassung.
+
+Ändert sich ein Umschlag, auch die kleinen Bilder für die Startseite neu machen: `pdftoppm -r 54 -jpeg -jpegopt quality=84 -singlefile -f 1 -l 1 statisch/pdf/KI-und-Kekse_Das-Handbuch.pdf statisch/umschlag/vorschau-handbuch`, dasselbe mit dem Heft und `vorschau-heft`.
 
 `buchpdf.mjs` setzt jeden Keks so locker, dass er auf ein Blatt passt, und meldet, wenn einer länger ist (`Länger als ein Blatt`; die Projektwoche ist es mit Absicht), gerade noch passt (`Am Anschlag`) oder eine Heftseite überläuft (`Achtung, zu voll`).
 

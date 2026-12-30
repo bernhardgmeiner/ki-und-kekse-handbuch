@@ -147,6 +147,14 @@ const GRAU = '#e6ddcf';
 // Kleine Kamera in Pixeln für den Knopf zu Instagram
 const KAMERA = '<svg class="px" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a211b" fill-rule="evenodd" d="M2 0h4v1h6v9H0V1h2zM9 2h2v1H9zM4 3h4v1h1v4H8v1H4V8H3V4h1zM5 5h2v2H5z"/></svg>';
 const BLATT = '<svg class="px keks" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a211b" d="M2 0h6v1h1v1h1v10H2z"/><path fill="#fffaf2" d="M3 1h4v3h2v7H3z"/><path fill="#a8692f" d="M4 5h4v1H4zM4 7h4v1H4zM4 9h3v1H4z"/></svg>';
+// PDF in der Fassung des gewählten Landes
+const pdf = (name) => (D.downloads || []).find((d) => d.name === name && (!d.land || d.land === Z.land));
+const pdfLinks = () => $$('[data-pdf]').forEach((a) => { const d = pdf(a.dataset.pdf); if (d) a.setAttribute('href', d.datei); });
+function druckKarten() {
+  const karte = (name, titel, text) => { const d = pdf(name); return d ? `<li><a href="${d.datei}" download><img src="umschlag/vorschau-${name}.jpg" alt="" width="447" height="632" loading="lazy"><span><b>${titel}</b> <span class="wozu">${text}</span> <small>${esc(d.text)}</small></span></a></li>` : ''; };
+  const l = karte('handbuch', 'Das Handbuch', 'Alle Kekse in voller Länge, mit den Seiten fürs Kollegium.') + karte('heft', 'Das Heft', 'Alle Kekse in Kurzform. Den Prompt holst du per QR-Code aus dem Web-Buch.');
+  return l ? `<section class="ausdrucken"><h2 class="frage">Zum Ausdrucken</h2><ul>${l}</ul></section>` : '';
+}
 function start() {
   const n = D.kekse.length;
   const zeile = (ziel, bild, gross, klein) => `<li><a class="zeile" href="${ziel}">${bild}<span><b>${esc(landText(gross))}</b><small>${klein}</small></span></a></li>`;
@@ -171,6 +179,7 @@ function start() {
       <p class="leiste"><a class="knopf" href="#alle">Alle durchsuchen</a><button class="knopf nur-schmal" data-tun="zufall">Zufällig einen öffnen</button></p>
       <p class="neben">${Z.land === 'de' ? 'Begriffe wie in Deutschland.' : 'Du unterrichtest in Deutschland?'} <button class="textknopf" data-tun="einstellungen">${Z.land === 'de' ? 'Ändern' : 'Begriffe umstellen'}</button></p>
     </section>
+    ${druckKarten()}
   </div>`;
   landAnwenden($('#ansicht'));
 }
@@ -302,8 +311,8 @@ function buchMenue() {
   const gruppen = rest.length ? [...GRUPPEN, ['Außerdem', rest]] : GRUPPEN;
   const lade = (D.downloads || []).filter((d) => !d.land || d.land === Z.land).map((d) => `<li><a class="zeile" href="${d.datei}" download>${BLATT}<span><b>${esc(d.titel)}</b><small>${esc(d.text)}</small></span></a></li>`).join('');
   $('#ansicht').innerHTML = `<section class="seiten-kopf"><h1>Extras</h1></section>
+  ${lade ? `<section class="kapitel" id="herunterladen" style="--guss:${GRAU}"><h2>Zum Herunterladen</h2><ul class="zeilen rahmen">${lade}</ul></section>` : ''}
   ${gruppen.map(([t, ids]) => `<section class="kapitel" style="--guss:${GRAU}"><h2>${t}</h2><ul class="karten">${ids.map((id) => SEITE[id]).filter(Boolean).map(seitenKarte).join('')}</ul></section>`).join('')}
-  ${lade && !IM_RAHMEN ? `<section class="kapitel" id="herunterladen" style="--guss:${GRAU}"><h2>Zum Herunterladen</h2><ul class="zeilen rahmen">${lade}</ul></section>` : ''}
   <section class="kapitel" style="--guss:${GRAU}"><h2>Fach und Begriffe</h2>${schalterHtml()}</section>`;
   landAnwenden($('#ansicht'));
 }
@@ -535,6 +544,7 @@ function beamerZu() { $$('header.kopf, main, footer.fuss, .sprung, .unten-nav').
 let aktuell = null; let merkHinweis = false;
 let ankunft = true;   // wer über einen geteilten Link direkt bei einem Keks landet, liest oben, wo er ist
 function weg(springen = true) {
+  pdfLinks();
   document.body.classList.remove('im-keks');
   const oben = () => { if (springen) window.scrollTo({ top: 0, behavior: 'instant' }); };
   if (!$('#beamer').hidden) beamerZu();
@@ -652,6 +662,10 @@ document.addEventListener('click', (e) => {
   const nav = e.target.closest('a[data-nav],a.marke'); if (nav && !e.ctrlKey && !e.metaKey && !e.shiftKey && nav.getAttribute('href') === (location.hash || '#start') && !$('#ansicht').inert) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
   if (e.target.closest('.sprung')) { e.preventDefault(); $('#ansicht').focus(); $('#ansicht').scrollIntoView(); return; }
   const zurueck = e.target.closest('a.zurueck'); if (zurueck && !e.ctrlKey && !e.metaKey && !e.shiftKey && V.n > 0 && V.ort.get(V.n - 1) === zurueck.getAttribute('href')) { e.preventDefault(); history.back(); return; }
+  const datei = e.target.closest('a[download]');
+  if (datei && IM_RAHMEN) { e.preventDefault(); hinweis('In dieser Vorschau lässt sich nichts herunterladen. Auf der fertigen Seite geht es.'); return; }
+  // Im Browser der Instagram-App bleibt „download“ oft ohne Wirkung; als gewöhnlicher Link öffnet sich die Datei eher
+  if (datei && IN_APP) { datei.removeAttribute('download'); hinweis('Öffnet sich nichts? Tipp auf das Menü (⋯), öffne die Seite im Browser und lade die Datei dort.', true); }
   // Wer ein Thema oder „Alle“ antippt, sieht alles; nur die Zurück-Taste behält Suche und Filter
   if (e.target.closest('a[href="#alle"],a[href^="#thema-"]')) filterLeeren();
   const t = e.target.closest('[data-tun],[data-filter],[data-land]'); if (!e.target.closest('#mehr-menue,[data-tun="mehr"]')) mehrZu(); if (!t) return;
@@ -737,4 +751,3 @@ function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalter
 const FERTIG = !!document.documentElement.dataset.hash;   // Inhalt steht schon da: nicht an den Anfang springen
 kopfZeichnen(); weg(!FERTIG && location.hash.length > 1); navZeichnen(); sprungBeobachten(); zaehlen(); window.KK_DA = true;
 if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} }
-if (!IM_RAHMEN) $$('.nur-echt').forEach((e) => { e.hidden = false; });

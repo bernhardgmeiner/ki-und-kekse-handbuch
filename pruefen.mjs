@@ -21,6 +21,9 @@ pruef(await p.locator('.start-spalten section:first-child .zeile').count() === 9
 pruef(await p.locator('.themen a').count() === 9, 'Startseite: neun Themen');
 pruef((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'Startseite ragt am Handy nicht über den Rand');
 pruef(await p.locator('.auftakt .folgen').isVisible() && (await p.getAttribute('.auftakt .folgen', 'href')) === 'https://www.instagram.com/bernhard_gmeiner/', 'Startseite: Knopf zu Instagram');
+const pdfs = async () => p.evaluate(() => [...document.querySelectorAll('.ausdrucken a, .fuss [data-pdf]')].map((a) => a.getAttribute('href')).join(' '));
+pruef((await pdfs()) === ['pdf/KI-und-Kekse_Das-Handbuch.pdf', 'pdf/KI-und-Kekse_Das-Heft.pdf', 'pdf/KI-und-Kekse_Das-Handbuch.pdf', 'pdf/KI-und-Kekse_Das-Heft.pdf'].join(' '), 'Startseite und Fuß: Handbuch und Heft als PDF');
+for (const x of ['Handbuch', 'Heft', 'Handbuch_DE', 'Heft_DE']) pruef((await p.request.get(`${U}pdf/KI-und-Kekse_Das-${x}.pdf`)).ok(), `PDF erreichbar: ${x}`);
 await p.screenshot({ path: 'bilder/01-start.png' });
 await p.click('.themen a:nth-child(1)'); await p.waitForSelector('#liste .karte'); pruef(p.url().includes('#thema-'), 'Thema hat eine eigene Adresse');
 await p.goBack(); await p.waitForSelector('.themen'); pruef(true, 'Zurück führt zur Startseite');
