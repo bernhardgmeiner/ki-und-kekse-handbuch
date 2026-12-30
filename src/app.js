@@ -599,7 +599,7 @@ function stelleHolen() {   // null: neu geöffnet, also oben anfangen
   if (!Number.isInteger(n)) { nummerSetzen(V.n + 1); V.stelle.delete(V.n); return null; }
   V.n = n; return V.stelle.get(n) ?? 0;
 }
-addEventListener('hashchange', () => { const stelle = stelleHolen(); if (location.hash.startsWith('#b-') && $('.buch')) { if (stelle !== null) scrollTo(0, stelle); return; } uebergang(() => { weg(); if (stelle) scrollTo({ top: stelle, behavior: 'instant' }); navZeichnen(); sprungBeobachten(); const h = $('#ansicht h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }); zaehlen(); });
+addEventListener('hashchange', () => { const stelle = stelleHolen(); if (location.hash.startsWith('#b-') && $('.buch')) { if (stelle !== null) scrollTo(0, stelle); return; } uebergang(() => { weg(); if (stelle) scrollTo({ top: stelle, behavior: 'instant' }); navZeichnen(); sprungBeobachten(); const h = $('#ansicht h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } zaehlen(); }); });
 
 // ---------- Bewegung: alles über den Browser, ohne Bibliothek; wer Bewegung reduziert hat, bekommt keine ----------
 const RUHIG = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -702,7 +702,10 @@ document.addEventListener('click', (e) => {
     const f0 = D.faecher.find((x) => x.id === t.dataset.fach) || {}; const angaben = { fach: `{{${f0.at || f0.name}|${f0.de || f0.name}}}`, stufe: b.stufe ? `{{${b.stufe}. Schulstufe|${b.stufeDe || b.stufe}. Klasse}}` : '' };
     const eigenes = sichern(k, p.id); const zu = Z.felder[k.id] ??= {};
     k.prompts.forEach((q) => q.felder.forEach((f) => { if (angaben[f.typ] && (q === p || zu[q.id]?.[f.k] === undefined)) (zu[q.id] ??= {})[f.k] = angaben[f.typ]; }));
-    zu[p.id] = { ...(zu[p.id] || {}), ...b.felder }; beispielFach = t.dataset.fach;
+    // Was noch aus dem Beispiel eines anderen Fachs stammt, geht weg; selbst Geschriebenes bleibt
+    const bisher = { ...(zu[p.id] || {}) };
+    Object.values(k.beispiele).forEach((x) => { for (const [n, w] of Object.entries(x.felder || {})) if (!(n in b.felder) && bisher[n] === w) delete bisher[n]; });
+    zu[p.id] = { ...bisher, ...b.felder }; beispielFach = t.dataset.fach;
     merken(); keksSeite(k); zumPrompt(p.id); hinweis('<b>Beispiel eingesetzt.</b> Probier den Prompt so aus oder tausch in den Feldern deine Angaben ein.' + (eigenes ? ' ' + RUECK : ''));
   }
   else if (tun === 'dose-leeren') { Z.dose = []; merken(); kopfZeichnen(); doseSeite(null); }

@@ -27,7 +27,7 @@
 			e: !!(vars.event || goatcounter.event),
 			s: [window.screen.width, window.screen.height, (window.devicePixelRatio || 1)],
 			b: is_bot(),
-			q: location.search,
+			q: '',   // geändert: Der Suchteil der Adresse (etwa ?fbclid=…) geht nicht mit
 		}
 
 		var rcb, pcb, tcb  // Save callbacks to apply later.

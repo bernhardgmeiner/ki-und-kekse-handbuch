@@ -8,7 +8,7 @@ Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA
 - `inhalt/<id>.mjs`: ein Keks (t01 bis t03, n01 bis n17). Die übrigen, t04 bis t24, bestehen aus `inhalt/text/<nr>.md` und den Ergänzungen in `inhalt/zusatz/t<nr>.mjs`. Bei allen steht in `inhalt/beispiel/<id>.mjs` der Abschnitt „Ein Beispiel“ (Ausgangslage, zwei Kästen, ein Satz dazu, Herkunft) und in `inhalt/extra/<id>.mjs`, was man danach hat und welche Kekse dazupassen.
 - `inhalt/seiten/*.mjs`: Vorwort, Einstieg, Pakete, Haltung, Fortbildung (Ablauf, Skript, Schulleitung), Werkzeuge, Forschung, Glossar, Druckvorlagen. `{{keks:t03}}` wird zum Link mit Nummer und Titel.
 - `inhalt/kurz.mjs`: Kurztexte für das Heft.
-- `src/`: Oberfläche (`app.js`, `stil.css`) und Druck (`druck.js`, `druck.css`). `fremd/`: Pixelraster, Schriften (OFL) und Werkzeuge aus dem Repo `ki-und-kekse`.
+- `src/`: Oberfläche (`app.js`, `stil.css`) und Druck (`druck.js`, `druck.css`). `fremd/`: Pixelraster, Schriften (OFL) und Werkzeuge aus dem Repo `ki-und-kekse`. Drei Dinge sind hier anders als dort und dürfen beim Übernehmen neuer Stände nicht verloren gehen: `zaehler.js` schickt den Suchteil der Adresse nicht mit, in `pixelify.woff2` sind die Ligaturen aus („Halbfinale“ las sich sonst wie „HalbAnale“), und im Prompt-Baukasten fehlt eine interne Notiz.
 - `{{Wort in Österreich|Wort in Deutschland}}` schaltet mit der Länderwahl um. Häufige Wörter tauscht die Liste `AUTO` in `build.mjs` von selbst. Titel bleiben österreichisch.
 
 ## Bauen und prüfen

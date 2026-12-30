@@ -2,7 +2,7 @@
 export default {
   id: 'n03',
   brauchst: 'eine Aufgabe, die du schon stellst, und einen Chatbot',
-  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Nachgedacht hat dabei niemand aus der Klasse. Deshalb legst du zuerst fest, was die Schüler:innen selbst denken sollen, und änderst an deiner Aufgabe nur, was dafür nötig ist. Joscha Falck nennt solche Umbauten Provokation und beschreibt fünf Spielarten. Schneller geht es mit dem Keks [Stresstest für die {{Hausübung|Hausaufgabe}}](#k-stresstest-fuer-die-hausuebung).`,
+  einstieg: `Warum viele Menschen in die Stadt ziehen, erklärt ein Chatbot in zwanzig Sekunden. Nachgedacht hat dabei niemand aus der Klasse. Deshalb legst du zuerst fest, was die Schüler:innen selbst denken sollen, und änderst an deiner Aufgabe nur, was dafür nötig ist. Joscha Falck nennt solche Umbauten Provokation und beschreibt fünf Spielarten. Schneller geht es mit dem Keks [Stresstest für die {{Hausübung|Hausübung}}](#k-stresstest-fuer-die-hausuebung).`,
 
   schritte: [
     { t: 'Den Denkkern benennen', md: `Schreib in einem Satz auf, was die Schüler:innen bei dieser Aufgabe selbst denken sollen. „Zwei Ursachen gegeneinander abwägen“ ist ein Denkkern, „einen Text über die Ursachen schreiben“ ist keiner.` },

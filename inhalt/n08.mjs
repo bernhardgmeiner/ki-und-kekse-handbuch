@@ -79,7 +79,7 @@ Zum Nachrechnen für dich: Ein Liter Wasser braucht von 20 auf 100 °C rund 335 
 
 Ein Beispiel für Deutsch: „So findest du dich an unserer Schule zurecht“, eine Anleitung für neue Kinder. Der Chatbot kennt eure Schule nicht und schreibt, was überall passt.
 
-- 15 Minuten zu zweit: drei Aussagen unterstreichen und prüfen. Daneben steht „stimmt“, „stimmt zum Teil“ oder „stimmt bei uns nicht“ und wo ihr nachgesehen habt, etwa in der Hausordnung oder am Gang.
+- 15 Minuten zu zweit: drei Aussagen unterstreichen und prüfen. Daneben steht „stimmt“, „stimmt zum Teil“ oder „stimmt bei uns nicht“ und wo ihr nachgesehen habt, etwa in der Hausordnung oder {{am Gang|auf dem Flur}}.
 - 25 Minuten allein: die eigene Fassung mit der Hand. Darunter kommen zwei Sätze: „Ich habe … geändert, weil …“ und „Im Entwurf hat … gefehlt.“` },
   ],
 

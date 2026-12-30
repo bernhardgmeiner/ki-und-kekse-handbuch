@@ -231,7 +231,7 @@ ${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#27405e">
 ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">'}
-${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">\n<script src="daten.js?v=${pruefsumme(datenJson)}" defer></script><script src="app.js?v=${pruefsumme(js)}" defer></script>`}
+${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">\n${daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js" defer></script>` : ''}<script src="daten.js?v=${pruefsumme(datenJson)}" defer></script><script src="app.js?v=${pruefsumme(js)}" defer></script>`}
 </head>
 <body${ort.klasse ? ` class="${ort.klasse}"` : ''}>
 <a class="sprung" href="#ansicht">Zum Inhalt</a>
@@ -257,7 +257,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
   <div class="b-fuss"><button class="knopf" data-tun="b-zurueck">← Zurück</button><button class="knopf" data-tun="b-weiter">Weiter →</button><button class="knopf" data-tun="b-notiz" aria-pressed="false" hidden>Notiz (N)</button>
     <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option><option value="20">20 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr" aria-live="off">5:00</output></div></div>
 </div>
-${einzeln ? `<script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>\n<script>${js}</script>` : ''}${!einzeln && daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js" defer></script>` : ''}
+${einzeln ? `<script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>\n<script>${js}</script>` : ''}
 <script>addEventListener('DOMContentLoaded',function(){if(!window.KK_DA){var p=document.createElement('p');p.className='leer';p.textContent='Dein Browser ist zu alt für die Knöpfe in diesem Handbuch. Lesen geht, zum Kopieren und Ausfüllen öffne kiundkekse.bernhardgmeiner.com auf einem neueren Gerät.';document.getElementById('ansicht').prepend(p)}})</script>
 </body>
 </html>
@@ -278,7 +278,7 @@ const demos = {};
 for (const name of demoNamen) {
   cpSync(`${KAL}werkzeuge/${name}`, `${ZIEL}/werkzeuge/${name}`, { recursive: true });
   const h = readFileSync(`${KAL}werkzeuge/${name}/index.html`, 'utf8').replace(/\.\.\/\.\.\/statisch\/schrift\//g, '../../schrift/').replace(/<link rel="icon"[^>]*>\n?/, '');
-  writeFileSync(`${ZIEL}/werkzeuge/${name}/index.html`, h);
+  writeFileSync(`${ZIEL}/werkzeuge/${name}/index.html`, h.replace('</title>', '</title>\n<link rel="icon" href="../../icon.svg" type="image/svg+xml">'));
   demos[name] = h;
 }
 if (demoNamen.size && existsSync(`${KAL}werkzeuge/gemeinsam.css`)) writeFileSync(`${ZIEL}/werkzeuge/gemeinsam.css`, readFileSync(`${KAL}werkzeuge/gemeinsam.css`, 'utf8').replace(/(?:\.\.\/)+statisch\/schrift\//g, '../schrift/'));

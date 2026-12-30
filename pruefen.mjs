@@ -133,6 +133,24 @@ await oj.goto(U); pruef(await oj.locator('.themen li').count() === 9, 'Startseit
 await p.goto(U + '#fach-chemie'); await p.waitForSelector('#liste .karte'); pruef((await p.locator('#liste h2').allTextContents()).includes('Geht in jedem Fach'), 'Fach-Ansicht zeigt auch fachunabhängige Kekse');
 await p.goto(U + '#blatt-9'); await p.waitForTimeout(150); pruef(await p.evaluate(() => { const y = document.getElementById('blatt-9').getBoundingClientRect().top; return y > 0 && y < 420; }), 'Link auf eine Druckvorlage springt hin');
 
+// Beispiel eines anderen Fachs einsetzen: vom vorigen bleibt nichts stehen, selbst Geschriebenes schon
+await p.evaluate(() => localStorage.clear()); await p.goto(U + '?x=1#k-vom-erklaervideo-zum-arbeitsblatt'); await p.waitForSelector('#beispiel');
+const einsetzen = async (fach) => { await p.evaluate((f) => { document.querySelector(`[data-tun="beispiel"][data-fach="${f}"], [data-fach="${f}"][role="tab"], [data-fach="${f}"]`).click(); }, fach); await p.waitForTimeout(150); await p.click('[data-tun="beispiel-einsetzen"]'); await p.waitForTimeout(150); return p.evaluate(() => JSON.parse(JSON.stringify(Object.values(Z.felder[aktuell.id])[0]))); };
+pruef(!!(await einsetzen('chemie')).transkript, 'Chemie-Beispiel bringt ein Transkript mit');
+pruef(!(await einsetzen('geschichte')).transkript, 'Geschichte-Beispiel behält kein Chemie-Transkript');
+await p.evaluate(() => { Object.values(Z.felder[aktuell.id])[0].transkript = 'Mein eigener Text'; });
+pruef((await einsetzen('englisch')).transkript === 'Mein eigener Text', 'Selbst eingefügtes Transkript bleibt beim Einsetzen');
+
+// Zähler: schon der erste Aufruf zählt, mit richtigem Titel und ohne den Suchteil der Adresse
+{ const zc = await b.newContext(); const z = await zc.newPage(); const raus = [];
+  await zc.route('**/*', async (r) => { const u = new URL(r.request().url()); if (u.hostname.endsWith('goatcounter.com')) { raus.push(u.searchParams); return r.fulfill({ status: 200, contentType: 'image/gif', body: '' }); } if (u.hostname !== 'buch.test') return r.abort(); const a = await r.fetch({ url: U + u.pathname.slice(1) }); return r.fulfill({ response: a }); });
+  await zc.addInitScript(() => { Object.defineProperty(navigator, 'sendBeacon', { value: (u) => { new Image().src = u; return true; } }); });
+  await z.goto('http://buch.test/?fbclid=ABC#k-ein-text-drei-niveaus'); await z.waitForTimeout(500);
+  pruef(raus.length === 1 && raus[0].get('p') === 'handbuch/k-ein-text-drei-niveaus', 'Zähler: der erste Aufruf wird genau einmal gezählt');
+  await z.evaluate(() => { location.hash = 'alle'; }); await z.waitForTimeout(700);
+  pruef(raus.length === 2 && raus[1].get('t').startsWith('Alle Kekse'), 'Zähler: Titel passt zur Ansicht');
+  pruef(!raus.some((x) => [...x.values()].join().includes('fbclid')), 'Zähler: Klick-Kennungen gehen nicht mit'); await zc.close(); }
+
 // Eine-Datei-Fassung
 const q = await ctx.newPage(); q.on('pageerror', (e) => fehler.push('offline: ' + e));
 await q.goto(U + 'ki-und-kekse-handbuch.html#k-gruppen-zufall-und-timer'); await q.waitForSelector('iframe.demo');

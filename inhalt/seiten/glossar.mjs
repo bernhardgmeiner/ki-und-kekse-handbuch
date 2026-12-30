@@ -37,7 +37,7 @@ Für alle, die eine Anleitung aus dem Jahr 2025 vor sich haben und einen Knopf s
 | Le Chat (Mistral) | **Mistral Vibe**; Adresse und Konten bleiben | 28.5.2026 |
 | Quizizz | **Wayground** | Juni 2025 |
 | fiete.ai | **FelloFish**; die alte Adresse führt inzwischen auf eine fremde Seite. Alte Links entfernen | 17.1.2025 |
-| telli | **AIS.chat**, der Schul-Chatbot an deutschen Schulen; dasselbe Produkt unter neuem Namen. Die richtige Adresse ist ais-chat.schule | 19.5.2026 |
+| telli | **AIS.chat**, der Schul-Chatbot an deutschen Schulen; dasselbe Produkt unter neuem Namen. Die richtige Adresse ist ais-chat.schule | 20.5.2026 |
 | Canva for Education | **Canva Education**, so nennt es jetzt die Website von Canva | 2026 |
 | Canva Code | **Canva Code 2.0**, laut Fachpresse und [Canva-Newsroom](https://www.canva.com/newsroom/news/canva-code/) (ohne Datum, gelesen am 20.12.2026) in allen Tarifen samt Education | Juli 2026 |
 | Canva AI | **Cora**, der neue KI-Assistent von Canva in Gratis- und Pro-Konten. In Canva Education war er Mitte Dezember noch nicht da, dort bleibt vorerst Canva AI | 8.12.2026 |
