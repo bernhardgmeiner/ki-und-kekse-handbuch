@@ -193,6 +193,22 @@ for (const g of [192, 512]) { const i = await b.newPage({ viewport: { width: g, 
   await q.context().close();
 }
 
+// Alexander Starkl: Jede Nennung führt zu seinem Kanal, in den Karten der Liste steht kein zweiter Link
+{
+  const q = await (await b.newContext()).newPage(); await q.goto(U); await q.waitForFunction(() => window.KK_DA);
+  const ohne = await q.evaluate(async () => {
+    const raus = []; let mit = 0;
+    for (const h of [...D.kekse.map((k) => 'k-' + k.slug), ...D.seiten.map((s) => 's-' + s.id), 'buch', 'heft']) {
+      location.hash = h; await new Promise((r) => setTimeout(r, h.length < 5 ? 1500 : 40));
+      const w = document.createTreeWalker(document.querySelector('#ansicht'), NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) if (/Starkl|Alexanders? (?!von Humboldt)|Alexanders?$/.test(n.nodeValue)) { if (n.parentElement.closest('a')?.href === 'https://www.instagram.com/starkler.unterricht/') mit++; else raus.push([h, n.nodeValue.trim().slice(0, 60)]); }
+    }
+    location.hash = 'alle'; await new Promise((r) => setTimeout(r, 300));
+    return { raus, mit, karten: document.querySelectorAll('.karte .nutzen a').length };
+  });
+  pruef(!ohne.raus.length && ohne.mit >= 12, `Alexander Starkl ist überall verlinkt (${ohne.mit}): ${JSON.stringify(ohne.raus)}`); pruef(!ohne.karten, 'Karten: kein Link im Link'); await q.context().close();
+}
+
 // PDF des Muster-Kekses (Standard: Österreich, Geographie)
 const d = await b.newContext(); const dp = await d.newPage();
 await dp.goto(U + '#k-ein-text-drei-niveaus'); await dp.waitForSelector('.keks-kopf');

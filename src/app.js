@@ -238,12 +238,13 @@ function passt(k) {
   return suchWorte().every((x) => wortDrin(k.such, x));
 }
 const merkName = (id) => esc(inDose(id) ? `Gemerkt: ${KEKS[id].titel}` : `${KEKS[id].titel} merken`);   // der gesprochene Name enthält, was auf dem Knopf steht
+const ohneLinks = (h) => h.replace(/<\/?a\b[^>]*>/g, '');   // die ganze Karte ist schon ein Link
 function karte(k) {
   const kap = KAP[k.kapitel];
   return `<li class="karte" style="--guss:${kap.guss}">
     ${keksSvg(kap.guss, getan(k.id))}
     <div><h3><a href="#k-${k.slug}">${esc(k.titel)}</a></h3>
-    <p class="nutzen">${k.nutzenHtml}</p>
+    <p class="nutzen">${ohneLinks(k.nutzenHtml)}</p>
     <p class="zeit">${zeitKurz(k)}${k.stufe === 'ober' ? ' · ' + OBER(k) : ''}${k.konto === 'niemand' ? ' · ohne Konto' : ''}</p></div>
     <button class="merken" data-tun="dose" data-id="${k.id}" aria-pressed="${inDose(k.id)}" aria-label="${merkName(k.id)}">${inDose(k.id) ? 'Gemerkt' : 'Merken'}</button></li>`;
 }
@@ -256,7 +257,7 @@ function listeZeichnen() {
   let h = '';
   if (w.length) {
     const fach = D.faecher.find((f) => w.some((x) => x.length > 3 && [f.name, f.at, f.de].some((n) => n && falten(n).startsWith(x))));
-    const wert = (k) => (w.every((x) => falten(k.titel).includes(stamm(x))) ? 0 : (fach && (k.beispiele?.[fach.id] || k.hauptFach === fach.id)) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + stamm(x))) ? 1 : w.every((x) => falten(k.titel + ' ' + k.nutzenHtml).includes(stamm(x))) ? 2 : 3);
+    const wert = (k) => (w.every((x) => falten(k.titel).includes(stamm(x))) ? 0 : (fach && (k.beispiele?.[fach.id] || k.hauptFach === fach.id)) || w.every((x) => falten(' ' + (k.stich || '')).includes(' ' + stamm(x))) ? 1 : w.every((x) => falten(k.titel + ' ' + ohneLinks(k.nutzenHtml)).includes(stamm(x))) ? 2 : 3);
     // Mit gewähltem Fach stehen bei gleich guten Treffern die mit eigenem Beispiel vorn
     const eigen = (k) => (F.fach && Z.fach && !mitBeispiel(k) ? 1 : 0);
     const ks = treffer.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0] || eigen(a[1]) - eigen(b[1]) || a[1].nr - b[1].nr).map((x) => x[1]);

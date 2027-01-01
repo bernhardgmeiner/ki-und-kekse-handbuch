@@ -37,10 +37,13 @@ const auto = (s) => AUTO.reduce((x, [a, b]) => x.split(GESCHUETZT).map((t, i) =>
 const balken = (s) => auto(s).replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '{{$1¦$2}}');   // senkrechter Strich würde Tabellen zerschneiden
 const land = (html) => html.replace(/<(p|li)>\{\{nur (at|de)\}\}\s*/g, '<$1 class="nur-$2">').replace(/\{\{([^|¦}]*)[|¦]([^}]*)\}\}/g, (_, at, de) => (/</.test(at + de) ? `<span class="nur-at">${at}</span><span class="nur-de" hidden>${de}</span>` : `<span class="land-wort" data-at="${esc(at)}" data-de="${esc(de)}">${at}</span>`));
 const apo = (s) => s.replace(/(geht|Probier|gibt|wär|hab|klappt)'s\b/g, '$1’s').replace(/(\d) (?=(?:Ω|V|A|W|kWh|kg|g|m|km|cm|mm|€|\$|°C|%)(?![\wäöüß]))/g, '$1\u00a0');   // Zahl und Einheit bleiben in einer Zeile
-const md = (s) => land(marked.parse(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+// Wo Alexander Starkl genannt wird, führt sein Name zu seinem Instagram-Kanal, auch ohne Link im Text. Was schon in einem Link steht, bleibt.
+const STARKL = 'https://www.instagram.com/starkler.unterricht/';
+const personen = (html) => html.split(/(<a\b[\s\S]*?<\/a>|<[^>]+>)/).map((x, i) => (i % 2 ? x : x.replace(/Alexander Starkl|Alexanders(?= Vorbild)/g, (n) => `<a target="_blank" rel="noopener" href="${STARKL}">${n}</a>`))).join('');
+const md = (s) => personen(land(marked.parse(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')));
 // Zahl und Einheit nicht am Zeilenende trennen (für die Beispiele)
 const fest = (s) => String(s).replace(/(\d) (?=(?:Euro|Minuten?|Stunden?|Jahren?|Uhr|Metern?|Prozent|Watt)\b)/g, '$1\u00a0').replace(/\b(Stunde|Nummer|Aufgabe|Anbieter|Zeile|Frage) (?=\d)/g, '$1\u00a0');
-const mdZeile = (s) => land(marked.parseInline(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http'));
+const mdZeile = (s) => personen(land(marked.parseInline(balken(apo(s.trim()))).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')));
 const klartext = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\{\{nur (at|de)\}\}/g, ' ').replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, '$1 $2').replace(/[*_`>#|\[\]]/g, ' ');
 const slug = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
