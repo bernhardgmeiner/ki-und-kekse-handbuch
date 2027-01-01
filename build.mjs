@@ -211,6 +211,19 @@ const schriftzug = svg(RASTER.schriftzug).replace('<svg ', '<svg class="px schri
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges"><rect width="18" height="18" fill="#27405e"/><g transform="translate(2 2)">${svg(RASTER.zeichen).replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
 
 const pruefsumme = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
+// Läuft app.js nicht, sagt die Seite warum: Datei nicht geladen (neu laden hilft) oder Browser zu alt (neu laden hilft nicht).
+// Die Links im Rahmen zeigen dann auf die fertigen Seiten. Bewusst in altem JavaScript, damit es überall läuft.
+const notfall = (einzeln) => `<script>addEventListener('DOMContentLoaded',function(){
+if(window.KK_DA)return;
+var netz=${einzeln ? 'false' : 'window.KK_NETZ||!window.KK_DATEN'},kasten=document.createElement('div'),p=document.createElement('p'),ansicht=document.getElementById('ansicht');
+kasten.className='leer kein-druck';kasten.setAttribute('role','alert');
+p.textContent=netz?'Die Seite ist nicht ganz geladen, vermutlich war die Verbindung kurz weg. Suche und Knöpfe gehen erst nach dem Neuladen.':'Dein Browser ist zu alt für die Knöpfe in diesem Handbuch. Lesen geht, zum Kopieren und Ausfüllen öffne kiundkekse.bernhardgmeiner.com auf einem neueren Gerät.';
+kasten.appendChild(p);
+if(netz){var b=document.createElement('button');b.className='knopf voll';b.textContent='Neu laden';b.onclick=function(){location.reload()};kasten.appendChild(b);
+addEventListener('hashchange',function(){if(location.hash!=='#ansicht')location.reload()})}
+ansicht.insertBefore(kasten,ansicht.firstChild);${einzeln ? '' : `
+var l=document.querySelectorAll('a[href^="#k-"],a[href^="#s-"]');for(var i=0;i<l.length;i++)l[i].setAttribute('href',l[i].getAttribute('href').replace(/^#([ks])-(.+)$/,'$1/$2/'))`}
+})</script>`;
 // ort: { wurzel, hash, titel, text, bild, adresse, inhalt, klasse } für die vorgerechneten Seiten k/<slug>/ und s/<id>/
 const seite = ({ css, js, datenJson, einzeln, ort = {} }) => `<!DOCTYPE html>
 <html lang="de"${ort.wurzel ? ` data-hash="${ort.hash}"` : ''}>
@@ -231,7 +244,7 @@ ${process.env.GESPERRT === '1' ? '<meta name="robots" content="noindex, nofollow
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#27405e">
 ${einzeln ? '' : '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">'}
-${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">\n${daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js" defer></script>` : ''}<script src="daten.js?v=${pruefsumme(datenJson)}" defer></script><script src="app.js?v=${pruefsumme(js)}" defer></script>`}
+${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stil.css?v=${pruefsumme(css)}">\n${daten.zaehler ? `<script data-goatcounter="https://${daten.zaehler}.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' src="zaehler.js" defer></script>` : ''}<script src="daten.js?v=${pruefsumme(datenJson)}" defer onerror="window.KK_NETZ=1"></script><script src="app.js?v=${pruefsumme(js)}" defer onerror="window.KK_NETZ=1"></script>`}
 </head>
 <body${ort.klasse ? ` class="${ort.klasse}"` : ''}>
 <a class="sprung" href="#ansicht">Zum Inhalt</a>
@@ -240,7 +253,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
   <nav class="oben-nav nur-breit" aria-label="Hauptnavigation"><a href="#start" data-nav="start">Kekse</a><a href="#s-lesepfade" data-nav="wege">Pakete</a><a href="#seiten" data-nav="seiten">Extras</a><a href="#dose" data-nav="dose">Gemerkt <i class="zahl-dose"></i></a></nav>
   <button class="kopf-knopf" data-tun="suchen">Suchen</button>
 </div></header>
-<main id="ansicht" tabindex="-1">${ort.inhalt ? `<noscript><p class="ankunft">Dein Browser führt kein JavaScript aus. Lesen kannst du diese Seite trotzdem; Suche, Knöpfe und die Links zu anderen Keksen funktionieren nicht.</p></noscript>${ort.inhalt}` : '<noscript><p>Das Handbuch braucht JavaScript.</p></noscript>'}</main>${ort.inhalt && !ort.wurzel ? `<script>if(location.hash&&location.hash!=='#start')document.getElementById('ansicht').innerHTML=''</script>` : ''}
+<main id="ansicht" tabindex="-1">${ort.inhalt ? `<noscript><p class="ankunft">Dein Browser führt kein JavaScript aus. Lesen kannst du trotzdem, auch die Links zu einzelnen Keksen gehen. Suche, Knöpfe und Themenlisten funktionieren nicht.</p></noscript>${ort.inhalt}` : '<noscript><p>Das Handbuch braucht JavaScript.</p></noscript>'}</main>${ort.inhalt && !ort.wurzel ? `<script>if(location.hash&&location.hash!=='#start')document.getElementById('ansicht').innerHTML=''</script>` : ''}
 <footer class="fuss pulli"><div class="buendchen"></div><div class="innen">
   <p><strong>KI &amp; Kekse – das Handbuch</strong> von <a href="https://bernhardgmeiner.com" target="_blank" rel="noopener">Bernhard Gmeiner</a>, <a href="#s-vorwort">wie es entstanden ist</a> · <a href="https://www.instagram.com/bernhard_gmeiner/" target="_blank" rel="noopener">@bernhard_gmeiner</a></p>
   <p>Stand: ${STAND} · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Deine Auswahl, deine Häkchen und die kurzen Prompt-Felder merkt sich nur dein Browser; die großen Felder sind nach dem Schließen leer.${!einzeln && daten.zaehler ? ' Gezählt werden Seitenaufrufe, anonym und ohne Cookies (GoatCounter).' : ''} Auf geteilten Geräten: unter „Extras“ alles löschen.</p>
@@ -251,6 +264,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
 <nav class="unten-nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start"><b>Kekse</b></a><a href="#s-lesepfade" data-nav="wege"><b>Pakete</b></a><a href="#seiten" data-nav="seiten"><b>Extras</b></a><a href="#dose" data-nav="dose"><b>Gemerkt</b> <i class="zahl-dose"></i></a></nav>
 <div id="hinweis" role="status" hidden></div>
 <dialog id="einstellungen" aria-labelledby="e-titel"><div class="innen"><h2 id="e-titel">Fach und Begriffe</h2><p>Beispiele und Prompts stellen sich darauf ein.</p><div id="einstellungen-innen"></div><p style="margin:14px 0 0"><button class="knopf voll" data-tun="dialog-zu">Fertig</button></p></div></dialog>
+<dialog id="loeschen" aria-labelledby="l-titel" aria-describedby="l-text"><div class="innen"><h2 id="l-titel">Alles auf diesem Gerät löschen?</h2><p id="l-text"></p><p class="leiste"><button class="knopf" data-tun="loeschen-zu" autofocus>Abbrechen</button><button class="knopf voll" data-tun="loeschen-ja">Alles löschen</button></p></div></dialog>
 <div id="beamer" class="pulli" hidden role="dialog" aria-modal="true" aria-label="Beamer-Modus">
   <div class="b-kopf"><span class="titel" id="b-titel"></span><button class="knopf klein" data-tun="b-zu">Schließen</button></div>
   <div class="b-mitte"><div class="b-nr" id="b-nr"></div><h2 id="b-h"></h2><div class="b-text" id="b-text"></div><div class="b-notiz" id="b-notiz" hidden></div></div>
@@ -258,7 +272,7 @@ ${einzeln ? `<style>${css}</style>` : `<link rel="preload" href="schrift/figtree
     <div class="uhr"><label class="nur-vorlesen" for="b-min">Minuten</label><select id="b-min"><option value="2">2 Min.</option><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="15">15 Min.</option><option value="20">20 Min.</option></select><button class="knopf" data-tun="b-uhr">Start</button><output id="b-uhr" aria-live="off">5:00</output></div></div>
 </div>
 ${einzeln ? `<script type="application/json" id="daten">${datenJson.replace(/</g, '\\u003c')}</script>\n<script>${js}</script>` : ''}
-<script>addEventListener('DOMContentLoaded',function(){if(!window.KK_DA){var p=document.createElement('p');p.className='leer';p.textContent='Dein Browser ist zu alt für die Knöpfe in diesem Handbuch. Lesen geht, zum Kopieren und Ausfüllen öffne kiundkekse.bernhardgmeiner.com auf einem neueren Gerät.';document.getElementById('ansicht').prepend(p)}})</script>
+${notfall(einzeln)}
 </body>
 </html>
 `;
@@ -309,13 +323,16 @@ const orte = [
   ...kekse.map((k) => ({ pfad: `k/${k.slug}`, wurzel: '../../', hash: `k-${k.slug}`, titel: k.titel, text: ohneSchalter(NUTZEN[k.id]), bild: existsSync(`statisch/teilen/${k.id}.png`) ? `${BASIS}teilen/${k.id}.png` : '', adresse: `${BASIS}k/${k.slug}/`, klasse: 'im-keks' })),
   ...seiten.map((s) => ({ pfad: `s/${s.id}`, wurzel: '../../', hash: `s-${s.id}`, titel: ohneSchalter(s.titel), text: ohneSchalter(klartextHtml(s.nutzenHtml)), adresse: `${BASIS}s/${s.id}/` })),
 ];
+// In den fertigen Seiten stehen echte Adressen statt #k-… und #s-…: So führen die Links auch dann ans Ziel, wenn app.js (noch) nicht läuft.
+const fertig = new Set(orte.map((o) => o.hash));
+const echteLinks = (h) => h.replace(/href="#(([ks])-([a-z0-9-]+))"/g, (alt, hash, art, name) => (fertig.has(hash) ? `href="${art}/${name}/"` : alt));
 if (!VORSCHAU) {
   const { JSDOM } = await import('jsdom');
   const dom = new JSDOM(fertigSeite({}).replace(/<script[\s\S]*?<\/script>|<link[^>]*>/g, ''), { url: BASIS, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window; w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false }); w.Element.prototype.scrollIntoView = () => {}; w.KK_VORRECHNEN = true;
   w.eval(`window.KK_DATEN=${datenJson};`); w.eval(`${js}\nwindow.kkWeg = (h) => { history.replaceState(null, '', '#' + h); weg(); return document.getElementById('ansicht').innerHTML; };`);
-  writeFileSync(`${ZIEL}/index.html`, fertigSeite({ inhalt: w.kkWeg('start') }));
-  for (const o of orte) { mkdirSync(`${ZIEL}/${o.pfad}`, { recursive: true }); writeFileSync(`${ZIEL}/${o.pfad}/index.html`, fertigSeite({ ...o, inhalt: w.kkWeg(o.hash) })); }
+  writeFileSync(`${ZIEL}/index.html`, fertigSeite({ inhalt: echteLinks(w.kkWeg('start')) }));
+  for (const o of orte) { mkdirSync(`${ZIEL}/${o.pfad}`, { recursive: true }); writeFileSync(`${ZIEL}/${o.pfad}/index.html`, fertigSeite({ ...o, inhalt: echteLinks(w.kkWeg(o.hash)) })); }
   w.close();
 }
 for (const d of PDFS.flatMap(([d]) => [d, deName(d)])) if (pdfDa(d)) { mkdirSync(`${ZIEL}/pdf`, { recursive: true }); copyFileSync(`statisch/pdf/${d}`, `${ZIEL}/pdf/${d}`); }

@@ -548,6 +548,7 @@ function weg(springen = true) {
   document.body.classList.remove('im-keks');
   const oben = () => { if (springen) window.scrollTo({ top: 0, behavior: 'instant' }); };
   if (!$('#beamer').hidden) beamerZu();
+  if (springen && $('#loeschen').open) loeschenZu();
   if (springen && $('#einstellungen').open) dialogZu();
   const h = location.hash.replace(/^#/, '');
   if (h.startsWith('b-') && $('.buch')) return;   // Sprung innerhalb des ganzen Buchs
@@ -569,6 +570,18 @@ function weg(springen = true) {
 // Nach dem Neuzeichnen steht der Fokus wieder auf demselben Knopf
 const fokusAuf = (sel) => { const e = ($('#einstellungen').open && $('#einstellungen ' + sel)) || $('#ansicht ' + sel); if (e) e.focus({ preventScroll: true }); };
 function dialogAuf() { const d = $('#einstellungen'); einstellungenFuellen(); if (d.showModal) d.showModal(); else { d.setAttribute('open', ''); d.style.cssText = 'position:fixed;top:10vh;z-index:60'; } }
+// Löschen fragt nach und sagt, was weg sein wird. Ein Zurückholen gäbe es auf geteilten Geräten auch für die nächste Person, darum keines.
+function gespeichertes() {
+  const n = Z.dose.length; const g = Z.getan.length; let uebung = false; try { uebung = !!localStorage.getItem('kk-uebungsapp-demo'); } catch {}
+  const felder = Object.values(Z.felder).some((ps) => Object.values(ps || {}).some((fs) => Object.values(fs || {}).some((x) => String(x ?? '').trim())));
+  return [n && (n === 1 ? 'ein gemerkter Keks' : `${n} gemerkte Kekse`), g && (g === 1 ? 'ein Häkchen' : `${g} Häkchen`), felder && 'deine Angaben in den Prompt-Feldern', uebung && 'der Stand der Übungs-App', (Z.fach || Z.stufe || Z.land !== 'at') && 'deine Einstellungen zu Fach und Begriffen'].filter(Boolean);
+}
+function loeschenAuf() {
+  const was = gespeichertes(); if (!was.length) { if ($('#einstellungen').open) dialogZu(); hinweis('Auf diesem Gerät ist nichts von dir gespeichert.'); return; }
+  $('#l-text').textContent = `Gelöscht wird: ${was.join(', ')}. Zurückholen lässt sich das nicht.`;
+  const d = $('#loeschen'); if (d.showModal) d.showModal(); else { d.setAttribute('open', ''); d.style.cssText = 'position:fixed;top:10vh;z-index:61'; }
+}
+function loeschenZu() { const d = $('#loeschen'); if (d.close) d.close(); else d.removeAttribute('open'); }
 function dialogZu() { const d = $('#einstellungen'); if (d.close) d.close(); else d.removeAttribute('open'); $('#einstellungen-innen').innerHTML = ''; }
 function mehrZu(fokus) { const m = $('#mehr-menue'); if (!m || m.hidden) return; m.hidden = true; const b = $('[data-tun="mehr"]'); b.setAttribute('aria-expanded', 'false'); if (fokus) b.focus(); }
 // Instagram und Facebook öffnen Links in ihrem eigenen Browser; dort gibt es kein Drucken.
@@ -712,7 +725,9 @@ document.addEventListener('click', (e) => {
   else if (tun === 'paket-merken') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); t.textContent = 'Gemerkt ✓'; }
   else if (tun === 'dose-uebernehmen') { Z.dose = [...new Set([...Z.dose, ...t.dataset.ids.split('-')])]; merken(); kopfZeichnen(); location.hash = 'dose'; }
   else if (tun === 'einstellungen') dialogAuf();
-  else if (tun === 'alles-loeschen') { try { localStorage.removeItem('kk-uebungsapp-demo'); localStorage.removeItem(SCHLUESSEL); } catch {} location.reload(); }
+  else if (tun === 'alles-loeschen') loeschenAuf();
+  else if (tun === 'loeschen-zu') loeschenZu();
+  else if (tun === 'loeschen-ja') { try { localStorage.removeItem('kk-uebungsapp-demo'); localStorage.removeItem(SCHLUESSEL); sessionStorage.setItem('kk-geloescht', '1'); } catch {} location.reload(); }
   else if (tun === 'dialog-zu') { dialogZu(); hinweis(`<b>Eingestellt:</b> Begriffe aus ${Z.land === 'at' ? 'Österreich' : 'Deutschland (Titel bleiben österreichisch)'}${Z.fach ? `, Beispiele für ${esc(fachKurz(Z.fach))}` : ''}${Z.stufe ? `, ${stufeText(Z.stufe)}` : ''}.`); }
   else if (tun === 'beamer') beamerAuf(k);
   else if (tun === 'ablauf') { if (D.ablauf) beamerAuf(D.ablauf); }
@@ -753,4 +768,5 @@ function einstellungenFuellen() { $('#einstellungen-innen').innerHTML = schalter
 
 const FERTIG = !!document.documentElement.dataset.hash;   // Inhalt steht schon da: nicht an den Anfang springen
 kopfZeichnen(); weg(!FERTIG && location.hash.length > 1); navZeichnen(); sprungBeobachten(); zaehlen(); window.KK_DA = true;
+try { if (sessionStorage.getItem('kk-geloescht')) { sessionStorage.removeItem('kk-geloescht'); hinweis('<b>Gelöscht.</b> Gemerktes, Häkchen und Angaben sind von diesem Gerät weg.'); } } catch {}
 if (!IM_RAHMEN && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} }

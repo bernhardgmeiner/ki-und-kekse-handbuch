@@ -17,13 +17,13 @@ Quelltext des Web-Buchs „KI & Kekse“ von Bernhard Gmeiner. Inhalte: CC BY-SA
 npm install
 node build.mjs                 # Ergebnis in dist/
 cd dist && python3 -m http.server 8770
-node pruefen.mjs               # Bedienung (57 Prüfungen)
+node pruefen.mjs               # Bedienung (83 Prüfungen)
 node pruef/alle.mjs            # alle Kekse in beiden Länderfassungen
 node pruef/seiten.mjs          # Buchseiten
 node pruef/klickwege.mjs       # Klickwege in ungewohnter Reihenfolge; BR=webkit prüft in Safaris Technik, BR=firefox in Firefox
 ```
 
-`build.mjs` legt Startseite, Kekse (`k/<name>/`) und Buchseiten (`s/<name>/`) fertig gerechnet ab, damit sie sofort erscheinen und auch ohne JavaScript lesbar sind. Schalter: `ZIEL=ordner`, `BASIS=https://…/` (andere Adresse), `GESPERRT=1` (für Suchmaschinen sperren), `VORSCHAU=1` (Vorschau in Claude).
+`build.mjs` legt Startseite, Kekse (`k/<name>/`) und Buchseiten (`s/<name>/`) fertig gerechnet ab, damit sie sofort erscheinen und auch ohne JavaScript lesbar sind. Darin stehen echte Adressen (`k/<name>/`) statt `#k-…`, damit die Links auch dann führen, wenn `app.js` nicht läuft; `notfall` in `build.mjs` sagt in diesem Fall, ob die Verbindung oder der Browser schuld ist. Schalter: `ZIEL=ordner`, `BASIS=https://…/` (andere Adresse), `GESPERRT=1` (für Suchmaschinen sperren), `VORSCHAU=1` (Vorschau in Claude).
 
 ## PDFs
 

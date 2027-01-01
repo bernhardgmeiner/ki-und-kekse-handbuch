@@ -14,7 +14,7 @@
   --pixel:"Pixelify Sans","Figtree",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding:124px 0 96px;color-scheme:only light}
+html{-webkit-text-size-adjust:100%;scroll-padding:132px 0 96px;color-scheme:only light}
 body{overflow-x:clip;margin:0;font-family:"Figtree",system-ui,sans-serif;font-size:17px;line-height:1.58;color:var(--text);background:var(--grund)}
 a{color:var(--text)} a:hover{color:var(--rand)}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -35,7 +35,7 @@ svg.px{display:block;flex:none;image-rendering:pixelated}
 /* Kopf */
 .kopf{position:sticky;top:0;z-index:20}
 .kopf-innen{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto;padding:10px 14px}
-.marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--creme);margin-right:auto;min-width:0}
+.marke{min-height:44px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--creme);margin-right:auto;min-width:0}
 .marke .zeichen{width:42px;height:42px}
 .marke .worte{display:flex;flex-direction:column;gap:4px;min-width:0}
 .marke .schriftzug{width:153px;height:21px}
@@ -81,7 +81,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .schalter select{min-height:44px;padding:6px 8px;border:2px solid var(--text);border-radius:0;background:#fff;width:100%}
 .schalter .land{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;font-weight:700}
 .umschalter{display:inline-flex;border:2px solid var(--text)}
-.umschalter button{min-height:40px;padding:4px 14px;border:0;border-radius:0;background:#fff;font-weight:700}
+.umschalter button{min-height:44px;padding:4px 14px;border:0;border-radius:0;background:#fff;font-weight:700}
 .umschalter button[aria-pressed="true"]{background:var(--text);color:var(--creme)}
 @media (min-width:720px){.kapitel .schalter{grid-template-columns:2fr 1fr auto;align-items:end}.kapitel .schalter .land{grid-column:auto;flex-direction:column;align-items:flex-start;gap:4px}}
 
@@ -91,7 +91,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .knopf:hover{background:var(--gelb);color:var(--text)}
 .knopf:active{transform:translateY(2px);box-shadow:0 1px 0 var(--text)}
 .knopf.voll{background:var(--text);color:var(--creme)} .knopf.voll:hover{background:var(--schoko);color:var(--creme)}
-.knopf.klein{min-height:40px;padding:4px 10px;font-size:15px;box-shadow:0 2px 0 var(--text)}
+.knopf.klein{min-height:44px;padding:4px 10px;font-size:15px;box-shadow:0 2px 0 var(--text)}
 .knopf[aria-pressed="true"]{background:var(--teig)}
 
 .filter{display:flex;gap:8px;margin:8px -14px 0;padding:6px 14px 8px;overflow-x:auto;scrollbar-width:none}
@@ -99,7 +99,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 @media (min-width:720px){.filter{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
 .faecher{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.faecher .chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .frage.klein{font-size:17px;margin:20px 0 10px}
-.chip{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--linie);border-radius:0;background:var(--papier);font-size:15px;font-weight:600;white-space:nowrap}
+.chip{flex:none;min-height:44px;padding:4px 12px;border:2px solid var(--linie);border-radius:0;background:var(--papier);font-size:15px;font-weight:600;white-space:nowrap}
 .chip[aria-pressed="true"]{border-color:var(--text);background:var(--gelb)}
 .fachfilter{padding:0}.fachfilter select{max-width:11em;height:40px;padding:0 8px;font-size:16px;border:0;background:transparent;font-weight:600}
 .chip.kap{display:inline-flex;align-items:center;gap:6px}
@@ -122,6 +122,7 @@ main{max-width:980px;margin:0 auto;padding:0 14px 56px}
 .merken:hover{background:var(--gelb)}
 .merken[aria-pressed="true"]{background:var(--teig);text-decoration:none}
 .marke-klein{font-family:var(--pixel);font-size:13px;padding:1px 6px;background:var(--guss);white-space:nowrap}
+div.leer{margin:20px 0;padding:14px 16px 18px;background:var(--papier);border:2px solid var(--text)}div.leer p{margin:0}div.leer .knopf{margin-top:12px}
 p.leer{margin:28px 0;padding:20px;background:var(--papier);border:2px dashed var(--linie);text-align:center}
 
 /* Keks-Seite */
@@ -133,7 +134,7 @@ p.leer{margin:28px 0;padding:20px;background:var(--papier);border:2px dashed var
 .keks-kopf .nutzen{clear:both;margin:0;padding-top:8px;font-size:18px;font-weight:600}
 .daten{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;padding:12px 14px;background:var(--papier);border:2px solid var(--linie);font-size:15px}
 .daten dt{font-weight:700} .daten dd{margin:0}
-.ankunft{margin:0 0 4px;padding:10px 14px;background:#fff;border-left:6px solid var(--gelb);font-size:16px;line-height:1.4}
+.ankunft{margin:16px 0 4px;padding:10px 14px;background:var(--papier);border:2px solid var(--linie);font-size:16px;line-height:1.4}
 .genug{margin:26px 0 0;padding:12px 14px;background:#fff;border:2px solid var(--linie);font-weight:600}
 .felder label small{display:block;font-size:14px;margin-top:4px;font-weight:400;line-height:1.35}
 .paket .leiste{margin-top:14px}
@@ -274,7 +275,7 @@ table.raster td{width:10%;height:34px}
 .kopf-innen{min-height:64px}.oben-nav a{padding:6px 12px}
 .sprung-zeile{position:sticky;top:64px;z-index:10;display:flex;gap:6px;margin:14px -14px 0;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--grund);border-bottom:2px solid var(--linie)}
 .sprung-zeile::-webkit-scrollbar{display:none}
-.sprung-zeile .chip{min-height:36px;font-size:14px}
+.sprung-zeile .chip{font-size:14px}
 @media (max-width:720px){
   .unten-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--pulli);background-image:var(--strick);background-size:var(--m) var(--m);border-top:3px solid var(--pulli-dunkel);padding-bottom:env(safe-area-inset-bottom)}
   .unten-nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;color:var(--creme);text-decoration:none;font-size:15px}
@@ -395,6 +396,7 @@ dialog:not([open]){display:none}
   .rand .sprung-zeile .chip[aria-current]{border-left-color:var(--text);background:none;font-weight:800}
   html:has(body.im-keks){scroll-padding-top:84px}
 }
+@media screen and (min-width:1000px) and (pointer:coarse){.rand .sprung-zeile .chip{min-height:44px}}
 @media screen and (min-width:1000px) and (min-height:481px){#keks>.rand{position:sticky;top:var(--rand-oben,84px)}.passt{max-width:640px}}
 /* Bewegung */
 @media screen and (prefers-reduced-motion:no-preference){

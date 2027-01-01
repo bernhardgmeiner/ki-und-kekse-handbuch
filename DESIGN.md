@@ -70,6 +70,8 @@ Die Startseite sagt in einer Zeile, was das ist. Im gestrickten Kopf führt ein 
 
 Im Keks ersetzt eine Aktionsleiste die Navigation: links die eine Hauptaktion („Prompt kopieren“, ohne Prompt „Merken“), daneben „Merken“ und „Mehr“. Unter dem Kopf steht eine Zeile mit Sprungmarken, die beim Scrollen stehen bleibt; die Marke des Abschnitts, in dem man liest, ist hervorgehoben. Ab 1000 px stehen Eckdaten, Knöpfe und Sprungmarken in einem Rand rechts vom Text (`.rand`), der mitläuft. „Als probiert abhaken“ steht unter „Mehr“ und dort, wo der erste Versuch fertig ist. Zurück führt an dieselbe Stelle der Liste. Am Ende stehen zwei Kekse, die dazu passen, mit einem Grund.
 
+„Alles auf diesem Gerät löschen“ fragt nach und zählt auf, was weg sein wird; der Fokus steht auf „Abbrechen“. Fällt eine Datei beim Laden aus, sagt die Seite das und bietet „Neu laden“ an.
+
 Jeder Keks hat eine eigene Adresse (`k/<slug>/`) mit eigenem Vorschaubild (`teilbilder.mjs`); sie führt ins Buch.
 
 Grundsätze, die für alles Neue gelten:

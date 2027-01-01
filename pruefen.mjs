@@ -161,6 +161,38 @@ await q.close();
 // Icons
 for (const g of [192, 512]) { const i = await b.newPage({ viewport: { width: g, height: g } }); await i.goto(U + 'icon.svg'); await i.screenshot({ path: `dist/icon-${g}.png` }); await i.close(); }
 
+// Ladefehler, ohne JavaScript, Löschen, Tippflächen
+{
+  const neu = async (o = {}) => (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...o })).newPage();
+  for (const datei of ['daten.js', 'app.js']) {
+    const q = await neu(); let aus = true; await q.route(`**/${datei}*`, (r) => (aus ? r.abort() : r.continue())); await q.goto(U);
+    const t = await q.locator('div.leer').innerText();
+    pruef(t.includes('nicht ganz geladen') && !t.includes('zu alt'), `${datei} fehlt: Meldung nennt die Verbindung`);
+    await q.click('.zeile >> nth=0'); await q.waitForSelector('.keks-kopf'); pruef(q.url().endsWith('/k/ein-text-drei-niveaus/'), `${datei} fehlt: Links führen zu den fertigen Seiten`);
+    await q.click('.marke'); await q.waitForSelector('.start-spalten'); aus = false;
+    await q.click('div.leer .knopf'); await q.waitForFunction(() => window.KK_DA); pruef(await q.locator('div.leer').count() === 0, `${datei}: nach „Neu laden“ läuft alles`);
+    await q.context().close();
+  }
+  const alt = await neu(); await alt.route('**/app.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: 'das ist kein (' })); await alt.goto(U);
+  pruef((await alt.locator('div.leer').innerText()).includes('zu alt') && await alt.locator('div.leer .knopf').count() === 0, 'alter Browser: Meldung nennt den Browser'); await alt.context().close();
+  const oj = await neu({ javaScriptEnabled: false }); await oj.goto(U); await oj.click('.zeile >> nth=0'); pruef((await oj.textContent('#ansicht h1')).includes('drei Niveaus'), 'ohne JavaScript führt die Startseite zum Keks'); await oj.context().close();
+
+  const q = await neu(); await q.goto(U + '#seiten'); await q.waitForSelector('[data-tun="alles-loeschen"]'); await q.click('#ansicht [data-tun="alles-loeschen"]');
+  pruef(!(await q.locator('#loeschen').isVisible()) && (await q.locator('#hinweis').innerText()).includes('nichts von dir'), 'Löschen: nichts gespeichert, keine Rückfrage');
+  await q.goto(U + '#alle'); await q.waitForSelector('#liste .karte'); for (const i of [0, 1, 2]) await q.click(`#liste .karte >> nth=${i} >> [data-tun="dose"]`);
+  await q.goto(U + '#seiten'); await q.waitForSelector('[data-tun="alles-loeschen"]'); await q.click('#ansicht [data-tun="alles-loeschen"]');
+  pruef((await q.locator('#l-text').innerText()).includes('3 gemerkte Kekse'), 'Löschen fragt nach und zählt');
+  pruef(await q.evaluate(() => document.activeElement?.dataset.tun) === 'loeschen-zu', 'Löschen: Fokus steht auf „Abbrechen“');
+  await q.screenshot({ path: 'bilder/loeschen.png' });
+  await q.keyboard.press('Escape'); pruef((await q.textContent('.unten-nav .zahl-dose')) === '3', 'Löschen: Escape bricht ab');
+  await q.click('#ansicht [data-tun="alles-loeschen"]'); await q.click('[data-tun="loeschen-zu"]'); pruef((await q.textContent('.unten-nav .zahl-dose')) === '3', 'Löschen: Abbrechen behält alles');
+  await q.click('#ansicht [data-tun="alles-loeschen"]'); await Promise.all([q.waitForEvent('load'), q.click('[data-tun="loeschen-ja"]')]); await q.waitForFunction(() => window.KK_DA);
+  pruef((await q.textContent('.unten-nav .zahl-dose')) === '' && await q.evaluate(() => localStorage.length) === 0, 'Löschen räumt den Speicher');
+  pruef((await q.locator('#hinweis').innerText()).includes('Gelöscht'), 'Löschen meldet sich danach'); await q.reload(); await q.waitForFunction(() => window.KK_DA); pruef(!(await q.locator('#hinweis').isVisible()), 'Die Meldung kommt nur einmal');
+  for (const ort of ['', '#alle', '#k-ein-text-drei-niveaus', '#seiten']) { await q.goto('about:blank'); await q.goto(U + ort); await q.waitForFunction(() => window.KK_DA); const klein = await q.evaluate(() => [...document.querySelectorAll('button,.knopf,.chip,select,.marke')].filter((e) => e.checkVisibility() && !e.closest('p.neben')).map((e) => [e.textContent.trim().slice(0, 30), e.closest('.fachfilter') ? e.closest('.fachfilter').offsetHeight : e.offsetHeight]).filter((x) => x[1] < 44)); pruef(!klein.length, `Tippflächen unter 44 Pixel (${ort || 'Start'}): ${JSON.stringify(klein)}`); }
+  await q.context().close();
+}
+
 // PDF des Muster-Kekses (Standard: Österreich, Geographie)
 const d = await b.newContext(); const dp = await d.newPage();
 await dp.goto(U + '#k-ein-text-drei-niveaus'); await dp.waitForSelector('.keks-kopf');
